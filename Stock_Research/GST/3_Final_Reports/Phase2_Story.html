@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>GST Phase 2 — Stock Analyzer Report (v5.0)</title>
+    <title>GST Phase 2 — Stock Analyzer Report (v5.2)</title>
     <style>
     /* Korean Stock Analyzer - Premium PDF Report Stylesheet */
 
@@ -406,135 +406,50 @@ p > em {
     </script>
 </head>
 <body>
-    <h1>📖 Phase 2: 스토리 리더 (Global &amp; Weekly 트렌드 공시 팩트체크) — GST (083450)</h1>
+    <h1>📖 Phase 2: 스토리 리더 — GST (083450) (v5.2)</h1>
 <blockquote>
-<p><strong>분석완료일</strong>: 2026-11-19</p>
-<p><strong>[Phase 2 분석 기준 및 단일 주가 앵커 연동 (v5.1)]</strong>
-- <strong>단일 기준 주가 (Single Price Anchor):</strong> <strong><code>41,100원</code></strong> (2026년 11월 18일 기준 일봉 종가, <code>backtest_valuation.py</code> v4.3 / <code>ksa_orchestrator.py</code> v5.1 실측 — 실질 유통 시가총액 <strong><code>7,360.0억 원</code></strong> [<code>17,864,000주</code> 기준])
-- <strong>진실 계층 우선순위 (Truth Hierarchy):</strong> <code>1순위: DART 법적 정기보고서([GST]분기보고서(2026.11.16))·최신 공시 원문</code> &gt; <code>2순위: Global_Trend 제도권 딥리서치 PDF 2-Tier 무손실 원문 발췌본(verbatim_extracts.md)</code> &gt; <code>3순위: s_curve_registry.json 캐시</code> (<code>No-Blind-Citation</code> 및 <code>[⚖️비판·리스크검증]</code> 25% 쿼터 교차 대조 100% 준수)</p>
+<p><strong>분석완료일</strong>: 2026-11-26
+- <strong>단일 기준 주가 (Single Price Anchor)</strong>: <strong><code>39,950원</code></strong> (SSOT 확정 종가)
+- <strong>검증 원칙</strong>: <code>No-Blind-Citation</code> (실제 <code>verbatim_extracts.md</code>에서 원문 확인된 페이지·표만 인용) + <code>[⚖️비판·리스크검증]</code> 교차 감사 + 포퍼식 6열 반증 기준(Kill-Switch)</p>
 </blockquote>
 <hr />
-<h2>1. Global 산업 사이클 및 테마 비판적 검증 (Critical Verification)</h2>
-<h3>① [테마 1] 선단 Fab 증설(P5·Y1·테일러) · 2nm GAA · HBM/CPO 하이브리드 본딩 확산에 따른 Sub-fab Q·P 폭발</h3>
-<ul>
-<li><strong><code>[시장 내러티브]</code> Global_Trend 핵심 주장 및 <code>[⚖️비판·리스크검증]</code> 발췌:</strong></li>
-<li><strong>전공정 클린룸 선행 발주 및 2nm GAA 전환:</strong> <code>[글로벌 트렌드: 하나증권 p.42~43]</code>, <code>[LS증권 p.38~39]</code>, <code>[유안타증권 26.10.15 p.7~8, 12~13]</code>에 따르면, 삼성전자 평택 P5·미국 테일러 팹(2nm GAA 수율 60%대 진입) 및 SK하이닉스 용인 Y1·청주 M15X 증설에서 Sub-fab 스크러버·칠러가 가장 먼저 반입되며 공정 스텝 수 증가에 따라 챔버당 장비 탑재량(Q)과 사양(P)이 동반 상승합니다.</li>
-<li><strong>2026.11 최신 Global Trend — CPO(광학 패키징) &amp; HBM 하이브리드 본딩의 전공정화 (<code>[⚖️비판·리스크검증: 수율]</code>):</strong><ul>
-<li><code>[글로벌 트렌드: 26.11.11. 유안타증권. 수요의 재설계 AI 수익화와 메모리 접근 구조의 변화.pdf p.47]</code> 무손실 원문 발췌에 따르면, NVIDIA(TSMC COUPE 적용 400Tb/s급 Spectrum-X CPO)와 Broadcom(102.4T Tomahawk 6-Davisson)의 CPO 스위치가 상용화 단계에 진입했으며, 광엔진의 전자 칩(EIC)과 광학 칩(PIC)을 <strong>D2W 하이브리드 본딩</strong>으로 접합하고 절연체 관통 전극(TDV) 인터포저를 구현하는 과정에서 AI 칩 첨단 패키징과 동일한 전공정급 장비·열관리 자원을 공유합니다.</li>
-<li>단, <strong><code>[⚖️비판·리스크검증(유안타 p.47)]</code></strong>: <em>"초기 상용화가 곧 본격적인 확산을 뜻하지는 않으며, 고객 인증과 유지보수 편의성, 광 엔진의 생산 수율과 열 관리, 실리콘 포토닉스 웨이퍼 공정의 정밀도가 확장 속도를 제약하는 요인"</em>이므로, CPO 관련 패키징 캐파의 본격 물량 확대 시점은 <strong>2027~2028년</strong>으로 냉정히 설정해야 합니다.</li>
-<li><code>[글로벌 트렌드: 26.11.02. IBK투자증권. 반도체 후공정 편견을 산산조각 내버리다.pdf p.50]</code> 역시 HBM 박형화 및 향후 하이브리드 본딩 도입에 대비해 Low-k 절연막과 금속 배선층을 초단펄스(펨토초 $10^{-15}$초) 레이저로 사전 가공·절단하는 '그루빙 풀컷' 및 초청정 세정·열제어 공정 수요가 급증하고 있음을 확인했습니다.</li>
-</ul>
-</li>
-<li><strong>핵심 전제 (Key Assumption):</strong> 전방 IDM의 선단 공정 전환과 북미·아시아 팹 셋업이 2026년 3분기 GST의 실제 장비 생산 대수(Q), 대당 판매단가(P), 해외 종속법인 순이익으로 증명되었는가?</li>
-<li><strong>공시 팩트 대조 (<code>[공시 팩트: [GST]분기보고서(2026.11.16) p.12, p.38]</code>):</strong></li>
-<li><strong>3분기 어닝 서프라이즈 및 9개월 만에 25년 연간 실적 돌파:</strong> 2026년 3분기 단독 연결 매출액은 <strong><code>1,379.1억 원</code> (QoQ +39.0%)</strong>, 영업이익은 <strong><code>269.9억 원</code> (QoQ +74.6%, YoY +61.8%, OPM <code>19.57%</code>)</strong>을 기록했습니다. 이로써 <strong>3분기 누적 매출액 <code>3,530.4억 원</code> (YoY +43%), 누적 영업이익 <code>626.4억 원</code> (YoY +41%)</strong>을 달성하며 <strong>불과 9개월 만에 2025년 연간 총매출(<code>3,471.6억</code>)과 연간 영업이익(<code>591.7억</code>)을 모두 초과 달성</strong>했습니다!</li>
-<li><strong>생산량(Q) 및 대당 단가(P) 동반 상승:</strong> 3분기 누적 생산 실적은 <strong>총 <code>2,798대</code> (스크러버 1,687대 + 칠러 1,111대, YoY +27%)</strong>로 급증했으며, 주력 제품인 <strong>스크러버 대당 단가는 전기말 <code>1.35억 원</code>에서 2026년 3분기 <code>1.49억 원 (+9.0%)</code>으로 추가 상승</strong>했습니다 (<code>p.12</code>).</li>
-<li><strong>북미·글로벌 종속법인 및 수직계열화 자회사 이익 폭증 (<code>p.38</code>):</strong> 미국 텍사스 오스틴 법인(<code>GST America, Inc.</code>)의 3분기 누적 매출액은 <code>126.0억 원</code>, 당기순이익은 <strong><code>15.3억 원</code>(전년 동기 <code>3.3억 원</code> 대비 4.6배 폭증)</strong>을 기록했고, 판금·캐비닛 내재화 자회사 <code>㈜이에스티</code>는 당기순이익 <strong><code>45.6억 원</code>(전년 동기 <code>12.1억 원</code> 대비 3.8배 폭증)</strong>을 달성했습니다.</li>
-<li>✅ <strong>팩트체크 타격 결과: <code>[ True (2026.3Q 분기보고서 생산량 2,798대 · 스크러버 단가 1.49억 · 미국법인 순익 4.6배 급증으로 100% 입증 완료) ]</code></strong></li>
-</ul>
-<hr />
-<h3>② [테마 2] 탄소 리프라이싱(Scope 1·2 규제) 강화와 촉매 스크러버 · $\text{CO}_2$ 자연냉매 초저온 칠러 교체 수요</h3>
-<ul>
-<li><strong><code>[시장 내러티브]</code> Global_Trend 핵심 주장 발췌 (<code>[⚖️비판·리스크검증: 스트레스 테스트]</code>):</strong></li>
-<li><code>[글로벌 트렌드: 26.10.30. 한화투자증권. 탄소 리프라이싱.pdf p.104]</code> 원문에 따르면, EU 탄소국경조정제도(<code>Regulation (EU) 2023/956 및 2025/2083 CBAM 간소화 개정</code>), 한국 정부의 『2035 국가 온실가스 감축목표 및 제4기 배출권거래제 할당계획 확정(<code>2025.11.11</code>)』, 『한국형 녹색대전환(K-GX) 전략(<code>2026.10.7</code>)』, 금융위원회의 『ESG 지속가능성 공시 의무화 최종안(<code>2026.7.8</code>)』이 본격 시행되면서 반도체 IDM의 공정 온실가스(PFCs, $\text{NF}_3$, 프레온 냉매) 및 전력 소비 감축이 법적·재무적 생존 과제로 부상했습니다.</li>
-<li><strong>공시 팩트 대조 (<code>[공시 팩트: [GST]분기보고서(2026.11.16) p.12, p.19, p.21]</code>):</strong></li>
-<li><strong>촉매 타입(Catalyst) &amp; 저-$\text{NO}_x$ 스크러버 상용화 데모 (<code>p.19, p.21</code>):</strong> 분기보고서 원문에서 <em>"Plasma-Wet Type의 경우 에너지원으로 전기를 사용하기에 고객사들은 더욱 친환경적이면서도 에너지 소모가 적은 솔루션을 강력히 요구하고 있으며, 차세대 기술로 기존 대비 전력 소모를 30% 이상 획기적으로 줄일 수 있는 '촉매 타입(Catalyst)' Scrubber와 Thermal $\text{NO}_x$를 30ppm 이하로 제어하는 시스템을 개발하여 고객사와 활발히 데모를 추진하며 상용화를 준비하고 있다"</em>고 공식 확인했습니다.</li>
-<li><strong>$\text{CO}_2$ 자연냉매 초저온(<code>-100℃</code>급) 칠러 실제 납품 (<code>p.19, p.21</code>):</strong> <em>"환경규제 강화로 지구온난화지수(GWP)가 높은 프레온가스를 냉매로 사용하는 냉동기식 칠러 대신, 이산화탄소를 냉매로 사용하는 $\text{CO}_2$ 칠러 및 자연냉매 기반 초저온(<code>-100℃</code>급) 신규 시스템을 개발하여 글로벌 고객사를 대상으로 실제 납품 및 데모를 활발히 진행하며 가시적인 성과를 내고 있다"</em>고 명시되어 있습니다.</li>
-<li>✅ <strong>팩트체크 타격 결과: <code>[ True (탄소 리프라이싱 규제가 고단가 촉매 스크러버·CO2 초저온 칠러 채택 및 ASP 상승[1.49억]으로 직결됨을 입증) ]</code></strong></li>
-</ul>
-<hr />
-<h3>③ [테마 3] AIDC 액침냉각 개화 시점(2027년 말) 및 D2C(Cold Plate) 표준 경쟁 팩트체크</h3>
-<ul>
-<li><strong><code>[시장 내러티브]</code> vs <code>[공시 팩트: [GST]분기보고서(2026.11.16) p.18~19, p.25]</code> 대조:</strong></li>
-<li><strong>신규 확인된 공시 팩트 (<code>p.18~19</code>):</strong> GST는 <code>2026년 1월 22일</code> (주)대한이엔지와 <strong>연구동 1F 액침냉각 Lab실 구축(전기) 공사 계약</strong>을 체결했으며, ① 액체냉각(DLC), ② 1상 24U 일체형 액침냉각, ③ <strong>1상 24U 개별 탱크 분리형 액침냉각(운용·유지보수 편의성 향상)</strong>, ④ <strong>2상(Two-Phase) 잠열 활용 액침냉각</strong> 4대 R&amp;D 라인업을 완성하고 고객사 PoC를 진행 중입니다.</li>
-<li><strong>회사 측 공식 개화 시점 가이던스 (<code>p.25</code>):</strong> 분기보고서 p.25 원문에서 <strong>"액침냉각 관련 시장은 이르면 신규 AI 데이터센터 구축이 본격화되는 2027년 말부터 개화기에 진입할 것으로 전망됩니다"</strong>라고 명확히 밝히고 있으며, 2026년 3분기 누적 기준 액침냉각 단독 매출은 분리 공시되지 않았습니다(<code>0.0%</code>).</li>
-<li><strong>비판적 검증 결론:</strong> 유안타증권(<code>26.09.02 p.131</code>, 액체냉각 내 액침 비중 7.0%) 및 IBK투자증권(<code>26.10.15 p.44, 47</code>, 단상 D2C 표준 경쟁으로 인해 이익 합산 대신 단계별 배수 옵션 접근 권고)의 분석과 GST 분기보고서(<code>2027년 말 개화 전망</code>)가 100% 일치합니다. 따라서 액침냉각은 <strong>Phase 3 목표주가 산출 시 S-Curve 할증을 <code>0%</code>(<code>sc_mult = 1.00</code>)로 완전 차단하고 '0원 무상 콜옵션'으로 분리</strong>하는 것이 가장 엄밀하고 안전한 회계 처리입니다.</li>
-<li>✅ <strong>팩트체크 타격 결과: <code>[ 0원 무상 콜옵션 확증 (2026~2027년 상반기까지는 Sub-fab 본업 실적이 주가를 견인하며, 액침냉각은 상용 수주 공시 시 멀티플 리레이팅 옵션으로 작동) ]</code></strong></li>
-</ul>
-<hr />
-<h2>1.1 S-Curve 침투율 &amp; 매매 타이밍 진단 매트릭스</h2>
-<p><code>[검증 나침반]</code> 제도권 딥리서치 실측 페이지와 DART 3분기보고서(<code>2026.11.16</code>)를 교차 검증한 매트릭스는 다음과 같습니다:</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">진단 항목</th>
-<th style="text-align: left;">정량 수치 및 상태</th>
-<th style="text-align: left;">출처 및 근거 (<code>No-Blind-Citation</code> 실측)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>소속 신기술 테마</strong></td>
-<td style="text-align: left;"><strong>AIDC 액침냉각</strong> <em>(신사업 0원 옵션)</em> + <strong>선단·친환경 Sub-fab 인프라</strong> <em>(본업 캐시카우)</em></td>
-<td style="text-align: left;"><code>[[GST]분기보고서(2026.11.16) p.12, 19, 21, 25]</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>현재 산업 침투율</strong></td>
-<td style="text-align: left;">• 1차 침투율(수조형 액침냉각): <strong><code>7.0%</code></strong> <em>(선택적 틈새 시장)</em><br>• 2차 S-Curve 침투율(극저온·친환경 Sub-fab): <strong><code>15.0%</code></strong></td>
-<td style="text-align: left;"><code>valuation_metrics.json</code> 및 <code>유안타증권 p.131 Dell'Oro 표</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>S-Curve 국면 판정</strong></td>
-<td style="text-align: left;"><code>Zone D [무상 콜옵션/비해당 — 단독매출 30% 미달·미공시로 침투율(7.0%/15.0%) 할증 0% 차단]</code></td>
-<td style="text-align: left;"><code>ai_prep_digest.md</code> <code>[코드 자동 생성 1-B]</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>DART 단독 매출 검증</strong></td>
-<td style="text-align: left;"><strong>액침냉각 단독 매출 미공시 (<code>0.0%</code> ➡️ <code>0원 무상 콜옵션</code>, Phase 3 침투율 할증 <code>0%</code> 고정)</strong> <em>(단, Sub-fab 본업 제품+용역 익스포저는 <code>100.0%</code>)</em></td>
-<td style="text-align: left;">Phase 1 Section 2.1 <code>[[GST]분기보고서(2026.11.16) p.12]</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>공식 투자 액션 시그널</strong></td>
-<td style="text-align: left;"><strong><code>[눌림목 분할 매수 대기 (27,130~30,520원) / 기보유자 본절 보호핀(39,886원) 기반 홀딩·익절]</code></strong></td>
-<td style="text-align: left;">현재가(<code>41,100원</code>) &gt; Base(<code>33,910원</code>) 추격매수 차단 규율 준수</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>하이브리드 밸류체인 지위</strong></td>
-<td style="text-align: left;"><strong><code>[💎 병목 밸류체인 히든 챔피언 (본업)] + [🎁 무상 콜옵션 보유주 (액침냉각)]</code></strong></td>
-<td style="text-align: left;"><code>유안타증권 p.135</code> 및 <code>분기보고서 p.25</code></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2>1.2 [Step 1.2] 3축 구조적 병목(Capa·기술격차·특허) &amp; 해소 리드타임 심층 검증 (★v5.1)</h2>
-<pre><code class="language-mermaid">flowchart TD
-    subgraph Axis[&quot;🔬 Step 1.2: 3축 구조적 병목 진단 (2026.3Q 실측)&quot;]
-        A1[&quot;축 A: 물리적 생산량 &amp; 가동 여력&lt;br/&gt;26.3Q 누적 2,798대 생산 (YoY +27%)&lt;br/&gt;3Q 단독 956대 출하 | 코드 가동률 75.0% (여유 Capa 보유)&quot;]
-        A2[&quot;축 B: 기술격차 해자 &amp; 단가전가력&lt;br/&gt;스크러버 대당 단가 1.49억(+9%) · CO2 초저온 칠러(-100℃)&lt;br/&gt;TTM OPM 17.6% (3Q 단독 OPM 19.57%)&quot;]
-        A3[&quot;축 C: 글로벌 Top-Tier 벤더 Lock-in&lt;br/&gt;삼성전자·SK하이닉스·마이크론·대만 파운드리 인증&lt;br/&gt;미국법인 순익 4.6배↑ · 이에스티 수직계열화(92.96%)&quot;]
-    end
-
-    subgraph LeadTime[&quot;⏱️ 병목 해소 리드타임 &amp; 매도 시그널 점검&quot;]
-        L1[&quot;A등급 중기 구조적 병목 (해소 리드타임 18개월 / PEG 0.80)&lt;br/&gt;신규 팹 Sub-fab 장비 데모·환경인증·Qual 테스트에 12~18개월 소요&lt;br/&gt;🟢 S-Curve 3대 매도·디레이팅 시그널: 미감지 (정상 평가)&quot;]
-    end
-
-    A1 --&gt; L1
-    A2 --&gt; L1
-    A3 --&gt; L1
-</code></pre>
+<h2>1. Global &amp; Weekly Trend 비판적 수용 및 DART 팩트체크</h2>
+<h3>1.1 글로벌 거시·산업 내러티브와 DART 원문 교차 감사 (<code>No-Blind-Citation</code>)</h3>
 <ol>
-<li><strong>축 A (물리적 생산량 급증 &amp; 가동 여력):</strong></li>
-<li>2026년 3분기 누적 장비 생산 대수는 <strong><code>2,798대</code></strong>(스크러버 1,687대 + 칠러 1,111대, YoY +27%)로 9개월 만에 2025년 연간 생산량(<code>2,878대</code>)에 육박했으며, 코드 기준 공장 가동률은 <strong><code>75.0%</code> (<code>🟢 여유 Capa 보유</code>)</strong>로 대규모 추가 CapEx 증설 없이도 2027년 신규 팹 물량을 소화할 수 있는 최적의 영업레버리지 구간에 위치합니다.</li>
-<li><strong>축 B (독점적 공정/수율 기술격차 &amp; 가격전가력):</strong></li>
-<li>초저온(<code>-100℃</code>급 $\text{CO}_2$ 자연냉매) 칠러와 촉매·플라즈마 스크러버 기술력을 바탕으로 스크러버 대당 평균 단가가 <strong><code>1.49억 원</code>(+9%)</strong>으로 상승했으며, TTM 영업이익률 <strong><code>17.56%</code></strong>(3분기 단독 <strong><code>19.57%</code></strong>)의 높은 마진 결정력을 증명했습니다.</li>
-<li><strong>축 C (글로벌 고객사 Qual 락인 &amp; 수직계열화):</strong></li>
-<li>삼성전자, SK하이닉스, 마이크론, 대만 파운드리 등 글로벌 Top-Tier 팹의 Sub-fab 벤더로 등록되어 있으며, 자회사 ㈜이에스티(<code>지분 92.96%</code>)를 통한 판금·캐비닛 수직계열화로 원가 경쟁력까지 독점하고 있습니다.</li>
-<li><strong>병목 해소 리드타임 (<code>A등급 18개월</code>) &amp; 3대 매도 시그널 점검:</strong></li>
-<li>글로벌 메모리/파운드리 신규 팹 Sub-fab 장비 데모 및 Qual 테스트에 <strong><code>12~18개월</code></strong>이 소요되어 <strong><code>A등급 (18개월, 동적 PEG 0.80)</code></strong>을 부여하며, <strong>쇼티지 해소(<code>--shortage-easing</code>), 성장 기울기 둔화(<code>--slope-decel</code>, 현재 QoQ 영업이익 <code>+74.6%</code> 폭발), 정책 역풍(<code>--policy-headwind</code>) 등 3대 매도·디레이팅 시그널은 단 1건도 감지되지 않았습니다(<code>🟢 정상 평가</code>)</strong>.</li>
+<li><strong>탄소 리프라이싱(Scope 1·2) 규제 가속 ➔ 스크러버 ASP 우상향 직결 (✅ 팩트 확증)</strong>:</li>
+<li><strong>외부 리포트 검증 (<code>26.10.30. 한화투자증권. 탄소 리프라이싱.pdf</code> p.104)</strong>: EU CBAM 간소화 개정(<code>Regulation (EU) 2025/2083</code>), 한국 기후에너지환경부 <code>2035 국가 온실가스 감축목표(NDC)</code> 및 제4기 배출권거래제 할당계획(<code>2025.11.11</code>), 관계부처 합동 <code>한국형 녹색대전환(K-GX) 전략</code>(<code>2026.10.7</code>), 금융위원회 <code>2028년(FY27) 연결자산총액 10조원 이상 코스피 상장사 ESG 공시 의무화</code>(<code>2026.7.8</code>) 등 정책·규제 환경이 단순 권고에서 강제 이행 국면으로 진입했습니다.</li>
+<li><strong>DART 실적 교차 대조 (<code>[GST]분기보고서(2026.11.16).pdf</code> p.13, p.64, p.105)</strong>: 글로벌 반도체 IDM의 탄소 감축 압력이 실제 장비 단가 상승으로 전이되었는지 확인한 결과, GST의 스크러버 대당 평균 단가는 제23기 <code>115,985천원</code> ➔ 제24기 <code>121,802천원</code> ➔ 제25기 <code>135,999천원</code> ➔ <strong>제26기 3분기 <code>148,839천원</code>(+9.4% vs 제25기)</strong>으로 4개년 연속 상승했습니다. 동시에 차세대 촉매 스크러버 및 $\text{CO}_2$ 자연냉매 초저온 칠러 선행 투자를 반영해 연결 경상연구개발비가 <strong><code>175.7억 원</code>(YoY +31.9%)</strong>, 별도 경상연구개발비가 <strong><code>153.0억 원</code>(YoY +35.2%)</strong>으로 확대되며 기술 해자 투자가 실측 확인됩니다.</li>
+<li><strong>글로벌 팹 증설 및 수출 확장 내러티브 (✅ 팩트 확증)</strong>:</li>
+<li><strong>DART 원문 교차 대조 (<code>[GST]분기보고서(2026.11.16).pdf</code> p.14, p.16, p.64)</strong>: 2026년 3분기 누적 지역별 연결 매출 중 <strong>해외매출이 <code>2,198.9억 원</code>(전체 <code>3,530.4억 원</code>의 <code>62.3%</code>, 전년 동기 <code>1,350.9억 원</code> 대비 <code>+62.8%</code>)</strong>으로 폭발했으며, 특히 3분기 단독 해외매출이 <code>874.2억 원</code>(전년 동기 <code>475.5억 원</code> 대비 <code>+83.9%</code>)을 기록했습니다. 품목별로는 스크러버 수출(<code>1,763.5억 원</code>)이 이미 2025년 연간 수출(<code>1,522.1억 원</code>)을 3분기 만에 <code>+15.9%</code> 상회했고, 칠러 누적 매출(<code>585.4억 원</code>) 역시 2025년 연간(<code>562.0억 원</code>)을 조기 돌파했습니다.</li>
+<li><strong>신사업(AIDC 액침냉각) 및 신규 북미 팹(테라팹) 기대감 비판적 필터링 (🛡️ 무상 콜옵션 격리)</strong>:</li>
+<li><strong>비판적 감사 결과</strong>: 시장 일각에서 반복적으로 거론되는 AIDC 액침냉각(전체 액체냉각 시장 내 틈새 <code>7.0%</code>)과 테슬라·스페이스X '테라팹(TeraFab)'향 공급 기대감은 <code>[GST]분기보고서(2026.11.16).pdf</code> 매출 실적(p.14) 및 별도 수주잔고(p.16) 내 <strong>단독 매출·확정 공급계약이 <code>0.0억 원</code></strong>입니다.</li>
+<li><strong>원칙 4 엄격 적용</strong>: 과거 2024년 상반기처럼 실체 없는 테마 기대감에 PER 20배대 추격매수를 당하는 오류를 원천 차단하기 위해, 두 내러티브 모두 Phase 3 적정주가 산출에서 <strong>할증 <code>0%</code>(<code>Zone D</code>, <code>sc_bn_mult = 1.00</code>)의 순수 무상 콜옵션</strong>으로 분리 처리했습니다. 또한 물리적 타당성이 결여된 '해상 부유식 바지선(FDC) 액침 수혜설(<code>H2</code>)'은 이미 공식 폐기했으며, '우주 위성 AIDC(<code>H3</code>)' 역시 2030년 이후 장기 테마로 격리했습니다.</li>
 </ol>
-<hr />
-<h2>2. Weekly 개별 리포트 및 컨센서스 달성률 검증</h2>
-<h3>① [컨센서스 검증] 2026E 연간 컨센서스(매출 4,389억 · 영업이익 759억) 조기 초과 달성 가시성</h3>
+<h3>1.2 <code>[⚖️비판·리스크검증]</code> 관점의 핵심 반론 감사 (Sell-Side 낙관 편향 차단)</h3>
 <ul>
-<li><strong><code>[시장 내러티브]</code> 발췌:</strong> <code>[LS증권 p.39, p.44 표 8]</code>은 GST의 2026년 연간 실적을 매출액 <code>4,389억 원</code>, 영업이익 <code>759억 원(OPM 17.3%)</code>, 2027년 영업이익 <code>946억 원</code>으로 전망했습니다.</li>
-<li><strong>공시 팩트 대조 (<code>[공시 팩트: [GST]분기보고서(2026.11.16) p.12, p.91]</code>):</strong></li>
-<li><strong>3분기 누적 달성률 80.4% (매출) · 82.5% (영업이익) 돌파:</strong> 2026년 3분기 누적 매출액 <strong><code>3,530.4억 원</code></strong>, 영업이익 <strong><code>626.4억 원</code></strong>으로 LS증권 연간 추정치의 <strong>80.4%</strong>와 <strong>82.5%</strong>를 이미 3분기에 달성했습니다!</li>
-<li><strong>4분기 잔여 추정:</strong> 4분기에 3분기(<code>매출 1,379.1억, 영업이익 269.9억</code>)의 75% 수준만 기록하더라도 2026년 연간 매출액은 <strong><code>4,500억~4,700억 원</code></strong>, 연간 영업이익은 <strong><code>820억~860억 원</code></strong>에 달해 시장 컨센서스를 큰 폭으로 상회(Beat)할 것이 유력합니다.</li>
-<li>✅ <strong>팩트체크 타격 결과: <code>[ True — 어닝 서프라이즈 확증 (3Q 누적 영업이익 달성률 82.5%로 연간 800억+ 영업이익 시대 진입) ]</code></strong></li>
+<li><strong>반론 ① 유지보수비(하자보수비) 급증의 양면성</strong>: <code>[GST]분기보고서(2026.11.16).pdf</code> p.64, p.68을 정밀 대조한 결과, 연결 판관비 내 <strong>유지보수비가 26.3Q 누적 <code>276.8억 원</code></strong>(3분기 단독 <code>115.5억 원</code>)으로 전년 동기(<code>127.1억 원</code>) 대비 <strong><code>+117.8%</code></strong> 급증했으며, 현금흐름표상 장단기충당부채 감소(현금 유출)도 <code>-161.7억 원</code>(전년 <code>-87.4억 원</code>)으로 확대되었습니다. 출하 대수 급증(<code>9M 2,798대</code>)과 고사양 신규 장비 초기 보증 충당 적립이 겹친 결과로, 만약 신규 장비 필드 결함이 장기화될 경우 OPM(<code>19.57%</code>)을 갉아먹는 핵심 리스크로 전이될 수 있으므로 분기별 유지보수비/매출 비율(<code>26.3Q 누적 7.8%</code>)의 정상화 여부를 필수 추적해야 합니다.</li>
+<li><strong>반론 ② 상위 2개 고객사 집중도(<code>80.54%</code>) 및 재고자산 증가(<code>+183.4억 원</code>)</strong>: <code>[GST]분기보고서(2026.11.16).pdf</code> p.16에 따르면 A사(<code>44.78%</code>)와 B사(<code>35.76%</code>) 2개 고객사가 매출의 <code>80.54%</code>를 차지하며, 영업현금흐름 내 재고자산 증가액이 <code>-183.4억 원</code>(p.68)으로 확대되었습니다. 현재는 별도 수주잔고 <code>1,306억 원</code>(p.16)에 대응하는 선제적 납품 대기 재고 성격이나, 전방 고객사의 팹 반입 일정이 1~2분기만 이연되어도 운전자본 부담과 평가손실(26.3Q 누적 <code>6.3억 원</code>)이 확대될 수 있습니다.</li>
 </ul>
 <hr />
-<h2>3. 사용자 투자 가설 포퍼식 반증 검증 (<code>Weekly_Trend/thesis_log.md</code> 6열 표준)</h2>
-<p>영구 가설 데이터베이스(<a href="file:///e:/antigravity-work/my-skill/Stock_Research/GST/Weekly_Trend/thesis_log.md">thesis_log.md</a>)에 등재된 12대 투자 가설의 포퍼식 반증 검증 현황은 다음과 같습니다:</p>
+<h2>2. [Step 1.2] S-Curve 10% 변곡점 · 3축 구조적 병목 &amp; [Step 1.3] BM 핵심인자 선행 OP 기울기 심층 검증</h2>
+<h3>2.1 [Step 1.2] S-Curve 10% 변곡점 &amp; 3축 구조적 병목의 이중 구조 해독</h3>
+<ul>
+<li><strong>본업(Sub-fab 선단 장비) vs 신사업(액침냉각)의 엄격한 분리</strong>:</li>
+<li><strong>신사업(1차 침투율 <code>7.0%</code>)</strong>: 액체냉각 시장 내 액침냉각은 단상 D2C(Cold Plate) 주류 구도 속 틈새 영역이며 단독 매출 <code>0%</code>이므로 <strong><code>Zone D</code> 할증 <code>0%</code> 차단</strong>이 합리적입니다.</li>
+<li><strong>본업(2차 S-Curve 침투율 <code>15.0%</code> — 초저온 칠러·촉매/플라즈마 스크러버)</strong>: 글로벌 IDM 벤더 인증에 <strong>12~18개월(<code>A등급</code> 리드타임)</strong>이 소요되는 높은 진입장벽과 <code>17.6%</code>의 TTM OPM(3Q 단독 <code>19.57%</code>)을 보유하고 있으나, DART상 구형·신형 장비 매출이 통합 공시되므로 기계적 할증을 배제(<code>×1.00</code>)하고 오직 입증된 수익성(PBR)과 <code>Step 1.3</code> 실측 OP 기울기로만 평가합니다.</li>
+<li><strong>3대 매도·디레이팅 시그널 부재</strong>: 쇼티지 해소(ASP 하락), 실적 성장 기울기 둔화(<code>QoQ ≤ -15%</code>), 정책 역풍 중 어느 하나도 발동하지 않았습니다(<code>🟢 해당 없음</code>).</li>
+</ul>
+<h3>2.2 [Step 1.3] BM 핵심인자 선행 OP 기울기 (<code>accel</code>: <code>🚀 대안 A</code> 단독 반영) 심층 검증</h3>
+<p>주가는 영업이익의 절댓값이 아니라 <strong>향후 영업이익 기울기의 가속 여부(2차 도함수)</strong>에 선행 반응합니다. GST(<code>유형 B 수주장비</code>)의 3대 핵심인자가 DART 원문에서 일제히 상방 가속을 가리키고 있습니다.
+1. <strong>선행 수주잔고(Q의 선행지표)의 퀀텀 점프</strong>: 별도 장비 수주잔고가 2026년 2분기 말 <code>968억 원</code>에서 <strong>3분기 말 <code>1,306억 원</code>(스크러버 <code>1,091억</code> + 칠러 <code>215억</code>, QoQ <code>+34.9%</code>)</strong>으로 도약했습니다(<code>[GST]분기보고서(2026.11.16).pdf</code> p.16). 26.3Q 누적 기납품액이 <code>2,897억 원</code>임을 감안하면 향후 1~2분기 이상을 커버하는 두터운 수주 파이프라인이 확보되었습니다.
+2. <strong>물량(Q) · 단가(P) 동반 확장 + 원재료 안정</strong>:
+   - 동탄 생산대수는 26.1Q <code>873대</code> ➔ 26.2Q <code>969대</code> ➔ 26.3Q <code>956대</code>(9M 누적 <strong><code>2,798대</code>, YoY <code>+27%</code></strong>)로 고수준을 유지하고 있으며(<code>분기보고서(2026.05.11).pdf</code> p.18, <code>반기보고서(2026.08.14).pdf</code> p.22, <code>분기보고서(2026.11.16).pdf</code> p.14), 스크러버 평균 단가는 <strong><code>148,839천원/대</code>(+9.4%)</strong>로 상승한 반면 주원재료(<code>CABINET ASS'Y</code>, <code>MFC</code>) 가격은 보합권에 머물렀습니다.
+3. <strong>고정비(<code>25.9%</code>) 영업레버리지(<code>DOL 2.48배</code>)의 실전 발현</strong>:
+   - 26.3Q 단독 매출이 <code>992.4억 ➔ 1,379.1억 원</code>(<code>QoQ +39.0%</code>)으로 뛰는 동안 연결 고정비(종업원급여+감가·무형상각+수수료)는 <code>323.9억 원</code>(매출 대비 <strong><code>23.5%</code></strong>, 9M 누적 <code>25.9%</code> 대비 <code>-2.4%p</code> 하락)으로 억제되며 <strong>영업이익이 <code>154.6억 ➔ 269.9억 원</code>(<code>QoQ +74.6%</code>, OPM <code>19.57%</code>)</strong>으로 매출 성장률의 약 <code>1.9배</code> 속도로 가속했습니다.
+   - DART 실측 2차 도함수 역시 <strong>OP YoY 기울기 <code>+17.4% ➔ +41.5%</code>(<code>Δ+24.1%p</code>)</strong>, <strong>OPM 2차 가속도 <code>+0.55%p</code></strong>를 기록해 <code>accel(신뢰도 high)</code> 판정과 3중 안티-피크아웃 가드레일 통과를 완벽히 입증했습니다. 이에 따라 <strong><code>🚀 대안 A</code>에만 <code>Base ×1.0600 (+6.0%) / Bull ×1.0800 (+8.0%)</code>을 단독 반영</strong>하고, <strong><code>🛡️ 대안 B</code>는 순수 DART 방어 닻으로 0원 불변 유지</strong>합니다.</p>
+<hr />
+<h2>3. 핵심 투자 가설(Popperian Falsification) 및 6열 Kill-Switch 검증</h2>
+<p>모든 투자 가설은 <strong>직전 분기 대비(QoQ) 실측 추이</strong>와 함께 <strong><code>Step 1.3</code> BM 핵심인자(수주잔고·가동률·ASP·변동비율) 및 분기 영업이익 기울기 둔화 시 즉시 <code>[약화/폐기]</code> 강등하는 정량 Kill-Switch</strong>를 사전 고정합니다. (단일 기준 주가 <code>39,950원</code> 동기화 완료)</p>
 <table>
 <thead>
 <tr>
@@ -548,115 +463,113 @@ p > em {
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>H1 (2026.09.16 / 11.18 확증)</strong></td>
-<td style="text-align: left;"><strong>영업레버리지 폭발 초입 가설</strong>: 신규 팹(P5, Y1, Taylor) 증설 사이클 진입에 따라 P(단가) 개선 완료 후 Q(물량)가 급증하는 영업레버리지 폭발 가설</td>
-<td style="text-align: left;">[2026.2Q → 2026.3Q]<br>• 매출: 992.4억 → 1,379.1억 (<strong>QoQ +39.0%</strong>)<br>• 영익: 154.6억 → 269.9억 (<strong>QoQ +74.6%</strong>)<br>• 수정EPS: 678원 → 1,103원 (<strong>QoQ +62.7%</strong>)</td>
-<td style="text-align: left;">• <code>[[GST]분기보고서(2026.11.16) p.12]</code> 3분기 누적 매출 3,530.4억(YoY +43%), 영익 626.4억(YoY +41%)으로 9개월 만에 25년 연간 실적 초과 달성<br>• 스크러버 대당 단가 1.35억 → 1.49억(+9%) 상승 및 3Q 단독 OPM 19.57% 기록</td>
-<td style="text-align: left;"><strong>차기 분기 영업이익 &lt; 229.4억 원(직전분기 대비 -15% 하회) 또는 분기 지배주주 EPS &lt; 882원 기록 시 핵심 가설 즉시 [약화] 강등</strong></td>
+<td style="text-align: left;"><strong>H1 (2026.09.16 / 11.26 v5.2 확증)</strong></td>
+<td style="text-align: left;"><strong>고정비(<code>25.9%</code>·DOL <code>2.48배</code>) 영업레버리지 폭발 가설</strong>: 글로벌 신규 팹 증설 사이클 진입에 따라 P(단가 <code>1.49억</code>) 개선 완료 후 Q(출하량)가 급증하며 선행 OP 기울기(<code>accel</code>)가 확대되는 가설</td>
+<td style="text-align: left;">[2026.2Q → 2026.3Q]<br>• 매출: <code>992.4억 → 1,379.1억</code> (<strong>QoQ +39.0%</strong>)<br>• 영익: <code>154.6억 → 269.9억</code> (<strong>QoQ +74.6%</strong>)<br>• 수정EPS: <code>678원 → 1,103원</code> (<strong>QoQ +62.7%</strong>)</td>
+<td style="text-align: left;">• 3Q 누적 매출 <code>3,530.4억</code>(YoY +42.5%), 영익 <code>626.4억</code>으로 9개월 만에 25년 연간 실적 조기 초과(<code>[GST]분기보고서(2026.11.16).pdf</code> p.14, p.65)<br>• 고정비율 <code>25.9%</code>·변동비율 <code>56.4%</code>(<code>DOL 2.48배</code>) 구조 속 3Q 단독 고정비율 <code>23.5%</code> 하락 &amp; OPM <code>19.57%</code> 달성, OP YoY <code>+17.4%→+41.5%</code>(<code>Δ+24.1%p</code>) 가속</td>
+<td style="text-align: left;"><strong>① 차기 분기 영업이익 <code>&lt; 229.4억 원</code>(직전분기 대비 -15% 하회) 또는 분기 지배주주 EPS <code>&lt; 882원</code> 기록 시 즉시 <code>[약화]</code> 강등<br>② Step 1.3 핵심인자: 별도 장비 수주잔고 <code>&lt; 1,000억 원</code> 축소 또는 매출 대비 변동비율 <code>&gt; 60.0%</code> 급등 시 <code>[약화]</code> 강등</strong></td>
 <td style="text-align: center;">🟢 <strong>[유효 확증]</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>H2 (2026.09.16 / 10.21 교정)</strong></td>
-<td style="text-align: left;"><strong>해상 부유식 바지선 AIDC 액침 수혜 가설</strong>: 삼성중공업 선박 FDC에 GST 액침냉각 직접 납품 기대</td>
-<td style="text-align: left;">26.3Q 누적 액침냉각 단독 매출 0.0억 (공시 미분리)</td>
-<td style="text-align: left;">(없음) 삼성중공업 FDC 공식 냉각 스펙은 해수 냉각 + LNG 기화 냉열 회수로 확인됨 (LS증권 26.09.08 p.31)</td>
-<td style="text-align: left;">파도/슬로싱 동요 환경에서 개방형 수조 액침 적용 불가 확인</td>
+<td style="text-align: left;"><strong>해상 부유식 바지선(FDC) 액침 수혜 가설</strong>: 삼성중공업 선박 FDC에 GST 액침냉각 직접 납품 기대</td>
+<td style="text-align: left;">26.3Q 누적 액침냉각 단독 매출 <code>0.0억</code> (공시 미분리)</td>
+<td style="text-align: left;">(없음) 삼성중공업 FDC 공식 냉각 스펙은 해수 냉각 + LNG 기화 냉열 회수로 확인됨</td>
+<td style="text-align: left;">파도·슬로싱 동요 환경에서 개방형 수조 액침 적용 불가 확인</td>
 <td style="text-align: center;">❌ <strong>[공식 폐기]</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>H3 (2026.09.16)</strong></td>
-<td style="text-align: left;"><strong>우주 AIDC 상용화 지연 가설</strong>: 우주 위성 AIDC는 발사 비용·방열판 한계로 2030년대 테마에 불과하며 2026~2028 지상 Sub-fab 수요를 침해하지 못함</td>
+<td style="text-align: left;"><strong>우주 AIDC 상용화 지연 가설</strong>: 우주 위성 AIDC는 발사 비용·방열판 한계로 2030년대 테마에 불과하며 지상 Sub-fab 수요를 침해하지 못함</td>
 <td style="text-align: left;">N/A (거시 기술 환경)</td>
-<td style="text-align: left;">스페이스X 스타십 발사단가 및 진공 복사방열 한계 지속, 지상 팹 증설 및 쿨링 수요 견조</td>
+<td style="text-align: left;">발사 단가 및 진공 복사방열 한계 지속, 지상 팹 증설 및 쿨링 수요 견조</td>
 <td style="text-align: left;">2028년 이전 글로벌 CSP의 상용 우주 데이터센터 대규모 상용화 발주 확인 시</td>
 <td style="text-align: center;">🟢 <strong>[유효 확증]</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>H4 (2026.09.30 / 11.18 갱신)</strong></td>
-<td style="text-align: left;"><strong>액침냉각 0원 미반영 콜옵션 가설</strong>: 현재 주가는 액침 기여도가 0원으로 오직 IDM 팹 본업만 프라이싱되어 있어 액침냉각은 무상 콜옵션 상태임</td>
-<td style="text-align: left;">[26.3Q 누적 기준]<br>전사 제품 매출 81.8%(스크러버 65.2%+칠러 16.6%)가 본업, 액침냉각 단독 매출 0.0%</td>
-<td style="text-align: left;">• <code>[[GST]분기보고서(2026.11.16) p.18~19, 25]</code> 연구동 1F 액침 Lab 구축(<code>26.01.22</code>) 및 1상(24U 분리형)·2상 PoC 진행 중, 2027년 말 개화 전망 명시<br>• 기관 추정치 미반영으로 무상 콜옵션 확증</td>
-<td style="text-align: left;">DART에 액침냉각 매출 분리 공시 후에도 주가 배수 디레이팅 발생 시</td>
+<td style="text-align: left;"><strong>H4 (2026.09.30 / 11.26 갱신)</strong></td>
+<td style="text-align: left;"><strong>액침냉각 0원 미반영 콜옵션 가설</strong>: 현재 주가(<code>39,950원</code>)는 액침 기여도가 <code>0원</code>으로 오직 본업만 프라이싱되어 액침냉각은 무상 콜옵션 상태임</td>
+<td style="text-align: left;">[26.3Q 누적 기준]<br>• 전사 제품 매출 <code>81.8%</code>(스크러버 <code>65.2%</code>+칠러 <code>16.6%</code>)가 본업<br>• 액침냉각 단독 매출 <code>0.0%</code></td>
+<td style="text-align: left;">• SSOT Step 1.2 <code>Zone D(할증 0%)</code> 분리 및 역DCF EV 요구성장률 <strong><code>-8.64%</code></strong>로 신사업 거품 <code>0%</code> 확증<br>• 연결 R&amp;D <code>175.7억</code>(YoY +31.9%, p.64)으로 차세대 냉각 기술 개발 지속</td>
+<td style="text-align: left;">DART에 액침냉각 단독 공급계약 공시 후에도 주가 배수 디레이팅 발생 시</td>
 <td style="text-align: center;">🟢 <strong>[유효 확증]</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>H5 (2026.10.02 / 10.15 검증)</strong></td>
-<td style="text-align: left;"><strong>Base 목표가 도달 후 분할 익절 &amp; 눌림목 대기 가설</strong>: 10.02 54,200원 급등 시 1차 목표가 도달로 분할 익절 후 눌림목 대기 우월</td>
-<td style="text-align: left;">2026.10.02 고점 54,200원 ➔ 2026.11.03 41,100원 ➔ 2026.11.18 41,100원</td>
-<td style="text-align: left;">10월 2일 54,200원 고점 분할 익절 후 주가 정상 조정 거쳐 과열 해소 완료</td>
-<td style="text-align: left;">주가가 55,000원을 돌파하여 안착할 경우 추격매수 금지 핀 해제</td>
+<td style="text-align: left;"><strong>H5 (2026.10.02 / 11.26 갱신)</strong></td>
+<td style="text-align: left;"><strong>Base 목표가 상단 추격매수 차단 &amp; 눌림목 대기 SOP 가설</strong>: 현재가(<code>39,950원</code>)가 PBR Base 적정가(<code>🛡️ 33,940원 / 🚀 35,980원</code>) 상단이므로 신규 진입은 안전마진 눌림목(<code>27,150~30,550원</code>) 대기가 우월하며 기보유자는 S등급 추세 대응이 유리함</td>
+<td style="text-align: left;"><code>2026.10.02</code> 고점 <code>54,200원</code> ➔ <code>2026.11.23</code> <code>39,950원</code> ➔ <code>2026.11.26</code> <strong><code>39,950원</code></strong></td>
+<td style="text-align: left;">• 주봉 스윙 <strong><code>82점(S등급)</code></strong>, 60주선(<code>38,816원</code>, 이격 <code>+2.9%</code>)·104주 POC(<code>28,200원</code>) 상단 순항 유지<br>• 신규 추격매수 차단(<code>⏳ 눌림목 대기 모드</code>) 및 기보유자 2단계 본절 보호핀(<code>38,140원</code>) 기반 리스크 관리 작동</td>
+<td style="text-align: left;">기보유 기준 2단계 본절 보호핀(<code>38,140원</code>) 하향 이탈 시 잔여 물량 수익 확정 / <code>53,030원(Bull A)</code> 돌파 안착 시 신규 수주 공시 동반 여부 재검증</td>
 <td style="text-align: center;">🟢 <strong>[검증 완료]</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>H6 (2026.10.15)</strong></td>
-<td style="text-align: left;"><strong>AIDC 액침냉각 7% 틈새 및 무상 콜옵션 가설</strong>: 전체 액체냉각 장비 중 액침 비중은 7% 틈새 시장이므로 본업 가치 위에서 상용 수주 시 배수 리레이팅 추구</td>
-<td style="text-align: left;">액체냉각 시장 내 액침 비중 7.0% ($0.21bn / $3.0bn, Dell'Oro)</td>
-<td style="text-align: left;">유안타증권(26.09.02 p.131) 실측 팩트 일치. 본업 순수 가치 위에서 안전마진 확보</td>
-<td style="text-align: left;">단상 D2C 대비 액침냉각 글로벌 점유율이 20%를 돌파하고 단독 대규모 수주 공시 시 S-Curve 할증 반영</td>
+<td style="text-align: left;"><strong>AIDC 액침냉각 7% 틈새 및 무상 콜옵션 가설</strong>: 전체 액체냉각 중 액침 비중은 <code>7.0%</code> 틈새 시장이므로 본업 가치 위에서 상용 수주 시 리레이팅 추구</td>
+<td style="text-align: left;">액체냉각 시장 내 액침 침투율 <code>7.0%</code> (<code>Zone D</code> 할증 <code>0%</code>)</td>
+<td style="text-align: left;">본업 순수 가치 위에서 안전마진 확보 및 침투율 할증 <code>0%</code> 차단 유지</td>
+<td style="text-align: left;">단상 D2C 대비 액침냉각 글로벌 점유율이 <code>20%</code>를 돌파하고 단독 대규모 수주 공시 시 S-Curve 할증 반영 전환</td>
 <td style="text-align: center;">🟢 <strong>[유효 확증]</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>H7 (2026.10.17 / 11.18 확증)</strong></td>
-<td style="text-align: left;"><strong>삼성 2nm GAA 수율 개선 &amp; 테일러·북미 팹 Sub-fab Q·P 동반 확장 가설</strong>: 파운드리·메모리 선단 공정 전환으로 미국 오스틴 법인(<code>GST America</code>) 및 해외 법인 고사양 장비 출하 가속</td>
-<td style="text-align: left;">[26.3Q 누적 종속법인 실적]<br>• 미국 법인 매출 126.0억, 순이익 15.3억 (<strong>YoY 4.6배 폭증</strong>)<br>• 대만 법인 매출 84.8억, 순익 14.6억</td>
-<td style="text-align: left;"><code>[[GST]분기보고서(2026.11.16) p.38]</code> 미국 오스틴 법인 순이익이 전기 3.3억에서 당기 15.3억 원으로 363% 급증하며 북미 선단 팹 출하 가속 입증</td>
-<td style="text-align: left;">삼성 테일러 팹 장비 반입 취소 또는 미국 법인 매출 QoQ -30% 이상 급감 시</td>
+<td style="text-align: left;"><strong>H7 (2026.10.17 / 11.26 확증)</strong></td>
+<td style="text-align: left;"><strong>북미·대만 선단 팹 Sub-fab 수출 확장 가설</strong>: 파운드리·메모리 선단 공정 전환으로 해외 고사양 장비 수출이 실적 성장을 견인함</td>
+<td style="text-align: left;">[26.3Q 누적 수출 실적]<br>• 스크러버 수출: <strong><code>1,763.5억</code> (전사 <code>50.0%</code>, 품목 내 <code>76.6%</code>)</strong><br>• 지역별 해외매출: <strong><code>2,198.9억</code> (<code>62.3%</code>, YoY <code>+62.8%</code>)</strong></td>
+<td style="text-align: left;">• <code>[GST]분기보고서(2026.11.16).pdf</code> p.14, p.64 확인 결과 스크러버 수출액(<code>1,763.5억</code>)이 이미 25년 연간(<code>1,522.1억</code>)을 <code>+15.9%</code> 초과 달성</td>
+<td style="text-align: left;">북미·대만 주요 고객사 신규 팹 장비 반입 취소 또는 분기 해외매출 <code>QoQ -30%</code> 이상 급감 시 <code>[약화]</code> 강등</td>
 <td style="text-align: center;">🟢 <strong>[유효 확증]</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>H8 (2026.10.17 / 11.18 갱신)</strong></td>
-<td style="text-align: left;"><strong>D2C 주류 안착에 따른 액침냉각 표준 경쟁 및 본업 안전핀 가설</strong>: 단상 D2C Cold Plate가 주류 표준을 장악하더라도 본업 순현금 1,215.7억 및 TTM OPM 17.6% 본업 해자가 하방 지지</td>
-<td style="text-align: left;">순현금 <strong>1,215.7억 원</strong> (반기말 대비 +215억 증가), 본업 Core ROIC <strong>23.66%</strong>, TTM FCF <strong>656.2억 원</strong></td>
-<td style="text-align: left;">3분기 호실적으로 순현금이 1,215.7억 원까지 증가하고 역DCF 요구성장률이 Equity <code>-3.95%</code>, EV <code>-7.93%</code>로 하락하여 절대적 안전마진 확보</td>
-<td style="text-align: left;">본업 OPM이 2개 분기 연속 12%를 하회하거나 순현금이 500억 이하로 급감 시 가설 [폐기]</td>
+<td style="text-align: left;"><strong>H8 (2026.10.17 / 11.26 갱신)</strong></td>
+<td style="text-align: left;"><strong>D2C 주류 안착 대비 본업 현금흐름 안전핀 가설</strong>: 단상 D2C가 AIDC 표준을 장악하더라도 본업 순현금 <code>1,188.6억</code> 및 TTM OPM <code>17.6%</code> 해자가 하방을 지지함</td>
+<td style="text-align: left;">실질 순현금 <strong><code>1,188.6억 원</code></strong>, 본업 Core ROIC <strong><code>23.66%</code></strong>, TTM 보고 FCF <strong><code>656.2억 원</code></strong></td>
+<td style="text-align: left;">• 기준 주가 <code>39,950원</code> 기준 역DCF 요구성장률이 Equity <strong><code>-4.64%</code></strong>, 실질 EV <strong><code>-8.64%</code></strong>로 영구 역성장까지 감내하는 현금흐름 안전마진 확보</td>
+<td style="text-align: left;">본업 OPM이 2개 분기 연속 <code>12.0%</code>를 하회하거나 순현금이 <code>500억 원</code> 이하로 급감 시 가설 <code>[폐기]</code></td>
 <td style="text-align: center;">🟢 <strong>[유효 확증]</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>H9 (2026.10.29 / 11.18 갱신)</strong></td>
-<td style="text-align: left;"><strong>액침냉각 0원 무상 콜옵션 &amp; 멀티플 재확장 가설</strong>: 2024년 4~5월 PER 22.73배 폭등을 유발했던 액침냉각 테마는 현재 주가(41,100원, PER 13.65배, PBR 2.29배)에 프리미엄 0%로 분리되어 있어, 향후 DART 단독 공급계약 공시 시 비대칭 멀티플 리레이팅 옵션으로 작동함</td>
-<td style="text-align: left;">2026.3Q 누적 액침냉각 단독 매출 0.0억 (본업 제품 매출 81.8%)</td>
-<td style="text-align: left;">• 역DCF 유통시총(7,360.0억) 내재 요구성장률 <code>-3.95%</code>, EV(6,144.3억) 내재 요구성장률 <code>-7.93%</code>로 영구 역성장까지 감내 가능한 극저평가 확인</td>
-<td style="text-align: left;"><strong>DART 단독 공급계약 공시 없이 언론/루머만으로 주가가 50,000원(PBR 2.8배) 이상 오버슈팅할 경우 추격매수 엄금 및 분할 익절 단행</strong></td>
+<td style="text-align: left;"><strong>H9 (2026.10.29 / 11.26 갱신)</strong></td>
+<td style="text-align: left;"><strong>액침냉각 0원 무상 콜옵션 &amp; 멀티플 재확장 가설</strong>: 과거 PER 22배대 폭등을 유발한 액침냉각은 현 목표주가에 <code>0%</code> 분리되어 향후 DART 단독 수주 시 비대칭 옵션 작동</td>
+<td style="text-align: left;">26.3Q 누적 액침냉각 단독 매출 <code>0.0억</code> (본업 제품 매출 <code>81.8%</code>)</td>
+<td style="text-align: left;">• 유통시총(<code>7,136.7억</code>) 내재 요구성장률 <code>-4.64%</code>, EV(<code>5,948.1억</code>) 내재 요구성장률 <code>-8.64%</code>로 신사업 거품 <code>0%</code> 확인</td>
+<td style="text-align: left;"><strong>DART 단독 공급계약 공시 없이 루머만으로 주가가 <code>53,030원</code>(Bull A) 이상 오버슈팅할 경우 추격매수 엄금 및 분할 익절 단행</strong></td>
 <td style="text-align: center;">🟢 <strong>[유효 확증]</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>H10 (2026.10.29 / 11.18 확증)</strong></td>
-<td style="text-align: left;"><strong>선단 Sub-fab 인프라 Q·P 동반 폭발 가설 (1순위 핵심 리레이팅 테마)</strong>: 신규 팹 인프라 및 300단+ 3D NAND 전환에 따른 고사양 스크러버(단가 1.49억)와 칠러의 Q·P 동반 폭발이 2026년 사상 최대 실적을 견인함</td>
-<td style="text-align: left;">[2026.2Q → 2026.3Q]<br>• 매출: 992.4억 → 1,379.1억 (<strong>QoQ +39.0%</strong>)<br>• 영익: 154.6억 → 269.9억 (<strong>QoQ +74.6%</strong>)<br>• 누적 생산: 2,798대 (<strong>YoY +27%</strong>)</td>
-<td style="text-align: left;">• 3Q 누적 매출 3,530.4억, 영익 626.4억으로 LS증권 연간 컨센서스(매출 4,389억, 영익 759억)의 <strong>80.4% 및 82.5%를 3분기 만에 달성</strong><br>• 자회사 ㈜이에스티 순이익 45.6억(YoY 3.8배) 급증</td>
-<td style="text-align: left;"><strong>차기 분기 영업이익 &lt; 229.4억 원(직전분기 대비 -15% 하회) 또는 분기 지배주주 EPS &lt; 882원 기록 시 본 가설 즉시 [약화] 강등</strong></td>
+<td style="text-align: left;"><strong>H10 (2026.10.29 / 11.26 확증)</strong></td>
+<td style="text-align: left;"><strong>선단 Sub-fab 인프라 Q·P 동반 폭발 가설 (1순위 핵심 리레이팅)</strong>: 신규 팹 인프라·300단+ NAND 전환에 따른 고사양 스크러버(<code>1.49억</code>)·칠러 Q·P 폭발</td>
+<td style="text-align: left;">[2026.2Q → 2026.3Q]<br>• 매출: <code>992.4억 → 1,379.1억</code> (<strong>QoQ +39.0%</strong>)<br>• 영익: <code>154.6억 → 269.9억</code> (<strong>QoQ +74.6%</strong>)<br>• 9M 생산: <code>2,798대</code> (<strong>YoY +27%</strong>)</td>
+<td style="text-align: left;">• 3Q 누적 매출 <code>3,530.4억</code>, 영익 <code>626.4억</code>으로 25년 연간 실적 조기 돌파(p.14, p.65)<br>• 칠러 3Q 누적 매출 <code>585.4억</code>으로 25년 연간(<code>562.0억</code>) 초과 달성(p.14)</td>
+<td style="text-align: left;"><strong>차기 분기 영업이익 <code>&lt; 229.4억 원</code>(QoQ -15%), 분기 지배주주 EPS <code>&lt; 882원</code>, 또는 실질 가동률 <code>&lt; 60%</code> 하락 시 즉시 <code>[약화]</code> 강등</strong></td>
 <td style="text-align: center;">🟢 <strong>[유효 확증]</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>H11 (2026.11.03 / 11.18 갱신)</strong></td>
-<td style="text-align: left;"><strong>첨단 패키징(하이브리드 본딩·CPO) 전처리 확장 &amp; 자사주 3.07% 수급 방어 가설</strong>: ① HBM 고단화 및 CPO(EIC-PIC D2W 하이브리드 본딩, <code>유안타 26.11.11 p.47</code>)·레이저 그루빙(<code>IBK 26.11.02 p.50</code>) 확산으로 패키징 클린룸 Sub-fab 열·가스 제어 수요 동반 팽창. ② 자사주 <code>566,000주(3.07%)</code> 확보로 <code>40,000원</code>대 수급 지지 형성.</td>
-<td style="text-align: left;">[2026.2Q → 2026.3Q]<br>• 매출: 992.4억 → 1,379.1억 (QoQ +39.0%)<br>• 영익: 154.6억 → 269.9억 (QoQ +74.6%)<br>• 수정EPS: 678원 → 1,103원</td>
-<td style="text-align: left;">• 유안타증권(<code>26.11.11</code> p.47): CPO 광엔진 EIC-PIC간 D2W 하이브리드 본딩 및 열관리 병목 확인(2027~2028 물량 확대).<br>• 주봉 스윙 점수 <strong><code>82점(S등급)</code></strong> 달성.</td>
-<td style="text-align: left;"><strong>차기 분기 영업이익 <code>&lt; 229.4억 원</code>(직전 분기 대비 -15% 하회) 또는 분기 지배주주 EPS <code>&lt; 882원</code> 기록 시 본 가설 즉시 <code>[약화]</code> 강등</strong></td>
+<td style="text-align: left;"><strong>H11 (2026.11.03 / 11.26 갱신)</strong></td>
+<td style="text-align: left;"><strong>첨단 패키징 전처리 확장 &amp; 자사주 <code>3.07%</code> 수급 방어 가설</strong>: HBM·패키징 클린룸 열·가스 제어 팽창과 자사주 <code>566,000주(3.07%)</code>·60주선(<code>38,816원</code>) 수급 지지 결합</td>
+<td style="text-align: left;">[2026.2Q → 2026.3Q]<br>• 영익: <code>154.6억 → 269.9억</code> (QoQ +74.6%)<br>• 주봉 스윙: <strong><code>82점 (S등급)</code></strong></td>
+<td style="text-align: left;">• 주봉 104주 POC(<code>28,200원</code>) 상단 순항(<code>+41.7%</code>) 및 60주선(<code>38,816원</code>) 지지 구간 위치<br>• 자사주 <code>566,000주(3.07%)</code> 및 무메자닌(<code>0원</code>) 청정 수급 유지</td>
+<td style="text-align: left;"><strong>차기 분기 영업이익 <code>&lt; 229.4억 원</code> 또는 주봉 60주선(<code>38,816원</code>)·2단계 보호핀(<code>38,140원</code>) 동시 하향 이탈 시 <code>[약화]</code> 강등</strong></td>
 <td style="text-align: center;">🟢 <strong>[진행 중]</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>H12 (2026.11.18 신규)</strong></td>
-<td style="text-align: left;"><strong>탄소 리프라이싱(Scope 1·2) 규제 강화에 따른 촉매 스크러버 · $\text{CO}_2$ 자연냉매 초저온 칠러 교체 사이클 가설</strong>: 글로벌 탄소국경세(CBAM) 및 국가 온실가스 감축목표 강화(<code>한화투자증권 26.10.30 p.104</code>)로 반도체 팹 내 프레온 냉매 퇴출 및 전력 절감 요구가 강제되며, GST의 <strong>촉매(Catalyst) 스크러버(전력 30%+ 절감, $\text{NO}_x \le 30\text{ppm}$)</strong>와 <strong>$\text{CO}_2$ 자연냉매 초저온(<code>-100℃</code>) 칠러</strong>가 대당 단가(ASP) 추가 상승을 견인한다.</td>
-<td style="text-align: left;">[2026.2Q → 2026.3Q]<br>• 스크러버 대당 단가: 1.35억(전기말) → <strong>1.49억 원(+9.0%)</strong><br>• R&amp;D 투자: 3Q 누적 <strong>153.0억 원(YoY +35.2%)</strong></td>
-<td style="text-align: left;">• <code>[[GST]분기보고서(2026.11.16) p.12, 19, 21]</code> 촉매 타입 스크러버 고객사 활발한 데모 추진 및 $\text{CO}_2$ 자연냉매 칠러 글로벌 고객사 실제 납품·데모 가시적 성과 명시</td>
+<td style="text-align: left;"><strong>H12 (2026.11.18 / 11.26 갱신)</strong></td>
+<td style="text-align: left;"><strong>탄소 리프라이싱(Scope 1·2) 규제 강화 ➔ 촉매 스크러버·$\text{CO}_2$ 칠러 ASP 상승 가설</strong>: EU CBAM·2035 NDC·K-GX로 고효율 친환경 장비 교체 가속</td>
+<td style="text-align: left;">• 스크러버 단가: 전기 <code>1.36억 → 26.3Q 1.49억 원</code>(<strong>+9.4%</strong>, p.13)<br>• 별도 R&amp;D: 3Q 누적 <strong><code>153.0억 원</code> (YoY +35.2%</strong>, p.105)</td>
+<td style="text-align: left;">• <code>26.10.30. 한화투자증권. 탄소 리프라이싱.pdf</code> p.104 EU CBAM(<code>2025/2083</code>)·2035 NDC·K-GX·2028 ESG 공시 의무화 확인<br>• 스크러버 ASP 4개 회계연도 연속 상승(<code>1.16억→1.22억→1.36억→1.49억</code>, p.13)</td>
 <td style="text-align: left;"><strong>스크러버 대당 평균 단가가 <code>1.30억 원</code> 이하로 역성장하거나 전사 분기 영업이익 <code>&lt; 229.4억 원</code> 하회 시 즉시 <code>[약화]</code> 강등</strong></td>
-<td style="text-align: center;">🟢 <strong>[신규 등록]</strong></td>
+<td style="text-align: center;">🟢 <strong>[유효 진행]</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>H13 (2026.11.19 / 11.26 갱신)</strong></td>
+<td style="text-align: left;"><strong>북미 신규 초대형 팹('테라팹') 공급 옵션 &amp; 해외 수주잔고 폭발 가설</strong>: 북미 현지 거점과 단납기 역량을 바탕으로 한 본업 확장형 <strong>0원 무상 콜옵션</strong> 가설</td>
+<td style="text-align: left;">[2026.2Q말 → 2026.3Q말]<br>• 별도 장비 수주잔고: <strong><code>968억 → 1,306억 원</code> (QoQ +34.9%</strong>, p.16)<br>• 테라팹 직납 공시 매출: <strong><code>0.0억</code></strong></td>
+<td style="text-align: left;">• 별도 수주잔고 <code>1,306억</code>(스크러버 <code>1,091억</code> + 칠러 <code>215억</code>) 사상 최고권 경신(p.16)<br>• 초기 RFI 단계이므로 멀티플 할증 <code>0%</code> 엄격 유지</td>
+<td style="text-align: left;"><strong>① DART 단일판매·공급계약 공시 전 멀티플 할증 <code>0%</code> 유지<br>② 2027년 파일럿 팹 초도 납품 탈락·백지화 시 <code>[폐기]</code><br>③ 별도 장비 수주잔고 <code>&lt; 1,000억 원</code> 역성장 시 <code>[약화]</code> 강등</strong></td>
+<td style="text-align: center;">🟡 <strong>[초기 타진 / 0원 옵션]</strong></td>
 </tr>
 </tbody>
 </table>
-<hr />
-<h2>4. 심화 분석 요약: 3Q26 어닝 서프라이즈가 증명한 'P(단가) × Q(수량) × C(내재화)' 삼중 레버리지</h2>
-<ol>
-<li><strong>P(판가)의 구조적 상승 (<code>1.35억 ➔ 1.49억 원</code>):</strong></li>
-<li>단순 레거시 히터/연소식 스크러버가 아닌 플라즈마·촉매 융복합 스크러버와 초저온·자연냉매 칠러 비중이 확대되면서 대당 평균 판가가 1개 분기 만에 <code>+9%</code> 상승했습니다.</li>
-<li><strong>Q(물량)의 폭발적 출하 (<code>3Q 단독 956대, 누적 2,798대</code>):</strong></li>
-<li>상반기 말 재고자산(<code>715.9억 원</code>)으로 쌓여 있던 출하 대기 물량이 3분기에 고객사 검수 완료와 함께 대거 매출(<code>1,379.1억 원</code>, 매출원가 인식 재고 <code>1,778.0억 원</code>)로 전환되며 영업이익이 QoQ <code>+74.6%</code>(<code>154.6억 ➔ 269.9억 원</code>) 수직 점프했습니다.</li>
-<li><strong>C(원가) 수직계열화 내재화 효과 (<code>㈜이에스티 순이익 45.6억</code>):</strong></li>
-<li>외장 판금·캐비닛 ASS'Y를 전담하는 종속회사 ㈜이에스티(<code>지분 92.96%</code>)의 가동률이 동반 상승하며 대당 캐비닛 단가가 <code>-2%</code> 하락(<code>253만 원</code>)했고, 이에스티 자체 순이익이 전년 동기 대비 3.8배 폭증하며 연결 OPM을 <code>19.57%</code>(3Q 단독)까지 끌어올렸습니다.</li>
-</ol>
     <script>
-        const SSOT_DATA = {"version": "5.0", "generated_at": "2026-11-19 10:07:07", "stock_code": "083450", "corp_name": "GST", "anchor_price": 41100, "primary_metric": "PBR", "bench": {"stock_name": "GST", "close": 41000.0, "bps": 17958.0, "pbr": 2.29, "eps": 3019.0, "per": 13.61, "div_yield": 1.58, "dps": 650.0, "market_cap_str": "7,575억", "investor_flow": {"days": 20, "foreign_net_shares": -74095, "organ_net_shares": 51390, "retail_net_shares": 25904, "smart_money_net_shares": -22705, "smart_money_vol_pct": -0.93, "smart_money_net_eok": -9.6, "foreign_5d_shares": -31693, "organ_5d_shares": -53776, "foreign_hold_ratio_pct": 22.05, "foreign_hold_chg_pctp": -0.92}}, "sotp": {"sotp_triggered": false, "book_eq_eok": 3208.02, "mcap_eok": 7342.1, "non_op_assets_eok": 630.2, "recognized_non_op_eok": 441.14, "non_op_haircut": 0.3, "non_op_ratio_book_pct": 19.64, "non_op_ratio_mcap_pct": 8.58, "non_op_max_ratio_pct": 19.64, "core_bps": 14430, "nopat_eok": 609.95, "core_roic_pct": 23.66, "core_profit_sustainable": true, "implied_core_op_ev_eok": 5712.36}, "step1_2_bottleneck": {"is_phase2": false, "is_early_ignition": false, "theme_name": "S-Curve 할증 미적용 (--no-s-curve)", "exposure_pct": 0.0, "source_pdf": null, "penetration_pct": 7.0, "second_penetration_pct": 15.0, "is_near_10pct_inflection": false, "penetration_zone": "Zone D [무상 콜옵션/비해당 — 단독매출 30% 미달·미공시로 침투율(7.0%/15.0%) 할증 0% 차단]", "inflection_desc": "AIDC 액침냉각 침투율 7.0% 선택적 틈새(단독매출 미공시 무상콜옵션) / 반도체 Sub-fab 초저온 칠러·스크러버 본업(83.2%)", "bottleneck_grade": "A", "bottleneck_factors": ["기술격차 해자: 선단 3D NAND/HBM 공정용 극저온 칠러 및 친환경 플라즈마 스크러버 수율 레퍼런스", "특허/벤더 Lock-in: 삼성전자·마이크론·대만 파운드리 Sub-fab 장비 벤더 인증"], "bottleneck_lead_time_months": 18, "bottleneck_duration_label": "⏱️ 중기 구조적 병목 (18개월 / 1~2년 지속)", "bottleneck_lead_reason": "글로벌 메모리/파운드리 신규 팹 Sub-fab 장비 데모 및 Qual 테스트에 12~18개월 소요", "capa_util_pct": 75.0, "curr_opm_pct": 17.56, "core_bottleneck_only_mode": false, "scurve_sell_triggered": false, "shortage_easing": false, "slope_decel": false, "policy_headwind": false, "sell_signal_summary": "🟢 해당 없음 (병목 유지 · 성장 기울기 건전 · 정책 역풍 미감지)", "pen_base_boost": 0.0, "pen_bull_boost": 0.0, "bn_base_bonus": 0.0, "bn_bull_bonus": 0.0, "total_sc_bn_base_mult": 1.0, "total_sc_bn_bull_mult": 1.0, "peg_factor": 0.8}, "step1_8_k_return": {"payout_ratio_pct": 25.68, "tsr_pct": 26.5, "div_yield_pct": 1.58, "dps": 650.0, "treasury_shares": 566000, "treasury_ratio_pct": 3.07, "tax_incentive_status": "✅ 배당소득 분리과세 요건2 적격권 (배당성향 25.7% ≥ 25% — 3년 평균 대비 배당성장 확인)", "buyback_cliff_warn": false, "buyback_cliff_risk": false, "cliff_status": "🟢 정상 (현재 자기주식 566,000주 [3.07%] 보유 — 소각 전환 여부 모니터링)", "mezzanine_eok": 0.0, "mezzanine_pct": 0.0, "overhang_status": "🟢 청정 (미상환 CB/BW/EB 잠재 희석 0%)", "related_party_eok": 3.5, "is_listed_parent_sales": false, "tunneling_status": "🟢 양호 (유의미한 오너 개인회사 사익편취 내부거래 미감지 [3.5억 원])", "k_gov_note": "무차입 순현금(1,188.6억)·메자닌 0원·조특법 고배당기업 요건 충족(성향 25.7%)·자사주 50억 신탁(96.3% 집행), 넥스트링크 매입 3.5억(비할인), 액침냉각 무상콜옵션 분리", "gov_discount_pct": null, "kgov_mult": 1.0}, "regime": {"regime_changed": false, "ppe_chg_2y_pct": null, "debt_ratio_chg_2y_pctp": null, "opm_shift_pctp": 3.79, "flags": []}, "section8": {"primary_metric": "PBR", "pbr_min": 0.49, "pbr_max": 3.93, "pbr_r2": 0.74, "pbr_dir": 64.1, "per_min": 3.77, "per_max": 134.3, "per_r2": 0.66, "per_dir": 66.7, "official_pbr": 2.29, "official_per": 13.61, "official_div": 1.58}, "section2": {"is_type_b": false, "verdict": "🟢 [유형 A: 일시적 사이클 저점 / 정상 영업 궤도 (Cyclical Trough / Normal)]", "controlling_ratio_pct": 99.47, "qoq_eps_positive": true, "qoq_eps_detail": "[액분·무증 소급보정 지배주주 EPS] 2026.2Q 678.0원 → 2026.3Q 1,103.0원 (QoQ 반등/흑자유지 ✅)", "qoq_rev_pct": 39.0, "qoq_op_pct": 74.6, "qoq_summary_str": "[2026.2Q → 2026.3Q] 매출액 992.4억→1,379.1억(QoQ +39.0%) | 영업이익 154.6억→269.9억(QoQ +74.6%) | 수정EPS 678원→1,103원", "kill_switch_guide": "차기 분기 영업이익 < 229.4억 원(직전분기 대비 -15% 하회) 또는 분기 지배주주 EPS < 882원 기록 시 핵심 가설 즉시 [약화] 강등", "eps_2y_chg": 9.33791380387258, "bps_2y_chg": 28.218313481375638, "op_yoy_q": 61.84051899640443, "op_yoy_ttm": 41.50610525959046, "op_yoy_used": 61.84051899640443, "op_yoy_detail": "분기(2025.3Q→2026.3Q) +61.8% (166.8억 → 269.9억) | TTM 영업이익 YoY: +41.5%", "curr_roe": 18.17019507413306, "mid_cycle_roe": 17.282203109999475, "mid_cycle_eps": 2400.0399598205668, "pbr_cycle_max": 3.931046571233026, "pbr_3y_max": 3.931046571233026, "pbr_3y_mean": 1.7540115617850627, "pbr_3y_p20": 1.2306337683628823, "pbr_3y_p65": 1.7819852274425252, "pbr_3y_p90": 2.803545026733888, "per_3y_max": 22.70941174580791, "per_3y_mean": 10.479835399928366, "per_3y_p20": 7.032724960053363, "per_3y_p65": 11.865228553235399, "per_3y_p90": 15.848802544290585, "curr_eps_used": 3019.0, "curr_bps_used": 17958.0, "prev_swing_grade": "S", "prev_swing_score": 82}, "section3": {"is_low_vol_box": false, "nature_badge": "🚀 [성장·사이클 추세주 (52주 등락폭 >= 36%)]", "range_52w_pct": 173.84, "median_52w_range_pct": 96.3, "effective_52w_range": 96.3, "forward_bps": 17958.0, "forward_eps_suspended": false, "is_non_overheated_rampup": true, "is_peak_trap": false, "peak_trap_reason": "", "op_mult": 1.08, "sc_base_mult": 1.0, "sc_bull_mult": 1.0, "kgov_mult": 1.0, "peg_factor_used": 0.8, "base_mult_a": 1.08, "bull_mult_a": 1.08, "scurve_sell_triggered": false, "scurve_info": {"is_phase2": false, "is_early_ignition": false, "theme_name": "S-Curve 할증 미적용 (--no-s-curve)", "exposure_pct": 0.0, "source_pdf": null, "penetration_pct": 7.0, "second_penetration_pct": 15.0, "is_near_10pct_inflection": false, "inflection_desc": "AIDC 액침냉각 침투율 7.0% 선택적 틈새(단독매출 미공시 무상콜옵션) / 반도체 Sub-fab 초저온 칠러·스크러버 본업(83.2%)", "bottleneck_grade": "A", "bottleneck_factors": ["기술격차 해자: 선단 3D NAND/HBM 공정용 극저온 칠러 및 친환경 플라즈마 스크러버 수율 레퍼런스", "특허/벤더 Lock-in: 삼성전자·마이크론·대만 파운드리 Sub-fab 장비 벤더 인증"], "bottleneck_lead_time_months": 18, "bottleneck_lead_reason": "글로벌 메모리/파운드리 신규 팹 Sub-fab 장비 데모 및 Qual 테스트에 12~18개월 소요"}, "tp1_price": 48560, "tp1_price_a": 52440, "tp1_upside": 18.15, "tp1_upside_a": 27.59, "tech_resist_1": 48560, "has_pre_base_resist": false, "bear_auto": 18680, "base_auto": 33910, "bull_auto": 49100, "base_auto_a": 36620, "bull_auto_a": 53030, "red_team_capa_verdict": "🟢 물리적 Capa 한계 내 달성 가능", "implied_op_base_a_eok": 800.3, "implied_op_bull_a_eok": 766.3}, "cyclical_guard": {"is_peak_trap": false, "peak_trap_reason": ""}, "risk_causal_chain": {"stage1_trigger": "전방 산업 수요 둔화 / 고객사 재고 조정 또는 경쟁사 단가 인하(ASP 하락)", "stage2_operational": "수주/출하(Q) 둔화 ➔ 고정비(감가상각·인건비) 디레버리지로 영업이익 급감(현재 QoQ +74.6%, YoY +61.8%) 및 재고/매출채권 회전일수 상승", "stage3_financial": "영업현금흐름(OCF) 둔화 ➔ 순현금(1,188.6억) 버퍼 소진 및 S-Curve/성장 멀티플 프리미엄 박탈 ➔ PBR/배당 하단 지지선 테스트"}, "section4": {"d_close": 41100, "d_low20": 32000, "poc_low": 41120, "poc_high": 44160, "poc_pct": 65.6, "poc_trail_pin": 39886, "d_ma5": 41810, "d_ma20": 41170, "d_ma60": 45283, "vol_ma20": 117983, "vol_ratio": 0.09, "stoch_k": 77.2, "stoch_d": 68.2, "w_close": 41100, "w_ma5": 40440, "w_ma10": 45485, "w_ma20": 45255, "w_ma60": 38473, "w_ma120": 28181, "w_disp5_pct": 1.63, "w_disp20_pct": -9.18, "w_disp60_pct": 6.83, "w_disp120_pct": 45.84, "w_poc_low": 25328, "w_poc_high": 31012, "w_poc_price": 28170, "w_poc_pct": 26.2, "w_vp_dist_pct": 45.9, "w_vp_status": "매물벽상단순항(+10점)", "bb_upper": 55306, "bb_lower": 35204, "w_macd": -328.6, "w_macd_sig": 1067.2, "w_macd_hist": -1395.9, "w_mfi14": 53.3, "w_rsi14": 47.1, "w_mfi14_12w_max": 56.1, "w_swing_score": 82, "w_swing_grade": "S", "w_swing_signal": "🎯 S급 중기 스윙 타점 (DART 이익가속 + 주봉 POC 매물대 돌파 + 20주선 골든 이격)", "buy1": 27130, "buy2": 28820, "buy3": 30520, "avg_buy_price": 28823, "init_stop_pin": 25770, "breakout_trail_pin": 39886, "gate1_rr": 0.0, "exec_rr": 1.67, "is_overvalued": true, "is_track2": false, "is_value_trap_hold": false, "is_downtrend_hold": false, "sop_mode_desc": "⏳ [고평가 추격매수 차단 → 눌림목 대기 모드]: 현재가(41,100원) ≥ Base 적정가(33,910원) 부근이므로 현재가 추격 매수를 금지하고 Base 대비 -10~-20% 안전마진 구간(27,130~30,520원)에서만 오름차순(1차<2차<3차) 분할 진입!"}, "reverse_dcf": {"status": "success", "price": 41100.0, "fcf_eok": 656.2, "norm_fcf_eok": null, "distb_shares": 17864000, "total_shares": 18430000, "treasury_shares": 566000, "wacc": 0.09, "terminal_g": 0.02, "years": 5, "net_debt_eok": -1188.6, "pref_mcap_eok": 0.0, "market_cap_distb_eok": 7342.1, "market_cap_total_eok": 7574.73, "ev_distb_eok": 6153.5, "non_op_assets_eok": 630.2, "non_op_haircut": 0.3, "recognized_non_op_eok": 441.14, "non_op_ratio_mcap_pct": 8.58, "non_op_ratio_book_pct": 19.64, "sotp_triggered": false, "core_op_ev_eok": 5712.36, "implied_g_distb_pct": -4.01, "implied_g_total_pct": -3.31, "implied_g_ev_pct": -7.9, "implied_g_core_ev_pct": null, "norm_g_distb_pct": null, "norm_g_ev_pct": null, "norm_g_core_ev_pct": null}, "price_equation_eval": {"anchor_price": 41100, "earnings_score": 100, "earnings_label": "🔥 실적 초가속/우량", "earnings_detail": "QoQ 영익 +74.6% · YoY +61.8% · 본업 ROIC 23.7% / ROE 18.2%", "supply_demand_score": 69, "supply_demand_label": "🟢 수급 양호/지지", "supply_demand_detail": "주봉 스윙 82점(S) · MFI 53.3(12주최고 56.1) · 매물대 매물벽상단순항(+10점) · 자사주 3.07% · KRX 20일 외인·기관 수급비중 -0.93%(-9.6억, 외인지분 22.05%[-0.92%p])", "expectation_catalyst_score": 74, "expectation_priced_status": "❄️ 기대감 미반영/역성장 가정 (거품 0%)", "expectation_detail": "역DCF EV 요구성장률 -7.90% · 3Y PBR 밴드 위치 67.3% (2.29x vs p20 1.23x~p90 2.80x) · S-Curve/병목 A등급", "implied_g_ref_pct": -7.9, "pbr_band_position_pct": 67.3, "krx_investor_flow": {"days": 20, "foreign_net_shares": -74095, "organ_net_shares": 51390, "retail_net_shares": 25904, "smart_money_net_shares": -22705, "smart_money_vol_pct": -0.93, "smart_money_net_eok": -9.6, "foreign_5d_shares": -31693, "organ_5d_shares": -53776, "foreign_hold_ratio_pct": 22.05, "foreign_hold_chg_pctp": -0.92}, "composite_score": 83, "regime_verdict": "💎 실적·수급 우위형 (FCF 거품 0% · 기보유자 추세 보유 / 신규는 눌림목)", "reference_action_note": "과거 PBR 밴드 기반 TTM Base 대비 현재가가 높아 신규 진입은 SOP 눌림목을 대기하되, 실적·수급·FCF 기준 거품이 없으므로 기보유자는 2단계 본절 보호핀을 쥐고 TP1/Bull 상단까지 추세 보유 유리."}, "canonical_html_tag": "<div id=\"dcf-calculator-root\" data-price=\"41100\" data-shares=\"17864000\" data-total-shares=\"18430000\" data-fcf=\"656.2\" data-reported-fcf=\"656.2\" data-net-debt=\"-1188.6\" data-non-op-assets=\"441.1\" data-bear=\"18680\" data-base=\"33910\" data-bull=\"49100\" data-base-a=\"36620\" data-bull-a=\"53030\" data-tp1=\"48560\" data-tp1-a=\"52440\" data-buy1=\"27130\" data-buy2=\"28820\" data-buy3=\"30520\" data-stop-pin=\"25770\" data-poc-low=\"41120\"></div>", "data_quality": {"status": "ok", "warnings": []}, "input_params": {"code": "083450", "sector_type": "A", "rerating_date": null, "distb_shares": 17864000, "total_shares": 18430000, "fcf": 656.2, "norm_fcf": null, "net_debt": -1188.6, "non_op_assets": 630.2, "dart_exposure": null, "forward_eps": null, "forward_eps_g": null, "expected_dps": 0.0, "sc_override": false, "early_ignition": false, "tsr_pct": 26.5, "mezzanine_eok": 0.0, "mezzanine_pct": 0.0, "listed_parent_sales": null, "governance_discount": null, "gov_note": "무차입 순현금(1,188.6억)·메자닌 0원·조특법 고배당기업 요건 충족(성향 25.7%)·자사주 50억 신탁(96.3% 집행), 넥스트링크 매입 3.5억(비할인), 액침냉각 무상콜옵션 분리"}};
+        const SSOT_DATA = {"version": "5.2", "generated_at": "2026-11-26 05:49:31", "stock_code": "083450", "corp_name": "GST", "anchor_price": 39950, "primary_metric": "PBR", "bench": {"stock_name": "GST", "close": 46250.0, "bps": 17958.0, "pbr": 2.22, "eps": 3019.0, "per": 13.23, "div_yield": 1.63, "dps": 650.0, "market_cap_str": "7,363억", "investor_flow": {"days": 20, "foreign_net_shares": -57629, "organ_net_shares": 28500, "retail_net_shares": 28492, "smart_money_net_shares": -29129, "smart_money_vol_pct": -0.89, "smart_money_net_eok": -9.0, "foreign_5d_shares": -52449, "organ_5d_shares": 45944, "foreign_hold_ratio_pct": 22.23, "foreign_hold_chg_pctp": -0.35}}, "sotp": {"sotp_triggered": false, "book_eq_eok": 3208.02, "mcap_eok": 7136.67, "non_op_assets_eok": 630.2, "recognized_non_op_eok": 441.14, "non_op_haircut": 0.3, "non_op_ratio_book_pct": 19.64, "non_op_ratio_mcap_pct": 8.83, "non_op_max_ratio_pct": 19.64, "core_bps": 14430, "nopat_eok": 609.95, "core_roic_pct": 23.66, "core_profit_sustainable": true, "implied_core_op_ev_eok": 5506.93}, "step1_2_bottleneck": {"is_phase2": false, "is_early_ignition": false, "theme_name": "S-Curve 할증 미적용 (--no-s-curve)", "exposure_pct": 0.0, "source_pdf": null, "penetration_pct": 7.0, "second_penetration_pct": 15.0, "is_near_10pct_inflection": false, "penetration_zone": "Zone D [무상 콜옵션/비해당 — 단독매출 30% 미달·미공시로 침투율(7.0%/15.0%) 할증 0% 차단]", "inflection_desc": "AIDC 액침냉각 침투율 7.0% 선택적 틈새(단독매출 미공시 무상콜옵션) / 반도체 Sub-fab 초저온 칠러·스크러버 본업(83.2%)", "bottleneck_grade": "A", "bottleneck_factors": ["기술격차 해자: 선단 3D NAND/HBM 공정용 극저온 칠러 및 친환경 플라즈마 스크러버 수율 레퍼런스", "특허/벤더 Lock-in: 삼성전자·마이크론·대만 파운드리 Sub-fab 장비 벤더 인증"], "bottleneck_lead_time_months": 18, "bottleneck_duration_label": "⏱️ 중기 구조적 병목 (18개월 / 1~2년 지속)", "bottleneck_lead_reason": "글로벌 메모리/파운드리 신규 팹 Sub-fab 장비 데모 및 Qual 테스트에 12~18개월 소요", "capa_util_pct": 75.0, "curr_opm_pct": 17.56, "core_bottleneck_only_mode": false, "scurve_sell_triggered": false, "shortage_easing": false, "slope_decel": false, "policy_headwind": false, "sell_signal_summary": "🟢 해당 없음 (병목 유지 · 성장 기울기 건전 · 정책 역풍 미감지)", "pen_base_boost": 0.0, "pen_bull_boost": 0.0, "bn_base_bonus": 0.0, "bn_bull_bonus": 0.0, "total_sc_bn_base_mult": 1.0, "total_sc_bn_bull_mult": 1.0, "peg_factor": 0.8}, "step1_3_bm_slope": {"sector_type": "B", "is_mfg_precision_mode": true, "input_mode": "explicit_op_slope", "has_explicit_inputs": true, "bm_core_driver": "Sub-fab 스크러버·칠러 수주장비(별도 수주잔고 1,306억, +34.9% QoQ · 9M 생산 2,798대, +27% YoY) · 스크러버 ASP 상승(1.49억, +9.4%) & ㈜이에스티(93%) 내재화 기반 연결 고정비(25.9%) 레버리지", "fixed_cost_ratio_pct": 25.9, "var_cost_ratio_pct": 56.4, "contribution_margin_pct": 43.6, "dol": 2.48, "dol_source": "DART 비용의 성격별 분류 정량 산출", "is_high_fixed_cost": true, "dol_scale": 1.0, "dol_scale_note": "미적용 (가동률·변동비 추이 입력 모드 아님 또는 DOL 미산출 → ×1.00)", "curr_opm_pct": 17.56, "capa_util_pct": 75.0, "util_trend": "up", "var_cost_trend": "flat", "capa_expand": false, "asp_up": true, "op_yoy_prev_pct": 17.4, "op_yoy_curr_pct": 41.5, "op_yoy_accel_pctp": 24.1, "opm_d1_pctp": 0.07, "opm_accel_pctp": 0.55, "dart_2nd_summary": "OP YoY 기울기 +17.4%→+41.5% (Δ+24.1%p) / OPM 2차 가속도 +0.55%p (ΔOPM +0.07%p)", "raw_grade": "accel", "final_grade": "accel", "final_label": "📈 가속 (OP 기울기 확대)", "slope_evidence": "high", "ceiling_guard_triggered": false, "priced_in_guard_triggered": false, "evidence_guard_triggered": false, "dart_divergence_warn": false, "guardrail_notes": [], "guardrail_summary": "🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult": 1.06, "op_slope_bull_mult": 1.08, "op_slope_decel_warn": false, "summary_reason": "[📈 가속 (OP 기울기 확대) | 모드:explicit_op_slope | 신뢰도:high] Base ×1.0600 / Bull ×1.0800 — 🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult_pre_absorb": 1.06, "op_slope_bull_mult_pre_absorb": 1.08, "consensus_uplift_pct": null, "consensus_fwd_eps_weight": 0.0, "consensus_absorb_ratio": 0.0, "consensus_absorb_note": "미적용 (Forward EPS 미입력·주봉 C등급 정지·PBR 단독 앵커 또는 상방 할증 없음)"}, "step1_8_k_return": {"payout_ratio_pct": 25.68, "tsr_pct": 26.5, "div_yield_pct": 1.63, "dps": 650.0, "treasury_shares": 566000, "treasury_ratio_pct": 3.07, "tax_incentive_status": "✅ 배당소득 분리과세 요건2 적격권 (배당성향 25.7% ≥ 25% — 3년 평균 대비 배당성장 확인)", "buyback_cliff_warn": false, "buyback_cliff_risk": false, "cliff_status": "🟢 정상 (현재 자기주식 566,000주 [3.07%] 보유 — 소각 전환 여부 모니터링)", "mezzanine_eok": 0.0, "mezzanine_pct": 0.0, "overhang_status": "🟢 청정 (미상환 CB/BW/EB 잠재 희석 0%)", "related_party_eok": 3.5, "is_listed_parent_sales": false, "tunneling_status": "🟢 양호 (유의미한 오너 개인회사 사익편취 내부거래 미감지 [3.5억 원])", "k_gov_note": "무차입 순현금(1,188.6억)·메자닌 0원·조특법 고배당 요건2 충족(DPS 650원, 성향 25.7%, TSR 26.5%)·자사주 56.6만주(3.07%, 50억 신탁 96.3% 집행), 관계기업 글로벌제이케이 매입 81.5억(30.4% 분사법인)·기타특수관계자 넥스트링크 3.5억·와트로퍼시픽 보증 1.3억(터널링 비할인)", "gov_discount_pct": null, "kgov_mult": 1.0}, "regime": {"regime_changed": false, "ppe_chg_2y_pct": null, "debt_ratio_chg_2y_pctp": null, "opm_shift_pctp": 3.79, "flags": []}, "section8": {"primary_metric": "PBR", "pbr_min": 0.49, "pbr_max": 3.93, "pbr_r2": 0.74, "pbr_dir": 64.1, "per_min": 3.77, "per_max": 134.3, "per_r2": 0.66, "per_dir": 66.7, "official_pbr": 2.22, "official_per": 13.23, "official_div": 1.63}, "section2": {"is_type_b": false, "is_type_b_raw": false, "is_dual_split": false, "is_type_a2_candidate": false, "is_type_a2_capex_trough": false, "value_trap_override": null, "value_trap_mode": "normal_type_a", "verdict": "🟢 [유형 A: 일시적 사이클 저점 / 정상 영업 궤도 (Cyclical Trough / Normal)]", "controlling_ratio_pct": 99.47, "qoq_eps_positive": true, "qoq_eps_detail": "[액분·무증 소급보정 지배주주 EPS] 2026.2Q 678.0원 → 2026.3Q 1,103.0원 (QoQ 반등/흑자유지 ✅)", "qoq_rev_pct": 39.0, "qoq_op_pct": 74.6, "qoq_summary_str": "[2026.2Q → 2026.3Q] 매출액 992.4억→1,379.1억(QoQ +39.0%) | 영업이익 154.6억→269.9억(QoQ +74.6%) | 수정EPS 678원→1,103원", "kill_switch_guide": "차기 분기 영업이익 < 229.4억 원(직전분기 대비 -15% 하회) 또는 분기 지배주주 EPS < 882원 기록 시 핵심 가설 즉시 [약화] 강등", "eps_2y_chg": 9.33791380387258, "core_op_2y_chg": 26.28168742096575, "bps_2y_chg": 28.218313481375638, "op_yoy_q": 61.84051899640443, "op_yoy_ttm": 41.50610525959046, "op_yoy_used": 61.84051899640443, "op_yoy_detail": "분기(2025.3Q→2026.3Q) +61.8% (166.8억 → 269.9억) | TTM 영업이익 YoY: +41.5%", "curr_roe": 18.17019507413306, "core_nopat_roe": 17.89, "eff_roe_for_trap": 18.17019507413306, "core_eps_ttm": 3377.5, "roe_non_op_distortion": false, "roe_distortion_note": "", "mid_cycle_roe": 17.282203109999475, "mid_cycle_eps": 2400.0399598205668, "pbr_cycle_max": 3.931046571233026, "pbr_3y_max": 3.931046571233026, "pbr_3y_mean": 1.7545967914398197, "pbr_3y_p20": 1.2306337683628823, "pbr_3y_p65": 1.7819852274425252, "pbr_3y_p90": 2.803545026733888, "pbr_5y_min": 0.9304069798442685, "pbr_5y_max": 3.931046571233026, "pbr_5y_median": 1.3620640490342193, "pbr_5y_mean": 1.6287174621745608, "pbr_5y_p20": 1.1350081016644638, "pbr_5y_p65": 1.7149872261678312, "pbr_5y_p90": 2.497160485433285, "per_3y_max": 22.70941174580791, "per_3y_mean": 10.482907692727322, "per_3y_p20": 7.032724960053363, "per_3y_p65": 11.884975639638949, "per_3y_p90": 15.848802544290585, "curr_eps_used": 3019.0, "curr_bps_used": 17958.0, "prev_swing_grade": "S", "prev_swing_score": 92}, "section3": {"is_low_vol_box": false, "nature_badge": "🚀 [성장·사이클 추세주 (52주 등락폭 >= 36%)]", "valuation_regime_mode": "type_a_normal", "base_mult_label": "PBR 상위 65% (1.78x) (대안A ×1.0600)", "bull_mult_label": "PBR 상위 90% (2.80x) (대안A ×1.0800)", "bear_mult_label": "하방 지지선 (할증 0% 고정)", "range_52w_pct": 173.84, "median_52w_range_pct": 96.3, "effective_52w_range": 96.3, "forward_bps": 17958.0, "forward_eps_suspended": false, "is_non_overheated_rampup": true, "is_peak_trap": false, "peak_trap_reason": "", "op_mult": 1.06, "op_slope_base_mult": 1.06, "op_slope_bull_mult": 1.08, "op_slope_grade": "accel", "op_slope_decel_warn": false, "op_slope_reason": "[📈 가속 (OP 기울기 확대) | 모드:explicit_op_slope | 신뢰도:high] Base ×1.0600 / Bull ×1.0800 — 🟢 3중 안티-피크아웃 가드레일 정상 통과", "step1_3_bm_slope": {"sector_type": "B", "is_mfg_precision_mode": true, "input_mode": "explicit_op_slope", "has_explicit_inputs": true, "bm_core_driver": "Sub-fab 스크러버·칠러 수주장비(별도 수주잔고 1,306억, +34.9% QoQ · 9M 생산 2,798대, +27% YoY) · 스크러버 ASP 상승(1.49억, +9.4%) & ㈜이에스티(93%) 내재화 기반 연결 고정비(25.9%) 레버리지", "fixed_cost_ratio_pct": 25.9, "var_cost_ratio_pct": 56.4, "contribution_margin_pct": 43.6, "dol": 2.48, "dol_source": "DART 비용의 성격별 분류 정량 산출", "is_high_fixed_cost": true, "dol_scale": 1.0, "dol_scale_note": "미적용 (가동률·변동비 추이 입력 모드 아님 또는 DOL 미산출 → ×1.00)", "curr_opm_pct": 17.56, "capa_util_pct": 75.0, "util_trend": "up", "var_cost_trend": "flat", "capa_expand": false, "asp_up": true, "op_yoy_prev_pct": 17.4, "op_yoy_curr_pct": 41.5, "op_yoy_accel_pctp": 24.1, "opm_d1_pctp": 0.07, "opm_accel_pctp": 0.55, "dart_2nd_summary": "OP YoY 기울기 +17.4%→+41.5% (Δ+24.1%p) / OPM 2차 가속도 +0.55%p (ΔOPM +0.07%p)", "raw_grade": "accel", "final_grade": "accel", "final_label": "📈 가속 (OP 기울기 확대)", "slope_evidence": "high", "ceiling_guard_triggered": false, "priced_in_guard_triggered": false, "evidence_guard_triggered": false, "dart_divergence_warn": false, "guardrail_notes": [], "guardrail_summary": "🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult": 1.06, "op_slope_bull_mult": 1.08, "op_slope_decel_warn": false, "summary_reason": "[📈 가속 (OP 기울기 확대) | 모드:explicit_op_slope | 신뢰도:high] Base ×1.0600 / Bull ×1.0800 — 🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult_pre_absorb": 1.06, "op_slope_bull_mult_pre_absorb": 1.08, "consensus_uplift_pct": null, "consensus_fwd_eps_weight": 0.0, "consensus_absorb_ratio": 0.0, "consensus_absorb_note": "미적용 (Forward EPS 미입력·주봉 C등급 정지·PBR 단독 앵커 또는 상방 할증 없음)"}, "sc_base_mult": 1.0, "sc_bull_mult": 1.0, "kgov_mult": 1.0, "peg_factor_used": 0.8, "base_mult_a": 1.06, "bull_mult_a": 1.08, "scurve_sell_triggered": false, "scurve_info": {"is_phase2": false, "is_early_ignition": false, "theme_name": "S-Curve 할증 미적용 (--no-s-curve)", "exposure_pct": 0.0, "source_pdf": null, "penetration_pct": 7.0, "second_penetration_pct": 15.0, "is_near_10pct_inflection": false, "inflection_desc": "AIDC 액침냉각 침투율 7.0% 선택적 틈새(단독매출 미공시 무상콜옵션) / 반도체 Sub-fab 초저온 칠러·스크러버 본업(83.2%)", "bottleneck_grade": "A", "bottleneck_factors": ["기술격차 해자: 선단 3D NAND/HBM 공정용 극저온 칠러 및 친환경 플라즈마 스크러버 수율 레퍼런스", "특허/벤더 Lock-in: 삼성전자·마이크론·대만 파운드리 Sub-fab 장비 벤더 인증"], "bottleneck_lead_time_months": 18, "bottleneck_lead_reason": "글로벌 메모리/파운드리 신규 팹 Sub-fab 장비 데모 및 Qual 테스트에 12~18개월 소요"}, "tp1_price": 49100, "tp1_price_a": 52050, "tp1_upside": 22.9, "tp1_upside_a": 30.29, "tech_resist_1": 49100, "has_pre_base_resist": false, "bear_auto": 18680, "base_auto": 33940, "bull_auto": 49100, "base_auto_a": 35980, "bull_auto_a": 53030, "red_team_capa_verdict": "🟢 물리적 Capa 한계 내 달성 가능", "implied_op_base_a_eok": 786.1, "implied_op_bull_a_eok": 1007.5}, "cyclical_guard": {"is_peak_trap": false, "peak_trap_reason": ""}, "risk_causal_chain": {"stage1_trigger": "전방 산업 수요 둔화 / 고객사 재고 조정 또는 경쟁사 단가 인하(ASP 하락)", "stage2_operational": "수주/출하(Q) 둔화 ➔ 고정비(감가상각·인건비) 디레버리지로 영업이익 급감(현재 QoQ +74.6%, YoY +61.8%) 및 재고/매출채권 회전일수 상승", "stage3_financial": "영업현금흐름(OCF) 둔화 ➔ 순현금(1,188.6억) 버퍼 소진 및 S-Curve/성장 멀티플 프리미엄 박탈 ➔ PBR/배당 하단 지지선 테스트"}, "section4": {"d_close": 39950, "d_low20": 32000, "poc_low": 39320, "poc_high": 42980, "poc_pct": 45.3, "poc_trail_pin": 38140, "d_ma5": 44790, "d_ma20": 41628, "d_ma60": 45338, "vol_ma20": 164479, "vol_ratio": 1.25, "stoch_k": 66.1, "stoch_d": 76.5, "w_close": 39950, "w_ma5": 40990, "w_ma10": 45350, "w_ma20": 45082, "w_ma60": 38816, "w_ma120": 28430, "w_disp5_pct": -2.54, "w_disp20_pct": -11.38, "w_disp60_pct": 2.92, "w_disp120_pct": 40.52, "w_poc_low": 25360, "w_poc_high": 31040, "w_poc_price": 28200, "w_poc_pct": 26.3, "w_vp_dist_pct": 41.67, "w_vp_status": "매물벽상단순항(+10점)", "bb_upper": 55138, "bb_lower": 35027, "w_macd": -308.5, "w_macd_sig": 857.8, "w_macd_hist": -1166.3, "w_mfi14": 56.9, "w_rsi14": 46.2, "w_mfi14_12w_max": 57.2, "w_swing_score": 82, "w_swing_grade": "S", "w_swing_signal": "🎯 S급 중기 스윙 타점 (DART 이익가속 + 주봉 POC 매물대 돌파 + 20주선 골든 이격)", "buy1": 27150, "buy2": 28850, "buy3": 30550, "avg_buy_price": 28850, "init_stop_pin": 25790, "breakout_trail_pin": 38140, "gate1_rr": 0.0, "exec_rr": 1.66, "is_overvalued": true, "is_track2": false, "is_value_trap_hold": false, "is_downtrend_hold": false, "sop_mode_desc": "⏳ [고평가 추격매수 차단 → 눌림목 대기 모드]: 현재가(39,950원) ≥ Base 적정가(33,940원) 부근이므로 현재가 추격 매수를 금지하고 Base 대비 -10~-20% 안전마진 구간(27,150~30,550원)에서만 오름차순(1차<2차<3차) 분할 진입!"}, "reverse_dcf": {"status": "success", "price": 39950.0, "fcf_eok": 656.2, "norm_fcf_eok": 656.2, "distb_shares": 17864000, "total_shares": 18430000, "treasury_shares": 566000, "wacc": 0.09, "terminal_g": 0.02, "years": 5, "net_debt_eok": -1188.6, "pref_mcap_eok": 0.0, "market_cap_distb_eok": 7136.67, "market_cap_total_eok": 7362.78, "ev_distb_eok": 5948.07, "non_op_assets_eok": 630.2, "non_op_haircut": 0.3, "recognized_non_op_eok": 441.14, "non_op_ratio_mcap_pct": 8.83, "non_op_ratio_book_pct": 19.64, "sotp_triggered": false, "core_op_ev_eok": 5506.93, "implied_g_distb_pct": -4.64, "implied_g_total_pct": -3.95, "implied_g_ev_pct": -8.64, "implied_g_core_ev_pct": null, "norm_g_distb_pct": -4.64, "norm_g_ev_pct": -8.64, "norm_g_core_ev_pct": null}, "price_equation_eval": {"anchor_price": 39950, "earnings_score": 100, "earnings_label": "🔥 실적 초가속/우량", "earnings_detail": "QoQ 영익 +74.6% · YoY +61.8% · 본업 ROIC 23.7% / ROE 18.2%", "supply_demand_score": 77, "supply_demand_label": "🎯 수급 최우수(스마트머니 유입)", "supply_demand_detail": "주봉 스윙 82점(S) · MFI 56.9(12주최고 57.2) · 매물대 매물벽상단순항(+10점) · 자사주 3.07% · KRX 20일 외인·기관 수급비중 -0.89%(-9.0억, 외인지분 22.23%[-0.35%p])", "expectation_catalyst_score": 74, "expectation_priced_status": "❄️ 기대감 미반영/역성장 가정 (거품 0%)", "expectation_detail": "역DCF EV 요구성장률 -8.64% · 3Y PBR 밴드 위치 63.2% (2.22x vs p20 1.23x~p90 2.80x) · S-Curve/병목 A등급", "implied_g_ref_pct": -8.64, "pbr_band_position_pct": 63.2, "krx_investor_flow": {"days": 20, "foreign_net_shares": -57629, "organ_net_shares": 28500, "retail_net_shares": 28492, "smart_money_net_shares": -29129, "smart_money_vol_pct": -0.89, "smart_money_net_eok": -9.0, "foreign_5d_shares": -52449, "organ_5d_shares": 45944, "foreign_hold_ratio_pct": 22.23, "foreign_hold_chg_pctp": -0.35}, "composite_score": 85, "regime_verdict": "💎 실적·수급 우위형 (FCF 거품 0% · 기보유자 추세 보유 / 신규는 눌림목)", "reference_action_note": "과거 PBR 밴드 기반 TTM Base 대비 현재가가 높아 신규 진입은 SOP 눌림목을 대기하되, 실적·수급·FCF 기준 거품이 없으므로 기보유자는 2단계 본절 보호핀을 쥐고 TP1/Bull 상단까지 추세 보유 유리."}, "canonical_html_tag": "<div id=\"dcf-calculator-root\" data-price=\"39950\" data-shares=\"17864000\" data-total-shares=\"18430000\" data-fcf=\"656.2\" data-reported-fcf=\"656.2\" data-net-debt=\"-1188.6\" data-non-op-assets=\"441.1\" data-bear=\"18680\" data-base=\"33940\" data-bull=\"49100\" data-base-a=\"35980\" data-bull-a=\"53030\" data-tp1=\"49100\" data-tp1-a=\"52050\" data-buy1=\"27150\" data-buy2=\"28850\" data-buy3=\"30550\" data-stop-pin=\"25790\" data-poc-low=\"39320\"></div>", "data_quality": {"status": "ok", "warnings": []}, "input_params": {"code": "083450", "sector_type": "B", "rerating_date": null, "distb_shares": 17864000, "total_shares": 18430000, "fcf": 656.2, "norm_fcf": 656.2, "net_debt": -1188.6, "non_op_assets": 630.2, "dart_exposure": null, "forward_eps": null, "forward_eps_g": null, "expected_dps": 650.0, "sc_override": false, "early_ignition": false, "tsr_pct": 26.5, "mezzanine_eok": 0.0, "mezzanine_pct": 0.0, "listed_parent_sales": false, "governance_discount": null, "gov_note": "무차입 순현금(1,188.6억)·메자닌 0원·조특법 고배당 요건2 충족(DPS 650원, 성향 25.7%, TSR 26.5%)·자사주 56.6만주(3.07%, 50억 신탁 96.3% 집행), 관계기업 글로벌제이케이 매입 81.5억(30.4% 분사법인)·기타특수관계자 넥스트링크 3.5억·와트로퍼시픽 보증 1.3억(터널링 비할인)", "bm_core_driver": "Sub-fab 스크러버·칠러 수주장비(별도 수주잔고 1,306억, +34.9% QoQ · 9M 생산 2,798대, +27% YoY) · 스크러버 ASP 상승(1.49억, +9.4%) & ㈜이에스티(93%) 내재화 기반 연결 고정비(25.9%) 레버리지", "fixed_cost_ratio": 25.9, "var_cost_ratio": 56.4, "util_trend": "up", "var_cost_trend": "flat", "op_slope": "accel", "slope_evidence": "high", "capa_expand": false, "asp_up": true, "value_trap_override": null}};
         // Replace mermaid code blocks with div class="mermaid" and run rendering safely
         document.addEventListener("DOMContentLoaded", function() {
             const blocks = document.querySelectorAll("code.language-mermaid");

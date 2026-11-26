@@ -25,6 +25,9 @@ description: 한국 상장기업 DART 공시 및 글로벌 산업 딥리서치 �
   - **[Step 1.5 — 가치함정 경보(`⚖️ A/B 분리 판독`) 발생 시 사용자 확정 스위치 선택 (v5.2.2)]**:
     - 기본값(`value_trap_override=None`)은 진짜 가치함정 방어를 위해 **A/B 분리 판독(`dual_split_review`)**을 유지합니다 (`🛡️대안 B` = 유형 B 가치함정 보수 닻 & SOP 매수 보류 vs `🚀대안 A` = 5년 60M 사이클 PBR 정상화 + Step 1.3 영업레버리지).
     - `[직전 vs 신규 SSOT 비교표]` 10초 검수에서 `⚖️ A/B 분리 판독`이 감지되면, 기업 스터디 후 **일시적 선투자·사이클 저점으로 비함정 통일 시 `--no-value-trap`**(`🔄 유형 A-2 확정`: B·A안 및 SOP 모두 5년 사이클 정상화), **진짜 구조적 가치함정 확정 시 `--value-trap`**(`🔴 유형 B 확정`: B·A안 및 SOP 모두 청산가치 하단 잠금), **초기화 시 `--clear-value-trap`**으로 `prep --skip-pdf`를 1회 재실행합니다(확정 스위치 값은 `valuation_metrics.json`에 영구 계승).
+  - **[선행 CAPEX 순환매 `.md` 교차검증 옵션 (`capex cycle` 연동)]**:
+    - 반도체 소부장 등 선행 팹 건설·CAPEX 순환매 타임테이블 참조 시 표준 경로인 **`E:\antigravity-work\korean cycle\02_semiconductor\docs\capex cycle`** 내 최신 `.md` 문서를 `read_file`로 읽되, **무비판 수용을 금지**합니다.
+    - 반드시 ① 최신 DART 공시·수주잔고·가동률 대조, ② 지연·보류 리스크, ③ 밸류체인 Stage별 매출 인식 시차를 비판적으로 검증한 뒤 **팩트 입증된 향후 2~4분기 선행분만 `🚀 대안 A` 플래그(`--op-slope`·`--slope-evidence`·`--capa-expand`·`--early-ignition`·`--forward-eps`)에 보수적 반영**하고(`🛡️ 대안 B` 0원 불변), **미검증 전망은 반영 보류 후 `thesis_log.md` 가설·Kill-Switch 후보로만 분리 기록**하며 검증 결과를 SSOT 비교표 하단에 3줄 요약합니다.
 
 ### 2. [Step 2 — 단일 통합 브리핑 로드 (`read_file` 단 1회)]
 - `auto_tables.md`, `valuation_metrics.json`, `thesis_log.md`, `company_timeline.md`, `verbatim_extracts.md`를 각각 따로 `read_file` 하지 마십시오.

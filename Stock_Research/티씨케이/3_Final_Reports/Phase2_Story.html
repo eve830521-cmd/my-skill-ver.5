@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>티씨케이 Phase 2 — Stock Analyzer Report (v5.1)</title>
+    <title>티씨케이 Phase 2 — Stock Analyzer Report (v5.2)</title>
     <style>
     /* Korean Stock Analyzer - Premium PDF Report Stylesheet */
 
@@ -406,210 +406,194 @@ p > em {
     </script>
 </head>
 <body>
-    <h1>📖 Phase 2: 스토리 리더 — 티씨케이 (064760) (v5.1)</h1>
+    <h1>📖 Phase 2: 스토리 리더 — 티씨케이 (064760) (v5.2)</h1>
 <blockquote>
-<p><strong>분석완료일</strong>: 2026-11-19
-- <strong>단일 기준 주가 (Anchor Price)</strong>: <strong><code>183,000원</code></strong> (유통주식수 <code>11,179,416주</code> / 유통시총 <code>20,458.3억 원</code> / 순현금 <code>3,175.5억 원</code>)
-- <strong>핵심 검증 문헌 (No-Blind-Citation 준수)</strong>: 제32기 3분기보고서(<code>[티씨케이]분기보고서(2026.11.12).pdf p.3, p.5-6, p.9, p.24-27, p.32, p.84, p.92, p.95</code>), 제32기 1분기보고서(<code>[티씨케이]분기보고서(2026.05.15).pdf p.3, p.5-6, p.9, p.24-25</code>), DART SSOT 및 기존 <code>thesis_log.md</code>·<code>company_timeline.md</code> 실측 데이터.</p>
+<p><strong>분석완료일</strong>: 2026-11-25
+- <strong>단일 기준 주가 (Single Price Anchor)</strong>: <strong><code>156,500원</code></strong> (유통주식수 <code>11,179,416주</code> / 유통시총 <strong><code>17,495.8억 원</code></strong> / 무차입 순현금 <strong><code>3,175.5억 원</code></strong> / 실질 EV <strong><code>14,320.3억 원</code></strong>)
+- <strong>검증 프로토콜</strong>: <code>No-Blind-Citation</code> (DART 정기보고서 확인 페이지만 인용) + <code>[⚖️비판·리스크검증]</code> 양면 대조 + 포퍼식(Popperian) 6열 정량 반증(Kill-Switch) 체제</p>
 </blockquote>
 <hr />
 <h2>1. Global &amp; Weekly Trend 비판적 수용 및 DART 팩트체크</h2>
-<p>시장과 증권사 리포트(Sell-Side)가 티씨케이에 부여하는 낙관적 내러티브와 비관적 우려를 DART 공시 원문 및 실측 재무 데이터로 1:1 교차 대조(비판적 검증)합니다.</p>
-<h3>1.1 시장 내러티브 vs DART 실측 팩트 교차 검증표</h3>
+<p>반도체 전공정 소모품 섹터를 둘러싼 시장의 낙관적 내러티브(Sell-Side)와 비관적 우려(Short Thesis)를 DART 원문 공시(<code>[티씨케이]분기보고서(2026.11.12).pdf</code>, <code>[티씨케이]분기보고서(2026.05.15).pdf</code>, <code>[티씨케이]사업보고서(2026.03.10).pdf</code>)로 1:1 교차 감사한 결과, <strong>본업 Solid SiC의 수주·가동률 폭발은 100% 실측 팩트로 입증된 반면, 단결정 SiC 웨이퍼 신사업 기대감과 독점기 OPM 40% 회귀론은 과장된 노이즈</strong>로 판별되었습니다.</p>
+<h3>1.1 시장 핵심 내러티브 vs DART 원문 팩트체크 대조표 (<code>No-Blind-Citation</code>)</h3>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">시장 내러티브 / 트렌드 주장</th>
-<th style="text-align: left;">DART · SSOT 실측 팩트 검증</th>
-<th style="text-align: center;">비판적 수용 판정</th>
+<th style="text-align: left;">시장 유통 내러티브 (Trend / Rumor)</th>
+<th style="text-align: left;">DART 공시 원문 실측 팩트 (확인 페이지 명시)</th>
+<th style="text-align: left;"><code>[⚖️비판·리스크검증]</code> 및 수용 수준 판정</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>① "AI SSD·200~300단+ 극저온(Cryo) V-NAND 식각 확산으로 Solid SiC Ring 구조적 호황"</strong></td>
-<td style="text-align: left;">제32기 3분기보고서 기준 9M26 Solid SiC 매출 <strong><code>2,692.18억 원</code></strong>(<code>YoY +39.50%</code>, 비중 <strong><code>89.6%</code></strong>), 3Q26 단독 매출 <strong><code>1,101.03억 원</code></strong>, 영업이익 <strong><code>343.86억 원</code>(OPM <code>31.23%</code>)</strong>, Solid SiC 수주잔고 <strong><code>2,210.5억 원</code></strong>(반기말 대비 <code>+25.38%</code>)으로 완벽 실증됨.</td>
-<td style="text-align: center;">🟢 <strong>전면 수용</strong> (👑 1순위 핵심 리레이팅)</td>
+<td style="text-align: left;"><strong>① "극저온(Cryo) 식각 및 고단화 전환으로 비포마켓 Solid SiC 주문이 폭발하고 있다"</strong></td>
+<td style="text-align: left;">• <strong>Solid SiC 수주잔고 추이</strong>: <code>2025.4Q말 764.6억</code>(<code>사업보고서 p.23</code>) ➔ <code>2026.1Q말 818.8억</code>(<code>1분기보고서 p.21</code>) ➔ <code>2026.2Q말 1,763.0억</code> ➔ <strong><code>2026.3Q말 2,210.5억 원</code></strong>(<code>3분기보고서 p.21</code>)으로 9개월 만에 <strong><code>+189.1%</code> 폭증</strong>.<br>• 9M26 누적 매출 <code>3,003.66억 원</code>(<code>p.18</code>), 이 중 Solid SiC <code>2,692.18억 원</code>(<code>비중 89.6%</code>).</td>
+<td style="text-align: left;"><strong>✅ 100% 진성 팩트 수용 (<code>👑 1순위 리레이팅</code>)</strong><br>단순 기대감이 아니라 고객사 확정 발주서 기반 수주잔고가 분기 매출(<code>1,101억</code>)의 2.2배 이상 쌓이며 향후 2~3분기 실적을 선행 담보함.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>② "HBM3E/HBM4 선단 DRAM 및 2nm GAA 식각으로 Solid SiC 채택 영역이 2차 확장 중"</strong></td>
-<td style="text-align: left;">9M26 내수 매출 <code>1,162.35억 원</code>(<code>38.7%</code>) 호조 및 전사 수주잔고 <code>2,450.5억 원</code> 급증으로 국내외 선단 메모리 발주 확대 정황은 뚜렷함. <strong>단, [⚖️비판검증]</strong> DART 매출실적 표에 DRAM·HBM 단독 매출이 분리 공시되지 않고 <code>Solid SiC</code> 전체로 묶음 공시되므로, 1차(NAND)와 2차(DRAM) 간 이중 할증은 경계해야 함.</td>
-<td style="text-align: center;">🟡 <strong>조건부 수용</strong> (🚀 2순위 차세대 S-Curve, 2차 침투율 <code>12.0%</code>)</td>
+<td style="text-align: left;"><strong>② "애프터마켓 경쟁 심화로 티씨케이의 마진 해자가 영구 붕괴되었다"</strong></td>
+<td style="text-align: left;">• TTM OPM은 <code>28.3%</code>로 과거 독점기 중위(<code>34.7%</code>) 대비 <code>-6.4%p</code> 낮아진 것이 사실임(<code>Step 2.0</code> 레짐 변화).<br>• 그러나 <strong>3Q26 단독 영업이익 <code>343.86억 원</code>, OPM <code>31.23%</code></strong>로 반등하며 <code>30%</code>대 고수익성을 재탈환함.</td>
+<td style="text-align: left;"><strong>⚖️ 절반 수용 · 절반 반박</strong><br>범용 애프터마켓 마진 하락은 인정(<code>OPM 40%</code> 환상 폐기)하되, 초고단·극저온 비포마켓 순정 해자는 여전히 제조업 최상위권(<code>OPM 28~31%+</code>) 방어력을 증명함.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>③ "과거 독점기 수준의 OPM 38~40% 마진으로 회귀할 것이다"</strong></td>
-<td style="text-align: left;"><strong>[⚖️비판·리스크검증]</strong> 코드 SSOT Step 2.0 실측상 과거 중위 OPM은 <code>34.7%</code>였으나 현재 TTM OPM은 <strong><code>28.3%</code>(<code>-6.4%p</code>)</strong>로 하향됨. 하나머티얼즈·케이엔제이 등 애프터마켓 과점 경쟁이 현실화된 상태에서 <code>40%</code> 회귀 서사는 과도한 낙관임. 다만 3Q26 단독 OPM <strong><code>31.23%</code></strong> 반등과 <code>2026-12-31</code> 케이씨 <code>2%</code> 수수료(<code>연 62~65억</code>) 종료로 <strong><code>30~32%</code> 레벨 안착</strong>은 현실적 목표임.</td>
-<td style="text-align: center;">❌ <strong>과도 낙관 기각</strong> (<code>28~32%</code> 정상화 레짐 채택)</td>
+<td style="text-align: left;"><strong>③ "안성공장이 풀가동이라 신공장 완공 전까지 매출 성장 천장에 막혀 있다"</strong></td>
+<td style="text-align: left;">• 9M26 안성공장 가동률 <strong><code>96.4%</code></strong>(<code>1,458/1,512시간</code>, <code>3분기보고서 p.19</code>).<br>• 병목 타개를 위해 <code>2026.09.08</code> 제5차 이사회에서 <strong><code>현공장에서의 SiC Focus Ring 생산능력증강 투자(약 275억 원)</code></strong>를 긴급 의결하고 9월부터 즉시 집행 착수(<code>p.19, 82</code>).</td>
+<td style="text-align: left;"><strong>✅ 브릿지 증설 팩트 발굴 (<code>Step 1.3</code> 연동)</strong><br>안성테크노밸리 신공장 부지(<code>257억</code>, <code>2026.12</code> 완료) 외에 <strong>현 공장 <code>275억</code> 즉각 증설</strong>과 <strong>외주용역 가공(<code>9M 642.2억</code>, <code>p.53</code>)</strong> 활용으로 물리적 천장을 능동 돌파 중.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>④ "전력반도체(EV)용 단결정 SiC Wafer 신사업 멀티플 할증 가능"</strong></td>
-<td style="text-align: left;"><strong>[⚖️비판·원칙 4 엄수]</strong> 제32기 3분기보고서 <code>p.24-25</code> 연구개발 실적에 등재된 SiC Wafer는 반도체 공정 챔버용 <strong>Dummy / Monitoring Wafer</strong>이며, 전력반도체용 단결정 SiC Wafer 상업 매출은 공시상 <strong><code>0원</code></strong>임.</td>
-<td style="text-align: center;">🚫 <strong>할증 0% 차단</strong> (🎁 3순위 0원 무상 콜옵션)</td>
+<td style="text-align: left;"><strong>④ "전기차·전력반도체용 8·12인치 단결정 SiC 웨이퍼 국산화 수혜주다"</strong></td>
+<td style="text-align: left;">• <code>3분기보고서 p.25</code> 연구개발 실적 확인 결과, 동사의 8·12인치 SiC Wafer는 Diffusion·LP-CVD·Sputter 챔버 내 파티클·세정 손실을 줄이기 위한 <strong>공정용 Dummy/Monitoring Wafer</strong>이며, 전력소자 기판용 단결정 SiC Wafer 상업 매출은 <strong><code>0원</code></strong>임.</td>
+<td style="text-align: left;"><strong>🚫 할증 0% 원천 차단 (<code>🎁 3순위 무상 콜옵션</code>)</strong><br>원칙 4에 따라 단독 상업 매출이 분리 공시되기 전까지 밸류에이션 멀티플 할증을 <code>0%</code>로 영구 봉쇄함.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>⑤ "실적이 좋은데 주가가 고점(30.8만 원) 대비 급락한 이유는 펀더멘털 훼손이다"</strong></td>
-<td style="text-align: left;"><strong>[⚖️수급·역추적 팩트체크]</strong> 3Q26 영업이익이 <code>YoY +50.79%</code> 급증했음에도 주가가 <code>308,000원(26.04) ➔ 183,000원(26.11)</code>으로 조정받은 핵심 원인은 펀더멘털 훼손이 아니라 <strong>① 26년 상반기 PER <code>35.4배</code> 과열 해소(기대감 압축)</strong>와 <strong>② 국민연금(<code>7.26% ➔ 6.25%</code>)·베어링(<code>5.51% ➔ 4.28%</code>) 기관 매도 및 케이씨(<code>6.90%</code>) 오버행</strong>이 얇은 유통물량(<code>~25%</code>)을 때린 수급 진폭 확대임.</td>
-<td style="text-align: center;">🟡 <strong>수급·멀티플 조정 판정</strong> (실적은 가속 중)</td>
+<td style="text-align: left;"><strong>⑤ "특수관계자 수수료 유출이 만성적인 판관비 부담이다"</strong></td>
+<td style="text-align: left;">• <code>3분기보고서 p.23, 61</code> 약정 공시: (주)케이씨에 Solid SiC Ring 매출의 <code>2%</code>를 지급하던 판매지원 수수료(<code>9M26 46.45억 원</code>, 연환산 <code>62~65억 원</code>)가 <code>2026.03.31</code> 변경계약을 통해 <strong><code>2026년 12월 31일</code> 연장 없이 최종 종료 확정</strong>.</td>
+<td style="text-align: left;"><strong>✅ 확정된 2027년 이익 점프 촉매</strong><br>루머가 아닌 법적 구속력이 확정된 계약 종료로, 2027년 1분기부터 연간 <code>+62~65억 원</code>이 영업이익에 직결 가산됨.</td>
 </tr>
 </tbody>
 </table>
-<h3>1.2 10년 <code>(수급 + 실적) × 기대감</code> 역추적에서 도출한 핵심 통찰</h3>
-<p><code>company_timeline.md</code>의 10년 역추적 데이터에 따르면 티씨케이는 <strong>실적(EPS <code>2,034원 ➔ 7,439원</code>, 3.7배 성장)</strong>보다 <strong>기대감(PER <code>9.6배 ↔ 35.4배</code> 3회 왕복)</strong>이 주가 진폭의 70% 이상을 결정하는 전형적인 <strong>메모리 CapEx 사이클 레버리지 × 초우량 소모품주</strong>입니다.
-- <strong>역발상 통계 법칙</strong>: 분기말 TTM PER <code>30배</code> 이상 과열 진입 시 6~18개월 내 <code>-46% ~ -62%</code> 조정이 반복되었고, 반대로 PER 과열이 해소되며 실적이 멀티플을 따라잡는 숙성 구간에서 중기 추세 반등이 전개되었습니다.
-- <strong>현재 위상 (<code>2026-11-19</code>, <code>183,000원</code>)</strong>: 10월 고점(<code>298,000원</code>) 대비 <code>-38.6%</code> 조정을 거치며 기대감 과열이 걷혔고, 실적은 3Q26 <code>OPM 31.23%</code> 및 수주잔고 <code>2,450.5억</code>으로 가속 중인 <strong>『실적(E)↑ × 기대감 냉각』의 밸류에이션 숙성 구간</strong>에 위치합니다.</p>
 <hr />
-<h2>2. [Step 1.2] S-Curve 10% 변곡점 · 3축 구조적 병목 &amp; 리드타임 심층 검증</h2>
-<h3>2.1 더블 S-Curve Zone A 구조 (1차 캐시카우 + 2차 10% 변곡점)</h3>
-<ul>
-<li><strong>1차 S-Curve (V-NAND 극저온 HARC 식각, 침투율 <code>28.5%</code>)</strong>: 이미 주류 채택기에 안착한 핵심 캐시카우입니다. 200~300단+ 초고단 전환으로 웨이퍼 1장당 식각 공정 시간과 플라즈마 출력이 증가하면서 소모품 교체 주기가 단축(Q 증가)되고, 초고순도 CVD Solid SiC의 기술 프리미엄(P 방어)이 유지됩니다.</li>
-<li><strong>2차 S-Curve (HBM3E/HBM4 선단 DRAM &amp; 2nm GAA 식각, 침투율 <code>12.0%</code>)</strong>: 기존 실리콘(Si)·쿼츠(Quartz) 링이 버티기 힘든 초미세 선단 DRAM 식각 챔버로 Solid SiC가 침투하며 <strong><code>8~18%</code> 골든 변곡점 구간</strong>에 진입했습니다. 이에 코드 SSOT는 <strong>더블 S-Curve Zone A</strong> 판정과 함께 3축 통합 가중치(Base <code>×1.16</code> / Bull <code>×1.21</code>)를 부여했습니다.</li>
-</ul>
-<h3>2.2 3축 구조적 병목 및 경영진·거버넌스 실행력 검증</h3>
+<h2>2. [Step 1.2] S-Curve 10% 변곡점 · 3축 구조적 병목 &amp; [Step 1.3] BM 핵심인자 선행 OP 기울기 심층 검증</h2>
+<h3>2.1 더블 S-Curve 변곡점(<code>12.0%</code>)과 Step 1.3 영업이익 가속(<code>accel</code>)의 결합 메커니즘</h3>
+<p>주가는 과거 영업이익의 절댓값이 아니라 <strong>향후 2~4분기 영업이익 기울기의 가속 여부(2차 도함수)</strong>에 선행 반응합니다. 티씨케이는 현재 <strong><code>[Step 1.2 수요·공급 병목]</code></strong>과 <strong><code>[Step 1.3 비용·판관비 스프레드 개선]</code></strong>이 동시에 맞물리는 희소한 구간에 위치해 있습니다.</p>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph SC[&quot;Step 1.2: 더블 S-Curve 수요 발화 및 24개월 병목&quot;]
+        S1[&quot;1차 S-Curve 28.5%: 200~300단+ V-NAND Cryo 식각 캐시카우&quot;]
+        S2[&quot;2차 S-Curve 12.0%: HBM3E·HBM4 선단 DRAM 식각 10% 변곡점 돌파&quot;]
+        S3[&quot;비포마켓 Qual 락인: CVD-SiC 증설·인증 리드타임 S등급 24개월&quot;]
+    end
+
+    subgraph BM[&quot;Step 1.3: BM 핵심인자 및 비용구조 DOL 1.71배&quot;]
+        B1[&quot;수주·볼륨 가속: Solid SiC 수주잔고 2,210.5억 및 가동률 96.4%&quot;]
+        B2[&quot;생산능력 확장: 2026.09 현 공장 275억 증설 + 2026.12 부지 257억 완료&quot;]
+        B3[&quot;마진 스프레드 개선: JPY 원재료 vs USD 수출 + 27.1Q 케이씨 수수료 연 62억 종료&quot;]
+    end
+
+    subgraph VAL[&quot;Phase 3 목표주가 직결 체계&quot;]
+        V1[&quot;방어 닻 대안 B: 순수 DART PER Base 191,740원 / Bull 297,110원 불변&quot;]
+        V2[&quot;선행 반영 대안 A: sc_bn x1.16/1.21 x op_slope x1.06/1.08 = Base 235,760원 / Bull 388,260원&quot;]
+    end
+
+    S1 --&gt; B1
+    S2 --&gt; B1
+    S3 --&gt; B1
+    B1 --&gt; B2
+    B2 --&gt; V2
+    B3 --&gt; V2
+    B1 --&gt; V1
+</code></pre>
 <ol>
-<li><strong>물리적 Capa 병목 (<code>96.4%</code> 풀가동 + <code>275억 원</code> 즉각 증설)</strong>:</li>
-<li>안성공장 가동률이 <code>9M26 96.4%</code>(3Q 단독 <code>96.8%</code>)로 물리적 한계치에 도달했습니다.</li>
-<li>경영진은 안성테크노밸리 중장기 부지(<code>256.9억 원</code>, <code>2026.12.31</code> 완료)만 기다리지 않고, <strong><code>2026-09-08</code> 이사회 결의로 현 공장 내 Solid-SiC <code>275억 원</code> 즉각 증설</strong>에 착수해 2027년 공급 병목 해소와 외형 확장(레드팀 상한 <code>1,248.9억</code> 돌파)을 선제 준비하고 있습니다.</li>
-<li><strong>기술격차 해자 (<code>CVD-SiC</code> 무파티클 초순도 &amp; 극저온 내식성)</strong>:</li>
-<li>반응소결 SiC의 불순물·파티클 문제를 해결한 자체 <code>CVD-SiC</code> 증착 원천 공정과 기업부설연구소 <code>22명</code>(신소재공학 박사 김정일 전무 포함, <code>p.24, p.92</code>)의 20년 이상 축적된 가공·고순화·증착 노하우가 <code>OPM 30%</code>대 방어의 근간입니다.</li>
-<li><strong>글로벌 벤더 Qual 락인 &amp; <code>S등급(24개월)</code> 리드타임</strong>:</li>
-<li>글로벌 식각장비 3사(Lam Research, TEL, AMAT)의 Before-Market 메인 벤더 지위는 <strong>대형 증착 챔버 셋업(12~18개월) + 장비사 Qual 인증(12개월) = 최소 <code>24개월</code> 이상의 진입장벽(S등급, PEG <code>0.90</code>)</strong>으로 보호됩니다.</li>
-<li>특히 제32기 3분기보고서 <code>p.92</code> 임원 현황에서 확인되듯 <strong>Lam Research 전무 출신(이종환 전무 — 연구소·영업 관장)</strong>, <strong>삼성전자재팬 대표이사 출신(오창민 대표이사 사장)</strong>, <strong>일본 도카이카본 FC사업부장(카나이 켄이치 대표이사 회장)</strong>으로 짜여진 글로벌 3각 지휘체계는 원재료 조달(도카이카본) ➔ 장비사 Qual(Lam/TEL) ➔ 소자업체 대응(삼성/SK) 전 구간에서 후발주자가 복제 불가능한 영업·기술 해자를 형성합니다.</li>
+<li><strong>[수요 측 — 2차 S-Curve <code>12.0%</code> 골든 변곡점 검증]</strong>:</li>
+<li>9M26 수출(<code>1,841.3억 원</code>, <code>61.3%</code> — 글로벌 식각장비 OEM 비포마켓 중심)과 내수(<code>1,162.4억 원</code>, <code>38.7%</code> — 국내 메모리 소자업체 직납 및 리필 중심)가 동반 호조를 보이고 있습니다. 특히 국내 메모리 양사의 HBM3E(1b)·HBM4(1c) 선단 공정 전환 및 300단급 V-NAND 라인 가동이 본격화되면서, 과거 쿼츠·실리콘 링을 쓰던 선단 DRAM 고종횡비 식각 공정으로 Solid SiC 채택(<code>침투율 12.0%</code>)이 확산되고 있습니다.</li>
+<li><strong>[비용·레버리지 측 — <code>Step 1.3</code> 선행 OP 기울기 <code>accel</code> (<code>Base ×1.06 / Bull ×1.08</code>) 검증]</strong>:</li>
+<li><strong>고정비·변동비 실측</strong>: 감가상각 부담이 매출의 <code>3.8%</code>에 불과한 반면 공헌이익률이 <strong><code>48.5%</code></strong>(고정비율 <code>20.0%</code>, 변동비율 <code>51.5%</code>, 이론 DOL <code>1.71배</code>)에 달하여, 수주잔고(<code>2,210.5억 원</code>)가 매출로 인식될 때 고정비 레버리지 효과가 안정적으로 발생합니다.</li>
+<li><strong>외주용역비(<code>21.4%</code>) 내재화 여력과 수수료 절감</strong>: 현재 안성공장 <code>96.4%</code> 풀가동 초과 물량을 소화하느라 9M26 외주용역비가 <code>642.2억 원</code>(매출의 <code>21.4%</code>, <code>p.53</code>)까지 증가했으나, 현 공장 <code>275억 원</code> 증설 설비가 순차 가동되고 <code>2027.01.01</code>부터 케이씨 2% 지급수수료(<code>연 62~65억 원</code>)가 완전히 사라지면 <strong>외형 성장률 이상으로 영업이익 기울기가 가팔라지는 구조적 가속(<code>accel</code>)</strong>이 완성됩니다.</li>
+<li><strong>최근 주가 조정(<code>156,500원 → 156,500원</code>)의 역설적 기회</strong>: 주가가 단기 매크로·수급 노이즈로 <code>-14.5%</code> 조정받으면서 실질 EV 역DCF 요구성장률이 <code>+15.70%</code>에서 <strong><code>+11.00%</code></strong>(정규화 <code>+10.08%</code>)로 낮아졌고, 이로 인해 <code>Step 1.3</code> 주가 선반영 과열 게이트(<code>&gt; +15%</code>)에서도 완전히 벗어나 <strong>펀더멘털 가속 대비 가격 저평가 괴리</strong>가 확대되었습니다.</li>
 </ol>
-<h3>2.3 3대 매도·디레이팅 시그널 상시 감시 체크리스트</h3>
+<h3>2.2 기대감 테마 4등급(Expectation Theme Matrix) 선별 요약 (<code>원칙 17</code>)</h3>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">매도·디레이팅 시그널</th>
-<th style="text-align: left;">발동 요건 (원칙 15)</th>
-<th style="text-align: left;">티씨케이 현재 실측 (<code>2026-11-19</code>)</th>
-<th style="text-align: center;">상태</th>
+<th style="text-align: center;">등급</th>
+<th style="text-align: left;">테마명 및 핵심 내러티브</th>
+<th style="text-align: left;">DART 실측 근거</th>
+<th style="text-align: center;">목표주가 반영</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>① 쇼티지 해소 (<code>--shortage-easing</code>)</strong></td>
-<td style="text-align: left;">경쟁사 Before-Market Dual-Vendor 진입 또는 리드타임 <code>&lt;12개월</code> &amp; 가동률 <code>&lt;70%</code></td>
-<td style="text-align: left;">가동률 <strong><code>96.4%</code></strong> 풀가동 + 리드타임 <strong><code>24개월(S등급)</code></strong> 유지</td>
-<td style="text-align: center;">🟢 <strong>미발동</strong></td>
+<td style="text-align: center;"><strong>👑 1순위</strong><br>(핵심 리레이팅)</td>
+<td style="text-align: left;"><strong>200~300단+ V-NAND 극저온(Cryo) 식각 비포마켓 독점 수혜 + 현 공장 <code>275억</code> 증설 &amp; 케이씨 수수료 종료</strong></td>
+<td style="text-align: left;">9M Solid SiC 매출 <code>2,692.2억</code>(<code>89.6%</code>), 수주잔고 <code>2,210.5억</code>, 가동률 <code>96.4%</code>, 수수료 <code>26.12</code> 종료 확정</td>
+<td style="text-align: center;"><strong>✅ 반영</strong><br>(<code>🚀 대안 A</code> 핵심 축)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>② 성장 기울기 둔화 (<code>--slope-decel</code>)</strong></td>
-<td style="text-align: left;">침투율 <code>≥25%</code> + 4Q 영업이익 YoY 피크 대비 <code>-50%p</code> 급락 + <code>QoQ ≤ -15%</code> 3중 충족</td>
-<td style="text-align: left;">3Q26 영업이익 <code>YoY +50.79%</code>, <code>QoQ +28.1%</code> (가속 국면)</td>
-<td style="text-align: center;">🟢 <strong>미발동</strong></td>
+<td style="text-align: center;"><strong>🚀 2순위</strong><br>(차세대 S-Curve)</td>
+<td style="text-align: left;"><strong>HBM3E/HBM4 선단 DRAM 및 2nm GAA 파운드리 식각 공정 Solid SiC 침투 (<code>침투율 12.0%</code>)</strong></td>
+<td style="text-align: left;">더블 S-Curve Zone A(<code>12.0%</code> 골든 변곡점), 내수 <code>1,162.4억</code>(<code>38.7%</code>) 및 전사 수주 <code>2,450.5억</code> 동반 확대</td>
+<td style="text-align: center;"><strong>✅ 반영</strong><br>(<code>sc_bn_mult</code> 연동)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>③ 정책·보조금 축소 (<code>--policy-headwind</code>)</strong></td>
-<td style="text-align: left;">확정된 수출규제·관세·보조금 철회 법령 발효</td>
-<td style="text-align: left;">대중국 장비 규제 변수 상시 존재하나 티씨케이 직격 확정 법령 없음</td>
-<td style="text-align: center;">🟢 <strong>미발동</strong></td>
+<td style="text-align: center;"><strong>🎁 3순위</strong><br>(무상 콜옵션)</td>
+<td style="text-align: left;"><strong>전력반도체용 단결정 SiC Wafer 신사업 및 추가 자사주 매입·소각 재개</strong></td>
+<td style="text-align: left;"><code>p.25</code> 챔버용 더미/모니터링 웨이퍼만 확인(단결정 상업매출 <code>0원</code>), 26년 자사주 추가 취득 미공시</td>
+<td style="text-align: center;"><strong>🚫 할증 0%</strong><br>(무상 콜옵션 분리)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>❌ 4순위</strong><br>(소멸·가짜 테마)</td>
+<td style="text-align: left;"><strong>독점기 OPM <code>40%</code> 마진 회귀론 / 태양광 잉곳·웨이퍼용 Graphite 모멘텀</strong></td>
+<td style="text-align: left;">애프터마켓 3사 과점으로 TTM OPM <code>28.3%</code> 레짐 정착, 9M 태양광 Graphite 매출 <code>5.66억</code>(<code>0.2%</code>) 소멸</td>
+<td style="text-align: center;"><strong>🚫 영구 배제</strong></td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h2>3. 핵심 투자 가설(Popperian Falsification) 및 6열 Kill-Switch 검증</h2>
-<p>모든 투자 가설은 <strong>직전 분기(QoQ) 코드·DART 실측치</strong>와 <strong>포퍼식 정량 반증 임계치(Kill-Switch)</strong>를 사전 구속하여 확증 편향을 원천 차단합니다. (<code>Weekly_Trend/thesis_log.md</code>와 100% 동일 동기화)</p>
-<h3>3.1 포퍼식 6열 핵심 투자 가설 추적 테이블</h3>
+<p>칼 포퍼(Karl Popper)의 반증주의 원칙(<code>원칙 12</code>)에 따라, 모든 핵심 투자 가설에 <strong>① 코드 SSOT 및 DART 직전 분기 대비(QoQ) 실측 추이</strong>와 <strong>② 차기 분기 미달 시 즉시 <code>[약화/폐기]</code>로 강등하는 정량 반증 임계치(Kill-Switch)</strong>를 사전 못 박습니다.</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: center;">가설 ID</th>
 <th style="text-align: left;">핵심 투자 가설 (Core Investment Thesis)</th>
-<th style="text-align: left;">직전 분기 대비 (QoQ) 실측 추이 (코드·DART 팩트)</th>
+<th style="text-align: left;">직전 분기 대비 (QoQ) 실측 추이 (코드 SSOT · DART)</th>
 <th style="text-align: left;">검증 지표 및 2026.3Q 실측치 (Evidence)</th>
-<th style="text-align: center;">현재 상태 (Status)</th>
+<th style="text-align: center;">현재 상태</th>
 <th style="text-align: left;">🚨 포퍼식 정량 반증 임계치 (Kill-Switch Threshold)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: center;"><strong>가설 1</strong></td>
-<td style="text-align: left;"><strong>[1차 S-Curve] 200~300단+ V-NAND 극저온(Cryo) 고출력 식각 전환에 따른 CVD Solid SiC Ring 수요 구조적 레벨업</strong></td>
-<td style="text-align: left;">• <strong>[코드 SSOT 1Q→2Q]</strong>: 매출 <code>953.9억→948.7억</code>(<code>QoQ -0.5%</code>), 영업이익 <code>285.5억→268.5억</code>(<code>QoQ -6.0%</code>), 수정EPS <code>2,246원→2,116원</code><br>• <strong>[3Q26 정기공시]</strong>: 3Q 매출 <code>1,101.03억</code>(<code>QoQ +16.1%</code>), 영업이익 <code>343.86억</code>(<code>QoQ +28.1%</code>, OPM <code>31.23%</code>)</td>
-<td style="text-align: left;">• 9M26 Solid SiC 매출 <strong><code>2,692.18억 원</code></strong>(<code>YoY +39.50%</code>, 비중 <strong><code>89.6%</code></strong>)<br>• 2026.09.30 Solid SiC 수주잔고 <strong><code>2,210.5억 원</code></strong>(반기말 대비 <strong><code>+25.38%</code></strong>)</td>
+<td style="text-align: left;"><strong>[1차 S-Curve] 200~300단+ V-NAND 극저온(Cryo) 고출력 식각 전환에 따른 비포마켓 Solid SiC 수요 구조적 레벨업</strong></td>
+<td style="text-align: left;">• <strong>[코드 SSOT 1Q→2Q]</strong>: 매출 <code>953.9억→948.7억</code>(<code>QoQ -0.5%</code>), 영업이익 <code>285.5억→268.5억</code>(<code>QoQ -6.0%</code>), 수정EPS <code>2,246원→2,116원</code><br>• <strong>[3Q26 정기공시]</strong>: 3Q 매출 <code>1,101.0억</code>(<code>QoQ +16.1%</code>), 영업이익 <code>343.9억</code>(<code>QoQ +28.1%</code>)</td>
+<td style="text-align: left;">• 9M26 Solid SiC 매출 <strong><code>2,692.2억 원</code></strong>(<code>비중 89.6%</code>, 3Q 단독 <code>983.3억</code>)<br>• Solid SiC 수주잔고 <code>25.4Q 764.6억 → 26.1Q 818.8억 → 26.2Q 1,763.0억 →</code> <strong><code>26.3Q 2,210.5억 원</code></strong> (<code>p.21</code>)</td>
 <td style="text-align: center;">🟢 <strong>강화</strong></td>
-<td style="text-align: left;">차기 분기 영업이익 <strong><code>&lt; 228.2억 원</code></strong>(코드 SSOT Kill-Switch) 또는 분기 지배주주 EPS <strong><code>&lt; 1,693원</code></strong>, Solid SiC 수주잔고 <strong><code>&lt; 1,700억 원</code></strong> 하회 시 즉시 <strong>[약화]</strong> 강등</td>
+<td style="text-align: left;">차기 분기 영업이익 <strong><code>&lt; 228.2억 원</code></strong>(코드 SSOT Kill-Switch, <code>-15%</code> 하회) 또는 분기 지배주주 EPS <strong><code>&lt; 1,693원</code></strong>, Solid SiC 수주잔고 <strong><code>&lt; 1,700억 원</code></strong> 하회 시 즉시 <strong>[약화]</strong> 강등</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>가설 2</strong></td>
-<td style="text-align: left;"><strong>[2차 S-Curve] HBM3E(1b)·HBM4(1c) 선단 DRAM 및 2nm GAA 파운드리 식각 공정으로의 Solid SiC 신규 침투(<code>12.0%</code>, 10% 변곡점 돌파)</strong></td>
-<td style="text-align: left;">• <strong>[코드 SSOT 1Q→2Q]</strong>: 매출 <code>953.9억→948.7억</code>(<code>QoQ -0.5%</code>), 영업이익 <code>285.5억→268.5억</code>(<code>QoQ -6.0%</code>)<br>• <strong>[3Q26 정기공시]</strong>: 9M 수출 <code>1,841.32억</code>(<code>61.3%</code>) + 내수 <code>1,162.35억</code>(<code>38.7%</code>) 동반 성장</td>
-<td style="text-align: left;">• 전방 2차 S-Curve 침투율 <strong><code>12.0%</code></strong>(골든 변곡점 <code>8~18%</code>)<br>• 전사 수주잔고 <strong><code>2,450.5억 원</code></strong>(반기말 대비 <code>+22.91%</code> 순증)</td>
+<td style="text-align: left;"><strong>[2차 S-Curve] HBM3E/HBM4 선단 DRAM 및 GAA 파운드리 식각 공정으로의 Solid SiC 침투(<code>12.0%</code> 골든 변곡점 돌파)</strong></td>
+<td style="text-align: left;">• <strong>[코드 SSOT 1Q→2Q]</strong>: 매출 <code>953.9억→948.7억</code>(<code>QoQ -0.5%</code>), 수정EPS <code>2,246원→2,116원</code><br>• <strong>[3Q26 정기공시]</strong>: 9M 수출 <code>1,841.3억</code>(<code>61.3%</code>) + 내수 <code>1,162.4억</code>(<code>38.7%</code>) 동반 성장</td>
+<td style="text-align: left;">• 2차 S-Curve 전방 침투율 <strong><code>12.0%</code></strong> (<code>8~18%</code> 발화 구간 안착)<br>• 전사 수주잔고 <strong><code>2,450.5억 원</code></strong>(반기말 대비 <code>+22.9%</code> 순증)으로 비NAND 확산 뒷받침</td>
 <td style="text-align: center;">🟢 <strong>유지/강화</strong></td>
-<td style="text-align: left;">글로벌 식각장비 3사 차세대 선단 DRAM 챔버 내 Solid SiC 채택 취소 또는 2개 분기 연속 내수·수출 동반 역성장(<code>QoQ ≤ -10%</code>) 시 <strong>[약화/폐기]</strong></td>
+<td style="text-align: left;">글로벌 식각장비 Big 3 차세대 선단 DRAM 챔버 내 Solid SiC 채택 취소 또는 2개 분기 연속 내수·수출 동반 역성장(<code>QoQ ≤ -10%</code>) 시 <strong>[약화/폐기]</strong></td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>가설 3</strong></td>
-<td style="text-align: left;"><strong>[Step 2.0 레짐 변화] 애프터마켓 경쟁에도 불구하고 초고단·극저온 하이엔드 믹스 개선으로 본업 OPM <code>28~31%+</code> 방어</strong></td>
-<td style="text-align: left;">• <strong>[코드 SSOT 1Q→2Q]</strong>: OPM <code>29.93% → 28.30%</code>(<code>-1.63%p</code>, TTM <code>28.3%</code>)<br>• <strong>[3Q26 정기공시]</strong>: 3Q 단독 OPM <strong><code>31.23%</code></strong>(<code>+2.93%p QoQ</code> 반등), 9M 누적 <code>29.89%</code></td>
-<td style="text-align: left;">• 3Q26 영업이익 <code>343.86억 원</code>(<code>YoY +50.79%</code>, OPM <code>31.23%</code>)으로 <code>30%</code>대 복귀<br>• TTM 영업이익 <code>963.2억 원</code>(Core NOPAT <code>751.3억 원</code>)</td>
+<td style="text-align: left;"><strong>[Step 2.0 마진 레짐 방어] 애프터마켓 경쟁 속에서도 비포마켓 순정·극저온 하이엔드 믹스로 본업 OPM <code>28~31%+</code> 유지</strong></td>
+<td style="text-align: left;">• <strong>[코드 SSOT 1Q→2Q]</strong>: OPM <code>29.93%→28.30%</code>(<code>-1.63%p</code>, TTM OPM <code>28.3%</code>)<br>• <strong>[3Q26 정기공시]</strong>: 3Q 단독 OPM <strong><code>31.23%</code></strong>(<code>+2.93%p QoQ</code> 반등), 9M 누적 OPM <code>29.89%</code></td>
+<td style="text-align: left;">• 3Q26 영업이익 <code>343.9억 원</code>(<code>YoY +50.8%</code>, OPM <code>31.23%</code>) 달성으로 <code>30%</code>대 영업이익률 복원력 입증<br>• TTM Core NOPAT <code>751.3억 원</code> 견조</td>
 <td style="text-align: center;">🟢 <strong>강화</strong></td>
-<td style="text-align: left;">애프터마켓 단가 인하 전이로 분기 OPM <strong><code>&lt; 24.0%</code></strong> 하락 또는 2개 분기 연속 GPM <strong><code>&lt; 35.0%</code></strong> 기록 시 <strong>[약화]</strong> 강등</td>
+<td style="text-align: left;">애프터마켓 단가 인하(CR) 전이 또는 재고폐기 급증으로 분기 OPM이 <strong><code>24.0%</code> 미만</strong>으로 하락하거나 2개 분기 연속 GPM <strong><code>&lt; 35.0%</code></strong> 기록 시 <strong>[약화]</strong> 강등</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>가설 4</strong></td>
-<td style="text-align: left;"><strong>[Step 1.2 Capa 병목 &amp; 레드팀] 안성공장 <code>96.4%</code> 풀가동 병목(<code>S등급 24개월</code>) 및 현 공장 <code>275억 원</code> 증설을 통한 레드팀 Capa 상한(<code>1,248.9억</code>) 돌파</strong></td>
-<td style="text-align: left;">• <strong>[가동률]</strong>: 2025년 <code>81.8%</code> ➔ 1H26 <code>96.2%</code> ➔ <strong>9M26 <code>96.4%</code></strong>(3Q <code>96.8%</code>)<br>• <strong>[신규 CapEx]</strong>: <code>2026-09-08</code> 현 공장 Solid-SiC <code>275억 원</code> 증설 결의·착수</td>
-<td style="text-align: left;">• 9M26 가동가능 <code>1,512시간</code> 중 <code>1,458시간</code> 가동(<code>96.4%</code>)<br>• 안성테크노밸리 부지(<code>256.9억</code>, <code>2026.12</code> 완료) + 현 공장 <code>275억</code> 증설 동시 추진</td>
+<td style="text-align: left;"><strong>[Step 1.2 병목 &amp; 레드팀 돌파] 안성공장 <code>96.4%</code> 풀가동 병목(<code>S등급 24개월</code>) 및 현 공장 <code>275억</code> 증설을 통한 물리적 Capa 천장(<code>1,248.9억</code>) 돌파</strong></td>
+<td style="text-align: left;">• <strong>[코드 SSOT 1Q→2Q]</strong>: 매출 <code>953.9억→948.7억</code>(<code>QoQ -0.5%</code>), 가동률 <code>1Q 95.8% → 1H 96.2% →</code> <strong><code>9M 96.4%</code></strong><br>• <strong>[신규 CapEx]</strong>: <code>2026.09.08</code> 현 공장 <code>275억</code> 증설 이사회 의결</td>
+<td style="text-align: left;">• 9M26 가동가능 <code>1,512시간</code> 중 <code>1,458시간</code> 가동(<strong><code>96.4%</code></strong>, <code>p.19</code>)<br>• 안성테크노밸리 부지(<code>257억</code>, <code>26.12</code> 완료) + 현 공장 Solid-SiC 증설(<code>275억</code>, <code>26.09</code> 착수) 투트랙 가동</td>
 <td style="text-align: center;">🟢 <strong>강화</strong></td>
-<td style="text-align: left;">증설 후 전방 수요 둔화로 가동률 <strong><code>&lt; 75.0%</code></strong> 급락(<code>--shortage-easing</code> 발동) 또는 현 공장 <code>275억</code> 증설 6개월 이상 지연 시 <strong>[약화]</strong> 강등</td>
+<td style="text-align: left;">증설 후 전방 수요 둔화로 분기 공장 가동률이 <strong><code>75.0%</code> 미만</strong>으로 하락(<code>--shortage-easing</code> 발동)하거나 현 공장 <code>275억</code> 증설이 6개월 이상 지연될 경우 <strong>[약화]</strong> 강등</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>가설 5</strong></td>
-<td style="text-align: left;"><strong>[Step 1.8 지배구조·판관비 레버리지] <code>2026-12-31</code> 케이씨 판매지원 수수료(<code>Solid SiC 매출의 2%</code>) 종료로 2027년 연간 <code>+62~65억 원</code> 영업이익 즉시 점프</strong></td>
-<td style="text-align: left;">• <strong>[수수료 추이]</strong>: 9M25 <code>33.79억</code> ➔ 1H26 <code>28.59억</code> ➔ <strong>9M26 <code>46.45억 원</code></strong>(3Q 단독 <code>17.86억</code>)<br>• <strong>[주주환원]</strong>: 자사주 <code>0주</code>(500억 소각 완료), 배당성향 <code>22.9%</code></td>
-<td style="text-align: left;">• 케이씨 2% 수수료 <code>2026-12-31</code> 연장 없이 최종 종료 확정 ➔ 2027년 1분기부터 OPM <code>+1.5%p+</code> 즉각 개선 및 레드팀 갭(<code>128억</code>)의 절반 이상 단독 해소</td>
-<td style="text-align: center;">🟢 <strong>강화</strong></td>
-<td style="text-align: left;">2027년 1분기 보고서에서 케이씨 또는 제3자 대상 유사 판매수수료 계약 재체결 또는 판관비율 <code>≥ 10.5%</code> 재상승 시 <strong>[폐기]</strong></td>
+<td style="text-align: left;"><strong>[Step 1.3 선행 OP 기울기 가속] 수주잔고 소화 + 외주용역비(<code>21.4%</code>) 통제 + <code>2026.12.31</code> 케이씨 2% 수수료 종료로 2027년 OP 기울기 가속(<code>accel</code>)</strong></td>
+<td style="text-align: left;">• <strong>[코드 SSOT 1Q→2Q]</strong>: 영업이익 <code>285.5억→268.5억</code>(<code>QoQ -6.0%</code>), OP YoY 기울기 <code>+2.4%→+12.0%</code>(<code>Δ+9.6%p</code>)<br>• <strong>[수수료 실측]</strong>: 케이씨 수수료 1Q <code>14.8억</code> → 9M 누적 <code>46.45억 원</code>(<code>p.61</code>)</td>
+<td style="text-align: left;">• 비용구조 고정비율 <code>20.0%</code> / 변동비율 <code>51.5%</code> / 이론 DOL <code>1.71배</code>(<code>p.53</code>)<br>• <code>2026-12-31</code> 케이씨 수수료 최종 종료 확정(<code>p.23, 61</code>) ➔ 2027년 연간 영업이익 <strong><code>+62~65억 원</code></strong> 자동 개선</td>
+<td style="text-align: center;">🟢 <strong>신규/강화</strong></td>
+<td style="text-align: left;">1) 분기 OP <code>QoQ ≤ -15%</code> &amp; YoY 가속도 <code>≤ -20%p</code> 피크아웃 발생, 2) 외주용역비 비중 <code>&gt; 25.0%</code> 급등으로 변동비율 악화, 또는 3) 2027.1Q 유사 판매수수료 재체결 시 <code>op_slope_mult</code> 상방 할증 즉시 <strong>[폐기]</strong></td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>가설 6</strong></td>
-<td style="text-align: left;"><strong>[현금흐름 &amp; 역DCF 정당화] 순현금 <code>3,175.5억 원</code> 및 3Q OCF 정상화를 통한 EV 역DCF 요구성장률(<code>+14.75%~+15.70%</code>) 달성</strong></td>
-<td style="text-align: left;">• <strong>[OCF 추이]</strong>: 1Q26 <code>+203.0억</code> ➔ 2Q26 <code>-5.1억</code> ➔ <strong>3Q26 <code>+235.8억 원</code> 완전 정상화</strong></td>
-<td style="text-align: left;">• 9M26 누적 OCF <strong><code>433.67억 원</code></strong>(<code>YoY +105.6%</code>), 9M FCF <strong><code>+361.53억 원</code></strong><br>• 가용 순현금 <strong><code>3,175.5억 원</code></strong>(무차입, 신용등급 <code>AA-</code>)</td>
+<td style="text-align: left;"><strong>[현금흐름 &amp; 역DCF 정당화] 무차입 순현금 <code>3,175.5억 원</code> 및 정상 FCF 창출을 통한 실질 EV 역DCF 요구성장률(<code>+10.08%~+11.00%</code>) 초과 달성</strong></td>
+<td style="text-align: left;">• <strong>[코드 SSOT 1Q→2Q]</strong>: 수정EPS <code>2,246원→2,116원</code><br>• <strong>[현금흐름 추이]</strong>: 2Q 일시 세금·운전자본 유출 후 3Q 단독 순OCF <code>+235.8억</code> 정상화 (9M 세전 영업창출현금 <code>710.5억</code>, <code>p.59</code>)</td>
+<td style="text-align: left;">• TTM 보고 FCF <strong><code>674.1억 원</code></strong> (오너 정규화 FCF <strong><code>700.0억 원</code></strong>)<br>• 주가 <code>156,500원</code> 조정으로 실질 EV 요구성장률이 <strong><code>+10.08%~+11.00%</code></strong>로 낮아져 달성 허들 대폭 완화</td>
 <td style="text-align: center;">🟢 <strong>강화</strong></td>
-<td style="text-align: left;">2개 분기 연속 OCF 적자 전환 또는 운전자본 급증으로 연간 보고 FCF <strong><code>&lt; 500억 원</code></strong> 추락 시 <strong>[약화]</strong> 강등</td>
-</tr>
-</tbody>
-</table>
-<h3>3.2 기대감 테마 4등급 선별 매트릭스 (Expectation Theme Matrix)</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">테마 등급</th>
-<th style="text-align: left;">선별된 기대감 테마명</th>
-<th style="text-align: left;">DART 검증 및 목표주가 반영 원칙</th>
-<th style="text-align: left;">🚨 소멸·강등 조건 (Kill-Switch)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>👑 1순위</strong><br>(핵심 리레이팅)</td>
-<td style="text-align: left;"><strong>초고단(200~300단+) V-NAND 극저온 식각 Solid SiC 독점 수혜 + 현 공장 <code>275억</code> 증설 &amp; 케이씨 수수료 종료</strong></td>
-<td style="text-align: left;"><strong>✅ 반영</strong> (<code>🚀 대안 A</code> Base <code>×1.2528</code> / Bull <code>×1.3068</code>). 9M Solid SiC <code>2,692.2억(89.6%)</code>, 수주잔고 <code>2,210.5억</code> 실증</td>
-<td style="text-align: left;">Solid SiC 수주잔고 <code>&lt; 1,700억</code> 또는 가동률 <code>&lt; 75%</code></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>🚀 2순위</strong><br>(차세대 S-Curve)</td>
-<td style="text-align: left;"><strong>HBM3E/HBM4 선단 DRAM &amp; 2nm GAA 식각 공정향 Solid SiC 2차 S-Curve 침투 (<code>12.0%</code>)</strong></td>
-<td style="text-align: left;"><strong>✅ 반영</strong> (더블 S-Curve Zone A). 단, DART 미분리 공시로 1순위와 이중 과다 할증 경계</td>
-<td style="text-align: left;">선단 DRAM 쿼츠/애프터마켓 역대체 또는 2분기 연속 <code>QoQ ≤ -10%</code></td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>🎁 3순위</strong><br>(0원 무상 콜옵션)</td>
-<td style="text-align: left;"><strong>전력반도체용 단결정 SiC Wafer 신사업 / 추가 자사주 소각 재개</strong></td>
-<td style="text-align: left;"><strong>🚫 할증 0%</strong> (원칙 4 엄수 — DART 상업 매출 <code>0원</code> 및 2026년 신규 자사주 매입 <code>0건</code>)</td>
-<td style="text-align: left;">DART 매출 비중 <code>10%</code> 이상 분리 공시 전까지 할증 영구 차단</td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>❌ 4순위</strong><br>(가짜/소멸 테마)</td>
-<td style="text-align: left;"><strong>'과거 OPM 40% 독점 회귀' 환상 / 태양광·LED용 흑연·Susceptor 모멘텀</strong></td>
-<td style="text-align: left;"><strong>🚫 영구 배제</strong> (태양광 흑연 매출 <code>5.66억 / 0.2%</code>, OPM은 <code>28~31%</code> 레짐으로 재편 완료)</td>
-<td style="text-align: left;">이미 반증 완료 (추격매수 엄금)</td>
+<td style="text-align: left;">2개 분기 연속 순영업현금흐름(OCF) 적자 전환 또는 매출채권·재고자산 급증으로 연간 보고 FCF가 <strong><code>500.0억 원</code> 미만</strong>으로 추락 시 <strong>[약화]</strong> 강등</td>
 </tr>
 </tbody>
 </table>
     <script>
-        const SSOT_DATA = {"version": "5.0", "generated_at": "2026-11-19 17:06:46", "stock_code": "064760", "corp_name": "티씨케이", "anchor_price": 183000, "primary_metric": "PER", "bench": {"stock_name": "티씨케이", "close": 171300.0, "bps": 51373.0, "pbr": 3.56, "eps": 7888.0, "per": 23.2, "div_yield": 0.78, "dps": 1430.0, "market_cap_str": "2조 458억", "investor_flow": {"days": 20, "foreign_net_shares": 242215, "organ_net_shares": -300485, "retail_net_shares": 57915, "smart_money_net_shares": -58270, "smart_money_vol_pct": -3.73, "smart_money_net_eok": -99.4, "foreign_5d_shares": 60525, "organ_5d_shares": -60927, "foreign_hold_ratio_pct": 68.12, "foreign_hold_chg_pctp": 1.71}}, "sotp": {"sotp_triggered": false, "book_eq_eok": 5743.2, "mcap_eok": 20458.33, "non_op_assets_eok": 34.4, "recognized_non_op_eok": 24.08, "non_op_haircut": 0.3, "non_op_ratio_book_pct": 0.6, "non_op_ratio_mcap_pct": 0.17, "non_op_max_ratio_pct": 0.6, "core_bps": 51065, "nopat_eok": 751.27, "core_roic_pct": 13.16, "core_profit_sustainable": true, "implied_core_op_ev_eok": 17258.75}, "step1_2_bottleneck": {"is_phase2": true, "is_early_ignition": false, "theme_name": "반도체 식각 챔버용 Solid SiC Ring (더블 S-Curve) (침투율 28.5%, Phase 2: 골든 스위트스팟)", "exposure_pct": 89.6, "source_pdf": "26.09.29.LS증권.AI병목의 전이.pdf p.13", "penetration_pct": 28.5, "second_penetration_pct": 12.0, "is_near_10pct_inflection": true, "penetration_zone": "더블 S-Curve Zone A (1차 28.5% 캐시카우 + 2차 12.0% 🔥10% 언저리 변곡점)", "inflection_desc": "1차(3D NAND 극저온 식각 28.5%) + 2차(선단 DRAM/HBM TSV 식각 침투율 ~12.0% 🔥10% 언저리 변곡점)", "bottleneck_grade": "S", "bottleneck_factors": ["특허/벤더 Lock-in: CVD Solid SiC 원천 공정 노하우 및 글로벌 식각장비사(Lam/TEL/AMAT) Before-market 메인 벤더", "기술격차 해자: 200~300단+ 초고단 극저온(Cryo) 식각 플라즈마 내식성 초격차 (OPM 30%+)", "생산 Capa: 고순도 CVD SiC 증착 챔버 증설 리드타임 병목"], "bottleneck_lead_time_months": 24, "bottleneck_duration_label": "⏳ 장기 구조적 병목 (24개월 / 2년+ 지속)", "bottleneck_lead_reason": "CVD SiC 대형 증착 챔버 발주~셋업(12~18개월) + 장비사 Before-market Qual 인증(12개월) 합산 24개월 이상", "capa_util_pct": 96.4, "curr_opm_pct": 28.28, "core_bottleneck_only_mode": false, "scurve_sell_triggered": false, "shortage_easing": false, "slope_decel": false, "policy_headwind": false, "sell_signal_summary": "🟢 해당 없음 (병목 유지 · 성장 기울기 건전 · 정책 역풍 미감지)", "pen_base_boost": 0.11, "pen_bull_boost": 0.14, "bn_base_bonus": 0.05, "bn_bull_bonus": 0.07, "total_sc_bn_base_mult": 1.16, "total_sc_bn_bull_mult": 1.21, "peg_factor": 0.9}, "step1_8_k_return": {"payout_ratio_pct": 22.9, "tsr_pct": 22.9, "div_yield_pct": 0.78, "dps": 1430.0, "treasury_shares": 0, "treasury_ratio_pct": 0.0, "tax_incentive_status": "⚪ 배당소득 분리과세 미해당 (배당성향 22.9% < 25%)", "buyback_cliff_warn": false, "buyback_cliff_risk": false, "cliff_status": "🟢 정상 (자기주식 0주 — 자사주 EB 발행/부당처분 오버행 위험 0%)", "mezzanine_eok": 0.0, "mezzanine_pct": 0.0, "overhang_status": "🟢 청정 (미상환 CB/BW/EB 잠재 희석 0%)", "related_party_eok": 516.6, "is_listed_parent_sales": true, "tunneling_status": "🟢 정상 영업 유통 (상장 모회사·계열사 유통 채널 거래 약 516.6억 원 — 오너 개인회사 사익편취 터널링 비해당, 할인 0%)", "k_gov_note": "2025년 배당성향 22.9%(조특법 고배당 미해당) · 25.12 일회성 자사주 500억 소각(FY25 TSR 94.4%) 후 26년 자사주 0주·추가매입 0건(현행 TSR 22.9%) · 일본 상장 모회사 도카이카본(52.63%) 정상 원재료/유통/로열티 거래(TTM 516.6억, 터널링 0%) · 케이씨 2% 수수료 26.12 종료", "gov_discount_pct": null, "kgov_mult": 1.0}, "regime": {"regime_changed": true, "ppe_chg_2y_pct": null, "debt_ratio_chg_2y_pctp": null, "opm_shift_pctp": -6.45, "flags": ["④ 사업구성레짐(OPM 과거중위 34.7% → 현재 28.3%, -6.4%p [본업 마진 훼손/경쟁 심화])"]}, "section8": {"primary_metric": "PER", "pbr_min": 1.53, "pbr_max": 9.63, "pbr_r2": 0.39, "pbr_dir": 52.6, "per_min": 9.29, "per_max": 51.96, "per_r2": 0.4, "per_dir": 50.0, "official_pbr": 3.56, "official_per": 23.2, "official_div": 0.78}, "section2": {"is_type_b": false, "verdict": "🟢 [유형 A: 일시적 사이클 저점 / 정상 영업 궤도 (Cyclical Trough / Normal)]", "controlling_ratio_pct": 100.0, "qoq_eps_positive": false, "qoq_eps_detail": "[액분·무증 소급보정 지배주주 EPS] 2026.1Q 2,246.0원 → 2026.2Q 2,116.0원 (흑자 지속(소폭조정) 🟢)", "qoq_rev_pct": -0.5, "qoq_op_pct": -6.0, "qoq_summary_str": "[2026.1Q → 2026.2Q] 매출액 953.9억→948.7억(QoQ -0.5%) | 영업이익 285.5억→268.5억(QoQ -6.0%) | 수정EPS 2,246원→2,116원", "kill_switch_guide": "차기 분기 영업이익 < 228.2억 원(직전분기 대비 -15% 하회) 또는 분기 지배주주 EPS < 1,693원 기록 시 핵심 가설 즉시 [약화] 강등", "eps_2y_chg": 35.35095715587967, "bps_2y_chg": 15.154165032088992, "op_yoy_q": 37.6785656761729, "op_yoy_ttm": 11.958477472236257, "op_yoy_used": 37.6785656761729, "op_yoy_detail": "분기(2025.2Q→2026.2Q) +37.7% (195.0억 → 268.5억) | TTM 영업이익 YoY: +12.0%", "curr_roe": 15.08020950593293, "mid_cycle_roe": 15.0105251550215, "mid_cycle_eps": 6501.0, "pbr_cycle_max": 9.630859764983288, "pbr_3y_max": 6.630544193478936, "pbr_3y_mean": 3.212590890815993, "pbr_3y_p20": 2.014807564687231, "pbr_3y_p65": 3.2577291635971863, "pbr_3y_p90": 5.360904701592867, "per_3y_max": 51.95728218695533, "per_3y_mean": 24.986137342372057, "per_3y_p20": 16.231285139672902, "per_3y_p65": 27.39931496988231, "per_3y_p90": 40.41871692206006, "curr_eps_used": 7888.0, "curr_bps_used": 51373.0, "prev_swing_grade": "A", "prev_swing_score": 78}, "section3": {"is_low_vol_box": false, "nature_badge": "🚀 [성장·사이클 추세주 (52주 등락폭 >= 36%)]", "range_52w_pct": 118.75, "median_52w_range_pct": 118.75, "effective_52w_range": 118.75, "forward_bps": 51373.0, "forward_eps_suspended": false, "is_non_overheated_rampup": false, "is_peak_trap": false, "peak_trap_reason": "", "op_mult": 1.08, "sc_base_mult": 1.16, "sc_bull_mult": 1.21, "kgov_mult": 1.0, "peg_factor_used": 0.9, "base_mult_a": 1.2528, "bull_mult_a": 1.3068, "scurve_sell_triggered": false, "scurve_info": {"is_phase2": true, "is_early_ignition": false, "penetration_pct": 28.5, "second_penetration_pct": 12.0, "is_near_10pct_inflection": true, "bottleneck_grade": "S", "bottleneck_lead_time_months": 24, "theme_name": "반도체 식각 챔버용 Solid SiC Ring (더블 S-Curve) (침투율 28.5%, Phase 2: 골든 스위트스팟)", "exposure_pct": 89.6, "source_pdf": "26.09.29.LS증권.AI병목의 전이.pdf p.13", "inflection_desc": "1차(3D NAND 극저온 식각 28.5%) + 2차(선단 DRAM/HBM TSV 식각 침투율 ~12.0% 🔥10% 언저리 변곡점)", "bottleneck_factors": ["특허/벤더 Lock-in: CVD Solid SiC 원천 공정 노하우 및 글로벌 식각장비사(Lam/TEL/AMAT) Before-market 메인 벤더", "기술격차 해자: 200~300단+ 초고단 극저온(Cryo) 식각 플라즈마 내식성 초격차 (OPM 30%+)", "생산 Capa: 고순도 CVD SiC 증착 챔버 증설 리드타임 병목"], "bottleneck_lead_reason": "CVD SiC 대형 증착 챔버 발주~셋업(12~18개월) + 장비사 Before-market Qual 인증(12개월) 합산 24개월 이상"}, "tp1_price": 278000, "tp1_price_a": 300240, "tp1_upside": 51.91, "tp1_upside_a": 64.07, "tech_resist_1": 278000, "has_pre_base_resist": false, "bear_auto": 78600, "base_auto": 191740, "bull_auto": 297110, "base_auto_a": 240210, "bull_auto_a": 388260, "red_team_capa_verdict": "⚠️ [레드팀 Capa 천장 경보] 현재 가동률(96.4%)에서 신규 증설/단가인상(ASP) 없이 가능한 물리적 영업이익 상한(약 1,248.9억) 대비 Bull 내재 영업이익(1,376.8억) 도달을 위해선 신공장 가동 또는 고마진 믹스 개선 확인 필수", "implied_op_base_a_eok": 1377.9, "implied_op_bull_a_eok": 1376.8}, "cyclical_guard": {"is_peak_trap": false, "peak_trap_reason": ""}, "risk_causal_chain": {"stage1_trigger": "전방 산업 수요 둔화 / 고객사 재고 조정 또는 경쟁사 단가 인하(ASP 하락)", "stage2_operational": "수주/출하(Q) 둔화 ➔ 고정비(감가상각·인건비) 디레버리지로 영업이익 급감(현재 QoQ -6.0%, YoY +37.7%) 및 재고/매출채권 회전일수 상승", "stage3_financial": "영업현금흐름(OCF) 둔화 ➔ 순현금(3,175.5억) 버퍼 소진 및 S-Curve/성장 멀티플 프리미엄 박탈 ➔ PBR/배당 하단 지지선 테스트"}, "section4": {"d_close": 183000, "d_low20": 134500, "poc_low": 169900, "poc_high": 187600, "poc_pct": 32.3, "poc_trail_pin": 164803, "d_ma5": 177580, "d_ma20": 182910, "d_ma60": 234787, "vol_ma20": 77172, "vol_ratio": 0.7, "stoch_k": 63.4, "stoch_d": 53.3, "w_close": 183000, "w_ma5": 183620, "w_ma10": 229910, "w_ma20": 224055, "w_ma60": 218675, "w_ma120": 155333, "w_disp5_pct": -0.34, "w_disp20_pct": -18.32, "w_disp60_pct": -16.31, "w_disp120_pct": 17.81, "w_poc_low": 151100, "w_poc_high": 179300, "w_poc_price": 165200, "w_poc_pct": 20.0, "w_vp_dist_pct": 10.77, "w_vp_status": "POC돌파지지(+15점)", "bb_upper": 312758, "bb_lower": 135352, "w_macd": -11379.2, "w_macd_sig": -1353.8, "w_macd_hist": -10025.4, "w_mfi14": 57.8, "w_rsi14": 42.6, "w_mfi14_12w_max": 66.7, "w_swing_score": 83, "w_swing_grade": "S", "w_swing_signal": "🎯 S급 중기 스윙 타점 (DART 이익가속 + 주봉 POC 매물대 돌파 + 20주선 골든 이격)", "buy1": 78600, "buy2": 169900, "buy3": 173150, "avg_buy_price": 143485, "init_stop_pin": 74670, "breakout_trail_pin": 164803, "gate1_rr": 0.08, "exec_rr": 0.7, "is_overvalued": false, "is_track2": false, "is_value_trap_hold": false, "is_downtrend_hold": false, "sop_mode_desc": "🚀 [Track 1: 오름차순 정렬 완료 (Buy1 < Buy2 < Buy3 < 목표가)]: 낮은 추세선(169,900원)을 2차 본대로, 높은 추세선/매물대(173,150원)를 3차 확인사살로 배치하여 가격 역전 및 역손익비 원천 차단!"}, "reverse_dcf": {"status": "success", "price": 183000.0, "fcf_eok": 674.1, "norm_fcf_eok": 700.0, "distb_shares": 11179416, "total_shares": 11179416, "treasury_shares": 0, "wacc": 0.09, "terminal_g": 0.02, "years": 5, "net_debt_eok": -3175.5, "pref_mcap_eok": 0.0, "market_cap_distb_eok": 20458.33, "market_cap_total_eok": 20458.33, "ev_distb_eok": 17282.83, "non_op_assets_eok": 34.4, "non_op_haircut": 0.3, "recognized_non_op_eok": 24.08, "non_op_ratio_mcap_pct": 0.17, "non_op_ratio_book_pct": 0.6, "sotp_triggered": false, "core_op_ev_eok": 17258.75, "implied_g_distb_pct": 20.04, "implied_g_total_pct": 20.04, "implied_g_ev_pct": 15.7, "implied_g_core_ev_pct": null, "norm_g_distb_pct": 19.06, "norm_g_ev_pct": 14.75, "norm_g_core_ev_pct": null}, "price_equation_eval": {"anchor_price": 183000, "earnings_score": 77, "earnings_label": "🔥 실적 초가속/우량", "earnings_detail": "QoQ 영익 -6.0% · YoY +37.7% · 본업 ROIC 13.2% / ROE 15.1%", "supply_demand_score": 76, "supply_demand_label": "🎯 수급 최우수(스마트머니 유입)", "supply_demand_detail": "주봉 스윙 83점(S) · MFI 57.8(12주최고 66.7) · 매물대 POC돌파지지(+15점) · 자사주 0.00% · KRX 20일 외인·기관 수급비중 -3.73%(-99.4억, 외인지분 68.12%[+1.71%p])", "expectation_catalyst_score": 66, "expectation_priced_status": "🟡 상당한 기대감 선반영 (실적 입증 필수)", "expectation_detail": "역DCF EV 요구성장률 +15.70% · 3Y PBR 밴드 위치 46.2% (3.56x vs p20 2.01x~p90 5.36x) · S-Curve/병목 S등급", "implied_g_ref_pct": 15.7, "pbr_band_position_pct": 46.2, "krx_investor_flow": {"days": 20, "foreign_net_shares": 242215, "organ_net_shares": -300485, "retail_net_shares": 57915, "smart_money_net_shares": -58270, "smart_money_vol_pct": -3.73, "smart_money_net_eok": -99.4, "foreign_5d_shares": 60525, "organ_5d_shares": -60927, "foreign_hold_ratio_pct": 68.12, "foreign_hold_chg_pctp": 1.71}, "composite_score": 74, "regime_verdict": "🔥 기대감 선행·추세 균형형 (실적 확인 병행 보유)", "reference_action_note": "실적·수급·기대감이 균형을 이루는 구간. 신규 진입은 SOP 분할 가격 엄수, 기보유자는 차기 분기 Kill-Switch 및 주봉 MFI 80 이탈 여부를 모니터링하며 대응."}, "canonical_html_tag": "<div id=\"dcf-calculator-root\" data-price=\"183000\" data-shares=\"11179416\" data-total-shares=\"11179416\" data-fcf=\"674.1\" data-reported-fcf=\"674.1\" data-net-debt=\"-3175.5\" data-non-op-assets=\"24.1\" data-bear=\"78600\" data-base=\"191740\" data-bull=\"297110\" data-base-a=\"240210\" data-bull-a=\"388260\" data-tp1=\"278000\" data-tp1-a=\"300240\" data-buy1=\"78600\" data-buy2=\"169900\" data-buy3=\"173150\" data-stop-pin=\"74670\" data-poc-low=\"169900\"></div>", "data_quality": {"status": "ok", "warnings": []}, "input_params": {"code": "064760", "sector_type": "A", "rerating_date": null, "distb_shares": 11179416, "total_shares": 11179416, "fcf": 674.1, "norm_fcf": 700.0, "net_debt": -3175.5, "non_op_assets": 34.4, "dart_exposure": 89.6, "forward_eps": null, "forward_eps_g": null, "expected_dps": 1430.0, "sc_override": null, "early_ignition": false, "tsr_pct": 22.9, "mezzanine_eok": 0.0, "mezzanine_pct": 0.0, "listed_parent_sales": true, "governance_discount": null, "gov_note": "2025년 배당성향 22.9%(조특법 고배당 미해당) · 25.12 일회성 자사주 500억 소각(FY25 TSR 94.4%) 후 26년 자사주 0주·추가매입 0건(현행 TSR 22.9%) · 일본 상장 모회사 도카이카본(52.63%) 정상 원재료/유통/로열티 거래(TTM 516.6억, 터널링 0%) · 케이씨 2% 수수료 26.12 종료"}};
+        const SSOT_DATA = {"version": "5.2", "generated_at": "2026-11-25 17:18:13", "stock_code": "064760", "corp_name": "티씨케이", "anchor_price": 156500, "primary_metric": "PER", "bench": {"stock_name": "티씨케이", "close": 171900.0, "bps": 51373.0, "pbr": 3.05, "eps": 7888.0, "per": 19.84, "div_yield": 0.91, "dps": 1430.0, "market_cap_str": "1조 7,496억", "investor_flow": {"days": 20, "foreign_net_shares": 218862, "organ_net_shares": -261746, "retail_net_shares": 43489, "smart_money_net_shares": -42884, "smart_money_vol_pct": -2.81, "smart_money_net_eok": -73.0, "foreign_5d_shares": 45280, "organ_5d_shares": -33286, "foreign_hold_ratio_pct": 68.42, "foreign_hold_chg_pctp": 2.03}}, "sotp": {"sotp_triggered": false, "book_eq_eok": 5743.2, "mcap_eok": 17495.79, "non_op_assets_eok": 34.4, "recognized_non_op_eok": 24.08, "non_op_haircut": 0.3, "non_op_ratio_book_pct": 0.6, "non_op_ratio_mcap_pct": 0.2, "non_op_max_ratio_pct": 0.6, "core_bps": 51065, "nopat_eok": 751.27, "core_roic_pct": 13.16, "core_profit_sustainable": true, "implied_core_op_ev_eok": 14296.21}, "step1_2_bottleneck": {"is_phase2": true, "is_early_ignition": false, "theme_name": "반도체 식각 챔버용 Solid SiC Ring (더블 S-Curve) (침투율 28.5%, Phase 2: 골든 스위트스팟)", "exposure_pct": 89.6, "source_pdf": "26.09.29.LS증권.AI병목의 전이.pdf p.13", "penetration_pct": 28.5, "second_penetration_pct": 12.0, "is_near_10pct_inflection": true, "penetration_zone": "더블 S-Curve Zone A (1차 28.5% 캐시카우 + 2차 12.0% 🔥10% 언저리 변곡점)", "inflection_desc": "1차(3D NAND 극저온 식각 28.5%) + 2차(선단 DRAM/HBM TSV 식각 침투율 ~12.0% 🔥10% 언저리 변곡점)", "bottleneck_grade": "S", "bottleneck_factors": ["특허/벤더 Lock-in: CVD Solid SiC 원천 공정 노하우 및 글로벌 식각장비사(Lam/TEL/AMAT) Before-market 메인 벤더", "기술격차 해자: 200~300단+ 초고단 극저온(Cryo) 식각 플라즈마 내식성 초격차 (OPM 30%+)", "생산 Capa: 고순도 CVD SiC 증착 챔버 증설 리드타임 병목"], "bottleneck_lead_time_months": 24, "bottleneck_duration_label": "⏳ 장기 구조적 병목 (24개월 / 2년+ 지속)", "bottleneck_lead_reason": "CVD SiC 대형 증착 챔버 발주~셋업(12~18개월) + 장비사 Before-market Qual 인증(12개월) 합산 24개월 이상", "capa_util_pct": 96.4, "curr_opm_pct": 28.28, "core_bottleneck_only_mode": false, "scurve_sell_triggered": false, "shortage_easing": false, "slope_decel": false, "policy_headwind": false, "sell_signal_summary": "🟢 해당 없음 (병목 유지 · 성장 기울기 건전 · 정책 역풍 미감지)", "pen_base_boost": 0.11, "pen_bull_boost": 0.14, "bn_base_bonus": 0.05, "bn_bull_bonus": 0.07, "total_sc_bn_base_mult": 1.16, "total_sc_bn_bull_mult": 1.21, "peg_factor": 0.9}, "step1_3_bm_slope": {"sector_type": "A", "is_mfg_precision_mode": true, "input_mode": "explicit_op_slope", "has_explicit_inputs": true, "bm_core_driver": "Before-Market Solid SiC 수주잔고(2,210.5억, +25.4%)·안성공장 가동률(96.4%+현공장 275억 증설) · 풀가동 외주용역비(21.4%)/환율 vs 케이씨 2% 수수료 종료(27.1Q~ 연+62억) 마진 스프레드", "fixed_cost_ratio_pct": 20.0, "var_cost_ratio_pct": 51.5, "contribution_margin_pct": 48.5, "dol": 1.71, "dol_source": "DART 비용의 성격별 분류 정량 산출", "is_high_fixed_cost": false, "dol_scale": 1.0, "dol_scale_note": "미적용 (가동률·변동비 추이 입력 모드 아님 또는 DOL 미산출 → ×1.00)", "curr_opm_pct": 28.28, "capa_util_pct": 96.4, "util_trend": "up", "var_cost_trend": "flat", "capa_expand": true, "asp_up": false, "op_yoy_prev_pct": 2.4, "op_yoy_curr_pct": 12.0, "op_yoy_accel_pctp": 9.6, "opm_d1_pctp": 0.34, "opm_accel_pctp": 0.23, "dart_2nd_summary": "OP YoY 기울기 +2.4%→+12.0% (Δ+9.6%p) / OPM 2차 가속도 +0.23%p (ΔOPM +0.34%p)", "raw_grade": "accel", "final_grade": "accel", "final_label": "📈 가속 (OP 기울기 확대)", "slope_evidence": "high", "ceiling_guard_triggered": false, "priced_in_guard_triggered": false, "evidence_guard_triggered": false, "dart_divergence_warn": false, "guardrail_notes": [], "guardrail_summary": "🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult": 1.06, "op_slope_bull_mult": 1.08, "op_slope_decel_warn": false, "summary_reason": "[📈 가속 (OP 기울기 확대) | 모드:explicit_op_slope | 신뢰도:high] Base ×1.0600 / Bull ×1.0800 — 🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult_pre_absorb": 1.06, "op_slope_bull_mult_pre_absorb": 1.08, "consensus_uplift_pct": null, "consensus_fwd_eps_weight": 0.0, "consensus_absorb_ratio": 0.0, "consensus_absorb_note": "미적용 (Forward EPS 미입력·주봉 C등급 정지·PBR 단독 앵커 또는 상방 할증 없음)"}, "step1_8_k_return": {"payout_ratio_pct": 22.9, "tsr_pct": 22.9, "div_yield_pct": 0.91, "dps": 1430.0, "treasury_shares": 0, "treasury_ratio_pct": 0.0, "tax_incentive_status": "⚪ 배당소득 분리과세 미해당 (배당성향 22.9% < 25%)", "buyback_cliff_warn": false, "buyback_cliff_risk": false, "cliff_status": "🟢 정상 (자기주식 0주 — 자사주 EB 발행/부당처분 오버행 위험 0%)", "mezzanine_eok": 0.0, "mezzanine_pct": 0.0, "overhang_status": "🟢 청정 (미상환 CB/BW/EB 잠재 희석 0%)", "related_party_eok": 516.6, "is_listed_parent_sales": true, "tunneling_status": "🟢 정상 영업 유통 (상장 모회사·계열사 유통 채널 거래 약 516.6억 원 — 오너 개인회사 사익편취 터널링 비해당, 할인 0%)", "k_gov_note": "2025년 배당성향 22.9%(조특법 고배당 미해당) · 25.12 일회성 자사주 500억 소각(FY25 TSR 94.4%) 후 26년 자사주 0주·추가매입 0건(현행 TSR 22.9%) · 일본 상장 모회사 도카이카본(52.63%) 정상 원재료/유통/로열티 거래(TTM 516.6억, 터널링 0%) · 케이씨 2% 수수료 26.12 종료", "gov_discount_pct": null, "kgov_mult": 1.0}, "regime": {"regime_changed": true, "ppe_chg_2y_pct": null, "debt_ratio_chg_2y_pctp": null, "opm_shift_pctp": -6.45, "flags": ["④ 사업구성레짐(OPM 과거중위 34.7% → 현재 28.3%, -6.4%p [본업 마진 훼손/경쟁 심화])"]}, "section8": {"primary_metric": "PER", "pbr_min": 1.53, "pbr_max": 9.63, "pbr_r2": 0.39, "pbr_dir": 52.6, "per_min": 9.29, "per_max": 51.96, "per_r2": 0.4, "per_dir": 50.0, "official_pbr": 3.05, "official_per": 19.84, "official_div": 0.91}, "section2": {"is_type_b": false, "is_type_b_raw": false, "is_dual_split": false, "is_type_a2_candidate": false, "is_type_a2_capex_trough": false, "value_trap_override": null, "value_trap_mode": "normal_type_a", "verdict": "🟢 [유형 A: 일시적 사이클 저점 / 정상 영업 궤도 (Cyclical Trough / Normal)]", "controlling_ratio_pct": 100.0, "qoq_eps_positive": false, "qoq_eps_detail": "[액분·무증 소급보정 지배주주 EPS] 2026.1Q 2,246.0원 → 2026.2Q 2,116.0원 (흑자 지속(소폭조정) 🟢)", "qoq_rev_pct": -0.5, "qoq_op_pct": -6.0, "qoq_summary_str": "[2026.1Q → 2026.2Q] 매출액 953.9억→948.7억(QoQ -0.5%) | 영업이익 285.5억→268.5억(QoQ -6.0%) | 수정EPS 2,246원→2,116원", "kill_switch_guide": "차기 분기 영업이익 < 228.2억 원(직전분기 대비 -15% 하회) 또는 분기 지배주주 EPS < 1,693원 기록 시 핵심 가설 즉시 [약화] 강등", "eps_2y_chg": 35.35095715587967, "core_op_2y_chg": 38.96916110904642, "bps_2y_chg": 15.154165032088992, "op_yoy_q": 37.6785656761729, "op_yoy_ttm": 11.958477472236257, "op_yoy_used": 37.6785656761729, "op_yoy_detail": "분기(2025.2Q→2026.2Q) +37.7% (195.0억 → 268.5억) | TTM 영업이익 YoY: +12.0%", "curr_roe": 15.08020950593293, "core_nopat_roe": 13.62, "eff_roe_for_trap": 15.08020950593293, "core_eps_ttm": 6720.1, "roe_non_op_distortion": false, "roe_distortion_note": "", "mid_cycle_roe": 15.0105251550215, "mid_cycle_eps": 6501.0, "pbr_cycle_max": 9.630859764983288, "pbr_3y_max": 6.630544193478936, "pbr_3y_mean": 3.212590890815993, "pbr_3y_p20": 2.014807564687231, "pbr_3y_p65": 3.2577291635971863, "pbr_3y_p90": 5.360904701592867, "pbr_5y_min": 1.527723435429738, "pbr_5y_max": 6.630544193478936, "pbr_5y_median": 2.945220499269487, "pbr_5y_mean": 3.29059067154454, "pbr_5y_p20": 2.348169496287635, "pbr_5y_p65": 3.4161502080186867, "pbr_5y_p90": 5.0068703820768805, "per_3y_max": 51.95728218695533, "per_3y_mean": 24.986137342372057, "per_3y_p20": 16.231285139672902, "per_3y_p65": 27.39931496988231, "per_3y_p90": 40.41871692206006, "curr_eps_used": 7888.0, "curr_bps_used": 51373.0, "prev_swing_grade": "S", "prev_swing_score": 83}, "section3": {"is_low_vol_box": false, "nature_badge": "🚀 [성장·사이클 추세주 (52주 등락폭 >= 36%)]", "valuation_regime_mode": "type_a_normal", "base_mult_label": "PER 상위 65% (27.4x) (대안A ×1.2296)", "bull_mult_label": "PER 상위 90% (40.4x) (대안A ×1.3068)", "bear_mult_label": "하방 지지선 (할증 0% 고정)", "range_52w_pct": 118.75, "median_52w_range_pct": 118.75, "effective_52w_range": 118.75, "forward_bps": 51373.0, "forward_eps_suspended": false, "is_non_overheated_rampup": false, "is_peak_trap": false, "peak_trap_reason": "", "op_mult": 1.06, "op_slope_base_mult": 1.06, "op_slope_bull_mult": 1.08, "op_slope_grade": "accel", "op_slope_decel_warn": false, "op_slope_reason": "[📈 가속 (OP 기울기 확대) | 모드:explicit_op_slope | 신뢰도:high] Base ×1.0600 / Bull ×1.0800 — 🟢 3중 안티-피크아웃 가드레일 정상 통과", "step1_3_bm_slope": {"sector_type": "A", "is_mfg_precision_mode": true, "input_mode": "explicit_op_slope", "has_explicit_inputs": true, "bm_core_driver": "Before-Market Solid SiC 수주잔고(2,210.5억, +25.4%)·안성공장 가동률(96.4%+현공장 275억 증설) · 풀가동 외주용역비(21.4%)/환율 vs 케이씨 2% 수수료 종료(27.1Q~ 연+62억) 마진 스프레드", "fixed_cost_ratio_pct": 20.0, "var_cost_ratio_pct": 51.5, "contribution_margin_pct": 48.5, "dol": 1.71, "dol_source": "DART 비용의 성격별 분류 정량 산출", "is_high_fixed_cost": false, "dol_scale": 1.0, "dol_scale_note": "미적용 (가동률·변동비 추이 입력 모드 아님 또는 DOL 미산출 → ×1.00)", "curr_opm_pct": 28.28, "capa_util_pct": 96.4, "util_trend": "up", "var_cost_trend": "flat", "capa_expand": true, "asp_up": false, "op_yoy_prev_pct": 2.4, "op_yoy_curr_pct": 12.0, "op_yoy_accel_pctp": 9.6, "opm_d1_pctp": 0.34, "opm_accel_pctp": 0.23, "dart_2nd_summary": "OP YoY 기울기 +2.4%→+12.0% (Δ+9.6%p) / OPM 2차 가속도 +0.23%p (ΔOPM +0.34%p)", "raw_grade": "accel", "final_grade": "accel", "final_label": "📈 가속 (OP 기울기 확대)", "slope_evidence": "high", "ceiling_guard_triggered": false, "priced_in_guard_triggered": false, "evidence_guard_triggered": false, "dart_divergence_warn": false, "guardrail_notes": [], "guardrail_summary": "🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult": 1.06, "op_slope_bull_mult": 1.08, "op_slope_decel_warn": false, "summary_reason": "[📈 가속 (OP 기울기 확대) | 모드:explicit_op_slope | 신뢰도:high] Base ×1.0600 / Bull ×1.0800 — 🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult_pre_absorb": 1.06, "op_slope_bull_mult_pre_absorb": 1.08, "consensus_uplift_pct": null, "consensus_fwd_eps_weight": 0.0, "consensus_absorb_ratio": 0.0, "consensus_absorb_note": "미적용 (Forward EPS 미입력·주봉 C등급 정지·PBR 단독 앵커 또는 상방 할증 없음)"}, "sc_base_mult": 1.16, "sc_bull_mult": 1.21, "kgov_mult": 1.0, "peg_factor_used": 0.9, "base_mult_a": 1.2296, "bull_mult_a": 1.3068, "scurve_sell_triggered": false, "scurve_info": {"is_phase2": true, "is_early_ignition": false, "penetration_pct": 28.5, "second_penetration_pct": 12.0, "is_near_10pct_inflection": true, "bottleneck_grade": "S", "bottleneck_lead_time_months": 24, "theme_name": "반도체 식각 챔버용 Solid SiC Ring (더블 S-Curve) (침투율 28.5%, Phase 2: 골든 스위트스팟)", "exposure_pct": 89.6, "source_pdf": "26.09.29.LS증권.AI병목의 전이.pdf p.13", "inflection_desc": "1차(3D NAND 극저온 식각 28.5%) + 2차(선단 DRAM/HBM TSV 식각 침투율 ~12.0% 🔥10% 언저리 변곡점)", "bottleneck_factors": ["특허/벤더 Lock-in: CVD Solid SiC 원천 공정 노하우 및 글로벌 식각장비사(Lam/TEL/AMAT) Before-market 메인 벤더", "기술격차 해자: 200~300단+ 초고단 극저온(Cryo) 식각 플라즈마 내식성 초격차 (OPM 30%+)", "생산 Capa: 고순도 CVD SiC 증착 챔버 증설 리드타임 병목"], "bottleneck_lead_reason": "CVD SiC 대형 증착 챔버 발주~셋업(12~18개월) + 장비사 Before-market Qual 인증(12개월) 합산 24개월 이상"}, "tp1_price": 278000, "tp1_price_a": 294680, "tp1_upside": 77.64, "tp1_upside_a": 88.29, "tech_resist_1": 278000, "has_pre_base_resist": false, "bear_auto": 78600, "base_auto": 191740, "bull_auto": 297110, "base_auto_a": 235760, "bull_auto_a": 388260, "red_team_capa_verdict": "⚠️ [레드팀 Capa 천장 경보] 현재 가동률(96.4%)에서 신규 증설/단가인상(ASP) 없이 가능한 연간 물리적 영업이익 상한(약 1,248.9억) 대비 Bull 연간 내재 영업이익(1,936.6억) 도달을 위해선 신공장 가동 또는 고마진 믹스 개선 확인 필수", "implied_op_base_a_eok": 1352.4, "implied_op_bull_a_eok": 1936.6}, "cyclical_guard": {"is_peak_trap": false, "peak_trap_reason": ""}, "risk_causal_chain": {"stage1_trigger": "전방 산업 수요 둔화 / 고객사 재고 조정 또는 경쟁사 단가 인하(ASP 하락)", "stage2_operational": "수주/출하(Q) 둔화 ➔ 고정비(감가상각·인건비) 디레버리지로 영업이익 급감(현재 QoQ -6.0%, YoY +37.7%) 및 재고/매출채권 회전일수 상승", "stage3_financial": "영업현금흐름(OCF) 둔화 ➔ 순현금(3,175.5억) 버퍼 소진 및 S-Curve/성장 멀티플 프리미엄 박탈 ➔ PBR/배당 하단 지지선 테스트"}, "section4": {"d_close": 156500, "d_low20": 134500, "poc_low": 169500, "poc_high": 187000, "poc_pct": 42.0, "poc_trail_pin": 164415, "d_ma5": 168260, "d_ma20": 173430, "d_ma60": 229925, "vol_ma20": 76214, "vol_ratio": 0.72, "stoch_k": 48.3, "stoch_d": 58.7, "w_close": 156500, "w_ma5": 169600, "w_ma10": 217050, "w_ma20": 219475, "w_ma60": 217857, "w_ma120": 155617, "w_disp5_pct": -7.72, "w_disp20_pct": -28.69, "w_disp60_pct": -28.16, "w_disp120_pct": 0.57, "w_poc_low": 151100, "w_poc_high": 179300, "w_poc_price": 165200, "w_poc_pct": 20.7, "w_vp_dist_pct": -5.27, "w_vp_status": "POC돌파시도(+6점)", "bb_upper": 314660, "bb_lower": 124290, "w_macd": -16161.4, "w_macd_sig": -4520.8, "w_macd_hist": -11640.6, "w_mfi14": 48.7, "w_rsi14": 39.1, "w_mfi14_12w_max": 66.7, "w_swing_score": 74, "w_swing_grade": "A", "w_swing_signal": "🟢 A급 중기 스윙 우위 (정배열·매물대 상단 안착)", "buy1": 78600, "buy2": 156500, "buy3": 159630, "avg_buy_price": 134069, "init_stop_pin": 74670, "breakout_trail_pin": 164415, "gate1_rr": 0.45, "exec_rr": 0.97, "is_overvalued": false, "is_track2": false, "is_value_trap_hold": false, "is_downtrend_hold": false, "sop_mode_desc": "🚀 [Track 1: 오름차순 정렬 완료 (Buy1 < Buy2 < Buy3 < 목표가)]: 낮은 추세선(156,500원)을 2차 본대로, 높은 추세선/매물대(159,630원)를 3차 확인사살로 배치하여 가격 역전 및 역손익비 원천 차단!"}, "reverse_dcf": {"status": "success", "price": 156500.0, "fcf_eok": 674.1, "norm_fcf_eok": 700.0, "distb_shares": 11179416, "total_shares": 11179416, "treasury_shares": 0, "wacc": 0.09, "terminal_g": 0.02, "years": 5, "net_debt_eok": -3175.5, "pref_mcap_eok": 0.0, "market_cap_distb_eok": 17495.79, "market_cap_total_eok": 17495.79, "ev_distb_eok": 14320.29, "non_op_assets_eok": 34.4, "non_op_haircut": 0.3, "recognized_non_op_eok": 24.08, "non_op_ratio_mcap_pct": 0.2, "non_op_ratio_book_pct": 0.6, "sotp_triggered": false, "core_op_ev_eok": 14296.21, "implied_g_distb_pct": 16.01, "implied_g_total_pct": 16.01, "implied_g_ev_pct": 11.0, "implied_g_core_ev_pct": null, "norm_g_distb_pct": 15.06, "norm_g_ev_pct": 10.08, "norm_g_core_ev_pct": null}, "price_equation_eval": {"anchor_price": 156500, "earnings_score": 77, "earnings_label": "🔥 실적 초가속/우량", "earnings_detail": "QoQ 영익 -6.0% · YoY +37.7% · 본업 ROIC 13.2% / ROE 15.1%", "supply_demand_score": 70, "supply_demand_label": "🟢 수급 양호/지지", "supply_demand_detail": "주봉 스윙 74점(A) · MFI 48.7(12주최고 66.7) · 매물대 POC돌파시도(+6점) · 자사주 0.00% · KRX 20일 외인·기관 수급비중 -2.81%(-73.0억, 외인지분 68.42%[+2.03%p])", "expectation_catalyst_score": 80, "expectation_priced_status": "🟢 합리적 기대감 (안전마진 구간)", "expectation_detail": "역DCF EV 요구성장률 +11.00% · 3Y PBR 밴드 위치 30.8% (3.05x vs p20 2.01x~p90 5.36x) · S-Curve/병목 S등급", "implied_g_ref_pct": 11.0, "pbr_band_position_pct": 30.8, "krx_investor_flow": {"days": 20, "foreign_net_shares": 218862, "organ_net_shares": -261746, "retail_net_shares": 43489, "smart_money_net_shares": -42884, "smart_money_vol_pct": -2.81, "smart_money_net_eok": -73.0, "foreign_5d_shares": 45280, "organ_5d_shares": -33286, "foreign_hold_ratio_pct": 68.42, "foreign_hold_chg_pctp": 2.03}, "composite_score": 75, "regime_verdict": "💎 저평가 실적·수급 우위형 (가치·모멘텀 동시 부합)", "reference_action_note": "TTM Base 대비 저평가와 실적·수급 우위가 동시에 확인되는 구간. SOP 분할 매수 구간 내 진입 및 2단계 본절 보호핀을 활용한 TP1/Bull 상단 추세 보유 유리."}, "canonical_html_tag": "<div id=\"dcf-calculator-root\" data-price=\"156500\" data-shares=\"11179416\" data-total-shares=\"11179416\" data-fcf=\"674.1\" data-reported-fcf=\"674.1\" data-net-debt=\"-3175.5\" data-non-op-assets=\"24.1\" data-bear=\"78600\" data-base=\"191740\" data-bull=\"297110\" data-base-a=\"235760\" data-bull-a=\"388260\" data-tp1=\"278000\" data-tp1-a=\"294680\" data-buy1=\"78600\" data-buy2=\"156500\" data-buy3=\"159630\" data-stop-pin=\"74670\" data-poc-low=\"169500\"></div>", "data_quality": {"status": "ok", "warnings": []}, "input_params": {"code": "064760", "sector_type": "A", "rerating_date": null, "distb_shares": 11179416, "total_shares": 11179416, "fcf": 674.1, "norm_fcf": 700.0, "net_debt": -3175.5, "non_op_assets": 34.4, "dart_exposure": 89.6, "forward_eps": null, "forward_eps_g": null, "expected_dps": 1430.0, "sc_override": null, "early_ignition": false, "tsr_pct": 22.9, "mezzanine_eok": 0.0, "mezzanine_pct": 0.0, "listed_parent_sales": true, "governance_discount": null, "gov_note": "2025년 배당성향 22.9%(조특법 고배당 미해당) · 25.12 일회성 자사주 500억 소각(FY25 TSR 94.4%) 후 26년 자사주 0주·추가매입 0건(현행 TSR 22.9%) · 일본 상장 모회사 도카이카본(52.63%) 정상 원재료/유통/로열티 거래(TTM 516.6억, 터널링 0%) · 케이씨 2% 수수료 26.12 종료", "bm_core_driver": "Before-Market Solid SiC 수주잔고(2,210.5억, +25.4%)·안성공장 가동률(96.4%+현공장 275억 증설) · 풀가동 외주용역비(21.4%)/환율 vs 케이씨 2% 수수료 종료(27.1Q~ 연+62억) 마진 스프레드", "fixed_cost_ratio": 20.0, "var_cost_ratio": 51.5, "util_trend": "up", "var_cost_trend": "flat", "op_slope": "accel", "slope_evidence": "high", "capa_expand": true, "asp_up": false, "value_trap_override": null}};
         // Replace mermaid code blocks with div class="mermaid" and run rendering safely
         document.addEventListener("DOMContentLoaded", function() {
             const blocks = document.querySelectorAll("code.language-mermaid");
