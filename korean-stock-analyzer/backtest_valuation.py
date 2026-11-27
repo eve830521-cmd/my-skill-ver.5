@@ -681,7 +681,7 @@ VERIFIED_BOTTLENECK_AND_KGOV_DB = {
         "penetration_pct": 28.5,
         "second_penetration_pct": 11.5,
         "is_near_10pct_inflection": True,
-        "inflection_desc": "TEL 극저온(Cryo) 식각 장비 도입 침투율 ~11.5% (🔥10% 언저리 변곡점, 단 기타부품[SiC 등] 10.1%·실리콘음극재 0.0%는 무상콜옵션)",
+        "inflection_desc": "TEL 극저온(Cryo) 식각 장비 도입 침투율 ~11.5% (🔥10% 언저리 변곡점, 단 기타부품[SiC 등] 10.1%·실리콘음극재 0.0%는 0원 격리 콜옵션)",
         "bottleneck_grade": "A",
         "bottleneck_factors": [
             "생산 Capa: 대구경 단결정 Si 잉곳 성장로(Grower) 수직계열화 및 아산 제2공장 클린룸 Capa (2Q26 가동률 87.77%)",
@@ -725,7 +725,7 @@ VERIFIED_BOTTLENECK_AND_KGOV_DB = {
         "penetration_pct": 0.0,
         "second_penetration_pct": 14.8,
         "is_near_10pct_inflection": True,
-        "inflection_desc": "전통 에너지·조선 필수재(S-Curve N/A)이나, 친환경 DF엔진 FGSS·FLNG·AIDC 발전/반도체 신성장 비중 14.8% (🔥10% 언저리 변곡점 무상콜옵션)",
+        "inflection_desc": "전통 에너지·조선 필수재(S-Curve N/A)이나, 친환경 DF엔진 FGSS·FLNG·AIDC 발전/반도체 신성장 비중 14.8% (🔥10% 언저리 변곡점 0원 격리 콜옵션)",
         "bottleneck_grade": "S",
         "bottleneck_factors": [
             "생산 Capa 병목: 주력 Hy-Lok Fitting 공장 가동률 95.0% 풀가동 & 수주/매출(Book-to-Bill) 1.13배 초과수주",
@@ -747,7 +747,7 @@ VERIFIED_BOTTLENECK_AND_KGOV_DB = {
         "penetration_pct": 7.0,
         "second_penetration_pct": 15.0,
         "is_near_10pct_inflection": False,
-        "inflection_desc": "AIDC 액침냉각 침투율 7.0% 선택적 틈새(단독매출 미공시 무상콜옵션) / 반도체 Sub-fab 초저온 칠러·스크러버 본업(83.2%)",
+        "inflection_desc": "AIDC 액침냉각 침투율 7.0% 선택적 틈새(단독매출 미공시 0원 격리 콜옵션·R&D 선반영) / 반도체 Sub-fab 초저온 칠러·스크러버 본업(83.2%)",
         "bottleneck_grade": "A",
         "bottleneck_factors": [
             "기술격차 해자: 선단 3D NAND/HBM 공정용 극저온 칠러 및 친환경 플라즈마 스크러버 수율 레퍼런스",
@@ -761,7 +761,7 @@ VERIFIED_BOTTLENECK_AND_KGOV_DB = {
         "tax_incentive_status": "⚪ 분리과세 미충족 (배당성향 < 25%)",
         "buyback_cliff_warn": False,
         "related_party_eok": 0.0,
-        "k_gov_note": "순현금 재무구조 건전, 액침냉각은 할증 0% 무상 콜옵션으로 분리",
+        "k_gov_note": "순현금 재무구조 건전, 액침냉각은 할증 0% 0원 격리 콜옵션(R&D 선반영)으로 분리",
         "kgov_mult": 1.00,
     },
     "214320": {  # 이노션
@@ -978,7 +978,7 @@ def _detect_scurve_phase2_status(
         return _enrich({
             "is_phase2": False,
             "is_early_ignition": False,
-            "theme_name": f"DART 신기술 단독 익스포저 미달 ({dart_exposure_override:.1f}% < 30% 컷오프 → 무상 콜옵션 0% 처리)",
+            "theme_name": f"DART 신기술 단독 익스포저 미달 ({dart_exposure_override:.1f}% < 30% 컷오프 → 0원 격리 콜옵션·R&D 선반영)",
             "exposure_pct": dart_exposure_override,
             "source_pdf": None,
         })
@@ -1035,7 +1035,7 @@ def _detect_scurve_phase2_status(
                                     "is_phase2": False,
                                     "is_early_ignition": False,
                                     "penetration_pct": pen,
-                                    "theme_name": f"{th.get('theme_name')} [무상 콜옵션: 신기술 단독 매출 미공시/30% 미달({exp_pct:.1f}%) → 대안 A S-Curve 할증 배제]",
+                                    "theme_name": f"{th.get('theme_name')} [0원 격리 콜옵션(R&D 선반영): 신기술 단독 매출 미공시/30% 미달({exp_pct:.1f}%) → 대안 A S-Curve 할증 배제]",
                                     "exposure_pct": exp_pct,
                                     "source_pdf": src_pdf,
                                 })
@@ -1091,7 +1091,7 @@ def _detect_scurve_phase2_status(
     return _enrich({
         "is_phase2": False,
         "is_early_ignition": False,
-        "theme_name": "해당 없음 (전통 시클리컬 / 성숙기 박스권 BM / 단독 신기술 익스포저 30% 미달 무상 콜옵션)",
+        "theme_name": "해당 없음 (전통 시클리컬 / 성숙기 박스권 BM / 단독 신기술 익스포저 30% 미달 0원 격리 콜옵션)",
         "exposure_pct": dart_exposure_override or 0.0,
         "source_pdf": None,
     })
@@ -1165,7 +1165,7 @@ def compute_step1_2_scurve_bottleneck_matrix(
     )
 
     if not is_p2_qualified:
-        pen_zone_code = f"Zone D [무상 콜옵션/비해당 — 단독매출 30% 미달·미공시로 침투율({pen1:.1f}%/{pen2:.1f}%) 할증 0% 차단]"
+        pen_zone_code = f"Zone D [0원 격리 콜옵션(R&D 선반영)/비해당 — 단독매출 30% 미달·미공시로 침투율({pen1:.1f}%/{pen2:.1f}%) 할증 0% 차단]"
         pen_base_boost, pen_bull_boost = 0.00, 0.00
     elif is_10pct_zone_primary:
         pen_zone_code = "Zone A (10% 언저리 골든 변곡점 초입)"
@@ -1180,7 +1180,7 @@ def compute_step1_2_scurve_bottleneck_matrix(
         pen_zone_code = f"Zone C (스위트스팟 후반부 {pen1:.1f}% — 멀티플 할증 축소·익절 준비)"
         pen_base_boost, pen_bull_boost = 0.06, 0.08
     else:
-        pen_zone_code = f"Zone D (침투율 {pen1:.1f}% / 2차 {pen2:.1f}% — 전통 시클리컬 또는 무상 콜옵션)"
+        pen_zone_code = f"Zone D (침투율 {pen1:.1f}% / 2차 {pen2:.1f}% — 전통 시클리컬 또는 0원 격리 콜옵션)"
         pen_base_boost, pen_bull_boost = 0.00, 0.00
 
     # Axis 2 & Axis 3: Structural Bottleneck Grade (S/A/B/NA) & Resolution Lead Time (Months)
@@ -1312,7 +1312,7 @@ def compute_step1_2_scurve_bottleneck_matrix(
         )
     elif core_bottleneck_only_mode:
         print(
-            f"    - 🎯 [Phase 3 목표주가 반영 결론]: 신사업 S-Curve는 무상 콜옵션(0%)으로 보수적 차단하되, "
+            f"    - 🎯 [Phase 3 목표주가 반영 결론]: 신사업 S-Curve는 0원 격리 콜옵션(R&D 선반영·할증 0%)으로 보수적 차단하되, "
             f"본업 자체의 [{bn_grade}등급 구조적 병목(가동률 {util_pct:.0f}%·OPM {curr_opm_pct:.1f}%·해소기간 {bn_months}개월)]을 반영하여 "
             f"🚀대안 A에 [본업 구조적 병목 해자 프리미엄: Base +{bn_base_bonus*100:.1f}% / Bull +{bn_bull_bonus*100:.1f}%]을 부여합니다!"
         )
@@ -1366,6 +1366,7 @@ def compute_step1_3_bm_op_slope(
     bm_core_driver=None,
     fixed_cost_ratio_pct=None,
     var_cost_ratio_pct=None,
+    prev_var_cost_ratio_pct=None,
     util_trend=None,
     var_cost_trend=None,
     op_slope=None,
@@ -1529,6 +1530,45 @@ def compute_step1_3_bm_op_slope(
         dol_source = "DART 분기 시계열 실측 회귀 추정"
 
     is_high_fixed_cost = bool((eff_fixed is not None and eff_fixed >= 25.0) or (dol is not None and dol >= 2.5))
+
+    # [NEW v5.3] Cross-check Theoretical DOL vs Empirical Regression DOL & Variable-Cost Direction Consistency
+    dol_divergence_warn = bool(
+        dol is not None
+        and emp_dol is not None
+        and str(dol_source).startswith("DART 비용의 성격별")
+        and float(dol) >= 2.0
+        and float(emp_dol) <= 1.25
+        and (float(dol) - float(emp_dol)) >= 0.8
+    )
+    dol_divergence_note = (
+        f"⚠️ 이론 DOL({dol:.2f}배) vs DART 시계열 실측 회귀 DOL({emp_dol:.2f}배) 괴리 — "
+        f"조립 인건비 준변동비화·변동비율 상승 상쇄 여부 교차 점검 필수"
+        if dol_divergence_warn
+        else ""
+    )
+    prev_var_clean = (
+        round(max(0.0, min(98.0, float(prev_var_cost_ratio_pct))), 1)
+        if prev_var_cost_ratio_pct is not None
+        else None
+    )
+    var_cost_delta_pctp = (
+        round(eff_var - prev_var_clean, 2)
+        if (eff_var is not None and prev_var_clean is not None)
+        else None
+    )
+    var_cost_trend_contradiction = bool(
+        var_cost_delta_pctp is not None
+        and (
+            (var_cost_delta_pctp >= 2.0 and var_tr in ("flat", "down"))
+            or (var_cost_delta_pctp <= -2.0 and var_tr in ("flat", "up"))
+        )
+    )
+    var_cost_contradiction_note = (
+        f"🚨 [변동비 방향 불일치 경보]: 전기 대비 변동비율 {prev_var_clean:.1f}%→{eff_var:.1f}%"
+        f"({var_cost_delta_pctp:+.1f}%p) 변동에도 --var-cost-trend='{var_tr}' 입력됨 — 서술·플래그 교정 필수"
+        if var_cost_trend_contradiction
+        else ""
+    )
 
     default_drivers = {
         "A": "연속공정/장치 고정비 레버리지 · 공장 가동률 · 원재료/변동비율 스프레드",
@@ -1795,6 +1835,11 @@ def compute_step1_3_bm_op_slope(
     else:
         final_grade, final_label = "contraction", "🚨 역성장·역레버리지 (고정비 부담 전이 · Track 2 차단)"
 
+    if dol_divergence_note:
+        guardrail_notes.append(dol_divergence_note)
+    if var_cost_contradiction_note:
+        guardrail_notes.append(var_cost_contradiction_note)
+
     op_slope_decel_warn = bool(eff_base < 0.995)
     guardrail_summary = " / ".join(guardrail_notes) if guardrail_notes else "🟢 3중 안티-피크아웃 가드레일 정상 통과"
     summary_reason = (
@@ -1831,8 +1876,15 @@ def compute_step1_3_bm_op_slope(
         "bm_core_driver": core_driver_desc,
         "fixed_cost_ratio_pct": eff_fixed,
         "var_cost_ratio_pct": eff_var,
+        "prev_var_cost_ratio_pct": prev_var_clean,
+        "var_cost_delta_pctp": var_cost_delta_pctp,
+        "var_cost_trend_contradiction": var_cost_trend_contradiction,
+        "var_cost_contradiction_note": var_cost_contradiction_note,
         "contribution_margin_pct": cm_pct,
         "dol": dol,
+        "empirical_dol": emp_dol,
+        "dol_divergence_warn": dol_divergence_warn,
+        "dol_divergence_note": dol_divergence_note,
         "dol_source": dol_source,
         "is_high_fixed_cost": is_high_fixed_cost,
         "dol_scale": dol_scale,
@@ -2360,6 +2412,7 @@ def compute_section2_value_trap(
     util_trend=None,
     capa_util_pct=None,
     value_trap_override=None,
+    lead_kpi_gate=None,
 ):
     """
     (A) DART 시계열 연동 및 Section 2 가치함정 이원화/삼원화(유형 A / 유형 A-2 선투자 사이클 저점 / 유형 B 구조적 가치함정)
@@ -2387,17 +2440,50 @@ def compute_section2_value_trap(
     roe_distortion_note = ""
     mid_cycle_roe = None
     mid_cycle_eps = None
+    mid_cycle_rev_eok = None
+    mid_cycle_op_eok = None
+    curr_rev_ttm_eok = None
+    curr_op_ttm_eok = None
+    rev_vs_5y_med = None
+    op_vs_5y_med = None
+    mid_cycle_fcf_est_eok = None
+    rev_yoy_ttm = None
+    opm_ttm_now = None
+    opm_yoy_ttm_diff_pctp = None
+    ttm_summary_str = "N/A"
+    latest_quarter_label = "N/A"
     controlling_ratio_pct = 100.0
     qoq_eps_positive = None
     qoq_eps_detail = "N/A"
     qoq_rev_pct = None
     qoq_op_pct = None
     qoq_summary_str = "N/A"
-    kill_switch_guide = "다음 분기 영업이익 QoQ -15% 이상 역성장 또는 지배주주 EPS 적자 전환 시 가설 [약화] 강등"
+    yoy_quarter_summary_str = "N/A"
+    rev_yoy_q = None
+    opm_q_now = None
+    opm_q_prev_yoy = None
+    opm_yoy_diff_pctp = None
+    q_opm_latest = None
+    q_opm_d1 = None
+    q_opm_accel = None
+    q_opm_score_kc = None
+    op_kill_floor_eok = None
+    op_2q_sum_kill_floor_eok = None
+    eps_kill_floor = None
+    sec_t_upper = str(sector_type or "A").upper()
+    default_lead_kpi_map = {
+        "A": "주력 설비 가동률·판가/원재료 스프레드",
+        "B": "별도 장비 수주잔고(B/B)·대당 FX중립 ASP",
+        "C": "핵심 트래픽·계약자산·ARPU",
+        "D": "수출 통관/해외매출·FX중립 ASP",
+    }
+    kill_switch_tier1_kpi = (lead_kpi_gate or "").strip() or default_lead_kpi_map.get(sec_t_upper, default_lead_kpi_map["A"])
+    kill_switch_guide = f"① [1순위 선행 KPI] {kill_switch_tier1_kpi} 임계치 이탈 시 우선 경보 / ② [2순위 실적 하한] 2개 분기 합 영업이익 -15% 하회 또는 지배주주 EPS 적자 전환 시 핵심 가설 즉시 [약화] 강등"
     op_yoy_q = None
     op_yoy_ttm = None
     op_yoy_used = None
     op_yoy_detail = "N/A"
+    pbr_5y_pct_rank = None
 
     pbr_cycle_max = pbr_3y_max = pbr_3y_mean = pbr_3y_p20 = pbr_3y_p65 = pbr_3y_p90 = None
     pbr_5y_min = pbr_5y_max = pbr_5y_median = pbr_5y_mean = pbr_5y_p20 = pbr_5y_p65 = pbr_5y_p90 = None
@@ -2480,6 +2566,64 @@ def compute_section2_value_trap(
                 op_ttm_1y = s3_valid.iloc[-5].get("영업이익")
                 if pd.notna(op_ttm_now) and pd.notna(op_ttm_1y) and abs(op_ttm_1y) > 0:
                     op_yoy_ttm = ((float(op_ttm_now) - float(op_ttm_1y)) / abs(float(op_ttm_1y))) * 100.0
+                if "매출액" in s3_valid.columns:
+                    rev_ttm_now_v = latest_row.get("매출액")
+                    rev_ttm_1y_v = s3_valid.iloc[-5].get("매출액")
+                    if pd.notna(rev_ttm_now_v) and pd.notna(rev_ttm_1y_v) and float(rev_ttm_1y_v) > 0:
+                        rev_yoy_ttm = round(((float(rev_ttm_now_v) - float(rev_ttm_1y_v)) / float(rev_ttm_1y_v)) * 100.0, 1)
+                    if pd.notna(rev_ttm_now_v) and float(rev_ttm_now_v) > 0 and pd.notna(op_ttm_now):
+                        opm_ttm_now = round((float(op_ttm_now) / float(rev_ttm_now_v)) * 100.0, 2)
+                        if pd.notna(rev_ttm_1y_v) and float(rev_ttm_1y_v) > 0 and pd.notna(op_ttm_1y):
+                            opm_ttm_1y_v = (float(op_ttm_1y) / float(rev_ttm_1y_v)) * 100.0
+                            opm_yoy_ttm_diff_pctp = round(opm_ttm_now - opm_ttm_1y_v, 2)
+
+            if pd.notna(latest_row.get("Year")) and pd.notna(latest_row.get("Quarter")):
+                latest_quarter_label = f"{int(latest_row['Year'])}.{latest_row['Quarter']}"
+
+            # [NEW v5.3] 5Y Mid-Cycle Revenue / OP / Normalized FCF proxy (isolating post-rerating window if set)
+            s3_win = s3_valid.tail(20).copy()
+            if rerating_date and "Year" in s3_valid.columns and "Quarter" in s3_valid.columns:
+                try:
+                    q_end_map = {"1Q": "03-31", "2Q": "06-30", "3Q": "09-30", "4Q": "12-31"}
+                    s3_dts = pd.to_datetime(
+                        s3_valid["Year"].astype(int).astype(str) + "-" + s3_valid["Quarter"].map(q_end_map),
+                        errors="coerce",
+                    )
+                    s3_post = s3_valid[s3_dts >= pd.to_datetime(rerating_date)]
+                    if len(s3_post) >= 4:
+                        s3_win = s3_post.copy()
+                except Exception:
+                    pass
+            if "매출액" in s3_win.columns:
+                rev_ser_5y = pd.to_numeric(s3_win["매출액"], errors="coerce").dropna()
+                rev_ser_5y = rev_ser_5y[rev_ser_5y > 0]
+                if not rev_ser_5y.empty:
+                    mid_cycle_rev_eok = round(float(rev_ser_5y.median()) / 1e8, 1)
+                    curr_rev_ttm_eok = round(float(rev_ser_5y.iloc[-1]) / 1e8, 1)
+                    if mid_cycle_rev_eok > 0:
+                        rev_vs_5y_med = round(curr_rev_ttm_eok / mid_cycle_rev_eok, 2)
+            if "영업이익" in s3_win.columns:
+                op_ser_5y = pd.to_numeric(s3_win["영업이익"], errors="coerce").dropna()
+                op_pos_5y = op_ser_5y[op_ser_5y > 0]
+                if not op_pos_5y.empty:
+                    mid_cycle_op_eok = round(float(op_pos_5y.median()) / 1e8, 1)
+                    if ttm_op_now_val is not None:
+                        curr_op_ttm_eok = round(ttm_op_now_val / 1e8, 1)
+                        if mid_cycle_op_eok > 0:
+                            op_vs_5y_med = round(curr_op_ttm_eok / mid_cycle_op_eok, 2)
+                    # Conservative Mid-Cycle FCF proxy = 5Y median NOPAT * 85% cash conversion
+                    mid_cycle_fcf_est_eok = round(mid_cycle_op_eok * 0.78 * (controlling_ratio_pct / 100.0) * 0.85, 1)
+
+            ttm_parts = []
+            if rev_yoy_ttm is not None:
+                ttm_parts.append(f"TTM 매출 YoY {rev_yoy_ttm:+.1f}%")
+            if op_yoy_ttm is not None:
+                ttm_parts.append(f"TTM 영업이익 YoY {op_yoy_ttm:+.1f}%")
+            if opm_ttm_now is not None:
+                opm_d_s = f"(Δ{opm_yoy_ttm_diff_pctp:+.2f}%p)" if opm_yoy_ttm_diff_pctp is not None else ""
+                ttm_parts.append(f"TTM OPM {opm_ttm_now:.1f}%{opm_d_s}")
+            if ttm_parts:
+                ttm_summary_str = " | ".join(ttm_parts)
 
     # Standalone Quarterly QoQ Analysis (EPS, Operating Profit, Revenue) + Kill-Switch Thresholds
     if not s2.empty:
@@ -2493,6 +2637,7 @@ def compute_section2_value_trap(
                 q_prev = _get_split_adjusted_quarterly_eps(r_prev, sh_ref)
                 q_label_now = f"{int(r_now['Year'])}.{r_now['Quarter']}"
                 q_label_prev = f"{int(r_prev['Year'])}.{r_prev['Quarter']}"
+                latest_quarter_label = q_label_now
                 qoq_eps_positive = (q_now > 0 and q_now >= q_prev * 0.95) or (q_now > q_prev)
                 status_tag = (
                     "QoQ 반등/흑자유지 ✅"
@@ -2501,7 +2646,7 @@ def compute_section2_value_trap(
                 )
                 qoq_eps_detail = f"[액분·무증 소급보정 지배주주 EPS] {q_label_prev} {q_prev:,.1f}원 → {q_label_now} {q_now:,.1f}원 ({status_tag})"
 
-                # QoQ Operating Income & Revenue
+                # QoQ Operating Income & Revenue & OPM
                 op_now_q = float(r_now.get("영업이익", 0) or 0) / 100000000.0
                 op_prev_q = float(r_prev.get("영업이익", 0) or 0) / 100000000.0
                 if abs(op_prev_q) > 0:
@@ -2510,25 +2655,67 @@ def compute_section2_value_trap(
                 rev_prev_q = float(r_prev.get("매출액", 0) or 0) / 100000000.0
                 if abs(rev_prev_q) > 0:
                     qoq_rev_pct = round(((rev_now_q - rev_prev_q) / abs(rev_prev_q)) * 100.0, 1)
+                opm_now_q_v = round((op_now_q / rev_now_q) * 100.0, 2) if rev_now_q > 0 else None
+                opm_prev_q_v = round((op_prev_q / rev_prev_q) * 100.0, 2) if rev_prev_q > 0 else None
+                if opm_now_q_v is not None:
+                    opm_q_now = opm_now_q_v
 
                 qoq_parts = []
                 if qoq_rev_pct is not None:
                     qoq_parts.append(f"매출액 {rev_prev_q:,.1f}억→{rev_now_q:,.1f}억(QoQ {qoq_rev_pct:+.1f}%)")
                 if qoq_op_pct is not None:
                     qoq_parts.append(f"영업이익 {op_prev_q:,.1f}억→{op_now_q:,.1f}억(QoQ {qoq_op_pct:+.1f}%)")
+                if opm_now_q_v is not None and opm_prev_q_v is not None:
+                    qoq_parts.append(f"OPM {opm_prev_q_v:.1f}%→{opm_now_q_v:.1f}%(Δ{opm_now_q_v - opm_prev_q_v:+.1f}%p)")
                 qoq_parts.append(f"수정EPS {q_prev:,.0f}원→{q_now:,.0f}원")
                 qoq_summary_str = f"[{q_label_prev} → {q_label_now}] " + " | ".join(qoq_parts)
 
-                # Pre-committed Falsification Kill-Switch Thresholds (85% of current OP or 0 EPS floor)
-                op_kill_floor = round(op_now_q * 0.85, 1) if op_now_q > 0 else 0.0
-                eps_kill_floor = round(q_now * 0.80, 0) if q_now > 0 else 0.0
+                # [NEW v5.3] 2-Tier Kill-Switch (Tier-1 Leading KPI + Tier-2 2Q Rolling / Spike-Smoothed Earnings Floor)
+                # Prevents single-quarter shipment spikes (e.g. +35% QoQ) from creating false Kill-Switch collisions with Base!
+                op_2q_sum = op_now_q + op_prev_q
+                op_2q_avg = (op_2q_sum / 2.0) if (op_now_q > 0 and op_prev_q > 0) else op_now_q
+                is_spike_q = bool(op_now_q > 0 and op_prev_q > 0 and op_now_q >= op_prev_q * 1.35)
+                op_ref_q = min(op_now_q, op_2q_avg) if is_spike_q else op_now_q
+                op_kill_floor_eok = round(op_ref_q * 0.85, 1) if op_ref_q > 0 else 0.0
+                op_2q_sum_kill_floor_eok = round(op_2q_sum * 0.85, 1) if op_2q_sum > 0 else 0.0
+                eps_ref_q = min(q_now, (q_now + q_prev) / 2.0) if (is_spike_q and q_prev > 0) else q_now
+                eps_kill_floor = round(eps_ref_q * 0.80, 0) if eps_ref_q > 0 else 0.0
+                spike_tag = " [급등분기 2Q평균 보정]" if is_spike_q else ""
                 kill_switch_guide = (
-                    f"차기 분기 영업이익 < {op_kill_floor:,.1f}억 원(직전분기 대비 -15% 하회) "
-                    f"또는 분기 지배주주 EPS < {eps_kill_floor:,.0f}원 기록 시 핵심 가설 즉시 [약화] 강등"
+                    f"① [1순위 선행 KPI] {kill_switch_tier1_kpi} 임계치 이탈 시 우선 경보 / "
+                    f"② [2순위 실적 하한{spike_tag}] 2개 분기 합 영업이익 < {op_2q_sum_kill_floor_eok:,.1f}억 "
+                    f"(또는 단일 분기 < {op_kill_floor_eok:,.1f}억 · 지배주주 EPS < {eps_kill_floor:,.0f}원) 기록 시 핵심 가설 즉시 [약화] 강등"
                 )
 
         if "영업이익" in s2.columns:
             s2_op = s2.dropna(subset=["영업이익"]).reset_index(drop=True)
+            # Standalone quarterly OPM 1st/2nd derivative (aligned with korean cycle/core/opm_scorer.py & static_cache_prefix PART B)
+            if "매출액" in s2_op.columns and len(s2_op) >= 3:
+                s2_opm_df = s2_op.copy()
+                s2_opm_df["_rev"] = pd.to_numeric(s2_opm_df["매출액"], errors="coerce")
+                s2_opm_df["_op"] = pd.to_numeric(s2_opm_df["영업이익"], errors="coerce")
+                s2_opm_df = s2_opm_df.dropna(subset=["_rev", "_op"])
+                s2_opm_df = s2_opm_df[s2_opm_df["_rev"] > 0]
+                if len(s2_opm_df) >= 3:
+                    opms = (s2_opm_df["_op"] / s2_opm_df["_rev"] * 100.0).tolist()
+                    opm_t2, opm_t1, opm_t = opms[-3], opms[-2], opms[-1]
+                    d1_prev = round(opm_t1 - opm_t2, 2)
+                    d1_curr = round(opm_t - opm_t1, 2)
+                    acc_curr = round(d1_curr - d1_prev, 2)
+                    q_opm_latest = round(opm_t, 2)
+                    q_opm_d1 = d1_curr
+                    q_opm_accel = acc_curr
+                    if d1_curr >= 2.0 and acc_curr > 0.5:
+                        q_opm_score_kc = 15
+                    elif d1_curr > 0 and acc_curr >= 0:
+                        q_opm_score_kc = 5
+                    elif d1_curr > 0 and acc_curr <= -1.5:
+                        q_opm_score_kc = -10
+                    elif d1_curr < -1.0 and acc_curr < 0:
+                        q_opm_score_kc = -20
+                    else:
+                        q_opm_score_kc = 0
+
             if len(s2_op) >= 5:
                 r_latest = s2_op.iloc[-1]
                 ly_yr = int(r_latest["Year"]) - 1
@@ -2551,6 +2738,22 @@ def compute_section2_value_trap(
                         if op_yoy_q is not None
                         else "N/A"
                     )
+                    # [NEW v5.3] Full Standalone Quarter YoY (Revenue + OP + OPM%) to prevent QoQ cherry-picking!
+                    yoy_parts = []
+                    rev_q_now_v = float(r_latest.get("매출액", 0) or 0)
+                    rev_q_prev_v = float(r_yoy_match.iloc[-1].get("매출액", 0) or 0)
+                    if rev_q_prev_v > 0 and rev_q_now_v > 0:
+                        rev_yoy_q = round(((rev_q_now_v - rev_q_prev_v) / rev_q_prev_v) * 100.0, 1)
+                        yoy_parts.append(f"매출 {rev_q_prev_v/1e8:,.1f}억→{rev_q_now_v/1e8:,.1f}억(YoY {rev_yoy_q:+.1f}%)")
+                        opm_q_now = round((op_q_now / rev_q_now_v) * 100.0, 2)
+                        opm_q_prev_yoy = round((op_q_prev / rev_q_prev_v) * 100.0, 2)
+                        opm_yoy_diff_pctp = round(opm_q_now - opm_q_prev_yoy, 2)
+                    if op_yoy_q is not None:
+                        yoy_parts.append(f"영업이익 {op_q_prev/1e8:,.1f}억→{op_q_now/1e8:,.1f}억(YoY {op_yoy_q:+.1f}%)")
+                    if opm_q_now is not None and opm_q_prev_yoy is not None:
+                        yoy_parts.append(f"OPM {opm_q_prev_yoy:.1f}%→{opm_q_now:.1f}%(Δ{opm_yoy_diff_pctp:+.1f}%p)")
+                    if yoy_parts:
+                        yoy_quarter_summary_str = f"[{prev_lbl} → {q_lbl}] " + " | ".join(yoy_parts)
 
     op_yoy_used = op_yoy_q if op_yoy_q is not None else op_yoy_ttm
     if op_yoy_detail == "N/A" and op_yoy_ttm is not None:
@@ -2628,6 +2831,10 @@ def compute_section2_value_trap(
             pbr_5y_p20 = float(valid_pbr_5y.quantile(0.20))
             pbr_5y_p65 = float(valid_pbr_5y.quantile(0.65))
             pbr_5y_p90 = float(valid_pbr_5y.quantile(0.90))
+            _bps_rk = official_bps or curr_bps_used
+            if _bps_rk and _bps_rk > 0 and curr_price > 0:
+                _cpbr_rk = float(curr_price) / float(_bps_rk)
+                pbr_5y_pct_rank = round(float((valid_pbr_5y <= _cpbr_rk).mean()) * 100.0, 1)
 
         valid_per = s5_3y["PER"].dropna() if "PER" in s5_3y.columns else pd.Series(dtype=float)
         valid_per = valid_per[(valid_per > 0) & (valid_per < 200)]
@@ -2676,6 +2883,9 @@ def compute_section2_value_trap(
         pbr_5y_p20 = float(pbr_s5.quantile(0.20))
         pbr_5y_p65 = float(pbr_s5.quantile(0.65))
         pbr_5y_p90 = float(pbr_s5.quantile(0.90))
+        if curr_price > 0:
+            _cpbr_rk2 = float(curr_price) / float(official_bps)
+            pbr_5y_pct_rank = round(float((pbr_s5 <= _cpbr_rk2).mean()) * 100.0, 1)
 
     if per_3y_max is None and not df_week.empty and official_eps and official_eps > 0:
         w3y = df_week.tail(156)
@@ -2836,6 +3046,47 @@ def compute_section2_value_trap(
         )
     )
 
+    # [NEW v5.3] 3-Tier Cycle Level Position (separate from Value Trap & OP Slope!)
+    eps_vs_5y_med = (
+        round(float(curr_eps_used) / float(mid_cycle_eps), 2)
+        if (curr_eps_used and mid_cycle_eps and float(mid_cycle_eps) > 0)
+        else None
+    )
+    high_ops = bool(
+        (op_vs_5y_med is not None and op_vs_5y_med >= 1.35)
+        or (rev_vs_5y_med is not None and rev_vs_5y_med >= 1.30)
+        or (eps_vs_5y_med is not None and eps_vs_5y_med >= 1.35)
+    )
+    extreme_ops = bool(
+        (op_vs_5y_med is not None and op_vs_5y_med >= 1.50)
+        or (rev_vs_5y_med is not None and rev_vs_5y_med >= 1.50)
+    )
+    low_ops = bool(
+        (op_vs_5y_med is not None and op_vs_5y_med <= 0.80)
+        or (eff_roe_for_trap is not None and mid_cycle_roe is not None and eff_roe_for_trap <= mid_cycle_roe - 4.0)
+        or (pbr_5y_pct_rank is not None and pbr_5y_pct_rank <= 25.0)
+    )
+    if extreme_ops or (high_ops and (pbr_5y_pct_rank is None or pbr_5y_pct_rank >= 65.0)):
+        cycle_level_code = "near_peak"
+        cycle_level_label = "🟠 사이클 고점 부근 (5년 중위 상단)"
+    elif low_ops or is_type_b_raw:
+        cycle_level_code = "trough"
+        cycle_level_label = "🟢 사이클 저점 부근 (5년 중위 하단)"
+    else:
+        cycle_level_code = "mid"
+        cycle_level_label = "🟡 사이클 중간 궤도 (5년 중위권)"
+
+    cyc_lvl_parts = []
+    if rev_vs_5y_med is not None:
+        cyc_lvl_parts.append(f"매출 5Y중위×{rev_vs_5y_med:.2f}배")
+    if op_vs_5y_med is not None:
+        cyc_lvl_parts.append(f"OP 5Y중위×{op_vs_5y_med:.2f}배")
+    if eps_vs_5y_med is not None:
+        cyc_lvl_parts.append(f"EPS 5Y중위×{eps_vs_5y_med:.2f}배")
+    if pbr_5y_pct_rank is not None:
+        cyc_lvl_parts.append(f"5Y PBR 백분위 {pbr_5y_pct_rank:.0f}%")
+    cycle_level_detail = " · ".join(cyc_lvl_parts) if cyc_lvl_parts else "5년 시계열 부족 (3년 밴드 참조)"
+
     if value_trap_mode == "confirmed_type_b":
         verdict = "🔴 [유형 B 확정 (사용자 --value-trap): 구조적 버블 붕괴 가치함정]"
         action_guide = (
@@ -2866,7 +3117,12 @@ def compute_section2_value_trap(
             verdict = "🟢 [유형 A 확정 (사용자 --no-value-trap): 정상 영업 궤도]"
             action_guide = "사용자 수동 확정(--no-value-trap) ➔ 정상 유형 A 밸류에이션 및 마스터 SOP 가동"
     else:
-        verdict = "🟢 [유형 A: 일시적 사이클 저점 / 정상 영업 궤도 (Cyclical Trough / Normal)]"
+        if cycle_level_code == "near_peak":
+            verdict = "🟢 [유형 A (비함정 정상) | 🟠 사이클 고점 부근 경계]"
+        elif cycle_level_code == "trough":
+            verdict = "🟢 [유형 A (비함정 정상) | 🟢 사이클 저점 부근]"
+        else:
+            verdict = "🟢 [유형 A (비함정 정상) | 🟡 사이클 중간 궤도]"
         reasons = []
         if bps_2y_chg is not None and bps_2y_chg >= 15.0:
             reasons.append(f"2년 누적 BPS 증감률 {bps_2y_chg:+.1f}% (≥ +15%)")
@@ -2894,12 +3150,42 @@ def compute_section2_value_trap(
         "value_trap_override": value_trap_override,
         "value_trap_mode": value_trap_mode,
         "verdict": verdict,
+        "latest_quarter_label": latest_quarter_label,
+        "cycle_level_code": cycle_level_code,
+        "cycle_level_label": cycle_level_label,
+        "cycle_level_detail": cycle_level_detail,
+        "mid_cycle_rev_eok": mid_cycle_rev_eok,
+        "mid_cycle_op_eok": mid_cycle_op_eok,
+        "curr_rev_ttm_eok": curr_rev_ttm_eok,
+        "curr_op_ttm_eok": curr_op_ttm_eok,
+        "rev_vs_5y_med": rev_vs_5y_med,
+        "op_vs_5y_med": op_vs_5y_med,
+        "eps_vs_5y_med": eps_vs_5y_med,
+        "mid_cycle_fcf_est_eok": mid_cycle_fcf_est_eok,
+        "pbr_5y_pct_rank": pbr_5y_pct_rank,
         "controlling_ratio_pct": controlling_ratio_pct,
         "qoq_eps_positive": qoq_eps_positive,
         "qoq_eps_detail": qoq_eps_detail,
         "qoq_rev_pct": qoq_rev_pct,
         "qoq_op_pct": qoq_op_pct,
         "qoq_summary_str": qoq_summary_str,
+        "yoy_quarter_summary_str": yoy_quarter_summary_str,
+        "ttm_summary_str": ttm_summary_str,
+        "rev_yoy_q": rev_yoy_q,
+        "rev_yoy_ttm": rev_yoy_ttm,
+        "opm_q_now": opm_q_now,
+        "opm_q_prev_yoy": opm_q_prev_yoy,
+        "opm_yoy_diff_pctp": opm_yoy_diff_pctp,
+        "opm_ttm_now": opm_ttm_now,
+        "opm_yoy_ttm_diff_pctp": opm_yoy_ttm_diff_pctp,
+        "q_opm_latest": q_opm_latest,
+        "q_opm_d1": q_opm_d1,
+        "q_opm_accel": q_opm_accel,
+        "q_opm_score_kc": q_opm_score_kc,
+        "op_kill_floor_eok": op_kill_floor_eok,
+        "op_2q_sum_kill_floor_eok": op_2q_sum_kill_floor_eok,
+        "eps_kill_floor": eps_kill_floor,
+        "kill_switch_tier1_kpi": kill_switch_tier1_kpi,
         "kill_switch_guide": kill_switch_guide,
         "eps_2y_chg": eps_2y_chg,
         "core_op_2y_chg": core_op_2y_chg,
@@ -2965,6 +3251,7 @@ def compute_section3_stock_nature_and_tp1(
     sec8_res=None,
     tech_snap=None,
     ev_implied_g=None,
+    mid_cycle_g_ev_pct=None,
     dart_ts=None,
     bm_slope_params=None,
     step1_3_res=None,
@@ -3125,8 +3412,26 @@ def compute_section3_stock_nature_and_tp1(
         )
     mfi_not_overheated = (w_mfi14_pre < 75.0) and (w_mfi12max_pre < 80.0)
     pbr_not_overheated = (curr_pbr <= 0) or (curr_pbr < pbr_p90 * 0.95)
+    # [NEW v5.3] High-Cycle-Level Guard on Ramp-Up Exemption:
+    # Even before QoQ breaks down, if operational scale is already >=1.50x 5Y median (or Mid-Cycle EV g > +15%)
+    # AND 5Y PBR sits in the top quartile (>=75%), do NOT exempt from Step 3.0 Peak Guard!
+    op_vs_5y_pre = sec2_res.get("op_vs_5y_med")
+    rev_vs_5y_pre = sec2_res.get("rev_vs_5y_med")
+    pbr_5y_rk_pre = sec2_res.get("pbr_5y_pct_rank")
+    ops_near_peak_5y = bool(
+        (op_vs_5y_pre is not None and float(op_vs_5y_pre) >= 1.50)
+        or (rev_vs_5y_pre is not None and float(rev_vs_5y_pre) >= 1.50)
+    )
+    mid_cyc_g_hot = (mid_cycle_g_ev_pct is not None) and (float(mid_cycle_g_ev_pct) > 15.0)
+    pbr_5y_top_quartile = (pbr_5y_rk_pre is not None) and (float(pbr_5y_rk_pre) >= 75.0)
+    cycle_peak_level_blocked = bool(pbr_5y_top_quartile and (ops_near_peak_5y or mid_cyc_g_hot))
+
     is_non_overheated_rampup = bool(
-        is_rampup_earnings and ev_g_not_overheated and mfi_not_overheated and pbr_not_overheated
+        is_rampup_earnings
+        and ev_g_not_overheated
+        and mfi_not_overheated
+        and pbr_not_overheated
+        and not cycle_peak_level_blocked
     )
 
     is_peak_earnings = False
@@ -3134,7 +3439,20 @@ def compute_section3_stock_nature_and_tp1(
     eps_for_valuation = eps
 
     if is_cyclical_sector and not is_structural_rerating and not is_non_overheated_rampup:
-        if mid_cycle_eps and mid_cycle_eps > 0 and eps >= mid_cycle_eps * 1.35:
+        if cycle_peak_level_blocked:
+            is_peak_earnings = True
+            _lvl_parts = []
+            if op_vs_5y_pre is not None and float(op_vs_5y_pre) >= 1.50:
+                _lvl_parts.append(f"OP 5Y중위×{float(op_vs_5y_pre):.2f}배")
+            if rev_vs_5y_pre is not None and float(rev_vs_5y_pre) >= 1.50:
+                _lvl_parts.append(f"매출 5Y중위×{float(rev_vs_5y_pre):.2f}배")
+            if mid_cyc_g_hot:
+                _lvl_parts.append(f"Mid-Cycle 역DCF EV {float(mid_cycle_g_ev_pct):+.1f}%>+15%")
+            peak_trap_reason = (
+                f"5년 사이클 고점 부근 수준 도달({' · '.join(_lvl_parts)} & 5Y PBR 백분위 {float(pbr_5y_rk_pre):.0f}%≥75%) ➔ "
+                f"비과열 램프업 예외 차단 및 피크 멀티플 제한"
+            )
+        elif mid_cycle_eps and mid_cycle_eps > 0 and eps >= mid_cycle_eps * 1.35:
             is_peak_earnings = True
             peak_trap_reason = f"현재/추정 EPS({eps:,.0f}원) ≥ 5년 Mid-Cycle 중위 EPS({mid_cycle_eps:,.0f}원) × 1.35배 (단순 사이클 피크)"
         elif mid_cycle_roe and curr_roe and (curr_roe >= mid_cycle_roe + 5.0) and curr_roe >= 15.0:
@@ -3230,11 +3548,22 @@ def compute_section3_stock_nature_and_tp1(
     fwd_eps_used = bool(eff_forward_eps is not None and eff_forward_eps > 0)
     fwd_eps_weight = 0.0
 
+    # [v5.3] Explicit transparency metadata for band window, BPS/EPS basis, and PER/PBR weights
+    applied_band_window = "3Y"
+    applied_w_per = 0.0
+    applied_w_pbr = 1.0
+    bear_winning_basis = "52주 저점 폴백"
+    bps_basis_lbl = f"FwdBPS {forward_bps:,.0f}원" if (forward_bps and bps and forward_bps != bps) else f"BPS {bps:,.0f}원"
+    eps_basis_lbl = f"FwdEPS {eps_for_valuation:,.0f}원" if fwd_eps_used else f"TTMEPS {eps_for_valuation:,.0f}원"
+
     if is_type_b:
         # [PATCH v5.1 / v5.2.2] Value Trap Anchor for Model B (both confirmed Type B and Dual-Split Review):
         # Anchor Bear purely on Book Value (0.65~0.70x BPS), Base on PBR 3Y p20, Bull on PBR 3Y Mean.
+        applied_band_window = "3Y(B함정) / 5Y(A정상화)" if is_dual_split else "3Y(가치함정)"
+        applied_w_per, applied_w_pbr = 0.0, 1.0
         bear_mult_b = max(0.65, min(0.70, raw_pbr_10y_min if raw_pbr_10y_min >= 0.50 else 0.67))
         bear_auto_b = round((bps * bear_mult_b) / 10) * 10 if bps > 0 else round(low_52w_close)
+        bear_winning_basis = f"청산 PBR {bear_mult_b:.2f}x × BPS {bps:,.0f}원"
         eff_trap_base_pbr = max(pbr_p20, 0.80)
         eff_trap_bull_pbr = max(sec2_res.get("pbr_3y_mean") or pbr_p65, pbr_p20 * 1.12)
         trap_base_pbr = bps * eff_trap_base_pbr if bps and bps > 0 else bear_auto_b * 1.12
@@ -3249,26 +3578,31 @@ def compute_section3_stock_nature_and_tp1(
             dual_base_lbl_a = a2_blbl
             dual_bull_lbl_a = a2_ulbl
             valuation_regime_mode = "dual_split_review"
-            base_mult_base_str = f"🛡️B: PBR 하위20% {eff_trap_base_pbr:.2f}x [가치함정]"
-            bull_mult_base_str = f"🛡️B: PBR 3년평균 {eff_trap_bull_pbr:.2f}x [가치함정]"
-            bear_mult_label = f"🛡️B: 청산 PBR {bear_mult_b:.2f}x [가치함정] (비함정 하방 {a2_bear_p:.2f}x={a2_bear_v:,}원)"
+            base_mult_base_str = f"🛡️B: 3Y PBR 하위20% {eff_trap_base_pbr:.2f}x(BPS {bps:,.0f}원) [가치함정]"
+            bull_mult_base_str = f"🛡️B: 3Y PBR 평균 {eff_trap_bull_pbr:.2f}x(BPS {bps:,.0f}원) [가치함정]"
+            bear_mult_label = f"🛡️B: 청산 PBR {bear_mult_b:.2f}x(BPS {bps:,.0f}원) [가치함정] (비함정 5Y 하방 {a2_bear_p:.2f}x={a2_bear_v:,}원)"
         else:
             valuation_regime_mode = "type_b_value_trap"
-            base_mult_base_str = f"PBR 하위 20% {eff_trap_base_pbr:.2f}x [유형 B 확정]"
-            bull_mult_base_str = f"PBR 3년 평균 {eff_trap_bull_pbr:.2f}x [유형 B 확정]"
-            bear_mult_label = f"청산가치 PBR {bear_mult_b:.2f}x [유형 B 확정] (할증 0%)"
+            base_mult_base_str = f"3Y PBR 하위 20% {eff_trap_base_pbr:.2f}x(BPS {bps:,.0f}원) [유형 B 확정]"
+            bull_mult_base_str = f"3Y PBR 평균 {eff_trap_bull_pbr:.2f}x(BPS {bps:,.0f}원) [유형 B 확정]"
+            bear_mult_label = f"청산가치 PBR {bear_mult_b:.2f}x(BPS {bps:,.0f}원) [유형 B 확정] (할증 0%)"
     elif is_type_a2:
         # [PATCH v5.2.1 / v5.2.2] Confirmed Non-Trap (--no-value-trap) on cyclical trough -> 5Y Cycle PBR for BOTH B & A!
+        applied_band_window = "5Y"
         eff_a2_bear_pbr, eff_a2_base_pbr, eff_a2_bull_pbr, bear_auto_b, base_auto_b, bull_auto_b, a2_blbl, a2_ulbl, a2_wfwd = _compute_5y_cycle_anchor()
         fwd_eps_weight = a2_wfwd
+        applied_w_per = 0.5 if a2_wfwd > 0 else 0.0
+        applied_w_pbr = 1.0 - applied_w_per
+        bear_winning_basis = f"5Y 하방 PBR {eff_a2_bear_pbr:.2f}x × BPS {bps:,.0f}원"
         valuation_regime_mode = "type_a2_capex_trough"
-        base_mult_base_str = f"{a2_blbl} [유형 A-2 비함정 확정]"
-        bull_mult_base_str = f"{a2_ulbl} [유형 A-2 비함정 확정]"
-        bear_mult_label = f"하방 지지선 PBR {eff_a2_bear_pbr:.2f}x (할증 0% 고정)"
+        base_mult_base_str = f"{a2_blbl}({bps_basis_lbl}) [유형 A-2 비함정 확정]"
+        bull_mult_base_str = f"{a2_ulbl}({bps_basis_lbl}) [유형 A-2 비함정 확정]"
+        bear_mult_label = f"5Y 하방 PBR {eff_a2_bear_pbr:.2f}x(BPS {bps:,.0f}원) (할증 0% 고정)"
     else:
         # [PATCH v5.1 Option A-2 #1] Pure Fundamental Bear Floor (ZERO dependency on curr_price):
         # Uses bounded cycle trough multiples (or midpoint with 3Y p20 for low-vol box stocks)
         # so Bear/Base/Bull stay 100% invariant to daily stock price fluctuations.
+        applied_band_window = "3Y"
         eff_bear_pbr = (0.5 * (pbr_p20 + min(pbr_p20, pbr_10y_min))) if is_low_vol_box else min(pbr_p20, pbr_10y_min)
         eff_bear_per = (0.5 * (per_p20 + min(per_p20, per_10y_min))) if is_low_vol_box else min(per_p20, per_10y_min)
         bear_pbr_val = bps * eff_bear_pbr if bps and bps > 0 else 0
@@ -3277,6 +3611,15 @@ def compute_section3_stock_nature_and_tp1(
         bear_auto_b = (
             round(min(bear_candidates) / 10) * 10 if bear_candidates else round(low_52w_close)
         )
+        if bear_pbr_val > 0 and bear_per_val > 0:
+            if bear_per_val <= bear_pbr_val:
+                bear_winning_basis = f"min(PER {eff_bear_per:.2f}x={round(bear_per_val/10)*10:,}원, PBR {eff_bear_pbr:.2f}x={round(bear_pbr_val/10)*10:,}원) ➔ PER 채택"
+            else:
+                bear_winning_basis = f"min(PBR {eff_bear_pbr:.2f}x={round(bear_pbr_val/10)*10:,}원, PER {eff_bear_per:.2f}x={round(bear_per_val/10)*10:,}원) ➔ PBR 채택"
+        elif bear_pbr_val > 0:
+            bear_winning_basis = f"PBR 하단 {eff_bear_pbr:.2f}x × BPS {bps:,.0f}원"
+        elif bear_per_val > 0:
+            bear_winning_basis = f"PER 하단 {eff_bear_per:.2f}x × TTMEPS {trailing_eps:,.0f}원"
 
         per_base_val = eps_for_valuation * eff_per_p65 if eps_for_valuation and eps_for_valuation > 0 else 0
         per_bull_val = eps_for_valuation * eff_per_p90 if eps_for_valuation and eps_for_valuation > 0 else 0
@@ -3300,33 +3643,47 @@ def compute_section3_stock_nature_and_tp1(
                 w_per, w_pbr = 0.30, 0.70
             else:
                 w_per, w_pbr = 0.50, 0.50
+            applied_w_per, applied_w_pbr = w_per, w_pbr
             base_auto_b = round((per_base_val * w_per + pbr_base_val * w_pbr) / 10) * 10
             bull_auto_b = round((per_bull_val * w_per + pbr_bull_val * w_pbr) / 10) * 10
             fwd_eps_weight = w_per if fwd_eps_used else 0.0
         elif per_base_val > 0:
+            applied_w_per, applied_w_pbr = 1.0, 0.0
             base_auto_b = round(per_base_val / 10) * 10
             bull_auto_b = round(per_bull_val / 10) * 10
             fwd_eps_weight = 1.0 if fwd_eps_used else 0.0
         elif pbr_base_val > 0:
+            applied_w_per, applied_w_pbr = 0.0, 1.0
             base_auto_b = round(pbr_base_val / 10) * 10
             bull_auto_b = round(pbr_bull_val / 10) * 10
         else:
+            applied_w_per, applied_w_pbr = 0.0, 0.0
             base_auto_b = round(curr_price * 1.20)
             bull_auto_b = round(curr_price * 1.50)
 
         if bear_auto_b >= base_auto_b:
             bear_auto_b = round((base_auto_b * 0.75) / 10) * 10
+            bear_winning_basis = f"Base×0.75 안전 하단 캡 ({bear_auto_b:,}원)"
 
         valuation_regime_mode = "type_a_peak_cap" if is_peak_earnings else "type_a_normal"
-        if is_peak_earnings:
-            base_mult_base_str = f"{primary_m} 피크캡 (PER {eff_per_p65:.1f}x / PBR {pbr_p65:.2f}x)"
-            bull_mult_base_str = f"{primary_m} 피크캡 (PER {eff_per_p90:.1f}x / PBR {pbr_p90:.2f}x)"
-        elif primary_m == "PBR":
-            base_mult_base_str = f"PBR 상위 65% ({pbr_p65:.2f}x)"
-            bull_mult_base_str = f"PBR 상위 90% ({pbr_p90:.2f}x)"
+        sotp_tag = "[SOTP] " if sotp_active else ""
+        if applied_w_per > 0 and applied_w_pbr > 0:
+            w_pbr_pct, w_per_pct = int(round(applied_w_pbr * 100)), int(round(applied_w_per * 100))
+            if is_peak_earnings:
+                base_mult_base_str = f"{sotp_tag}3Y 피크캡: PBR {pbr_p65:.2f}x({bps_basis_lbl},{w_pbr_pct}%)+PER {eff_per_p65:.1f}x({eps_basis_lbl},{w_per_pct}%)"
+                bull_mult_base_str = f"{sotp_tag}3Y 피크캡: PBR {pbr_p90:.2f}x({bps_basis_lbl},{w_pbr_pct}%)+PER {eff_per_p90:.1f}x({eps_basis_lbl},{w_per_pct}%)"
+            else:
+                base_mult_base_str = f"{sotp_tag}3Y PBR p65 {pbr_p65:.2f}x({bps_basis_lbl},{w_pbr_pct}%)+PER p65 {eff_per_p65:.1f}x({eps_basis_lbl},{w_per_pct}%)"
+                bull_mult_base_str = f"{sotp_tag}3Y PBR p90 {pbr_p90:.2f}x({bps_basis_lbl},{w_pbr_pct}%)+PER p90 {eff_per_p90:.1f}x({eps_basis_lbl},{w_per_pct}%)"
+        elif applied_w_pbr > 0:
+            tag_p = "3Y 피크캡 " if is_peak_earnings else "3Y "
+            base_mult_base_str = f"{sotp_tag}{tag_p}PBR p65 {pbr_p65:.2f}x({bps_basis_lbl})"
+            bull_mult_base_str = f"{sotp_tag}{tag_p}PBR p90 {pbr_p90:.2f}x({bps_basis_lbl})"
         else:
-            base_mult_base_str = f"{primary_m} 상위 65% ({eff_per_p65:.1f}x)"
-            bull_mult_base_str = f"{primary_m} 상위 90% ({eff_per_p90:.1f}x)"
+            tag_p = "3Y 피크캡 " if is_peak_earnings else "3Y "
+            base_mult_base_str = f"{tag_p}PER p65 {eff_per_p65:.1f}x({eps_basis_lbl})"
+            bull_mult_base_str = f"{tag_p}PER p90 {eff_per_p90:.1f}x({eps_basis_lbl})"
+        bear_mult_label = f"{bear_winning_basis} (할증 0%)"
 
     op_yoy = sec2_res.get("op_yoy_used")
 
@@ -3676,7 +4033,76 @@ def compute_section3_stock_nature_and_tp1(
                     f"🟢 [레드팀 Capa 검증 통과] 가동률({capa_util_pct:.1f}%) 및 믹스 개선 기준 연간 물리적 영업이익 상한({max_organic_op_eok:,.1f}억) 내 달성 가능 (Base 연간 내재 OP {implied_op_base_a_eok:,.1f}억)"
                 )
 
-    print("\n    ▶ [시나리오 목표가 가이드라인 — 🛡️ 대안 B (중심 닻) vs 🚀 대안 A (v5.2.1 할증 상단)]:")
+    # [NEW v5.3] Kill-Switch vs Base Implied Quarterly OP Alignment Check + Key Assumption Sensitivity Table
+    kill_switch_base_aligned = True
+    kill_switch_base_note = ""
+    raw_ks_q_floor = sec2_res.get("op_kill_floor_eok")
+    if implied_op_base_a_eok and implied_op_base_a_eok > 0 and raw_ks_q_floor and float(raw_ks_q_floor) > 0:
+        base_q_avg = round(float(implied_op_base_a_eok) / 4.0, 1)
+        if float(raw_ks_q_floor) > base_q_avg:
+            aligned_q_floor = round(base_q_avg * 0.85, 1)
+            kill_switch_base_aligned = False
+            kill_switch_base_note = (
+                f"Base 연내재 OP 분기평균({base_q_avg:,.1f}억) 대비 단일분기 하한({float(raw_ks_q_floor):,.1f}억) 초과 ➔ "
+                f"Base 정합 단일분기 하한({aligned_q_floor:,.1f}억) 또는 2분기 합({sec2_res.get('op_2q_sum_kill_floor_eok', 0):,.1f}억) 우선 적용"
+            )
+            sec2_res["op_kill_floor_base_aligned_eok"] = aligned_q_floor
+            if kill_switch_base_note not in str(sec2_res.get("kill_switch_guide", "")):
+                sec2_res["kill_switch_guide"] = (
+                    f"{sec2_res.get('kill_switch_guide', '')} [※ {kill_switch_base_note}]"
+                )
+
+    # Sensitivity Analysis: quantify impact (%) of the BIG knobs vs small knobs
+    pbr_5y_med_s = float(sec2_res.get("pbr_5y_median") or sec2_res.get("pbr_3y_mean") or pbr_p65)
+    pbr_5y_p65_s = float(sec2_res.get("pbr_5y_p65") or pbr_p65)
+    pbr_5y_p90_s = float(sec2_res.get("pbr_5y_p90") or pbr_p90)
+    per_3y_mean_s = float(sec2_res.get("per_3y_mean") or eff_per_p65)
+    if sotp_active:
+        _p50_pbr_v = (core_fwd_bps * pbr_5y_med_s) + non_op_per_sh
+        _5y_p65_pbr_v = (core_fwd_bps * pbr_5y_p65_s) + non_op_per_sh
+        _5y_p90_pbr_v = (core_fwd_bps * pbr_5y_p90_s) + non_op_per_sh
+    else:
+        _p50_pbr_v = forward_bps * pbr_5y_med_s if forward_bps > 0 else 0.0
+        _5y_p65_pbr_v = forward_bps * pbr_5y_p65_s if forward_bps > 0 else 0.0
+        _5y_p90_pbr_v = forward_bps * pbr_5y_p90_s if forward_bps > 0 else 0.0
+    _p50_per_v = eps_for_valuation * per_3y_mean_s if eps_for_valuation and eps_for_valuation > 0 else 0.0
+
+    def _blend_sens(pbr_v, per_v):
+        if applied_w_per > 0 and applied_w_pbr > 0 and pbr_v > 0 and per_v > 0:
+            return round((per_v * applied_w_per + pbr_v * applied_w_pbr) / 10) * 10
+        if pbr_v > 0:
+            return round(pbr_v / 10) * 10
+        if per_v > 0:
+            return round(per_v / 10) * 10
+        return final_base_b
+
+    sens_p50_base = _blend_sens(_p50_pbr_v, _p50_per_v)
+    sens_5y_p65_base = _blend_sens(_5y_p65_pbr_v, eps_for_valuation * eff_per_p65 if eps_for_valuation else 0.0)
+    sens_5y_p90_bull = _blend_sens(_5y_p90_pbr_v, eps_for_valuation * eff_per_p90 if eps_for_valuation else 0.0)
+    ev_weighted_b = int(round((0.25 * final_bull_b + 0.50 * final_base_b + 0.25 * bear_auto_b) / 10) * 10)
+    ev_weighted_a = int(round((0.25 * final_bull_a + 0.50 * final_base_a + 0.25 * bear_auto_b) / 10) * 10)
+    ev_upside_b = round(((ev_weighted_b / curr_price) - 1.0) * 100.0, 1) if curr_price > 0 else 0.0
+    ev_upside_a = round(((ev_weighted_a / curr_price) - 1.0) * 100.0, 1) if curr_price > 0 else 0.0
+    sensitivity_summary = {
+        "anchor_base_b": final_base_b,
+        "p50_median_base": sens_p50_base,
+        "p50_vs_base_pct": round(((sens_p50_base / final_base_b) - 1.0) * 100.0, 1) if final_base_b > 0 else 0.0,
+        "pbr_5y_p65_base": sens_5y_p65_base,
+        "pbr_5y_p65_vs_base_pct": round(((sens_5y_p65_base / final_base_b) - 1.0) * 100.0, 1) if final_base_b > 0 else 0.0,
+        "pbr_5y_p90_bull": sens_5y_p90_bull,
+        "pbr_5y_p90_vs_bull_pct": round(((sens_5y_p90_bull / final_bull_b) - 1.0) * 100.0, 1) if final_bull_b > 0 else 0.0,
+        "model_a_base": final_base_a,
+        "model_a_vs_base_pct": round(((final_base_a / final_base_b) - 1.0) * 100.0, 1) if final_base_b > 0 else 0.0,
+        "ev_weighted_b": ev_weighted_b,
+        "ev_weighted_a": ev_weighted_a,
+        "ev_upside_b_pct": ev_upside_b,
+        "ev_upside_a_pct": ev_upside_a,
+        "applied_band_window": applied_band_window,
+        "applied_w_per": applied_w_per,
+        "applied_w_pbr": applied_w_pbr,
+    }
+
+    print("\n    ▶ [시나리오 목표가 가이드라인 — 🛡️ 대안 B (중심 닻) vs 🚀 대안 A (v5.3 할증 상단)]:")
     print(
         f"      • Bull (호황 상단): 🛡️ 대안 B {final_bull_b:,.0f}원 ({(final_bull_b/curr_price-1)*100:+.1f}%)  |  🚀 대안 A {final_bull_a:,.0f}원 ({(final_bull_a/curr_price-1)*100:+.1f}%) [{bull_mult_label}]"
     )
@@ -3736,6 +4162,13 @@ def compute_section3_stock_nature_and_tp1(
         "red_team_capa_verdict": red_team_capa_verdict,
         "implied_op_base_a_eok": implied_op_base_a_eok,
         "implied_op_bull_a_eok": implied_op_bull_a_eok,
+        "applied_band_window": applied_band_window,
+        "applied_w_per": applied_w_per,
+        "applied_w_pbr": applied_w_pbr,
+        "cycle_peak_level_blocked": cycle_peak_level_blocked,
+        "kill_switch_base_aligned": kill_switch_base_aligned,
+        "kill_switch_base_note": kill_switch_base_note,
+        "sensitivity": sensitivity_summary,
     }
 
 
@@ -3895,9 +4328,12 @@ def compute_technical_snapshot(df_day, df_week, sec2_res):
         if 0.0 <= w_vp_dist_pct <= 12.0:
             w_vp_status = "POC돌파지지(+15점)"
             vp_pts = 15
-        elif w_vp_dist_pct > 12.0:
+        elif 12.0 < w_vp_dist_pct <= 30.0:
             w_vp_status = "매물벽상단순항(+10점)"
-            vp_pts = 10 if w_vp_dist_pct <= 30.0 else 4
+            vp_pts = 10
+        elif w_vp_dist_pct > 30.0:
+            w_vp_status = "매물벽상단순항(+4점·이격과다완화)"
+            vp_pts = 4
         elif -6.0 <= w_vp_dist_pct < 0.0:
             w_vp_status = "POC돌파시도(+6점)"
             vp_pts = 6
@@ -3956,7 +4392,22 @@ def compute_technical_snapshot(df_day, df_week, sec2_res):
         )
         op_yoy_v = float(sec2_res.get("op_yoy_used") or 0.0)
         qoq_op_v = float(sec2_res.get("qoq_op_pct") or 0.0)
-        opm_pts = 15 if (op_yoy_v >= 25.0 and qoq_op_v >= 0.0) else (5 if op_yoy_v > 0 else (-15 if qoq_op_v <= -15.0 else 0))
+        op_growth_pts = 15 if (op_yoy_v >= 25.0 and qoq_op_v >= 0.0) else (5 if op_yoy_v > 0 else (-15 if qoq_op_v <= -15.0 else 0))
+        q_opm_kc = sec2_res.get("q_opm_score_kc")
+        if q_opm_kc is not None:
+            # [NEW v5.3] Aligned with korean cycle/core/opm_scorer.py & static_cache_prefix PART B (ΔOPM & Accel primary)
+            kc_pts = int(q_opm_kc)
+            if kc_pts == 0 and op_yoy_v >= 25.0 and qoq_op_v >= 15.0:
+                opm_pts = 5
+            elif kc_pts > 0 and qoq_op_v <= -15.0:
+                opm_pts = 0
+            else:
+                opm_pts = kc_pts
+            opm_score_mode = "unified_opm_accel_kc"
+        else:
+            opm_pts = op_growth_pts
+            opm_score_mode = "fallback_op_yoy_qoq"
+
         w_swing_score = max(0, min(100, int(round(50 + ma_pts + vp_pts + mom_pts + opm_pts))))
         # [PATCH v5.1 Option A-2 #4] Hysteresis Buffer (45 ~ 55 pts) to prevent grade flip-flopping on 2~3 pt changes:
         # - < 45 pts: Confirmed Grade C (Downtrend / Below POC)
@@ -3966,9 +4417,21 @@ def compute_technical_snapshot(df_day, df_week, sec2_res):
         prev_score = sec2_res.get("prev_swing_score")
         prev_entered_deep_c = (prev_grade == "C") and (prev_score is not None and float(prev_score) < 45.0)
         if w_swing_score >= 80 and opm_pts >= 5 and w_vp_dist_pct >= 0:
-            w_swing_grade, w_swing_signal = "S", "🎯 S급 중기 스윙 타점 (DART 이익가속 + 주봉 POC 매물대 돌파 + 20주선 골든 이격)"
+            # [NEW v5.3] Dynamic reason composition (never print '20주선 골든 이격' unless actually true!)
+            _s_tags = ["DART 이익가속"]
+            _s_tags.append("주봉 POC 돌파지지" if w_vp_dist_pct <= 12.0 else "주봉 POC 상단 순항")
+            if -3.0 <= w_disp20 <= 12.0 and curr_w_close >= w_ma60:
+                _s_tags.append("20주선 골든 이격")
+            elif w_ma5 >= w_ma20 >= w_ma60:
+                _s_tags.append("완전 정배열")
+            elif w_ma20 >= w_ma60:
+                _s_tags.append("중기 정배열")
+            if curr_hist < 0:
+                _s_tags.append("단기 MACD 조정 병행")
+            w_swing_grade, w_swing_signal = "S", f"🎯 S급 중기 스윙 타점 ({' + '.join(_s_tags)})"
         elif w_swing_score >= 68:
-            w_swing_grade, w_swing_signal = "A", "🟢 A급 중기 스윙 우위 (정배열·매물대 상단 안착)"
+            _a_sub = "정배열·매물대 상단 안착" if (w_ma20 >= w_ma60 and w_vp_dist_pct >= 0) else "중기 스윙 우위(단기 이격 점검)"
+            w_swing_grade, w_swing_signal = "A", f"🟢 A급 중기 스윙 우위 ({_a_sub})"
         elif w_swing_score >= 55:
             w_swing_grade, w_swing_signal = "B", "🔵 B급 눌림목/지지 확인 (20주선 및 POC 지지 체크)"
         elif w_swing_score >= 45:
@@ -4030,6 +4493,10 @@ def compute_technical_snapshot(df_day, df_week, sec2_res):
             "w_swing_score": w_swing_score,
             "w_swing_grade": w_swing_grade,
             "w_swing_signal": w_swing_signal,
+            "opm_pts_used": opm_pts,
+            "opm_pts_kc": q_opm_kc,
+            "opm_pts_growth": op_growth_pts,
+            "opm_score_mode": opm_score_mode,
         })
 
     return res
@@ -4269,6 +4736,58 @@ def compute_section4_master_sop_indicators(df_day, df_week, sec2_res, sec3_res, 
         f"    - 🔒 [2단계: 상단 매물대 돌파 후 본절 보호핀 (Trailing Stop 2)]: {breakout_trail_pin:,}원 (주가가 20일 매물대 상단 {res.get('poc_high', buy3):,}원 돌파 안착 성공 시에만 손절선을 이 가격으로 상향 이동)"
     )
 
+    # [NEW v5.3] Explicit 3-Tier Master Decision Hierarchy & Observable Fundamental Entry Gate
+    sens_s3 = sec3_res.get("sensitivity") or {}
+    ev_b_val = sens_s3.get("ev_weighted_b") or int(round((0.25 * sec3_res.get("bull_auto", bull_a) + 0.50 * base_b + 0.25 * bear_b) / 10) * 10)
+    ev_a_val = sens_s3.get("ev_weighted_a") or int(round((0.25 * bull_a + 0.50 * base_a + 0.25 * bear_b) / 10) * 10)
+    ev_up_b = round(((ev_b_val / curr_p) - 1.0) * 100.0, 1) if curr_p > 0 else 0.0
+    ev_up_a = round(((ev_a_val / curr_p) - 1.0) * 100.0, 1) if curr_p > 0 else 0.0
+    w_grade_now = res.get("w_swing_grade", "B")
+    tier1_kpi = sec2_res.get("kill_switch_tier1_kpi") or "핵심 선행 KPI(수주잔고·가동률·변동비율)"
+    entry_fundamental_gate = (
+        f"가격 도달 시점 관측 필수 조건: [{tier1_kpi}] 정상 유지 & Kill-Switch 미발동 확인 시에만 체결 "
+        f"(펀더멘털 훼손 동반 급락 시 자동 매수 금지 · 재평가 대기)"
+    )
+
+    if is_type_b_trap:
+        new_entry_verdict = "🚫 신규 진입 보류 (가치함정/분리판독 확정 전)"
+    elif is_track2:
+        new_entry_verdict = "🔥 신규 예외 진입 허용 (Track 2 S-Curve 주도주 8중 게이트 통과)"
+    elif is_overvalued:
+        new_entry_verdict = f"⏳ 신규 추격매수 금지 ➔ 안전마진 눌림목({buy1:,}~{buy3:,}원) + 펀더멘털 유효성 확인 후 진입"
+    elif is_downtrend_hold:
+        new_entry_verdict = "⚠️ 신규 칼날받기 차단 (주봉 C등급 ➔ 하방 지지선·20주선 회복 대기)"
+    else:
+        new_entry_verdict = f"🟢 신규 분할매수 가능 (Base {base_b:,}원 대비 저평가 · 오름차순 분할 집행)"
+
+    if is_type_b_trap or op_slope_decel_active or sc_sell_active or w_grade_now == "C":
+        holder_verdict = f"⚠️ 기보유자 비중 축소/방어 우선 (보호핀 {breakout_trail_pin:,}원·Kill-Switch 엄수)"
+        negative_ev_hold_reason = ""
+    elif ev_up_a < 0 and curr_p < bull_a:
+        holder_verdict = f"🛡️ 기보유자 조건부 추세 보유 (2단계 보호핀 {breakout_trail_pin:,}원 준수 · TP1 {tp1_b:,}원 분할 익절)"
+        negative_ev_hold_reason = (
+            f"확률가중 기대값(🛡️ {ev_up_b:+.1f}% / 🚀 {ev_up_a:+.1f}%)이 음수이므로 신규 매수는 엄금하되, "
+            f"① Kill-Switch 미발동(실적 추세 유효) · ② 주봉 {w_grade_now}등급({res.get('w_swing_score', 50)}점) 추세 유지 · "
+            f"③ 2단계 본절 보호핀({breakout_trail_pin:,}원) 이탈 시 즉시 수익 확정 조건으로 기보유 물량만 TP1/Bull 상단까지 추세 보유."
+        )
+    elif curr_p >= bull_a:
+        holder_verdict = f"💰 기보유자 분할 익절 구간 (Bull 상단 {bull_a:,}원 도달 · MFI 과열 점검)"
+        negative_ev_hold_reason = ""
+    else:
+        holder_verdict = f"🟢 기보유자 추세 보유 (기대값 양(+) · 2단계 보호핀 {breakout_trail_pin:,}원 상향 관리)"
+        negative_ev_hold_reason = ""
+
+    master_decision_hierarchy = {
+        "rule_summary": "1순위 신규진입=가치 닻(Base/Track2) | 2순위 기보유=상단(TP1·Bull)+2단계 보호핀+Kill-Switch | 3순위 타이밍·비중=주봉스윙·3요소",
+        "ev_weighted_b": ev_b_val,
+        "ev_weighted_a": ev_a_val,
+        "ev_upside_b_pct": ev_up_b,
+        "ev_upside_a_pct": ev_up_a,
+        "new_entry_verdict": new_entry_verdict,
+        "holder_verdict": holder_verdict,
+        "negative_ev_hold_reason": negative_ev_hold_reason,
+    }
+
     res.update({
         "buy1": buy1,
         "buy2": buy2,
@@ -4283,6 +4802,8 @@ def compute_section4_master_sop_indicators(df_day, df_week, sec2_res, sec3_res, 
         "is_value_trap_hold": is_type_b_trap,
         "is_downtrend_hold": is_downtrend_hold,
         "sop_mode_desc": sop_mode_desc,
+        "entry_fundamental_gate": entry_fundamental_gate,
+        "master_decision_hierarchy": master_decision_hierarchy,
     })
     return res
 
@@ -4708,10 +5229,11 @@ def export_pipeline_ssot(
 
     s13_resolved = step1_3_res or (sec3_res.get("step1_3_bm_slope") if isinstance(sec3_res, dict) else None) or {}
     payload = {
-        "version": "5.2",
+        "version": "5.3",
         "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "stock_code": str(stock_code).zfill(6),
         "corp_name": corp_name,
+        "data_quarter": sec2_res.get("latest_quarter_label", "N/A"),
         "anchor_price": int(curr_price),
         "primary_metric": sec8_res.get("primary_metric", "PBR"),
         "bench": bench,
@@ -4825,10 +5347,19 @@ def export_pipeline_ssot(
 
     s13_fix = s13.get("fixed_cost_ratio_pct")
     s13_var = s13.get("var_cost_ratio_pct")
+    s13_prev_var = s13.get("prev_var_cost_ratio_pct")
+    s13_var_d = s13.get("var_cost_delta_pctp")
     s13_cm = s13.get("contribution_margin_pct")
     s13_dol = s13.get("dol")
+    s13_emp_dol = s13.get("empirical_dol")
+    emp_dol_str = f" / DART 실측 회귀 DOL **`{s13_emp_dol:.2f}배`**" if s13_emp_dol is not None else ""
+    var_delta_str = (
+        f" (전기 `{s13_prev_var:.1f}%` 대비 `{s13_var_d:+.1f}%p`)"
+        if (s13_prev_var is not None and s13_var_d is not None)
+        else ""
+    )
     if s13_fix is not None and s13_var is not None and s13_dol is not None:
-        s13_cost_cell = f"고정비율 **`{s13_fix:.1f}%`** / 변동비율 **`{s13_var:.1f}%`** / 공헌이익률 `{s13_cm:.1f}%` ➔ 이론 DOL **`{s13_dol:.2f}배`**"
+        s13_cost_cell = f"고정비율 **`{s13_fix:.1f}%`** / 변동비율 **`{s13_var:.1f}%`**{var_delta_str} / 공헌이익률 `{s13_cm:.1f}%` ➔ 이론 DOL **`{s13_dol:.2f}배`**{emp_dol_str}"
     elif s13_dol is not None:
         s13_cost_cell = f"DART 분기 시계열 실측 DOL **`{s13_dol:.2f}배`** (`비용의 성격별 분류` 주석 정밀 입력 권장)"
     else:
@@ -4837,7 +5368,7 @@ def export_pipeline_ssot(
     s13_var_map = {"down": "🟢하락(마진우호)", "flat": "➡️보합", "up": "🔴상승(원가압박)", None: "미입력"}
     s13_trend_cell = (
         f"가동률/볼륨 **{s13_tr_map.get(s13.get('util_trend'), '미입력')}** (`{float(s13.get('capa_util_pct', 0.0)):.1f}%`) · "
-        f"변동비율 **{s13_var_map.get(s13.get('var_cost_trend'), '미입력')}** · "
+        f"변동비율 **{s13_var_map.get(s13.get('var_cost_trend'), '미입력')}**{var_delta_str} · "
         f"신규증설 `{'✅확정' if s13.get('capa_expand') else '없음'}` · ASP인상 `{'✅확정' if s13.get('asp_up') else '없음'}`"
     )
     s13_base_m = float(s13.get("op_slope_base_mult", 1.0))
@@ -4849,36 +5380,70 @@ def export_pipeline_ssot(
         else ""
     )
     s2_type_summary = sec2_res.get("verdict", "🟢 [유형 A]")
-    s2_band_note = (
-        f"5년(60M) PBR p20 `{sec2_res['pbr_5y_p20']:.2f}x` ~ 중위 `{sec2_res['pbr_5y_median']:.2f}x` ~ p90 `{sec2_res['pbr_5y_p90']:.2f}x`"
-        if sec2_res.get("pbr_5y_p90") is not None
-        else "3년 PBR 밴드 기준"
+    applied_win = sec3_res.get("applied_band_window", "3Y")
+    band_3y_txt = (
+        f"3Y PBR p20 `{sec2_res['pbr_3y_p20']:.2f}x`~p65 `{sec2_res['pbr_3y_p65']:.2f}x`~p90 `{sec2_res['pbr_3y_p90']:.2f}x`"
+        if sec2_res.get("pbr_3y_p90") is not None
+        else "3Y PBR N/A"
     )
+    band_5y_txt = (
+        f"5Y(60M) PBR p20 `{sec2_res['pbr_5y_p20']:.2f}x`~중위 `{sec2_res['pbr_5y_median']:.2f}x`~p90 `{sec2_res['pbr_5y_p90']:.2f}x`"
+        if sec2_res.get("pbr_5y_p90") is not None
+        else ""
+    )
+    if applied_win == "5Y" and band_5y_txt:
+        s2_band_note = f"**[적용: 5Y]** {band_5y_txt} (참고: {band_3y_txt})"
+    elif band_5y_txt:
+        s2_band_note = f"**[적용: {applied_win}]** {band_3y_txt} | [참고 5Y] {band_5y_txt}"
+    else:
+        s2_band_note = f"**[적용: {applied_win}]** {band_3y_txt}"
+
+    s2_cycle_lvl_txt = f"{sec2_res.get('cycle_level_label', '🟡 사이클 중간 궤도')} ({sec2_res.get('cycle_level_detail', 'N/A')})"
+    s2_data_q = sec2_res.get("latest_quarter_label", "N/A")
+    s2_yoy_q = sec2_res.get("yoy_quarter_summary_str", "N/A")
+    s2_ttm_s = sec2_res.get("ttm_summary_str", "N/A")
     bull_mult_col = sec3_res.get("bull_mult_label") or f"{sec8_res['primary_metric']} 상위 90% (대안A ×{sec3_res['bull_mult_a']:.4f})"
     base_mult_col = sec3_res.get("base_mult_label") or f"{sec8_res['primary_metric']} 상위 65% (대안A ×{sec3_res['base_mult_a']:.4f})"
     bear_mult_col = sec3_res.get("bear_mult_label") or "하방 지지선 (할증 0% 고정)"
 
-    auto_md = f"""<!-- [AUTO-GENERATED BY backtest_valuation.py v5.2 — DO NOT EDIT NUMBERS MANUALLY] -->
+    sens = sec3_res.get("sensitivity") or {}
+    sens_block = ""
+    if sens:
+        sens_block = f"""
+### 📌 [코드 자동 생성 2-E] 핵심 가정 민감도 & 확률가중 기대가치 (25/50/25 고정) 요약표
+| 민감도 비교 축 (큰 손잡이 ➔ 작은 손잡이) | 산출 적정주가 (원) | 현행 Base(`{sens.get('anchor_base_b', 0):,}원`) 대비 | 현재가(`{int(curr_price):,}원`) 대비 | 해석 및 시사점 |
+| :--- | :---: | :---: | :---: | :--- |
+| **① 보수 중립 (5Y 중위 PBR p50 + 3Y 평균 PER)** | **`{sens.get('p50_median_base', 0):,}원`** | **`{sens.get('p50_vs_base_pct', 0.0):+.1f}%`** | `{(sens.get('p50_median_base', 0)/curr_price - 1)*100 if curr_price else 0:+.1f}%` | 멀티플 퍼센타일(`p65 → p50`) 변경 시 가장 큰 적정가 민감도 |
+| **② 5년 풀사이클 밴드 전환 (5Y PBR p65 적용)** | **`{sens.get('pbr_5y_p65_base', 0):,}원`** | **`{sens.get('pbr_5y_p65_vs_base_pct', 0.0):+.1f}%`** | `{(sens.get('pbr_5y_p65_base', 0)/curr_price - 1)*100 if curr_price else 0:+.1f}%` | 3Y vs 5Y(60M) 밴드 잣대 차이 (Bull 5Y p90: `{sens.get('pbr_5y_p90_bull', 0):,}원`, `{sens.get('pbr_5y_p90_vs_bull_pct', 0.0):+.1f}%`) |
+| **③ 현행 기준 닻 (🛡️ 대안 B · 적용 `{sens.get('applied_band_window', '3Y')}`)** | **`{sens.get('anchor_base_b', 0):,}원`** | `0.0%` | `{b_up_b:+.1f}%` | 순수 DART 역사적 밴드 닻 (PER `{int(round(sens.get('applied_w_per', 0)*100))}%` / PBR `{int(round(sens.get('applied_w_pbr', 1)*100))}%`) |
+| **④ 선행 기울기·병목·환원 반영 (🚀 대안 A)** | **`{sens.get('model_a_base', 0):,}원`** | **`{sens.get('model_a_vs_base_pct', 0.0):+.1f}%`** | `{b_up_a:+.1f}%` | Step 1.2/1.3/1.8 가중치(`×{sec3_res['base_mult_a']:.4f}`) 단독 반영 효과 |
+| **⑤ 확률가중 기대가치 (25/50/25 고정)** | **🛡️ `{sens.get('ev_weighted_b', 0):,}원` / 🚀 `{sens.get('ev_weighted_a', 0):,}원`** | - | **🛡️ `{sens.get('ev_upside_b_pct', 0.0):+.1f}%` / 🚀 `{sens.get('ev_upside_a_pct', 0.0):+.1f}%`** | 확증편향·이중가산 차단을 위해 25/50/25 고정 유지 |
+"""
 
-### 📌 [코드 자동 생성 1] SOTP 장부 분해 & 4대 레짐 체크 요약표
+    auto_md = f"""<!-- [AUTO-GENERATED BY backtest_valuation.py v5.3 — DO NOT EDIT NUMBERS MANUALLY] -->
+
+### 📌 [코드 자동 생성 1] SOTP 장부 분해 & 4대 레짐 · 3기준점 실적 요약표
 | 검증 항목 | 코드 실측 수치 | 판정 결과 (Code Verdict) |
 | :--- | :--- | :--- |
-| **단일 기준 주가 (Anchor Price)** | **`{int(curr_price):,}원`** | 전 Phase 1~3 100% 동일 고정 |
+| **단일 기준 주가 / DART 기준 분기** | **`{int(curr_price):,}원`** (DART 확정: **`{s2_data_q}`**) | 전 Phase 1~3 및 타 시스템 교차 대조 기준 |
 | **지배주주 순이익 귀속률** | **`{sec2_res['controlling_ratio_pct']:.1f}%`** | 비지배지분 차감 완료 |
-| **Section 2 가치함정 · 사이클 유형 판정** | {s2_band_note}{s2_roe_note} | {s2_type_summary} |
+| **Section 2 가치함정 · 적용 밴드 판정** | {s2_band_note}{s2_roe_note} | {s2_type_summary} |
+| **Section 2 사이클 위치 (수준 분리)** | {sec2_res.get('cycle_level_detail', 'N/A')} | **{sec2_res.get('cycle_level_label', '🟡 사이클 중간 궤도')}** (기울기와 독립 표시) |
 | **Step 1.5 비영업자산 비중 (SOTP 20% 룰)** | 장부 대비 **`{sotp_res['non_op_ratio_book_pct']:.1f}%`** / 시총 대비 **`{sotp_res['non_op_ratio_mcap_pct']:.1f}%`** | {'🚨 **SOTP 분리 평가 발동** (본업BPS ' + f"{sotp_res['core_bps']:,}원)" if sotp_res['sotp_triggered'] else '🟢 **본업 자산 중심 (<20%)**'} |
 | **Step 1.5 본업 이익 유지력 (Core ROIC)** | TTM 영업이익 **`{sotp_res['nopat_eok']/0.78:,.1f}억`** (NOPAT **`{sotp_res['nopat_eok']:,.1f}억`**) | {'✅ **본업 이익 유지 견고**' if sotp_res['core_profit_sustainable'] else '⚠️ **본업 수익성 변동 주의**'} |
 | **Step 2.0 4대 레짐 변화 체크** | {' / '.join(regime_res['flags']) if regime_res['flags'] else '설비·자본·비영업·믹스 급변 없음'} | {'🔄 **레짐 변화 반영 필수**' if regime_res['regime_changed'] else '🟢 **과거 밴드 연속성 유효**'} |
 | **Step 3.0 사이클 고점 함정 가드레일** | {sec3_res['peak_trap_reason'] if sec3_res['is_peak_trap'] else '피크 이익 과열 미해당'} | {'🚨 **피크 멀티플 제한 & Mid-Cycle 캡 발동**' if sec3_res['is_peak_trap'] else '🟢 **정상 멀티플 적용**'} |
-| **직전 분기 대비 (QoQ) 실적 추이** | {sec2_res['qoq_summary_str']} | {sec2_res['qoq_eps_detail']} |
-| **가설 반증 임계치 (Kill-Switch)** | **{sec2_res['kill_switch_guide']}** | 미달 시 가설 즉시 [약화] 강등 |
+| **3기준점 실적 ① 직전 분기 대비 (QoQ)** | {sec2_res['qoq_summary_str']} | {sec2_res['qoq_eps_detail']} |
+| **3기준점 실적 ② 전년 동기 대비 (YoY 단독)** | {s2_yoy_q} | 기간 편향 차단용 동일 분기 YoY·OPM 대조 |
+| **3기준점 실적 ③ 최근 4분기 누적 (TTM YoY)** | {s2_ttm_s} | 연간 환산 추세·실현 레버리지 대조 |
+| **가설 반증 임계치 (2단 Kill-Switch)** | **{sec2_res['kill_switch_guide']}** | 1순위 선행 KPI 우선 · 2순위 실적 하한 미달 시 `[약화]` |
 
-### 📌 [코드 자동 생성 1-B] Step 1.2 S-Curve 10% 변곡점 · 3축 구조적 병목(Capa·기술·특허) · 리드타임 & Step 1.8 K-주주환원 진단표 (v5.2)
+### 📌 [코드 자동 생성 1-B] Step 1.2 S-Curve 10% 변곡점 · 3축 구조적 병목(Capa·기술·특허) · 리드타임 & Step 1.8 K-주주환원 진단표 (v5.3)
 | 진단 축 (3-Axis + K-Return) | 실측 지표 및 근거 | 코드 판정 및 Phase 3 목표주가 가중치 |
 | :--- | :--- | :--- |
 | **① 전방 시장 침투율 (10% 변곡점 여부)** | 1차 침투율 **`{s12.get('penetration_pct', 0.0):.1f}%`**{sec_pen_str} (`{s12.get('penetration_zone', 'N/A')}`) | {'🔥 **10% 골든 변곡점 발화 구간**' if s12.get('is_near_10pct_inflection') else '📌 **확산/성숙 구간 진행**'} (3축 통합 Base `×{s12.get('total_sc_bn_base_mult', 1.0):.2f}` / Bull `×{s12.get('total_sc_bn_bull_mult', 1.0):.2f}`) |
 | **②-A 물리적 Capa 병목 (가동률/증설)** | 공장 가동률 **`{s12.get('capa_util_pct', 0.0):.1f}%`** — {bn_f_capa} | {'🔒 **풀가동 공급 병목 확인**' if s12.get('capa_util_pct', 0) >= 85 else '🟢 **여유 Capa 보유**'} |
-| **②-B 기술격차 해자 (OPM/수율/단가결정력)** | 현 OPM **`{s12.get('curr_opm_pct', 0.0):.1f}%`** — {bn_f_tech} | 고마진 가격전가력(Pricing Power) 점검 |
+| **②-B 기술격차 해자 (OPM/수율/단가결정력)** | 현 OPM **`{s12.get('curr_opm_pct', 0.0):.1f}%`** — {bn_f_tech} | 고마진 가격전가력(Pricing Power · FX 중립 점검) |
 | **②-C 원천특허 · 글로벌 벤더 퀄(Qual) 락인** | {bn_f_pat} | 후발주자 진입장벽(Switching Cost) 점검 |
 | **③ 병목 해소 예상 소요기간 (Lead Time)** | **`{s12.get('bottleneck_grade', 'C')}등급`** (해소 리드타임 **`{s12.get('bottleneck_lead_time_months', 0)}개월`**) | {s12.get('bottleneck_lead_reason', 'N/A')} (PEG 계수 `{s12.get('peg_factor', 0.80):.2f}`) |
 | **③-B S-Curve 3대 매도·디레이팅 시그널** | {s12.get('sell_signal_summary', '🟢 해당 없음')} | {'🚨 **S-Curve 할증 박탈 & 목표주가 디레이팅 반영**' if s12.get('scurve_sell_triggered') else '🟢 **매도 시그널 미감지 (정상 평가)**'} |
@@ -4887,24 +5452,24 @@ def export_pipeline_ssot(
 | **④-C 지배구조 · 내부거래 · 거버넌스 (Step 1.8)** | {s18_rel_label}{s18_gd_str} | {s18.get('tunneling_status', 'N/A')} — {s18_gov_note} (`kgov_mult = ×{s18.get('kgov_mult', 1.0):.4f}`) |
 | **⑤ 레드팀 역산 Capa 천장 검증 (Red-Team)** | 대안 A 연간 내재 영업이익: Base **`{sec3_res.get('implied_op_base_a_eok', 0.0):,.1f}억`** / Bull **`{sec3_res.get('implied_op_bull_a_eok', 0.0):,.1f}억`** | {sec3_res.get('red_team_capa_verdict', 'N/A')} |
 
-### 📌 [코드 자동 생성 1-D] Step 1.3 비즈니스 구조 연계 영업이익 핵심인자 · 영업레버리지(DOL) · 선행 OP 기울기 진단표 (v5.2 · 🚀대안 A 단독 반영)
+### 📌 [코드 자동 생성 1-D] Step 1.3 비즈니스 구조 연계 영업이익 핵심인자 · 영업레버리지(DOL) · 선행 OP 기울기 진단표 (v5.3 · 🚀대안 A 단독 반영)
 | Step 1.3 진단 축 | DART 공시 · 신뢰 자료 실측 근거 | 코드 판정 및 🚀 대안 A 단독 반영 (`🛡️ 대안 B 미변경`) |
 | :--- | :--- | :--- |
 | **① BM 연계 영업이익 핵심인자 (Type {s13.get('sector_type', 'A')})** | {str(s13.get('bm_core_driver', 'N/A')).replace('|', '/')} | `{'제조·고정비 정밀 모드' if s13.get('is_mfg_precision_mode') else '비제조/소비재 공통 프레임'}` (모드: `{s13.get('input_mode', 'auto')}`) |
-| **② 비용구조 & 영업레버리지 (DOL)** | {s13_cost_cell} | {'🔥 **고정비 레버리지 고감도 구조 (DOL≥2.5x / 고정비≥25%)**' if s13.get('is_high_fixed_cost') else '🟢 **표준 비용구조**'} (`{s13.get('dol_source', 'N/A')}`) |
+| **② 비용구조 & 이론 vs 실측 DOL** | {s13_cost_cell} | {'⚠️ **이론 vs 실측 DOL 괴리(준변동비 점검)**' if s13.get('dol_divergence_warn') else ('🔥 **고정비 레버리지 고감도 구조 (DOL≥2.5x / 고정비≥25%)**' if s13.get('is_high_fixed_cost') else '🟢 **표준 비용구조**')} (`{s13.get('dol_source', 'N/A')}`) |
 | **③ 핵심인자 추세 & DART 2차 도함수** | {s13_trend_cell}<br>• DART 실측 가속도: {s13.get('dart_2nd_summary', 'N/A')} | 원시 기울기 **`{s13.get('raw_grade', 'neutral')}`** / 신뢰도 등급 **`{s13.get('slope_evidence', 'auto')}`** |
 | **④ 3중 한국형 안티-피크아웃 가드레일** | {str(s13.get('guardrail_summary', '🟢 정상 통과')).replace('|', '/')} | {'🚨 **Track 2 돌파매수 자동 차단 (감속/역성장 경보)**' if s13.get('op_slope_decel_warn') else '🛡️ **대안 B 순수 DART 닻 100% 보존 + 대안 A 가드레일 검증 완료**'} |
 | **④-B KR-DOL 연속 배율 (v5.2.3)** | {str(s13.get('dol_scale_note', '미적용')).replace('|', '/')} | DOL 크기 비례 기울기 증폭/감쇠 `×{float(s13.get('dol_scale', 1.0)):.2f}` (기준 DOL 2.5 · 범위 0.6~1.4) |
 | **④-C KR-컨센서스 이중가산 흡수 (v5.2.3)** | {str(s13.get('consensus_absorb_note', '미적용')).replace('|', '/')} | 흡수 전 Base `×{float(s13.get('op_slope_base_mult_pre_absorb', s13_base_m)):.4f}` ➔ 흡수 후 `×{s13_base_m:.4f}` (상방 한정 · 하방 100% 유지) |
 | **⑤ 최종 선행 OP 기울기 계수 (`op_slope_mult`)** | **{s13.get('final_label', '⚖️ 유지·중립')}** | **🚀 대안 A 단독 반영: Base `×{s13_base_m:.4f}` (`{(s13_base_m-1)*100:+.1f}%`) / Bull `×{s13_bull_m:.4f}` (`{(s13_bull_m-1)*100:+.1f}%`)** |
 
-### 📌 [코드 자동 생성 2] Phase 3 6열 시나리오 밸류에이션 표 (주 지표: {sec8_res['primary_metric']})
-| 시나리오 | 확률 (고정) | 핵심 드라이버 가정 (AI 해석 영역) | 적용 멀티플 (코드 산출) | 적정주가 (🛡️대안 B / 🚀대안 A) | 현재가 대비 등락률 (🛡️대안 B / 🚀대안 A) |
+### 📌 [코드 자동 생성 2] Phase 3 6열 시나리오 밸류에이션 표 (주 지표: {sec8_res['primary_metric']} · 적용 밴드: `{applied_win}`)
+| 시나리오 | 확률 (고정) | 핵심 드라이버 가정 (AI 해석 영역) | 적용 멀티플 · 산식 (코드 투명 공개) | 적정주가 (🛡️대안 B / 🚀대안 A) | 현재가 대비 등락률 (🛡️대안 B / 🚀대안 A) |
 | :--- | :---: | :--- | :--- | :--- | :--- |
 | **Bull (호황 상단)** | **25%** | {_bull_prompt} | {bull_mult_col} | 🛡️ **{sec3_res['bull_auto']:,}원** / 🚀 **{sec3_res['bull_auto_a']:,}원** | 🛡️ **{u_up_b:+.1f}%** / 🚀 **{u_up_a:+.1f}%** |
 | **Base (기본 적정)** | **50%** | {_base_prompt} | {base_mult_col} | 🛡️ **{sec3_res['base_auto']:,}원** / 🚀 **{sec3_res['base_auto_a']:,}원** | 🛡️ **{b_up_b:+.1f}%** / 🚀 **{b_up_a:+.1f}%** |
 {tp1_row}| **Bear (하방 지지)** | **25%** | {_bear_prompt} | {bear_mult_col} | 🛡️ **{sec3_res['bear_auto']:,}원** / 🚀 **{sec3_res['bear_auto']:,}원** | 🛡️ **{d_dn:+.1f}%** / 🚀 **{d_dn:+.1f}%** |
-{pre_resist_note}
+{pre_resist_note}{sens_block}
 {pe_block}
 
 ### 📌 [코드 자동 생성 3] HTML 계산기 직결 태그 (플레이스홀더 0건)
@@ -4939,6 +5504,7 @@ def run_valuation_backtest(
     total_shares=0,
     fcf=0.0,
     norm_fcf=None,
+    mid_cycle_fcf=None,
     export_json=None,
     penetration_pct=None,
     second_penetration_pct=None,
@@ -4961,6 +5527,7 @@ def run_valuation_backtest(
     bm_core_driver=None,
     fixed_cost_ratio=None,
     var_cost_ratio=None,
+    prev_var_cost_ratio=None,
     util_trend=None,
     var_cost_trend=None,
     op_slope=None,
@@ -4968,6 +5535,7 @@ def run_valuation_backtest(
     capa_expand=False,
     asp_up=False,
     value_trap_override=None,
+    lead_kpi_gate=None,
 ):
     reset_warnings()
     print("\n======================================================================")
@@ -5130,6 +5698,7 @@ def run_valuation_backtest(
         util_trend=util_trend,
         capa_util_pct=(step1_2_res or {}).get("capa_util_pct") or capa_util_pct,
         value_trap_override=value_trap_override,
+        lead_kpi_gate=lead_kpi_gate,
     )
 
     if not export_json and resolved_corp_name:
@@ -5156,8 +5725,13 @@ def run_valuation_backtest(
     # Pre-compute technical snapshot (weekly swing grade, MFI, POC) and inline EV implied growth for Step 3.0 & C-grade forward_eps guard
     tech_snap = compute_technical_snapshot(df_day, df_full_week, sec2_res)
 
+    # Auto-derive Mid-Cycle 5Y Normalized FCF for cyclical sectors (Type A/B) if not explicitly provided
+    eff_mid_cycle_fcf = mid_cycle_fcf
+    if eff_mid_cycle_fcf is None and str(sector_type or "A").upper() in ("A", "B"):
+        eff_mid_cycle_fcf = sec2_res.get("mid_cycle_fcf_est_eok")
+
     inline_rdcf = prev_rdcf
-    if distb_shares > 0 and (fcf > 0 or (norm_fcf is not None and norm_fcf > 0)):
+    if distb_shares > 0 and (fcf > 0 or (norm_fcf is not None and norm_fcf > 0) or (eff_mid_cycle_fcf is not None and eff_mid_cycle_fcf > 0)):
         try:
             from calc_reverse_dcf import analyze_reverse_dcf  # noqa: E402
             inline_rdcf = analyze_reverse_dcf(
@@ -5169,6 +5743,7 @@ def run_valuation_backtest(
                 norm_fcf_eok=norm_fcf,
                 non_op_assets_eok=float(non_op_assets or sotp_res.get("non_op_assets_eok") or 0.0),
                 controlling_equity_eok=float(sotp_res.get("book_eq_eok") or 0.0),
+                mid_cycle_fcf_eok=eff_mid_cycle_fcf,
             )
         except Exception:
             inline_rdcf = prev_rdcf
@@ -5179,12 +5754,14 @@ def run_valuation_backtest(
         if (fcf_v_tmp <= 0 and (inline_rdcf or {}).get("norm_g_ev_pct") is not None)
         else (inline_rdcf or {}).get("implied_g_ev_pct")
     )
+    mid_cycle_g_ev_pct = (inline_rdcf or {}).get("mid_cycle_g_ev_pct")
 
-    # [Phase 3 Section 3] Stock Nature + Cyclical Peak-Multiple Trap Guard + Step 1.3 BM OP Slope + Model B/A (v5.2)
+    # [Phase 3 Section 3] Stock Nature + Cyclical Peak-Multiple Trap Guard + Step 1.3 BM OP Slope + Model B/A (v5.3)
     bm_slope_params = {
         "bm_core_driver": bm_core_driver,
         "fixed_cost_ratio_pct": fixed_cost_ratio,
         "var_cost_ratio_pct": var_cost_ratio,
+        "prev_var_cost_ratio_pct": prev_var_cost_ratio,
         "util_trend": util_trend,
         "var_cost_trend": var_cost_trend,
         "op_slope": op_slope,
@@ -5218,6 +5795,7 @@ def run_valuation_backtest(
         sec8_res=sec8_res,
         tech_snap=tech_snap,
         ev_implied_g=ev_implied_g,
+        mid_cycle_g_ev_pct=mid_cycle_g_ev_pct,
         dart_ts=dart_ts,
         bm_slope_params=bm_slope_params,
     )
@@ -5315,6 +5893,7 @@ if __name__ == "__main__":
     parser.add_argument("--total-shares", type=int, default=0, help="Total issued shares (istc_totqy) for SSOT HTML tag generation")
     parser.add_argument("--fcf", type=float, default=0.0, help="Base FCF in 억 원 for SSOT HTML tag generation")
     parser.add_argument("--norm-fcf", type=float, default=None, help="Owner Normalized FCF in 억 원 when expansion CapEx makes reported FCF <= 0")
+    parser.add_argument("--mid-cycle-fcf", type=float, default=None, help="Optional Mid-Cycle (5Y average/normalized) FCF in 억 원 for cyclical peak check")
     parser.add_argument("--export-json", type=str, default=None, help="Explicit output path for valuation_metrics.json (Single Source of Truth)")
     parser.add_argument("--s-curve-phase2", action="store_true", help="Force enable S-Curve Phase 2 (+10%% Base / +12%% Bull) boost")
     parser.add_argument("--early-ignition", action="store_true", help="Enable DART Early Ignition S-Curve gate (+15%% Base / +20%% Bull)")
@@ -5340,6 +5919,7 @@ if __name__ == "__main__":
     parser.add_argument("--bm-core-driver", type=str, default=None, help="Step 1.3: Business-model-linked #1~2 OP core profit driver description")
     parser.add_argument("--fixed-cost-ratio", type=float, default=None, help="Step 1.3: Fixed cost %% of sales from DART Cost-by-Nature note (depreciation + fixed labor)")
     parser.add_argument("--var-cost-ratio", type=float, default=None, help="Step 1.3: Variable cost %% of sales from DART Cost-by-Nature note (materials/outsourcing)")
+    parser.add_argument("--prev-var-cost-ratio", type=float, default=None, help="Step 1.3: Prior-year variable cost %% of sales for narrative-vs-number direction check")
     parser.add_argument("--util-trend", type=str, default=None, help="Step 1.3: Core volume/utilization trend: up | flat | down")
     parser.add_argument("--var-cost-trend", type=str, default=None, help="Step 1.3: Variable cost ratio trend: down (favorable) | flat | up (margin pressure)")
     parser.add_argument("--op-slope", type=str, default=None, help="Step 1.3: Forward OP slope grade: strong_accel | accel | neutral | decel | contraction")
@@ -5348,6 +5928,7 @@ if __name__ == "__main__":
     parser.add_argument("--asp-up", action="store_true", help="Step 1.3: Confirmed ASP hike or high-margin mix shift (exempts 92%% utilization physical ceiling guard)")
     parser.add_argument("--value-trap", action="store_true", help="User-confirmed Structural Value Trap (Type B): lock both Model B & Model A + SOP to conservative liquidation band")
     parser.add_argument("--no-value-trap", action="store_true", help="User-confirmed Non-Trap (Type A-2 / A): unlock both Model B & Model A + SOP to 5Y cycle normalized band")
+    parser.add_argument("--lead-kpi-gate", type=str, default=None, help="Tier-1 leading KPI Kill-Switch & Buy-ladder fundamental gate (e.g. '수주잔고 ≥ 1,000억 & 변동비율 < 60%%')")
 
     args = parser.parse_args()
     sc_override = True if args.s_curve_phase2 else (False if args.no_s_curve else None)
@@ -5375,6 +5956,7 @@ if __name__ == "__main__":
         total_shares=args.total_shares,
         fcf=args.fcf,
         norm_fcf=args.norm_fcf,
+        mid_cycle_fcf=args.mid_cycle_fcf,
         export_json=args.export_json,
         penetration_pct=args.penetration_pct,
         second_penetration_pct=args.second_penetration_pct,
@@ -5397,6 +5979,7 @@ if __name__ == "__main__":
         bm_core_driver=args.bm_core_driver,
         fixed_cost_ratio=args.fixed_cost_ratio,
         var_cost_ratio=args.var_cost_ratio,
+        prev_var_cost_ratio=args.prev_var_cost_ratio,
         util_trend=args.util_trend,
         var_cost_trend=args.var_cost_trend,
         op_slope=args.op_slope,
@@ -5404,4 +5987,5 @@ if __name__ == "__main__":
         capa_expand=args.capa_expand,
         asp_up=args.asp_up,
         value_trap_override=vt_override,
+        lead_kpi_gate=args.lead_kpi_gate,
     )

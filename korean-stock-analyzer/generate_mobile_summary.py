@@ -213,9 +213,9 @@ def extract_company_summary(comp_dir: str, comp_name: str, portfolio_status: dic
         data["hybrid_badge"] = clean_md(m_hb.group(1))
 
     if re.search(
-        r"(?:무상\s*콜옵션|0원\s*무상|할증\s*0%|sc_mult\s*=\s*(?:1\.00|1\.0|1\b)|신사업\s*익스포저\s*과대\s*차단|단독\s*매출\s*미공시)",
+        r"(?:무상\s*콜옵션|격리\s*콜옵션|0원\s*(?:무상|격리)|할증\s*0%|sc_mult\s*=\s*(?:1\.00|1\.0|1\b)|신사업\s*익스포저\s*과대\s*차단|단독\s*매출\s*미공시)",
         text,
-    ) or "무상 콜옵션" in data["s_curve_badge"]:
+    ) or "무상 콜옵션" in data["s_curve_badge"] or "격리 콜옵션" in data["s_curve_badge"]:
         data["free_call_option"] = True
 
     # v4.2 & v4.3 Badges from SSOT or Markdown (SOTP 20%, Regime Shift, Cyclical Peak Trap, 10% Inflection, Bottleneck, K-Return)

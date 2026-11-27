@@ -94,13 +94,22 @@ def ensure_company_structure(corp_name, stock_code=None):
 
     thesis_path = os.path.join(comp_dir, "Weekly_Trend", "thesis_log.md")
     if not os.path.exists(thesis_path):
-        thesis_init = f"""# 🎯 {corp_name}{code_str} 포퍼식 반증 투자 가설 로그 (Popperian Falsification Thesis Log — v5.0)
+        thesis_init = f"""# 🎯 {corp_name}{code_str} 포퍼식 반증 투자 가설 로그 (Popperian Falsification Thesis Log — v5.3)
 
-> **최초 생성일**: {today} | **규격**: 6열 표준 포퍼식 반증(Kill-Switch) & 직전 분기(QoQ) 의무 병기
+> **최초 생성일**: {today} | **규격**: 6열 표준 포퍼식 반증(2단 Kill-Switch) · 3기준점(QoQ/YoY/TTM) · 활성 핵심 가설 3~5개 압축 (상호 독립 반증지표 필수, SOP 매매규칙 혼입 금지)
 
-| 가설 ID (기록일) | 핵심 투자 가설 (Core Thesis) | 📊 직전 분기 대비 (QoQ) 실측 추이 | ✅ 확인 근거 (Bullish Fact) | 🚨 반증/약화 조건 ("이 숫자가 나오면 약화/폐기" Kill-Switch) | 판정 상태 |
+## 🔥 활성 핵심 독립 가설 (Active Core Theses — 3~5개 압축 유지)
+
+| 가설 ID (기록일) | 핵심 투자 가설 (Core Thesis) | 📊 3기준점(QoQ · YoY · TTM) 실측 추이 | ✅ 확인 근거 (Bullish Fact) | 🚨 상호 독립 반증 조건 (1순위 선행 KPI · 2순위 2Q합/실적 Kill-Switch) | 판정 상태 |
 | :---: | :--- | :--- | :--- | :--- | :---: |
-| **H1**<br>({today[2:].replace('-', '.')}) | [신규 분석 시 본업/S-Curve 핵심 가설 입력] | [매출 QoQ / 영업익 QoQ 실측 입력] | [DART/리포트 실측 페이지 근거] | **차기 분기 영업이익 < [구체적 숫자]억 원(QoQ -15% 하회) 시 즉시 [약화] 강등** | `[신규 등록]` |
+| **H1**<br>({today[2:].replace('-', '.')}) | [본업 수요·물량 사이클 핵심 가설] | [QoQ / 전년동기 YoY / TTM 실측 입력] | [DART/리포트 실측 페이지 근거] | **① 선행 KPI(수주잔고/가동률) 임계치 하회 / ② 2개 분기 합 영업이익 < [숫자]억 시 즉시 [약화]** | `[신규 등록]` |
+
+---
+
+## 📦 아카이브 (폐기 · 병합 완료 가설 이력 로그)
+
+| 가설 ID (폐기/병합일) | 과거 가설 요약 | 폐기/병합 사유 및 근거 | 최종 상태 |
+| :---: | :--- | :--- | :---: |
 """
         with open(thesis_path, "w", encoding="utf-8") as f:
             f.write(thesis_init)
@@ -134,10 +143,91 @@ def find_latest_global_trend_dir():
     return subdirs[0]
 
 
+def _norm_quarter_tag(q_str):
+    """Normalizes quarter strings like '2026Q2', '2026.2Q', '2026-Q2' -> '2026.2Q'."""
+    if not q_str:
+        return None
+    s = str(q_str).strip().upper()
+    m = re.match(r"(\d{4})\D*Q([1-4])", s)
+    if m:
+        return f"{m.group(1)}.{m.group(2)}Q"
+    m2 = re.match(r"(\d{4})\D*([1-4])Q", s)
+    if m2:
+        return f"{m2.group(1)}.{m2.group(2)}Q"
+    return s
+
+
+def check_korean_cycle_drift(stock_code, corp_name, my_ssot, kc_root=None):
+    """
+    [NEW v5.3] Cross-System SSOT Drift Check against `korean cycle/*/data/latest_snapshot.json`.
+    Detects stale quarter mismatches (e.g. sector 2026.2Q vs stock 2026.3Q) or swing grade divergence.
+    """
+    root = kc_root or os.path.join(os.path.dirname(WORKSPACE_DIR), "korean cycle")
+    code_z = str(stock_code or "").zfill(6)
+    my_q = _norm_quarter_tag((my_ssot or {}).get("data_quarter") or ((my_ssot or {}).get("section2") or {}).get("latest_quarter_label"))
+    my_s4 = (my_ssot or {}).get("section4") or {}
+    my_grade = my_s4.get("w_swing_grade")
+    my_score = my_s4.get("w_swing_score")
+    res = {
+        "found": False,
+        "sector": None,
+        "kc_quarter": None,
+        "my_quarter": my_q,
+        "quarter_drift": False,
+        "kc_grade": None,
+        "kc_score": None,
+        "my_grade": my_grade,
+        "my_score": my_score,
+        "grade_drift": False,
+        "kc_updated_at": None,
+        "warning_msg": "",
+    }
+    if not os.path.isdir(root):
+        return res
+
+    for snap_p in sorted(glob.glob(os.path.join(root, "*", "data", "latest_snapshot.json"))):
+        try:
+            with open(snap_p, "r", encoding="utf-8") as f:
+                snap = json.load(f)
+        except Exception:
+            continue
+        for st in snap.get("stocks") or []:
+            st_code = str(st.get("ticker") or "").zfill(6)
+            st_name = str(st.get("name") or "").strip()
+            if (code_z and st_code == code_z) or (corp_name and st_name == str(corp_name).strip()):
+                kc_q = _norm_quarter_tag(st.get("latest_q"))
+                kc_grade = st.get("swing_grade")
+                kc_score = st.get("swing_score")
+                q_drift = bool(my_q and kc_q and my_q != "N/A" and kc_q != my_q)
+                g_drift = bool(my_grade and kc_grade and my_grade != kc_grade)
+                msgs = []
+                if q_drift:
+                    msgs.append(f"기준 분기 시차(섹터 `{kc_q}` vs 종목 `{my_q}`)")
+                if g_drift:
+                    msgs.append(f"스윙 등급 괴리(섹터 `{kc_grade} {kc_score}점` vs 종목 `{my_grade} {my_score}점`)")
+                res.update({
+                    "found": True,
+                    "sector": snap.get("display_name") or snap.get("sector"),
+                    "kc_quarter": kc_q,
+                    "quarter_drift": q_drift,
+                    "kc_grade": kc_grade,
+                    "kc_score": kc_score,
+                    "grade_drift": g_drift,
+                    "kc_updated_at": snap.get("updated_at"),
+                    "warning_msg": (
+                        f"⚠️ [크로스 시스템 SSOT 괴리 경보 — korean cycle ({snap.get('sector')})]: "
+                        + " · ".join(msgs)
+                        + " ➔ 최신 확정 분기 데이터 기준으로 해석하고 섹터 스냅샷 동기화 여부 확인 필수"
+                    ) if msgs else "",
+                })
+                return res
+    return res
+
+
 def append_extended_ssot_tables(ssot_json_path):
     """
-    Appends [코드 자동 생성 1-C: 역DCF 3단 요구성장률 표] and [코드 자동 생성 2-B: 마스터 SOP 매수가/안전핀 표]
-    to 2_Translated_DB/auto_tables.md so all Phase 1 and Phase 3 numeric tables are 100% pre-built.
+    Appends [코드 자동 생성 1-C: 역DCF 3축 요구성장률 표], [코드 자동 생성 2-B: 마스터 SOP + 3단 위계],
+    and [코드 자동 생성 2-C: 주봉 스윙 표] to 2_Translated_DB/auto_tables.md.
     """
     if not os.path.exists(ssot_json_path):
         return
@@ -159,13 +249,36 @@ def append_extended_ssot_tables(ssot_json_path):
     def fmt_pct(val):
         return f"`{val:+.2f}%`" if isinstance(val, (int, float)) else "`N/A (적자/미산출)`"
 
+    rep_fcf = float(dcf.get("fcf_eok") or 0.0)
+    norm_fcf_v = dcf.get("norm_fcf_eok")
+    has_distinct_owner = bool(norm_fcf_v is not None and float(norm_fcf_v) > 0 and abs(float(norm_fcf_v) - rep_fcf) >= 0.05)
+    mc_fcf_v = dcf.get("mid_cycle_fcf_eok")
+    has_mid_cycle = bool(mc_fcf_v is not None and float(mc_fcf_v) > 0)
+
+    owner_hdr = (
+        f"오너 FCF·증설보정 (`{float(norm_fcf_v):,.1f}억`)"
+        if has_distinct_owner
+        else "오너 FCF·증설보정 (보고와 동일)"
+    )
+    def fmt_owner(g_norm):
+        return f"**{fmt_pct(g_norm)}**" if has_distinct_owner else "`보고 FCF와 동일`"
+
+    if has_mid_cycle:
+        mc_hdr = f" | Mid-Cycle 5Y 정상화 FCF (`{float(mc_fcf_v):,.1f}억`)"
+        mc_align = " :---: |"
+        mc_eq = f" | **{fmt_pct(dcf.get('mid_cycle_g_distb_pct'))}**"
+        mc_ev = f" | **{fmt_pct(dcf.get('mid_cycle_g_ev_pct'))}**"
+        mc_cev = f" | **{fmt_pct(dcf.get('mid_cycle_g_core_ev_pct'))}**"
+    else:
+        mc_hdr = mc_align = mc_eq = mc_ev = mc_cev = ""
+
     dcf_table = f"""
 ### 📌 [코드 자동 생성 1-C] Phase 3 Section 1 역DCF 3단 요구성장률 요약표 (WACC `{dcf.get('wacc', 0.09)*100:.1f}%`, 영구성장률 `{dcf.get('terminal_g', 0.02)*100:.1f}%`)
-| 평가 기준 (Valuation Basis) | 산출 가치 (억 원) | 보고 FCF (`{dcf.get('fcf_eok', 0.0):,.1f}억`) 내재 요구성장률 | 오너 정규화 FCF (`{dcf.get('norm_fcf_eok') or dcf.get('fcf_eok', 0.0):,.1f}억`) 내재 요구성장률 | 비고 및 해석 기준 |
-| :--- | :---: | :---: | :---: | :--- |
-| **① 유통시총 (Floating Equity)** | **`{dcf.get('market_cap_distb_eok', 0.0):,.1f}억`** | **{fmt_pct(dcf.get('implied_g_distb_pct'))}** | **{fmt_pct(dcf.get('norm_g_distb_pct') or dcf.get('implied_g_distb_pct'))}** | 자기주식(`{dcf.get('treasury_shares', 0):,}주`) 차감 실질 유통주식수(`{dcf.get('distb_shares', 0):,}주`) 기준 |
-| **② 실질 기업가치 (EV)** | **`{dcf.get('ev_distb_eok', 0.0):,.1f}억`** | **{fmt_pct(dcf.get('implied_g_ev_pct'))}** | **{fmt_pct(dcf.get('norm_g_ev_pct') or dcf.get('implied_g_ev_pct'))}** | 순차입금(`{dcf.get('net_debt_eok', 0.0):+,.1f}억`) 및 우선주 반영 실질 EV 기준 |
-| **③ 본업 기업가치 (Core EV, SOTP)** | **`{dcf.get('core_op_ev_eok', 0.0):,.1f}억`** | **{fmt_pct(dcf.get('implied_g_core_ev_pct'))}** | **{fmt_pct(dcf.get('norm_g_core_ev_pct') or dcf.get('implied_g_core_ev_pct'))}** | {'🚨 SOTP 20% 초과 발동 (비영업 안전가치 차감)' if dcf.get('sotp_triggered') else '🟢 비영업자산 20% 미만 (참고치)'} |
+| 평가 기준 (Valuation Basis) | 산출 가치 (억 원) | 보고 FCF (`{rep_fcf:,.1f}억`) 내재 요구성장률 | {owner_hdr}{mc_hdr} | 비고 및 해석 기준 |
+| :--- | :---: | :---: | :---: |{mc_align} :--- |
+| **① 유통시총 (Floating Equity)** | **`{dcf.get('market_cap_distb_eok', 0.0):,.1f}억`** | **{fmt_pct(dcf.get('implied_g_distb_pct'))}** | {fmt_owner(dcf.get('norm_g_distb_pct'))}{mc_eq} | 자기주식(`{dcf.get('treasury_shares', 0):,}주`) 차감 실질 유통주식수(`{dcf.get('distb_shares', 0):,}주`) 기준 |
+| **② 실질 기업가치 (EV)** | **`{dcf.get('ev_distb_eok', 0.0):,.1f}억`** | **{fmt_pct(dcf.get('implied_g_ev_pct'))}** | {fmt_owner(dcf.get('norm_g_ev_pct'))}{mc_ev} | 순차입금(`{dcf.get('net_debt_eok', 0.0):+,.1f}억`) 및 우선주 반영 실질 EV 기준 |
+| **③ 본업 기업가치 (Core EV, SOTP)** | **`{dcf.get('core_op_ev_eok', 0.0):,.1f}억`** | **{fmt_pct(dcf.get('implied_g_core_ev_pct'))}** | {fmt_owner(dcf.get('norm_g_core_ev_pct'))}{mc_cev} | {'🚨 SOTP 20% 초과 발동 (비영업 안전가치 차감)' if dcf.get('sotp_triggered') else '🟢 비영업자산 20% 미만 (참고치)'} |
 """
 
     buy1 = s4.get("buy1", 0)
@@ -194,6 +307,9 @@ def append_extended_ssot_tables(ssot_json_path):
         tp1_row_label = "🎯 1차 목표가 (TP1 매물저항)"
         tp1_note = f"매물대 1차 저항 익절 (참고 Base 🛡️ {base_b:,}원 / 🚀 {base_a:,}원)"
 
+    tier1_kpi_short = s2.get("kill_switch_tier1_kpi") or "핵심 선행 KPI"
+    fund_gate_tag = f" + **[관측 게이트: {tier1_kpi_short} 정상 & Kill-Switch 미발동 확인 시에만 체결]**"
+
     if s4.get("is_value_trap_hold"):
         if s2.get("is_dual_split"):
             buy2_cond = "⚖️ [A/B 분리 판독 — 확정 전 보류] 스터디 후 비함정이면 `--no-value-trap`으로 SOP 정상화, 진짜 함정이면 `--value-trap` 잠금"
@@ -201,21 +317,36 @@ def append_extended_ssot_tables(ssot_json_path):
         else:
             buy2_cond = f"🚫 [유형 B 가치함정] 분기 영업익·EPS QoQ 반등 공시 전 현재가 매수 보류 (청산가치 하단 대기)"
             buy3_cond = f"🚫 [유형 B 가치함정] 실적 턴어라운드 및 20일 POC(`{s4.get('poc_low', 0):,}~{s4.get('poc_high', 0):,}원`) 회복 확인"
+    elif s4.get("is_overvalued"):
+        buy2_cond = f"⏳ [눌림목 대기] Base 대비 -15% 안전마진·장기 지지대(104주 POC `{s4.get('w_poc_low', 0):,}~{s4.get('w_poc_high', 0):,}원` / 120주선 `{s4.get('w_ma120', 0):,}원`) 도달{fund_gate_tag}"
+        buy3_cond = f"⏳ [눌림목 확인] Base 대비 -10% 안전마진 구간 지지·반등 확인{fund_gate_tag}"
     elif s4.get("is_downtrend_hold"):
-        buy2_cond = f"⚠️ [주봉 C등급 역배열 칼날받기 금지] 현재가 추격 보류 · 하단 지지(`{buy2:,}원`) 또는 20주선(`{s4.get('w_ma20', 0):,}원`) 회복 대기"
-        buy3_cond = f"⚠️ [주봉 C등급 대기] 하방 지지(`{buy3:,}원`) 안착 또는 주봉 MACD 양(+)전환(B등급↑) 확인 후 진입"
+        buy2_cond = f"⚠️ [주봉 C등급 역배열 칼날받기 금지] 현재가 추격 보류 · 하단 지지(`{buy2:,}원`) 또는 20주선(`{s4.get('w_ma20', 0):,}원`) 회복 대기{fund_gate_tag}"
+        buy3_cond = f"⚠️ [주봉 C등급 대기] 하방 지지(`{buy3:,}원`) 안착 또는 주봉 MACD 양(+)전환(B등급↑) 확인 후 진입{fund_gate_tag}"
     else:
-        buy2_cond = f"주봉/일봉 이동평균선(`20일선 {s4.get('d_ma20', 0):,}원 / 20주선 {s4.get('w_ma20', 0):,}원`) 지지 확인"
-        buy3_cond = f"20일 POC 매물대(`{s4.get('poc_low', 0):,}~{s4.get('poc_high', 0):,}원`) 안착 확인"
+        buy2_cond = f"주봉/일봉 이동평균선(`20일선 {s4.get('d_ma20', 0):,}원 / 20주선 {s4.get('w_ma20', 0):,}원`) 지지 확인{fund_gate_tag}"
+        buy3_cond = f"20일 POC 매물대(`{s4.get('poc_low', 0):,}~{s4.get('poc_high', 0):,}원`) 안착 확인{fund_gate_tag}"
+
+    mdh = s4.get("master_decision_hierarchy") or {}
+    mdh_lines = []
+    if mdh:
+        mdh_lines.append(f"> **🏛️ 마스터 의사결정 위계 (v5.3 단일 기준)**: {mdh.get('rule_summary', '')}")
+        mdh_lines.append(f"> - **신규 진입 판정**: {mdh.get('new_entry_verdict', 'N/A')}  ")
+        mdh_lines.append(f"> - **기보유자 판정**: {mdh.get('holder_verdict', 'N/A')}")
+        if mdh.get("negative_ev_hold_reason"):
+            mdh_lines.append(f"> - **📌 기대값 음수 시 보유 사유 (필수 명시)**: {mdh['negative_ev_hold_reason']}")
+    if s4.get("entry_fundamental_gate"):
+        mdh_lines.append(f"> - **🛡️ 매수 사다리 펀더멘털 관측 게이트**: {s4['entry_fundamental_gate']}")
+    mdh_banner = ("\n" + "\n".join(mdh_lines)) if mdh_lines else ""
 
     sop_table = f"""
 ### 📌 [코드 자동 생성 2-B] Phase 3 Section 4 마스터 SOP 3분할 매수가 & 2단계 안전핀 실행표 (단일 기준 주가 `{anchor:,}원`)
-> **🚦 코드 전략 모드 판정**: {s4.get('sop_mode_desc', '표준 3분할 오름차순 매매 모드')}
+> **🚦 코드 전략 모드 판정**: {s4.get('sop_mode_desc', '표준 3분할 오름차순 매매 모드')}{mdh_banner}
 
 | 실행 단계 (SOP Action Ladder) | 비중 / 구분 | 코드 확정 가격 (원) | 현재가(`{anchor:,}원`) 대비 | 완성 평단(`{avg_p:,}원`) 대비 | 실행 조건 및 기술적/밸류에이션 근거 |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **🚨 1단계 초입 고정 안전핀 (Hard Stop 1)** | **전량 손절선** | **`{stop1:,}원`** | `{(stop1/anchor - 1)*100 if anchor else 0:+.1f}%` | `{(stop1/avg_p - 1)*100 if avg_p else 0:+.1f}%` | `1단계 안전핀({stop1:,}원) < 1차 매수가({buy1:,}원)` 위계 100% 준수 |
-| **🟢 1차 매수 (가치/눌림목 선취매)** | **30%** | **`{buy1:,}원`** | `{(buy1/anchor - 1)*100 if anchor else 0:+.1f}%` | `{(buy1/avg_p - 1)*100 if avg_p else 0:+.1f}%` | 하방 지지선(`{s3.get('bear_auto', 0):,}원`) 및 안전마진 확보 구간 |
+| **🟢 1차 매수 (가치/눌림목 선취매)** | **30%** | **`{buy1:,}원`** | `{(buy1/anchor - 1)*100 if anchor else 0:+.1f}%` | `{(buy1/avg_p - 1)*100 if avg_p else 0:+.1f}%` | 하방 지지선(`{s3.get('bear_auto', 0):,}원`) 및 안전마진 확보 구간{fund_gate_tag} |
 | **🔵 2차 매수 (추세 확인 본대)** | **40%** | **`{buy2:,}원`** | `{(buy2/anchor - 1)*100 if anchor else 0:+.1f}%` | `{(buy2/avg_p - 1)*100 if avg_p else 0:+.1f}%` | {buy2_cond} |
 | **🟣 3차 매수 (매물대 돌파/안착)** | **30%** | **`{buy3:,}원`** | `{(buy3/anchor - 1)*100 if anchor else 0:+.1f}%` | `{(buy3/avg_p - 1)*100 if avg_p else 0:+.1f}%` | {buy3_cond} |
 | **⭐ 3분할 완성 평균단가 (Avg Buy)** | **100%** | **`{avg_p:,}원`** | `{(avg_p/anchor - 1)*100 if anchor else 0:+.1f}%` | `0.0%` | **Gate 1 R:R `{s4.get('gate1_rr', 0):.2f}:1` / Gate 2 실전 R:R `{s4.get('exec_rr', 0):.2f}:1`** |
@@ -314,10 +445,10 @@ def format_ssot_comparison_table(old_ssot, new_ssot, corp_name):
         return "🔴 유형 B" if s2.get("is_type_b") else "🟢 유형 A"
 
     rows = [
-        ("단일 기준 주가 (Anchor)", _fnum(o.get("anchor_price"), "원"), _fnum(n.get("anchor_price"), "원"), _fdelta(o.get("anchor_price"), n.get("anchor_price"), "원")),
-        ("가치함정 판정 모드 (Sec 2)", _vt_mode(o_s2), _vt_mode(n_s2), "B=함정 / A=정상화 분리" if n_s2.get("is_dual_split") else ("사용자 확정" if n_s2.get("value_trap_override") is not None else "자동 판정")),
+        ("단일 기준 주가 / DART 기준 분기", f"{_fnum(o.get('anchor_price'), '원')} ({o.get('data_quarter') or (o_s2.get('latest_quarter_label') or 'N/A')})", f"{_fnum(n.get('anchor_price'), '원')} ({n.get('data_quarter') or (n_s2.get('latest_quarter_label') or 'N/A')})", _fdelta(o.get("anchor_price"), n.get("anchor_price"), "원")),
+        ("가치함정 판정 / 사이클 위치 (Sec 2)", f"{_vt_mode(o_s2)} / {o_s2.get('cycle_level_label', '-')}", f"{_vt_mode(n_s2)} / {n_s2.get('cycle_level_label', '-')}", "B=함정 / A=정상화 분리" if n_s2.get("is_dual_split") else ("사용자 확정" if n_s2.get("value_trap_override") is not None else f"적용밴드 {n_s3.get('applied_band_window', '3Y')}")),
         ("유통주식수 / 총주식수", f"{_fnum(o_dcf.get('distb_shares'), '주')} / {_fnum(o_dcf.get('total_shares'), '주')}", f"{_fnum(n_dcf.get('distb_shares'), '주')} / {_fnum(n_dcf.get('total_shares'), '주')}", _fdelta(o_dcf.get("distb_shares"), n_dcf.get("distb_shares"), "주")),
-        ("보고 FCF / 오너 정규화 FCF", f"{_fnum(o_dcf.get('fcf_eok'), '억', 1)} / {_fnum(o_dcf.get('norm_fcf_eok'), '억', 1)}", f"{_fnum(n_dcf.get('fcf_eok'), '억', 1)} / {_fnum(n_dcf.get('norm_fcf_eok'), '억', 1)}", _fdelta(o_dcf.get("fcf_eok"), n_dcf.get("fcf_eok"), "억", 1)),
+        ("보고 / 오너 / Mid-Cycle FCF", f"{_fnum(o_dcf.get('fcf_eok'), '억', 1)} / {_fnum(o_dcf.get('norm_fcf_eok'), '억', 1)} / {_fnum(o_dcf.get('mid_cycle_fcf_eok'), '억', 1)}", f"{_fnum(n_dcf.get('fcf_eok'), '억', 1)} / {_fnum(n_dcf.get('norm_fcf_eok'), '억', 1)} / {_fnum(n_dcf.get('mid_cycle_fcf_eok'), '억', 1)}", _fdelta(o_dcf.get("fcf_eok"), n_dcf.get("fcf_eok"), "억", 1)),
         ("순차입금 (`-` 순현금)", _fnum(o_dcf.get("net_debt_eok"), "억", 1, True), _fnum(n_dcf.get("net_debt_eok"), "억", 1, True), _fdelta(o_dcf.get("net_debt_eok"), n_dcf.get("net_debt_eok"), "억", 1)),
         ("비영업자산 (SOTP 20% 룰)", f"{_fnum(o_sotp.get('non_op_assets_eok'), '억', 1)} ({'발동' if o_sotp.get('sotp_triggered') else '미발동'})", f"{_fnum(n_sotp.get('non_op_assets_eok'), '억', 1)} ({'발동' if n_sotp.get('sotp_triggered') else '미발동'})", _fdelta(o_sotp.get("non_op_assets_eok"), n_sotp.get("non_op_assets_eok"), "억", 1)),
         ("가동률 / 병목등급·리드타임", f"{_fnum(o_s12.get('capa_util_pct'), '%', 1)} / {o_s12.get('bottleneck_grade', 'N/A')}({o_s12.get('bottleneck_lead_time_months', 0)}M)", f"{_fnum(n_s12.get('capa_util_pct'), '%', 1)} / {n_s12.get('bottleneck_grade', 'N/A')}({n_s12.get('bottleneck_lead_time_months', 0)}M)", _fdelta(o_s12.get("capa_util_pct"), n_s12.get("capa_util_pct"), "%p", 1)),
@@ -348,15 +479,18 @@ def format_ssot_comparison_table(old_ssot, new_ssot, corp_name):
         )
 
     lines = [
-        f"## 📊 [{corp_name}] 직전 vs 신규 SSOT 비교표 (v5.2 — Step 1 승인 검증용)",
+        f"## 📊 [{corp_name}] 직전 vs 신규 SSOT 비교표 (v5.3 — Step 1 승인 검증용)",
         f"> **BM 영업이익 핵심인자 (Step 1.3)**: {n_s13.get('bm_core_driver', 'N/A')}  ",
         f"> **안티-피크아웃 가드레일**: {n_s13.get('guardrail_summary', 'N/A')}",
     ]
+    cs_chk = n.get("cross_system_check") or {}
+    if cs_chk.get("warning_msg"):
+        lines.append(f"> {cs_chk['warning_msg']}")
     if vt_banner:
         lines.append(vt_banner)
     lines.extend([
         "",
-        "| 핵심 SSOT 항목 | 직전 SSOT (`prev`) | 신규 SSOT (`v5.2`) | 변동폭 / 판정 메모 |",
+        "| 핵심 SSOT 항목 | 직전 SSOT (`prev`) | 신규 SSOT (`v5.3`) | 변동폭 / 판정 메모 |",
         "| :--- | :--- | :--- | :--- |",
     ])
     for lbl, ov, nv, dv in rows:
@@ -400,6 +534,12 @@ def cmd_prep(args):
     total_shares = args.total_shares or old_dcf.get("total_shares") or saved_params.get("total_shares") or distb_shares
     fcf = args.fcf if args.fcf is not None else (old_dcf.get("fcf_eok") or saved_params.get("fcf") or 0.0)
     norm_fcf = args.norm_fcf if args.norm_fcf is not None else (old_dcf.get("norm_fcf_eok") or saved_params.get("norm_fcf"))
+    mid_cycle_fcf = (
+        getattr(args, "mid_cycle_fcf", None)
+        if getattr(args, "mid_cycle_fcf", None) is not None
+        else (saved_params.get("mid_cycle_fcf") if saved_params.get("mid_cycle_fcf") is not None else None)
+    )
+    lead_kpi_gate = getattr(args, "lead_kpi_gate", None) or saved_params.get("lead_kpi_gate")
     net_debt = args.net_debt if args.net_debt is not None else (old_dcf.get("net_debt_eok") or saved_params.get("net_debt") or 0.0)
     non_op_assets = (
         args.non_op_assets
@@ -461,6 +601,7 @@ def cmd_prep(args):
         bm_core_driver = None
         fixed_cost_ratio = None
         var_cost_ratio = None
+        prev_var_cost_ratio = None
         util_trend = None
         var_cost_trend = None
         op_slope = None
@@ -482,6 +623,11 @@ def cmd_prep(args):
             args.var_cost_ratio
             if getattr(args, "var_cost_ratio", None) is not None
             else (saved_params.get("var_cost_ratio") if saved_params.get("var_cost_ratio") is not None else old_s13.get("var_cost_ratio_pct"))
+        )
+        prev_var_cost_ratio = (
+            getattr(args, "prev_var_cost_ratio", None)
+            if getattr(args, "prev_var_cost_ratio", None) is not None
+            else (saved_params.get("prev_var_cost_ratio") if saved_params.get("prev_var_cost_ratio") is not None else old_s13.get("prev_var_cost_ratio_pct"))
         )
         util_trend = getattr(args, "util_trend", None) or saved_params.get("util_trend") or old_s13.get("util_trend")
         var_cost_trend = getattr(args, "var_cost_trend", None) or saved_params.get("var_cost_trend") or old_s13.get("var_cost_trend")
@@ -519,6 +665,7 @@ def cmd_prep(args):
         total_shares=total_shares,
         fcf=fcf,
         norm_fcf=norm_fcf,
+        mid_cycle_fcf=mid_cycle_fcf,
         export_json=ssot_path,
         penetration_pct=penetration_pct,
         second_penetration_pct=second_penetration_pct,
@@ -541,6 +688,7 @@ def cmd_prep(args):
         bm_core_driver=bm_core_driver,
         fixed_cost_ratio=fixed_cost_ratio,
         var_cost_ratio=var_cost_ratio,
+        prev_var_cost_ratio=prev_var_cost_ratio,
         util_trend=util_trend,
         var_cost_trend=var_cost_trend,
         op_slope=op_slope,
@@ -548,6 +696,7 @@ def cmd_prep(args):
         capa_expand=capa_expand,
         asp_up=asp_up,
         value_trap_override=value_trap_override,
+        lead_kpi_gate=lead_kpi_gate,
     )
 
     # 3. Run calc_reverse_dcf and merge into valuation_metrics.json
@@ -563,6 +712,9 @@ def cmd_prep(args):
 
         if anchor_p > 0 and distb_shares > 0:
             ctrl_eq = resolve_ctrl_equity(ssot_path, sotp_block.get("controlling_equity_eok", 0.0))
+            eff_mc_fcf = mid_cycle_fcf
+            if eff_mc_fcf is None and str(sector_type or "A").upper() in ("A", "B"):
+                eff_mc_fcf = (new_ssot.get("section2") or {}).get("mid_cycle_fcf_est_eok")
             dcf_res = analyze_reverse_dcf(
                 price=anchor_p,
                 distb_shares=distb_shares,
@@ -575,14 +727,16 @@ def cmd_prep(args):
                 norm_fcf_eok=norm_fcf,
                 non_op_assets_eok=float(non_op_assets or sotp_block.get("non_op_assets_eok") or 0.0),
                 controlling_equity_eok=ctrl_eq,
+                mid_cycle_fcf_eok=eff_mc_fcf,
             )
             update_ssot_json(ssot_path, dcf_res)
 
         refresh_price_eq_in_ssot(ssot_path)
 
-        # Persist input_params for future zero-arg `prep` runs
+        # Persist input_params & run cross-system drift check against korean cycle
         with open(ssot_path, "r", encoding="utf-8") as f:
             final_ssot = json.load(f)
+        final_ssot["cross_system_check"] = check_korean_cycle_drift(code, args.corp_name, final_ssot)
         final_ssot["input_params"] = {
             "code": str(code).zfill(6),
             "sector_type": sector_type,
@@ -591,6 +745,7 @@ def cmd_prep(args):
             "total_shares": total_shares,
             "fcf": fcf,
             "norm_fcf": norm_fcf,
+            "mid_cycle_fcf": mid_cycle_fcf,
             "net_debt": net_debt,
             "non_op_assets": non_op_assets,
             "dart_exposure": dart_exposure,
@@ -608,6 +763,7 @@ def cmd_prep(args):
             "bm_core_driver": bm_core_driver,
             "fixed_cost_ratio": fixed_cost_ratio,
             "var_cost_ratio": var_cost_ratio,
+            "prev_var_cost_ratio": prev_var_cost_ratio,
             "util_trend": util_trend,
             "var_cost_trend": var_cost_trend,
             "op_slope": op_slope,
@@ -615,6 +771,7 @@ def cmd_prep(args):
             "capa_expand": capa_expand,
             "asp_up": asp_up,
             "value_trap_override": value_trap_override,
+            "lead_kpi_gate": lead_kpi_gate,
         }
         with open(ssot_path, "w", encoding="utf-8") as f:
             json.dump(final_ssot, f, ensure_ascii=False, indent=2)
@@ -761,6 +918,14 @@ def build_ai_prep_digest(comp_dir, corp_name):
                 _notes.append(
                     "- 🔴 **[유형 B 구조적 가치함정 확정 (`--value-trap`)]**: `🛡️대안 B`·`🚀대안 A`·마스터 SOP 모두 청산가치 PBR 하단 잠금 및 현재가 매수 보류 기준으로 서술하십시오."
                 )
+            _cs_chk = _ssot_d.get("cross_system_check") or {}
+            if _cs_chk.get("warning_msg"):
+                _notes.append(f"- {_cs_chk['warning_msg']}")
+            _s13_d = _ssot_d.get("step1_3_bm_slope") or {}
+            if _s13_d.get("var_cost_contradiction_note"):
+                _notes.append(f"- {_s13_d['var_cost_contradiction_note']}")
+            if _s13_d.get("dol_divergence_note"):
+                _notes.append(f"- {_s13_d['dol_divergence_note']}")
             if _notes:
                 vt_digest_note = "\n" + "\n".join(_notes)
         except Exception:
@@ -787,7 +952,7 @@ def build_ai_prep_digest(comp_dir, corp_name):
             f"🏛️ **[Track A 필수 — 전면 클린 리빌드 대상]** (사유: `{', '.join(missing_gates)}`)\n"
             "- 신규 분석 기업이거나 기존 보고서가 구버전(`v4.x`) 또는 필수 게이트·표준 목차가 누락된 상태입니다.\n"
             "- 상단 `[STATIC PROMPT CACHE PREFIX — PART D]`의 **Phase 1~3 고정 표준 목차(`## 1.`~`## 8.`)**와 아래 `[2] SSOT 자동 생성 테이블`, `[4] 무손실 원문 발췌본`을 바탕으로 아래 **정확한 절대 경로**에 작성한 뒤 `ksa_orchestrator.py build --corp-name " + corp_name + " --patch-ssot`를 실행하십시오.\n"
-            "- **v5.2 필수 규율**: `Phase1~3.md` 최상단 제목에 `(v5.2)` 표기 + 제목 직하단 `> **분석완료일**: YYYY-MM-DD` 명기 + Phase 1 Section 4 `Step 1.3`(`[코드 자동 생성 1-D]`) 수록 + Mermaid v10.9.8 규격(단독 `end` 노드 ID 금지, 특수문자/괄호 포함 라벨 큰따옴표 `id[\"텍스트\"]`) 엄수.\n"
+            "- **v5.3 필수 규율**: `Phase1~3.md` 최상단 제목에 `(v5.3)` 표기 + 제목 직하단 `> **분석완료일**: YYYY-MM-DD | **DART 기준 분기**: YYYY.XQ` 명기 + Phase 1 Section 4 `Step 1.3`(`[코드 자동 생성 1-D]`) 수록 + 3기준점(QoQ·YoY·TTM) & 민감도 표(`[2-E]`) & 3단 마스터 위계 + 활성 가설 3~5개 압축(상호 독립 반증지표) + Mermaid v10.9.8 규격(단독 `end` 노드 ID 금지, 특수문자/괄호 포함 라벨 큰따옴표 `id[\"텍스트\"]`) 엄수.\n"
             + path_block
             + vt_digest_note
         )
@@ -1135,6 +1300,7 @@ def patch_ssot_into_reports(comp_dir):
         "코드 자동 생성 1-C",
         "코드 자동 생성 1-D",
         "코드 자동 생성 2",
+        "코드 자동 생성 2-E",
         "코드 자동 생성 2-B",
         "코드 자동 생성 2-C",
         "코드 자동 생성 2-D",
@@ -1173,6 +1339,18 @@ def patch_ssot_into_reports(comp_dir):
         txt = _sync_analysis_completion_date(txt, analysis_date)
 
         if fname == "Phase3_DCF.md":
+            # Ensure [코드 자동 생성 2-E] Sensitivity table is injected right after [코드 자동 생성 2] if missing
+            sens_blk = extract_section_from_auto_md(auto_md, "코드 자동 생성 2-E")
+            if sens_blk and "[코드 자동 생성 2-E]" not in txt and "[코드 자동 생성 2]" in txt:
+                m_a2_end = re.search(
+                    r"(?P<blk>#{2,3}\s*📌\s*\[코드 자동 생성 2\].*?)(?=\n#{1,3}\s|\n---|\Z)",
+                    txt,
+                    flags=re.DOTALL,
+                )
+                if m_a2_end:
+                    ins_pos = m_a2_end.end("blk")
+                    txt = txt[:ins_pos].rstrip() + "\n\n" + sens_blk + "\n\n" + txt[ins_pos:].lstrip()
+
             # Ensure optional [코드 자동 생성 2-D] Reference 3-Factor table is injected above calculator tag if missing
             pe_blk = extract_section_from_auto_md(auto_md, "코드 자동 생성 2-D")
             if pe_blk and "[코드 자동 생성 2-D]" not in txt:
@@ -1258,6 +1436,8 @@ def cmd_init(args):
         args.total_shares = 0
         args.fcf = None
         args.norm_fcf = None
+        args.mid_cycle_fcf = None
+        args.lead_kpi_gate = None
         args.s_curve_phase2 = False
         args.early_ignition = False
         args.no_s_curve = False
@@ -1283,6 +1463,7 @@ def cmd_init(args):
         args.bm_core_driver = None
         args.fixed_cost_ratio = None
         args.var_cost_ratio = None
+        args.prev_var_cost_ratio = None
         args.util_trend = None
         args.var_cost_trend = None
         args.op_slope = None
@@ -1349,6 +1530,8 @@ def main():
     p_prep.add_argument("--total-shares", type=int, default=0)
     p_prep.add_argument("--fcf", type=float, default=None)
     p_prep.add_argument("--norm-fcf", type=float, default=None)
+    p_prep.add_argument("--mid-cycle-fcf", type=float, default=None, help="Mid-Cycle 5Y normalized FCF (억 원) for cyclical peak check")
+    p_prep.add_argument("--lead-kpi-gate", type=str, default=None, help="Tier-1 leading KPI Kill-Switch & Buy-ladder fundamental gate")
     p_prep.add_argument("--s-curve-phase2", action="store_true")
     p_prep.add_argument("--early-ignition", action="store_true")
     p_prep.add_argument("--no-s-curve", action="store_true")
@@ -1374,6 +1557,7 @@ def main():
     p_prep.add_argument("--bm-core-driver", type=str, default=None, help="Step 1.3: 비즈니스 구조 연계 영업이익 #1~2 핵심인자 서술")
     p_prep.add_argument("--fixed-cost-ratio", type=float, default=None, help="Step 1.3: DART 비용의 성격별 분류 기준 매출 대비 고정비율(%%)")
     p_prep.add_argument("--var-cost-ratio", type=float, default=None, help="Step 1.3: DART 비용의 성격별 분류 기준 매출 대비 변동비율(%%)")
+    p_prep.add_argument("--prev-var-cost-ratio", type=float, default=None, help="Step 1.3: 전기/직전연간 매출 대비 변동비율(%%) — 변동비 방향 불일치 자동 검사")
     p_prep.add_argument("--util-trend", type=str, default=None, help="Step 1.3: 가동률·수주·트래픽 핵심 볼륨 추세 (up | flat | down)")
     p_prep.add_argument("--var-cost-trend", type=str, default=None, help="Step 1.3: 변동비 성격 비용 비율 추세 (down=마진개선 | flat | up=원가압박)")
     p_prep.add_argument("--op-slope", type=str, default=None, help="Step 1.3: 선행 영업이익 기울기 전망 등급 (strong_accel | accel | neutral | decel | contraction)")

@@ -1624,5 +1624,274 @@ class PatchV521CyclicalCapexAndIntegrityTests(unittest.TestCase):
         self.assertTrue(any("dol_scale" in e for e in res_bad.errors), res_bad.errors)
 
 
+class PatchV53IntegrityAndHierarchyTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import backtest_valuation as bv
+        cls.bv = bv
+
+    def _make_cyc_dfs(self, n_weeks=265, start_p=20000, end_p=42000):
+        import pandas as pd
+        import numpy as np
+        dates_w = pd.date_range("2021-10-01", periods=n_weeks, freq="W-FRI")
+        prices = np.linspace(start_p, end_p, n_weeks)
+        df_w = pd.DataFrame({
+            "date": dates_w, "open": prices * 0.99, "high": prices * 1.02,
+            "low": prices * 0.98, "close": prices, "vol": np.full(n_weeks, 100000.0),
+        })
+        dates_d = pd.date_range("2026-08-20", periods=65, freq="B")
+        prices_d = np.linspace(end_p * 0.97, end_p, 65)
+        df_d = pd.DataFrame({
+            "date": dates_d, "open": prices_d * 0.99, "high": prices_d * 1.01,
+            "low": prices_d * 0.98, "close": prices_d, "vol": np.full(65, 50000.0),
+        })
+        s5 = pd.DataFrame({
+            "date": dates_w.strftime("%Y-%m-%d"),
+            "price": prices,
+            "BPS": np.full(n_weeks, 18000.0),
+            "PBR": prices / 18000.0,
+            "PER": prices / 2500.0,
+        })
+        return df_w, df_d, s5
+
+    def test_v53_3ref_points_cycle_level_2tier_kill_switch_and_peak_guard(self):
+        import pandas as pd
+        import calc_reverse_dcf as rdcf
+
+        df_w, df_d, s5 = self._make_cyc_dfs(end_p=42000)
+        sh = 18000000.0
+        eq = 3240e8
+        rows_s3 = []
+        for i in range(20):
+            yr = 2022 + (i // 4)
+            q = f"{(i % 4) + 1}Q"
+            rev = (2600e8 if i < 16 else 4500e8)
+            op = (420e8 if i < 16 else 800e8)
+            ni = op * 0.78
+            rows_s3.append({
+                "Year": yr, "Quarter": q, "매출액": rev, "영업이익": op,
+                "당기순이익": ni, "지배순이익": ni, "자본총계": eq, "지배자본": eq,
+                "현재주식수": sh, "BPS": eq / sh, "EPS": ni / sh, "ROE": (ni / eq) * 100.0,
+            })
+        s3 = pd.DataFrame(rows_s3)
+        # Standalone quarterly series: 3Q25 OPM 20.6% -> 3Q26 OPM 19.6% (-1.0%p YoY!) with 2Q->3Q spike (+74.6%)
+        s2 = pd.DataFrame([
+            {"Year": 2025, "Quarter": "3Q", "매출액": 810e8, "영업이익": 166.8e8, "당기순이익": 130e8, "지배순이익": 130e8, "현재주식수": sh, "EPS": 130e8 / sh},
+            {"Year": 2025, "Quarter": "4Q", "매출액": 900e8, "영업이익": 155.0e8, "당기순이익": 120e8, "지배순이익": 120e8, "현재주식수": sh, "EPS": 120e8 / sh},
+            {"Year": 2026, "Quarter": "1Q", "매출액": 1150e8, "영업이익": 201.9e8, "당기순이익": 155e8, "지배순이익": 155e8, "현재주식수": sh, "EPS": 155e8 / sh},
+            {"Year": 2026, "Quarter": "2Q", "매출액": 992.4e8, "영업이익": 154.6e8, "당기순이익": 122e8, "지배순이익": 122e8, "현재주식수": sh, "EPS": 122e8 / sh},
+            {"Year": 2026, "Quarter": "3Q", "매출액": 1379.1e8, "영업이익": 269.9e8, "당기순이익": 198.5e8, "지배순이익": 198.5e8, "현재주식수": sh, "EPS": 198.5e8 / sh},
+        ])
+        dart_ts = {"source": "mock_v53", "sheet2": s2, "sheet3": s3, "sheet5": s5}
+        bench = {"bps": 18000.0, "eps": 3466.0, "pbr": 2.33, "stock_name": "사이클테스트"}
+
+        sec2 = self.bv.compute_section2_value_trap(
+            "083450", bench, df_w, dart_ts, 42000,
+            sector_type="B", lead_kpi_gate="별도 수주잔고 ≥ 1,000억 & 변동비율 < 60%",
+        )
+        # 1) 3-reference points (QoQ, YoY standalone with OPM diff, TTM) + data quarter label
+        self.assertEqual(sec2["latest_quarter_label"], "2026.3Q")
+        self.assertIn("OPM 20.6%→19.6%", sec2["yoy_quarter_summary_str"])
+        self.assertLess(sec2["opm_yoy_diff_pctp"], 0.0)
+        self.assertIn("TTM 영업이익 YoY", sec2["ttm_summary_str"])
+        # 2) Cycle position separated cleanly -> near_peak (not "일시적 사이클 저점"!)
+        self.assertEqual(sec2["cycle_level_code"], "near_peak")
+        self.assertNotIn("일시적 사이클 저점", sec2["verdict"])
+        self.assertIn("고점 부근", sec2["verdict"])
+        self.assertGreater(sec2["op_vs_5y_med"], 1.50)
+        self.assertGreater(sec2["pbr_5y_pct_rank"], 75.0)
+        # 3) 2-tier Kill-Switch smooths +74.6% spike quarter via 2Q average (~212.25 * 0.85 = 180.4, not 229.4!)
+        self.assertIn("별도 수주잔고 ≥ 1,000억", sec2["kill_switch_guide"])
+        self.assertIn("급등분기 2Q평균 보정", sec2["kill_switch_guide"])
+        self.assertLess(sec2["op_kill_floor_eok"], 190.0)
+        self.assertGreater(sec2["op_2q_sum_kill_floor_eok"], 350.0)
+        # 4) Standalone quarterly OPM score matches korean cycle (3Q OPM 19.57 vs 2Q 15.58 vs 1Q 17.56 -> d1=+3.99, accel=+5.97 -> +15)
+        self.assertEqual(sec2["q_opm_score_kc"], 15)
+
+        # 5) Mid-Cycle FCF Reverse DCF computes 3rd column independently
+        mc_fcf = sec2["mid_cycle_fcf_est_eok"]
+        self.assertIsNotNone(mc_fcf)
+        dcf_out = rdcf.analyze_reverse_dcf(
+            42000, 17864000, 18430000, 656.2, net_debt_eok=-1188.6,
+            norm_fcf_eok=656.2, mid_cycle_fcf_eok=mc_fcf,
+        )
+        self.assertIsNotNone(dcf_out["mid_cycle_g_ev_pct"])
+        self.assertGreater(dcf_out["mid_cycle_g_ev_pct"], dcf_out["implied_g_ev_pct"])
+
+        # 6) Step 3.0 High-Cycle-Level Guard blocks non-overheated ramp-up exemption at near-peak 5Y level + top-quartile 5Y PBR!
+        sec8 = {"primary_metric": "PBR", "pbr_min": 0.9, "per_min": 6.0, "pbr_dir": 65.0, "per_dir": 65.0}
+        sec3 = self.bv.compute_section3_stock_nature_and_tp1(
+            "083450", "사이클테스트", bench, df_w, df_d, sec2, 42000,
+            sector_type="B", sec8_res=sec8, distb_shares=17864000,
+            tech_snap={"w_swing_grade": "A", "w_swing_score": 76, "w_mfi14": 55.0, "w_mfi14_12w_max": 60.0},
+            ev_implied_g=-8.0, mid_cycle_g_ev_pct=dcf_out["mid_cycle_g_ev_pct"], dart_ts=dart_ts,
+        )
+        self.assertTrue(sec3["cycle_peak_level_blocked"])
+        self.assertFalse(sec3["is_non_overheated_rampup"])
+        self.assertTrue(sec3["is_peak_trap"])
+        # Transparent formula label discloses 3Y band, BPS/EPS, and 50%/50% weights + Bear winner
+        self.assertIn("3Y", sec3["base_mult_label"])
+        self.assertIn("50%", sec3["base_mult_label"])
+        self.assertIn("채택", sec3["bear_mult_label"])
+        # Sensitivity table populated
+        self.assertIn("p50_median_base", sec3["sensitivity"])
+        self.assertIn("ev_weighted_a", sec3["sensitivity"])
+
+        # 7) Master Decision Hierarchy & Observable Fundamental Entry Gate in Section 4
+        sec4 = self.bv.compute_section4_master_sop_indicators(df_d, df_w, sec2, sec3, anchor_price=42000)
+        mdh = sec4["master_decision_hierarchy"]
+        self.assertIn("1순위 신규진입", mdh["rule_summary"])
+        self.assertTrue(sec4["entry_fundamental_gate"])
+        if mdh["ev_upside_a_pct"] < 0 and "추세 보유" in mdh["holder_verdict"]:
+            self.assertTrue(mdh["negative_ev_hold_reason"])
+
+    def test_v53_narrative_contradiction_dol_divergence_drift_and_thesis_hygiene(self):
+        import ksa_orchestrator as ko
+
+        # 1) Step 1.3 catches var_cost_ratio rising (+3.5%p) vs --var-cost-trend flat
+        s13 = self.bv.compute_step1_3_bm_op_slope(
+            "083450", "괴리테스트", {},
+            sec2_res={"op_yoy_used": 41.5, "qoq_op_pct": 74.6, "curr_roe": 18.0},
+            step1_2_res={"capa_util_pct": 75.0, "curr_opm_pct": 17.6},
+            sector_type="B", fixed_cost_ratio_pct=25.9, var_cost_ratio_pct=56.4,
+            prev_var_cost_ratio_pct=52.9, util_trend="up", var_cost_trend="flat", op_slope="accel",
+        )
+        self.assertTrue(s13["var_cost_trend_contradiction"])
+        self.assertAlmostEqual(s13["var_cost_delta_pctp"], 3.5, places=1)
+
+        # 2) validate_report catches both SSOT contradiction, inline cost-table contradiction, and thesis bloat
+        with tempfile.TemporaryDirectory() as td:
+            comp = os.path.join(td, "검증테스트")
+            os.makedirs(os.path.join(comp, "2_Translated_DB"))
+            os.makedirs(os.path.join(comp, "3_Final_Reports"))
+            os.makedirs(os.path.join(comp, "Weekly_Trend"))
+            ssot = json.loads(json.dumps(_load(GOLDEN[0])))
+            ssot["version"] = "5.3"
+            ssot["step1_3_bm_slope"] = {
+                "op_slope_base_mult": 1.06, "op_slope_bull_mult": 1.08,
+                "var_cost_delta_pctp": 3.5, "var_cost_trend": "flat",
+                "var_cost_trend_contradiction": True,
+                "var_cost_contradiction_note": "🚨 변동비 상승(+3.5%p) vs flat 불일치",
+            }
+            with open(os.path.join(comp, "2_Translated_DB", "valuation_metrics.json"), "w", encoding="utf-8") as f:
+                json.dump(ssot, f, ensure_ascii=False)
+            with open(os.path.join(comp, "3_Final_Reports", "Phase1_Report.md"), "w", encoding="utf-8") as f:
+                f.write(
+                    f"# 검증테스트 Phase 1 (v5.3)\n> **분석완료일**: 2026-11-27\n\n"
+                    "## 1. BM\n## 2. Step 1.2\n## 3. Step 1.5\n"
+                    "## 4. 원가 구조 및 Step 1.3\n"
+                    "| 원재료(변동비) | 52.9% | 56.4% | 변동비율 보합 방어 |\n"
+                    "## 5. Step 1.8\n## 6. Step 3.5\n## 7. 공식\n## 8. Step 2.0\n"
+                )
+            rows_t = "\n".join(
+                f"| H{i} | 가설{i} | QoQ | 근거 | 영업이익 < 229.4억 | 🟢 확증 |" for i in range(1, 9)
+            )
+            with open(os.path.join(comp, "Weekly_Trend", "thesis_log.md"), "w", encoding="utf-8") as f:
+                f.write(
+                    "| 가설 ID | 핵심 투자 가설 | QoQ | 근거 | Kill-Switch | 판정 |\n"
+                    "| --- | --- | --- | --- | --- | --- |\n" + rows_t + "\n"
+                )
+            res = vr.validate_company(comp)
+            self.assertTrue(any("변동비" in e or "contradiction" in e for e in res.errors), res.errors)
+            self.assertTrue(any("active hypotheses" in w for w in res.warns), res.warns)
+            self.assertTrue(any("229.4억" in w for w in res.warns), res.warns)
+
+            # 3) Cross-system drift check detects 2026Q2 vs 2026.3Q and B vs S mismatch
+            kc_dir = os.path.join(td, "kc_mock", "02_semiconductor", "data")
+            os.makedirs(kc_dir)
+            with open(os.path.join(kc_dir, "latest_snapshot.json"), "w", encoding="utf-8") as f:
+                json.dump({
+                    "sector": "02_semiconductor",
+                    "display_name": "반도체",
+                    "updated_at": "2026-11-15",
+                    "stocks": [{"ticker": "083450", "name": "GST", "latest_q": "2026Q2", "swing_score": 52, "swing_grade": "B"}],
+                }, f, ensure_ascii=False)
+            drift = ko.check_korean_cycle_drift(
+                "083450", "GST",
+                {"data_quarter": "2026.3Q", "section4": {"w_swing_grade": "S", "w_swing_score": 82}},
+                kc_root=os.path.join(td, "kc_mock"),
+            )
+            self.assertTrue(drift["found"])
+            self.assertTrue(drift["quarter_drift"])
+            self.assertTrue(drift["grade_drift"])
+            self.assertIn("2026.2Q", drift["warning_msg"])
+            self.assertIn("2026.3Q", drift["warning_msg"])
+
+    def test_v53_dynamic_swing_signal_and_overvalued_sop_ladder(self):
+        import pandas as pd
+        import numpy as np
+        import ksa_orchestrator as ko
+
+        # Price pulled back below 20W MA (w_disp20 < -5%) & negative MACD hist, but strong DART OPM accel -> no fake '20주선 골든 이격'
+        dates_w = pd.date_range("2024-01-05", periods=110, freq="W-FRI")
+        prices_w = np.concatenate([np.linspace(20000, 50000, 95), np.linspace(50000, 39500, 15)])
+        df_w = pd.DataFrame({
+            "date": dates_w, "open": prices_w * 0.99, "high": prices_w * 1.02,
+            "low": prices_w * 0.98, "close": prices_w, "vol": np.full(110, 100000.0),
+        })
+        dates_d = pd.date_range("2026-08-20", periods=65, freq="B")
+        prices_d = np.linspace(45000, 39500, 65)
+        df_d = pd.DataFrame({
+            "date": dates_d, "open": prices_d * 0.99, "high": prices_d * 1.01,
+            "low": prices_d * 0.98, "close": prices_d, "vol": np.full(65, 50000.0),
+        })
+        snap = self.bv.compute_technical_snapshot(
+            df_d, df_w, {"op_yoy_used": 60.0, "qoq_op_pct": 70.0, "q_opm_score_kc": 15}
+        )
+        self.assertEqual(snap["opm_score_mode"], "unified_opm_accel_kc")
+        self.assertEqual(snap["opm_pts_used"], 15)
+        if snap["w_disp20_pct"] < -3.0:
+            self.assertNotIn("20주선 골든 이격", snap["w_swing_signal"])
+        if snap["w_vp_dist_pct"] > 30.0:
+            self.assertIn("+4점", snap["w_vp_status"])
+
+        # Overvalued SOP table must NOT print current-price 20D MA / 20D POC inside pullback buy2/buy3 conditions
+        with tempfile.TemporaryDirectory() as td:
+            db = os.path.join(td, "2_Translated_DB")
+            os.makedirs(db)
+            ssot_p = os.path.join(db, "valuation_metrics.json")
+            auto_p = os.path.join(db, "auto_tables.md")
+            mock_ssot = {
+                "anchor_price": 39950,
+                "reverse_dcf": {
+                    "fcf_eok": 656.2, "norm_fcf_eok": 656.2, "mid_cycle_fcf_eok": 280.0,
+                    "wacc": 0.09, "terminal_g": 0.02, "distb_shares": 17864000, "treasury_shares": 566000,
+                    "market_cap_distb_eok": 7136.7, "ev_distb_eok": 5948.1, "core_op_ev_eok": 5506.9,
+                    "net_debt_eok": -1188.6, "sotp_triggered": False,
+                    "implied_g_distb_pct": -4.64, "implied_g_ev_pct": -8.64,
+                    "norm_g_distb_pct": -4.64, "norm_g_ev_pct": -8.64,
+                    "mid_cycle_g_distb_pct": 12.5, "mid_cycle_g_ev_pct": 8.4,
+                },
+                "section2": {"is_dual_split": False, "kill_switch_tier1_kpi": "별도 수주잔고 ≥ 1,000억"},
+                "section3": {"bear_auto": 18680, "base_auto": 33940, "base_auto_a": 35980, "bull_auto": 49100, "bull_auto_a": 53030, "tp1_price": 49100, "tp1_price_a": 52050, "is_low_vol_box": False},
+                "section4": {
+                    "is_overvalued": True, "is_value_trap_hold": False, "is_downtrend_hold": False,
+                    "buy1": 27150, "buy2": 28850, "buy3": 30550, "avg_buy_price": 28850,
+                    "init_stop_pin": 25790, "breakout_trail_pin": 38140,
+                    "d_ma20": 41628, "w_ma20": 45082, "poc_low": 39320, "poc_high": 42980,
+                    "w_poc_low": 25360, "w_poc_high": 31040, "w_ma120": 28430,
+                    "gate1_rr": 0.0, "exec_rr": 1.66, "sop_mode_desc": "눌림목 대기",
+                    "entry_fundamental_gate": "관측 조건: 별도 수주잔고 ≥ 1,000억",
+                    "master_decision_hierarchy": {
+                        "rule_summary": "1순위 신규=가치 | 2순위 기보유=보호핀",
+                        "new_entry_verdict": "눌림목 대기", "holder_verdict": "조건부 보유",
+                        "negative_ev_hold_reason": "기대값 음수이나 보호핀 준수 조건부 보유",
+                    },
+                },
+            }
+            with open(ssot_p, "w", encoding="utf-8") as f:
+                json.dump(mock_ssot, f, ensure_ascii=False)
+            with open(auto_p, "w", encoding="utf-8") as f:
+                f.write("### 📌 [코드 자동 생성 1]\n| a | b |\n")
+            ko.append_extended_ssot_tables(ssot_p)
+            auto_txt = open(auto_p, encoding="utf-8").read()
+            self.assertIn("보고 FCF와 동일", auto_txt)
+            self.assertIn("Mid-Cycle 5Y 정상화 FCF", auto_txt)
+            self.assertIn("마스터 의사결정 위계", auto_txt)
+            self.assertIn("기대값 음수 시 보유 사유", auto_txt)
+            self.assertIn("관측 게이트: 별도 수주잔고 ≥ 1,000억", auto_txt)
+            self.assertNotIn("20일선 41,628원", auto_txt)
+
+
 if __name__ == "__main__":
     unittest.main()

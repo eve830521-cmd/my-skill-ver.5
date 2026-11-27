@@ -1,4 +1,4 @@
-# 🔒 [STATIC PROMPT CACHE PREFIX — IMMUTABLE SYSTEM RULES & DART XBRL/IFRS SCHEMA v5.2]
+# 🔒 [STATIC PROMPT CACHE PREFIX — IMMUTABLE SYSTEM RULES & DART XBRL/IFRS SCHEMA v5.3]
 <!-- DO NOT INSERT DYNAMIC TIMESTAMPS OR COMPANY NAMES ABOVE THE END-OF-PREFIX MARKER -->
 <!-- PURPOSE: Pins the invariant System Prompt + DART Financial Schema + Valuation & Swing Formulas at the very beginning of every prompt/digest to maximize LLM Prefix Cache Hit Rate (95% Input Token Discount: $2.00 -> $0.10 / 1M tokens on Gemini 4.0 Argon). -->
 
@@ -53,7 +53,8 @@
    - 유형·무형자산 설비투자(`CAPEX`): 현금흐름표 내 `유형자산의 취득(ifrs-full_PurchaseOfPropertyPlantAndEquipment)` + `무형자산의 취득(ifrs-full_PurchaseOfIntangibleAssets)` 절대값 합산
    - 감가상각비(`D&A`): `감가상각비(ifrs-full_DepreciationExpense)` + `무형자산상각비(ifrs-full_AmortisationExpense)` + `사용권자산감가상각비`
    - **잉여현금흐름(`Reported FCF`)** = `OCF - |CAPEX|`
-   - **오너 정규화 FCF(`Normalized FCF`, `--norm-fcf`)** = 대규모 증설기(`CAPEX > 감가상각비 × 1.8배`)로 인해 보고 FCF가 일시적 적자일 때 `NOPAT + D&A - 유지보수성 CAPEX(Maintenance CAPEX)`로 산출하여 역DCF에 병기
+   - **오너 증설보정 FCF(`Owner Normalized FCF`, `--norm-fcf`)** = 대규모 증설기(`CAPEX > 감가상각비 × 1.8배`)로 인해 보고 FCF가 일시적 적자일 때 `NOPAT + D&A - 유지보수성 CAPEX(Maintenance CAPEX)`로 산출하여 역DCF에 병기(보고 FCF와 동일할 경우 중복 출력 금지)
+   - **사이클 평균 정상화 FCF(`Mid-Cycle 5Y FCF`, `--mid-cycle-fcf`)** = 시클리컬 업종(유형 A·B)의 호황 정점 FCF 저평가 착시를 차단하기 위해 최근 5년 중위 영업이익(또는 5년 평균 OPM × 중위 매출) 기반 정상화 FCF를 역DCF 3번째 열로 분리 병기
    - **세후영업이익(`NOPAT`)** = `영업이익 × (1 - 실효법인세율) × 지배비율`
    - **투하자본(`Invested Capital, IC`)** = `지배주주지분 + 이자발생부채 - 비영업현금성자산`
    - **투하자본수익률(`ROIC %`)** = `(NOPAT / IC) × 100.0`
@@ -164,11 +165,11 @@
 
 ### 2. Phase 1 (`3_Final_Reports/Phase1_Report.md`) 고정 표준 목차 (전 종목 100% 동일 헤딩 체계)
 ```markdown
-# 🔍 Phase 1: 기업 해독기 — [기업명] ([종목코드]) (v5.2)
+# 🔍 Phase 1: 기업 해독기 — [기업명] ([종목코드]) (v5.3)
 
-> **분석완료일**: YYYY-MM-DD
+> **분석완료일**: YYYY-MM-DD | **DART 기준 분기**: YYYY.XQ
 > - **단일 기준 주가 (Single Price Anchor)**: **`[anchor_price]원`** (SSOT 확정 종가, Phase 1~3 전 과정 동일 고정)
-> - **주식수 · 지배주주 귀속률 · 최신 공시 스캔**: 총발행/유통주식수, 귀속률(%), 최신 정기보고서·잠정실적 요약
+> - **주식수 · 지배주주 귀속률 · 최신 공시 스캔**: 총발행/유통주식수, 귀속률(%), 최신 정기보고서·3기준점(QoQ/YoY/TTM) 요약
 
 > 💡 **[핵심 용어 3줄 직관 해설]**
 
@@ -176,13 +177,13 @@
 (글로벌 트렌드 3대 게이트 매칭 + Mermaid v10.9.8 밸류체인 구조도 + Argon 4단계 공정 엔지니어링 인과 사슬)
 
 ## 2. 주요 제품별 매출 구성 및 [Step 1.2] S-Curve 10% 변곡점 · 3축 구조적 병목 · 리드타임 진단
-(2.1 신기술 매출 익스포저 산출표 + `### 📌 [코드 자동 생성 1-B]` 원형 삽입 + 4대 질문 및 매도·디레이팅 시그널 해독)
+(2.1 신기술 매출 익스포저 산출표[단독 미공시 = 0원 격리 콜옵션(R&D 선반영)] + `### 📌 [코드 자동 생성 1-B]` 원형 삽입 + 4대 질문 및 매도·디레이팅 시그널 해독)
 
 ## 3. 재무 건전성 및 [Step 1.5] 장부가(Book Value) 해부 & SOTP 20% 분리 게이트
-(`### 📌 [코드 자동 생성 1]` 원형 삽입 + 재무상태표 핵심 항목·순차입금 + 비영업자산 비중 & Core ROIC 유지력 판정)
+(`### 📌 [코드 자동 생성 1]` 원형 삽입[3기준점 QoQ/YoY/TTM + 사이클 위치 + 적용/참고 밴드] + 재무상태표 핵심 항목·순차입금 + 비영업자산 비중 & Core ROIC 유지력 판정)
 
-## 4. 원가 구조, 영업 레버리지 및 [Step 1.3] BM 연계 영업이익 핵심인자 · 선행 OP 기울기 진단
-(`### 📌 [코드 자동 생성 1-D]` 원형 삽입 + DART 비용의 성격별 분류 고정비/변동비·DOL 해부 + 가동률·변동비 추이 및 3중 안티-피크아웃 가드레일 검증)
+## 4. 원가 구조, 영업 레버리지 및 [Step 1.3] BM 연계 영업이익 핵심인자 · 이론 vs 실측 DOL · 선행 OP 기울기 진단
+(`### 📌 [코드 자동 생성 1-D]` 원형 삽입 + DART 비용의 성격별 분류 이론 DOL vs 실측 회귀 DOL[준변동비 점검] + 변동비 방향 일치 검증 + 수출 비중 ≥30% 시 ASP 환율(FX)·믹스 분해 + 3중 안티-피크아웃 가드레일 검증)
 
 ## 5. 자본 배분(CapEx, R&D) 및 [Step 1.8] K-마켓 특수성 · 주주환원 입체 스코어카드
 (증설/R&D 투자 현황 + `④-A` 분리과세/TSR · `④-B` 자사주 환원절벽/메자닌 · `④-C` 내부거래/거버넌스 5대 고정 점검)
@@ -194,21 +195,21 @@
 (업종 유형 판정 및 `Q × P × Mix - C` 표준 산출 트리 — Section 4 가동률·Step 1.3 핵심인자와 100% 일치)
 
 ## 8. [Step 2.0] 4대 레짐 변화 고정 체크 & 10년 밸류에이션 백테스트
-(4대 레짐 변화 체크 + `[Step 3.0]` 사이클 고점 함정 가드레일 진단 + 10년 백테스트 1순위 지표 Phase 3 강제 상속)
+(4대 레짐 변화 체크 + `[Step 3.0]` 사이클 위치·고점 함정 가드레일 진단 + 10년 백테스트 1순위 지표 Phase 3 강제 상속)
 ```
 
 ### 3. Phase 2 (`3_Final_Reports/Phase2_Story.md`) & Phase 3 (`3_Final_Reports/Phase3_DCF.md`) 고정 표준 목차
-- **Phase 2 (`# 📖 Phase 2: 스토리 리더 — [기업명] ([종목코드]) (v5.2)`)**:
-  - `> **분석완료일**: YYYY-MM-DD` (제목 직하단 고정)
-  - `## 1. Global & Weekly Trend 비판적 수용 및 DART 팩트체크` (`No-Blind-Citation` + `[⚖️비판·리스크검증]` 교차 대조)
+- **Phase 2 (`# 📖 Phase 2: 스토리 리더 — [기업명] ([종목코드]) (v5.3)`)**:
+  - `> **분석완료일**: YYYY-MM-DD | **DART 기준 분기**: YYYY.XQ` (제목 직하단 고정)
+  - `## 1. Global & Weekly Trend 비판적 수용 및 DART 팩트체크` (`No-Blind-Citation` + `[⚖️비판·리스크검증]` 교차 대조 + 수출주 ASP FX/믹스 분해)
   - `## 2. [Step 1.2] S-Curve 10% 변곡점 · 3축 구조적 병목 & [Step 1.3] BM 핵심인자 선행 OP 기울기 심층 검증`
-  - `## 3. 핵심 투자 가설(Popperian Falsification) 및 6열 Kill-Switch 검증` (핵심인자 기울기 둔화 임계치 의무 포함)
-- **Phase 3 (`# 🎯 Phase 3: 가격 판독기 (DCF & 마스터 SOP) — [기업명] ([종목코드]) (v5.2)`)**:
-  - `> **분석완료일**: YYYY-MM-DD | **단일 기준 주가 (Anchor Price)**: ...` (제목 직하단 고정)
-  - `## 1. 역DCF 정밀 판독 (Equity · EV · Core EV)` (`### 📌 [코드 자동 생성 1-C]` 원형 삽입)
-  - `## 2. 가치함정 삼원화 판정(유형 A / A-2 / B · A/B 분리 판독 · Core NOPAT ROE) & [Step 2.0] 4대 레짐 변화 종합 판독`
-  - `## 3. 시나리오 밸류에이션 (🛡️대안 B | 🚀대안 A) & [Step 1.3 선행 OP 기울기 🚀대안 A 단독 반영] & 레드팀 역산 연간 내재 OP Capa 천장 검증` (`### 📌 [코드 자동 생성 2]` 삽입 시 4~6열 숫자는 원형 고정하되, **3열 `핵심 드라이버 가정`의 `[AI ...]` 플레이스홀더는 반드시 ① 전방 수요·고객사·핵심 제품 믹스/ASP 및 Step 1.3 BM 핵심인자(고정비 DOL·가동률·변동비율), ② 가동률·증설 Capa·연간 내재 영업이익/OPM 수치, ③ 멀티플 리레이팅·주주환원·Kill-Switch 촉발 조건으로 기업별 구체 서술 교체 필수 — 미교체 시 `validate_report.py` 즉시 `[FAIL]`**)
-  - `## 3.5 비관론자 반론(Pre-mortem) & 리스크 도미노 · Kill-Switch 점검`
-  - `## 4. 마스터 SOP 실전 액션 플랜 (주봉 스윙 · 3분할 매수가 · 이중 안전핀) & 인터랙티브 계산기` (`### 📌 [코드 자동 생성 2-C]`, `### 📌 [코드 자동 생성 2-B]`, `### 📌 [코드 자동 생성 3]` HTML 태그 원형 삽입; 참고용 3요소 표는 `build --patch-ssot`가 자동 주입)
+  - `## 3. 핵심 투자 가설(Popperian Falsification) 3~5개 압축 및 상호 독립 2단 Kill-Switch 검증` (`thesis_log.md` 상단 활성 핵심 가설 3~5개 + 하단 아카이브 분리, SOP 매매 규칙 혼입 금지)
+- **Phase 3 (`# 🎯 Phase 3: 가격 판독기 (DCF & 마스터 SOP) — [기업명] ([종목코드]) (v5.3)`)**:
+  - `> **분석완료일**: YYYY-MM-DD | **DART 기준 분기**: YYYY.XQ | **단일 기준 주가 (Anchor Price)**: ...` (제목 직하단 고정)
+  - `## 1. 역DCF 3축 정밀 판독 (보고 FCF · 오너 증설보정 FCF · Mid-Cycle 5Y 정상화 FCF × Equity/EV/Core EV)` (`### 📌 [코드 자동 생성 1-C]` 원형 삽입)
+  - `## 2. 가치함정 삼원화 판정(유형 A / A-2 / B · A/B 분리 판독 · Core NOPAT ROE) & 사이클 위치(저점/중단/고점 부근) · [Step 2.0] 4대 레짐 판독`
+  - `## 3. 시나리오 밸류에이션 (🛡️대안 B | 🚀대안 A · 투명 산식) & 핵심 가정 민감도 (`[2-E]`) & 레드팀 역산 Capa 천장 검증` (`### 📌 [코드 자동 생성 2]` 3열 구체 서술 교체 + `### 📌 [코드 자동 생성 2-E]` 민감도 표 원형 삽입)
+  - `## 3.5 비관론자 반론(Pre-mortem) & 리스크 도미노 · 2단 Kill-Switch(Base 정합 검증)`
+  - `## 4. 3단 마스터 의사결정 위계 · 마스터 SOP 실전 액션 플랜 (통일 주봉 스윙 · 관측 게이트 결합 3분할 매수가 · 이중 안전핀) & 인터랙티브 계산기` (`### 📌 [코드 자동 생성 2-C]`, `### 📌 [코드 자동 생성 2-B]`, `### 📌 [코드 자동 생성 3]` HTML 태그 원형 삽입; 참고용 3요소 표는 `build --patch-ssot`가 자동 주입)
 
 <!-- ==================== END OF IMMUTABLE PROMPT CACHE PREFIX ==================== -->

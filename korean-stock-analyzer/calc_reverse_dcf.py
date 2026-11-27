@@ -79,13 +79,14 @@ def analyze_reverse_dcf(
     non_op_assets_eok=0.0,
     non_op_haircut=0.30,
     controlling_equity_eok=0.0,
+    mid_cycle_fcf_eok=None,
 ):
     """
     Full Reverse DCF analysis comparing:
     - Floating Shares Market Cap (Equity Value) vs Total Shares Market Cap
     - Enterprise Value (EV = Floating Market Cap + Preferred Market Cap + Net Debt)
     - Core Operating EV (SOTP: EV - Non-Operating Assets * (1 - haircut)) when Non-Op >= 20%
-    - Reported FCF vs Normalized/Controlling FCF (if provided)
+    - Reported FCF vs Owner Normalized FCF (expansion CapEx adjustment) vs Mid-Cycle 5Y Normalized FCF
     """
     fcf_won = fcf_eok * 100000000.0
     target_val_distb = price * distb_shares
@@ -121,6 +122,7 @@ def analyze_reverse_dcf(
         "price": price,
         "fcf_eok": fcf_eok,
         "norm_fcf_eok": norm_fcf_eok,
+        "mid_cycle_fcf_eok": mid_cycle_fcf_eok,
         "distb_shares": distb_shares,
         "total_shares": total_shares,
         "treasury_shares": total_shares - distb_shares,
@@ -146,6 +148,9 @@ def analyze_reverse_dcf(
         "norm_g_distb_pct": None,
         "norm_g_ev_pct": None,
         "norm_g_core_ev_pct": None,
+        "mid_cycle_g_distb_pct": None,
+        "mid_cycle_g_ev_pct": None,
+        "mid_cycle_g_core_ev_pct": None,
     }
 
     if fcf_eok > 0:
@@ -183,6 +188,23 @@ def analyze_reverse_dcf(
         res["norm_g_distb_pct"] = round(ng_distb * 100, 2) if ng_distb is not None else None
         res["norm_g_ev_pct"] = round(ng_ev * 100, 2) if ng_ev is not None else None
         res["norm_g_core_ev_pct"] = round(ng_core_ev * 100, 2) if ng_core_ev is not None else None
+
+    if mid_cycle_fcf_eok is not None and mid_cycle_fcf_eok > 0:
+        mc_won = mid_cycle_fcf_eok * 100000000.0
+        mcg_distb = find_implied_growth(target_val_distb, mc_won, wacc, terminal_g, years)
+        mcg_ev = (
+            find_implied_growth(target_ev_distb, mc_won, wacc, terminal_g, years)
+            if target_ev_distb > 0
+            else None
+        )
+        mcg_core_ev = (
+            find_implied_growth(target_core_op_ev_won, mc_won, wacc, terminal_g, years)
+            if (sotp_triggered and target_core_op_ev_won > 0)
+            else None
+        )
+        res["mid_cycle_g_distb_pct"] = round(mcg_distb * 100, 2) if mcg_distb is not None else None
+        res["mid_cycle_g_ev_pct"] = round(mcg_ev * 100, 2) if mcg_ev is not None else None
+        res["mid_cycle_g_core_ev_pct"] = round(mcg_core_ev * 100, 2) if mcg_core_ev is not None else None
 
     return res
 
@@ -295,7 +317,8 @@ if __name__ == "__main__":
     parser.add_argument("--distb-shares", type=int, required=True, help="Floating shares (distb_stock_co, excluding treasury)")
     parser.add_argument("--total-shares", type=int, required=True, help="Total issued shares (istc_totqy)")
     parser.add_argument("--fcf", type=float, required=True, help="Base/Reported FCF in 억 원 (100M KRW)")
-    parser.add_argument("--norm-fcf", type=float, default=None, help="Optional Normalized / Controlling-interest FCF in 억 원")
+    parser.add_argument("--norm-fcf", type=float, default=None, help="Optional Owner Normalized FCF (expansion CapEx adjustment) in 억 원")
+    parser.add_argument("--mid-cycle-fcf", type=float, default=None, help="Optional Mid-Cycle (5Y average/normalized) FCF in 억 원 for cyclical peak check")
     parser.add_argument("--net-debt", type=float, default=0.0, help="Net Debt in 억 원 (+ for Net Debt, - for Net Cash excluding operational payables)")
     parser.add_argument("--pref-mcap", type=float, default=0.0, help="Preferred stock market cap in 억 원 (default: 0.0)")
     parser.add_argument("--non-op-assets", type=float, default=0.0, help="Non-operating assets (investment property, affiliate stakes, etc.) in 억 원")
@@ -321,6 +344,7 @@ if __name__ == "__main__":
         non_op_assets_eok=args.non_op_assets,
         non_op_haircut=args.non_op_haircut,
         controlling_equity_eok=resolve_ctrl_equity(args.export_json, args.ctrl_equity),
+        mid_cycle_fcf_eok=args.mid_cycle_fcf,
     )
 
     if args.export_json:

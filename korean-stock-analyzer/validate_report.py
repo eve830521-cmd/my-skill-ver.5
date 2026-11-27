@@ -213,6 +213,21 @@ def check_ssot(d, res):
         ca_v = _num(s13.get("consensus_absorb_ratio"))
         if ca_v is not None and not (0.0 - EPS <= ca_v <= 1.0 + EPS):
             res.err(f"step1_3_bm_slope.consensus_absorb_ratio={ca_v} out of bounds [0.0, 1.0]")
+        if bool(s13.get("var_cost_trend_contradiction")):
+            res.err(
+                s13.get("var_cost_contradiction_note")
+                or "step1_3_bm_slope: var_cost_trend contradicts actual var_cost_ratio delta (>=2%p)"
+            )
+        if bool(s13.get("dol_divergence_warn")):
+            res.warn(
+                s13.get("dol_divergence_note")
+                or "step1_3_bm_slope: theoretical DOL diverges significantly from empirical regression DOL"
+            )
+
+    # --- Cross-System SSOT Drift Check (v5.3: my-skill vs korean cycle) ---
+    cs_chk = d.get("cross_system_check") or {}
+    if cs_chk.get("quarter_drift") or cs_chk.get("grade_drift"):
+        res.warn(cs_chk.get("warning_msg") or "cross_system_check drift detected vs korean cycle snapshot")
 
     # --- Section 2 Value Trap Mode Consistency (v5.2.2 Dual-Split / User Switches) ---
     s2 = d.get("section2") or {}
@@ -485,6 +500,34 @@ def check_reports(folder, d, res):
                 res.err(msg + " (follow static_cache_prefix PART D standard ## 1.~## 8. skeleton)")
             else:
                 res.warn(msg)
+
+        # --- [NEW v5.3] Narrative <-> Number Direction Contradiction Check (Phase 1 Cost Structure) ---
+        s13_d = (d or {}).get("step1_3_bm_slope") or {}
+        vc_delta = _num(s13_d.get("var_cost_delta_pctp"))
+        vc_tr = str(s13_d.get("var_cost_trend") or "").lower()
+        vc_rising = (vc_delta is not None and vc_delta >= 2.0) or (vc_tr == "up")
+        vc_falling = (vc_delta is not None and vc_delta <= -2.0) or (vc_tr == "down")
+        _vc_claim_flat_or_down = re.search(r"변동비(?:율)?\s*(?:은|이|를)?\s*(?:보합|방어|하락|축소|안정\s*방어)", t1)
+        _vc_claim_up = re.search(r"변동비(?:율)?\s*(?:은|이|가)?\s*(?:급등|상승\s*압박|확대)", t1)
+        if vc_rising and _vc_claim_flat_or_down:
+            res.err(
+                f"Phase1_Report.md: narrative-number contradiction — SSOT indicates rising variable cost "
+                f"(delta={vc_delta}, trend={vc_tr}) but prose says '{_vc_claim_flat_or_down.group(0)}'"
+            )
+        elif vc_falling and _vc_claim_up and (vc_delta is not None and vc_delta <= -2.0):
+            res.warn(
+                f"Phase1_Report.md: narrative-number check — SSOT var_cost_delta={vc_delta:+.1f}%p (falling) "
+                f"vs prose '{_vc_claim_up.group(0)}'"
+            )
+        # Also detect inline cost table contradiction (e.g. '52.9% | 56.4%' row claiming '변동비율 보합')
+        for ln_no, ln in enumerate(t1.splitlines(), 1):
+            if ln.strip().startswith("|") and "변동비" in ln and re.search(r"변동비(?:율)?\s*보합", ln):
+                pcts = [float(x) for x in re.findall(r"(\d{1,2}(?:\.\d+)?)\s*%", ln)]
+                if len(pcts) >= 2 and (pcts[1] - pcts[0]) >= 2.0:
+                    res.err(
+                        f"Phase1_Report.md:{ln_no}: narrative-number contradiction in cost table "
+                        f"({pcts[0]:.1f}% -> {pcts[1]:.1f}%, +{pcts[1]-pcts[0]:.1f}%p) vs '변동비율 보합'"
+                    )
     t3 = texts.get("Phase3_DCF.md")
     if t3:
         for s in PHASE3_REQUIRED:
@@ -597,6 +640,36 @@ def check_reports(folder, d, res):
             res.warn(f"thesis_log.md header has {hdr[0].count('|') - 1} columns (6-column Popper format required)")
         if "Kill" not in tt and "반증" not in tt:
             res.err("thesis_log.md has no Kill-Switch / 반증 condition")
+        # [NEW v5.3] Active hypothesis bloat & duplicated Kill-Switch audit (before archive section)
+        active_part = re.split(r"^##\s+.*(?:아카이브|Archive|폐기\s*로그)", tt, maxsplit=1, flags=re.MULTILINE | re.IGNORECASE)[0]
+        active_rows = []
+        ks_floor_counts = {}
+        for ln in active_part.splitlines():
+            s = ln.strip()
+            if not (s.startswith("|") and s.endswith("|")):
+                continue
+            cells = [c.strip() for c in re.split(r"(?<!\\)\|", s[1:-1])]
+            if len(cells) < 6 or set(cells[0].replace("-", "").replace(":", "").strip()) == set():
+                continue
+            if "가설 ID" in cells[0] or "핵심 투자 가설" in cells[1]:
+                continue
+            if any(k in cells[-1] for k in ("폐기", "종료", "병합", "보관")):
+                continue
+            active_rows.append(cells)
+            for num_tok in set(re.findall(r"\d[\d,]*(?:\.\d+)?\s*억", cells[4])):
+                norm_tok = re.sub(r"\s+", "", num_tok)
+                ks_floor_counts[norm_tok] = ks_floor_counts.get(norm_tok, 0) + 1
+        if len(active_rows) > 6:
+            res.warn(
+                f"thesis_log.md has {len(active_rows)} active hypotheses (>6): "
+                f"compress into 3~5 orthogonal core theses with independent Kill-Switches (archive merged/retired rows)"
+            )
+        dup_ks = [k for k, cnt in ks_floor_counts.items() if cnt >= 3]
+        if dup_ks:
+            res.warn(
+                f"thesis_log.md shares identical numeric Kill-Switch threshold(s) across >=3 active hypotheses: "
+                f"{', '.join(sorted(dup_ks))} (ensure orthogonal falsification metrics)"
+            )
     else:
         res.warn("Weekly_Trend/thesis_log.md missing")
 
