@@ -11,7 +11,7 @@
 
 1. **[1단계 — 원샷 준비 (`run_command` 1회) & Step 1 SSOT 비교표 승인]**:
    - 개별 스크립트(`backtest_valuation.py`, `calc_reverse_dcf.py`, `parse_pdf.py`)를 따로따로 여러 번 호출하지 마십시오.
-   - 작업 시작 시 `korean-dart` 공시 스캔 및 `1_Raw_Data`/신뢰 리포트 대조로 **재무 SSOT + `Step 1.3` 비용구조(전기·당기 변동비율 `--prev-var-cost-ratio` 포함)·가동률/변동비 추이·BM 핵심인자·선행 OP 기울기·1순위 선행 KPI 게이트(`--lead-kpi-gate`)**를 추출한 뒤 아래 **통합 준비 명령 1줄**을 실행합니다(기존 `valuation_metrics.json`이 있으면 미입력 파라미터와 가치함정 확정 스위치 `--no-value-trap`/`--value-trap`은 자동 계승되며, 실행 말미에 **`[직전 vs 신규 SSOT 비교표]`**(`2_Translated_DB/ssot_diff_summary.md`)와 **`korean cycle` 크로스 시스템 기준분기·등급 괴리 경보**가 자동 출력됩니다):
+   - 작업 시작 시 `korean-dart` 공시 스캔 및 `1_Raw_Data`/신뢰 리포트 대조로 **재무 SSOT + `Step 1.3` 비용구조(전기·당기 변동비율 `--prev-var-cost-ratio` 포함)·가동률/변동비 추이·BM 핵심인자·선행 OP 기울기·1순위 선행 KPI 게이트(`--lead-kpi-gate`)**를 추출한 뒤 아래 **통합 준비 명령 1줄**을 실행합니다(기존 `valuation_metrics.json`이 있으면 **Tier A 객관적 재무·DART SSOT 및 가치함정 확정 스위치**는 자동 계승되며, **Tier B 전방 침투율(`--penetration-pct`)은 `VERIFIED_DB` 프리패스 없이 PDF 원문 교차검증을 통과한 명시적 `--penetration-source` 출처(또는 `penetration_verified: true` 레지스트리)가 없으면 자동 계승 및 할증이 `0%` 차단**되고, **Tier C 추정·프리미엄 가정**은 `ssot_provenance` 출처·경과일수 감사와 함께 **`[직전 vs 신규 SSOT 비교표]`**(`2_Translated_DB/ssot_diff_summary.md`)에 자동 출력됩니다):
      ```powershell
      python e:\antigravity-work\my-skill\korean-stock-analyzer\ksa_orchestrator.py prep --corp-name [기업명] [--code 종목코드] [변경된 파라미터만 옵션 추가]
      ```
@@ -89,6 +89,9 @@
     - **이론 vs 실측 DOL 병기 & 방향 불일치 자동 차단**: `[코드 자동 생성 1-D]`에 DART 비용의 성격별 분류 **이론 DOL**과 DART 시계열 **실측 회귀 DOL**을 나란히 병기하고(괴리 시 준변동비·변동비 상쇄 경보), 전기 대비 변동비율이 `+2.0%p` 이상 상승(`--prev-var-cost-ratio` 또는 Phase 1 원가 표 실측)했는데 `--var-cost-trend flat/down`이거나 본문에 `"변동비율 보합/하락"`으로 기술하면 `validate_report.py`가 즉시 `[FAIL]` 차단합니다.
     - **수출 비중 ≥ 30% 기업 ASP 환율(FX)·믹스 분해 규율**: 원화 기준 ASP 상승은 제품 믹스·원화 약세·순수 가격결정력이 혼재하므로 반드시 기간 평균 원/달러 환율 변동폭을 병기해 FX 중립 단가 변화를 검증하고, 동일 사양·달러 기준 단가 상승이 미확인된 경우 `'가격결정력 팩트 확증'` 대신 `'믹스+환율 복합 상승(추정)'`으로 절제 서술하며 ASP Kill-Switch에도 환율 보정 기준을 병기합니다.
     - **핵심 가정 민감도 표 (`[코드 자동 생성 2-E]`)**: 시나리오 확률은 확증편향·이중가산 차단을 위해 **`25/50/25` 고정**을 유지하는 대신, `p50 중위 vs p65`, `5Y vs 3Y 밴드`, `대안 B vs 대안 A`가 적정주가를 몇 `%` 움직이는지 코드 확정 민감도 표로 Phase 3 Section 3에 필수 공개합니다.
+22. **[원칙 22 — SSOT 출처 의무화(`No-Source-No-Boost`) · PDF 원문 교차검증 · 3티어 안전 계승 & 가정 신선도 감사 (`v5.3.2`)]**:
+    - **출처 없는 침투율 할증·자동 계승 원천 차단 & PDF 원문 수치 자동 교차검증 (`VERIFIED_DB` 프리패스 폐지)**: `VERIFIED_BOTTLENECK_AND_KGOV_DB`의 미검증 침투율 하드코딩 및 면제 분기를 영구 폐지했습니다. 전방 시장 침투율(`--penetration-pct`, `--second-penetration-pct`)은 `s_curve_registry.json`의 원문 대조 완료(`penetration_verified: true`) 테마가 아닌 한 반드시 구체적 출처(`--penetration-source "[리포트명 p.XX / 기관명]"`, `.pdf` 인용 시 페이지 번호 필수, `"추정"`·`"N/A"`·`"VERIFIED_DB"` 단독 기재 차단)를 동반해야 합니다. 로컬 PDF가 존재할 경우 코드가 실제 `p.N(±1)` 원문 텍스트를 열어 **청구된 침투율 수치와 침투/비중 키워드의 실존 여부를 자동 교차검증**하며, 수치 미발견(`pdf_mismatch_blocked`)·페이지 누락(`pdf_page_missing_blocked`)·출처 미기재(`unsourced_blocked`) 시 과거 저장값은 차기 `prep` 시 **자동 계승을 차단(`0.0%` 초기화)**하고 신규 입력은 **침투율 할증을 `0%` 강제 박탈**(`validate_report.py` 독립 PDF 재검증 위반 시 `[FAIL]`)합니다. (단, DART로 입증된 본업 구조적 병목 S/A등급은 침투율 할증 `0%`와 분리해 `본업 병목 단독 프리미엄`으로 정직 평가합니다.)
+    - **3티어 안전 계승 & 명시적 리셋/해제 스위치**: ① **Tier A(객관적 DART·재무·거버넌스)**만 무마찰 자동 계승하고, ② **Tier B(침투율)**는 검증 출처 동반 시에만 계승하며, ③ **Tier C(고영향 추정·프리미엄 가정: `sc_override`, `early_ignition`, `bottleneck_grade`, `forward_eps`, `op_slope`, `capa_expand`, `asp_up`)**는 `ssot_provenance`에 출처·최초 설정일(`set_at`)·경과일수(`>90일` 시 재검증 경보)를 기록하여 `ssot_diff_summary.md`·`ai_prep_digest.md`에 투명 공개합니다. 기존 불리언 플래그는 `--no-early-ignition` / `--no-capa-expand` / `--no-asp-up`으로 개별 해제하고, 주관적 가정을 일괄 백지화할 때는 `--fresh-assumptions`(또는 `--clear-scurve` · `--clear-forward-eps`)를 사용합니다.
 
 ---
 

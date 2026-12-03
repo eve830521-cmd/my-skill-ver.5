@@ -23,6 +23,7 @@ import sqlite3
 import argparse
 import urllib.request
 import json
+import re
 import xml.etree.ElementTree as ET
 import pandas as pd
 import numpy as np
@@ -631,13 +632,15 @@ def _get_split_adjusted_quarterly_eps(row, latest_sh):
     return raw_val if raw_val is not None else (ni_per_sh or 0.0)
 
 
-# [NEW v4.3] Verified S-Curve 10% Inflection, 3-Axis Structural Bottleneck & K-Market Shareholder Return DB
+# [NEW v4.3 / HARDENED v5.3.2] Structural Bottleneck & K-Market Shareholder Return Reference DB
+# [v5.3.2 No-Source-No-Boost]: Hardcoded unverified S-Curve penetration estimates were purged (all set to 0.0).
+# Penetration boosts now strictly require a real, PDF-verified `--penetration-source` or `penetration_verified: true` registry entry.
 VERIFIED_BOTTLENECK_AND_KGOV_DB = {
     "058470": {  # 리노공업
-        "penetration_pct": 28.5,
-        "second_penetration_pct": 12.0,
-        "is_near_10pct_inflection": True,
-        "inflection_desc": "1차(모바일 AP 28.5%) + 2차(온디바이스 AI·NPU R&D 소켓 침투율 ~12.0% 🔥10% 언저리 변곡점)",
+        "penetration_pct": 0.0,
+        "second_penetration_pct": 0.0,
+        "is_near_10pct_inflection": False,
+        "inflection_desc": "미검증 침투율 제거(v5.3.2) — 실측 출처(--penetration-source) 확인 전 본업 구조적 병목(S등급 30M) 기준 평가",
         "bottleneck_grade": "S",
         "bottleneck_factors": [
             "기술격차 해자: 초미세 피치(0.2mm 이하) 리노핀·IC 테스트 소켓 글로벌 독점적 수율 (OPM 47.4%)",
@@ -656,32 +659,33 @@ VERIFIED_BOTTLENECK_AND_KGOV_DB = {
         "kgov_mult": 1.00,
     },
     "064760": {  # 티씨케이
-        "penetration_pct": 28.5,
-        "second_penetration_pct": 12.0,
-        "is_near_10pct_inflection": True,
-        "inflection_desc": "1차(3D NAND 극저온 식각 28.5%) + 2차(선단 DRAM/HBM TSV 식각 침투율 ~12.0% 🔥10% 언저리 변곡점)",
+        "penetration_pct": 0.0,
+        "second_penetration_pct": 0.0,
+        "is_near_10pct_inflection": False,
+        "inflection_desc": "미검증 침투율 제거(v5.3.2) — 실측 출처(--penetration-source) 확인 전 본업 구조적 병목(S등급 24M·가동률 96.4%) 기준 평가",
         "bottleneck_grade": "S",
         "bottleneck_factors": [
             "특허/벤더 Lock-in: CVD Solid SiC 원천 공정 노하우 및 글로벌 식각장비사(Lam/TEL/AMAT) Before-market 메인 벤더",
-            "기술격차 해자: 200~300단+ 초고단 극저온(Cryo) 식각 플라즈마 내식성 초격차 (OPM 30%+)",
+            "기술격차 해자: 200~300단+ 초고단 극저온(Cryo) 식각 플라즈마 내식성 초격차 (OPM 28%+)",
             "생산 Capa: 고순도 CVD SiC 증착 챔버 증설 리드타임 병목",
         ],
         "bottleneck_lead_time_months": 24,
         "bottleneck_lead_reason": "CVD SiC 대형 증착 챔버 발주~셋업(12~18개월) + 장비사 Before-market Qual 인증(12개월) 합산 24개월 이상",
-        "capa_util_pct": 82.0,
-        "payout_ratio_pct": 30.0,
-        "tsr_pct": 30.0,
-        "tax_incentive_status": "✅ 배당소득 분리과세 요건2 충족 (배당성향 ~30% ≥ 25% & 고배당 기조)",
+        "capa_util_pct": 96.4,
+        "payout_ratio_pct": 22.9,
+        "tsr_pct": 22.9,
+        "tax_incentive_status": "⚪ 배당소득 분리과세 미해당 (배당성향 22.9% < 25%)",
         "buyback_cliff_warn": False,
-        "related_party_eok": 5.0,
-        "k_gov_note": "최대주주 도카이카본 지배구조 안정·무차입 순현금 보유",
+        "related_party_eok": 516.6,
+        "is_listed_parent_sales": True,
+        "k_gov_note": "최대주주 도카이카본(상장 모회사) 정상 원재료/유통 거래(터널링 0%)·무차입 순현금 보유",
         "kgov_mult": 1.00,
     },
     "166090": {  # 하나머티리얼즈
-        "penetration_pct": 28.5,
-        "second_penetration_pct": 11.5,
-        "is_near_10pct_inflection": True,
-        "inflection_desc": "TEL 극저온(Cryo) 식각 장비 도입 침투율 ~11.5% (🔥10% 언저리 변곡점, 단 기타부품[SiC 등] 10.1%·실리콘음극재 0.0%는 0원 격리 콜옵션)",
+        "penetration_pct": 0.0,
+        "second_penetration_pct": 0.0,
+        "is_near_10pct_inflection": False,
+        "inflection_desc": "미검증 침투율 제거(v5.3.2) — 실측 출처(--penetration-source) 확인 전 본업 구조적 병목(A등급 20M) 기준 평가",
         "bottleneck_grade": "A",
         "bottleneck_factors": [
             "생산 Capa: 대구경 단결정 Si 잉곳 성장로(Grower) 수직계열화 및 아산 제2공장 클린룸 Capa (2Q26 가동률 87.77%)",
@@ -700,10 +704,10 @@ VERIFIED_BOTTLENECK_AND_KGOV_DB = {
         "kgov_mult": 1.00,
     },
     "183300": {  # 코미코
-        "penetration_pct": 36.5,
-        "second_penetration_pct": 12.5,
-        "is_near_10pct_inflection": True,
-        "inflection_desc": "1차(HBM/선단 세정 36.5% 후반부) + 2차(2nm GAA 파운드리 초정밀 코팅 & 미코세라믹스 히터/정전척 침투율 ~12.5% 🔥10% 언저리)",
+        "penetration_pct": 0.0,
+        "second_penetration_pct": 0.0,
+        "is_near_10pct_inflection": False,
+        "inflection_desc": "미검증 침투율 제거(v5.3.2) — 실측 출처(--penetration-source) 확인 전 본업 구조적 병목(A등급 24M) 기준 평가",
         "bottleneck_grade": "A",
         "bottleneck_factors": [
             "생산 Capa: 글로벌 8개국(미 오스틴/피닉스·대만·한국 안성/청주) 로컬 팹 직결 세정·코팅 인프라 독점 선점",
@@ -723,9 +727,9 @@ VERIFIED_BOTTLENECK_AND_KGOV_DB = {
     },
     "013030": {  # 하이록코리아
         "penetration_pct": 0.0,
-        "second_penetration_pct": 14.8,
-        "is_near_10pct_inflection": True,
-        "inflection_desc": "전통 에너지·조선 필수재(S-Curve N/A)이나, 친환경 DF엔진 FGSS·FLNG·AIDC 발전/반도체 신성장 비중 14.8% (🔥10% 언저리 변곡점 0원 격리 콜옵션)",
+        "second_penetration_pct": 0.0,
+        "is_near_10pct_inflection": False,
+        "inflection_desc": "전통 에너지·조선 필수재(S-Curve N/A) — 신성장(FGSS/FLNG/반도체)은 0원 격리 콜옵션, 본업 S등급 병목(가동률 95%) 단독 평가",
         "bottleneck_grade": "S",
         "bottleneck_factors": [
             "생산 Capa 병목: 주력 Hy-Lok Fitting 공장 가동률 95.0% 풀가동 & 수주/매출(Book-to-Bill) 1.13배 초과수주",
@@ -744,10 +748,10 @@ VERIFIED_BOTTLENECK_AND_KGOV_DB = {
         "kgov_mult": 1.00,
     },
     "083450": {  # GST
-        "penetration_pct": 7.0,
-        "second_penetration_pct": 15.0,
+        "penetration_pct": 0.0,
+        "second_penetration_pct": 0.0,
         "is_near_10pct_inflection": False,
-        "inflection_desc": "AIDC 액침냉각 침투율 7.0% 선택적 틈새(단독매출 미공시 0원 격리 콜옵션·R&D 선반영) / 반도체 Sub-fab 초저온 칠러·스크러버 본업(83.2%)",
+        "inflection_desc": "AIDC 액침냉각은 단독매출 미공시 0원 격리 콜옵션(R&D 선반영·할증 0%) / 반도체 Sub-fab 본업(83.2%) 중심 평가",
         "bottleneck_grade": "A",
         "bottleneck_factors": [
             "기술격차 해자: 선단 3D NAND/HBM 공정용 극저온 칠러 및 친환경 플라즈마 스크러버 수율 레퍼런스",
@@ -786,10 +790,10 @@ VERIFIED_BOTTLENECK_AND_KGOV_DB = {
         "kgov_mult": 1.03,
     },
     "035420": {  # NAVER
-        "penetration_pct": 16.0,
-        "second_penetration_pct": 14.0,
-        "is_near_10pct_inflection": True,
-        "inflection_desc": "AI 검색(Cue:/브리핑) & AI 플러스스토어 쇼핑 광고 타겟팅 침투율 ~14~16% (🔥10% 언저리 변곡점)",
+        "penetration_pct": 0.0,
+        "second_penetration_pct": 0.0,
+        "is_near_10pct_inflection": False,
+        "inflection_desc": "미검증 침투율 제거(v5.3.2) — 실측 출처(--penetration-source) 확인 전 본업 플랫폼 해자 기준 평가",
         "bottleneck_grade": "A",
         "bottleneck_factors": [
             "기술격차 해자: 한국어 초거대 데이터·네이버페이 결제·스마트스토어 커머스 생태계 Lock-in",
@@ -807,10 +811,10 @@ VERIFIED_BOTTLENECK_AND_KGOV_DB = {
         "kgov_mult": 1.00,
     },
     "093520": {  # 매커스
-        "penetration_pct": 22.0,
-        "second_penetration_pct": 14.0,
-        "is_near_10pct_inflection": True,
-        "inflection_desc": "AI 서버·방산·반도체 테스트 장비용 고성능 비메모리 FPGA 침투율 ~14~22% (🔥10% 언저리~초중기)",
+        "penetration_pct": 0.0,
+        "second_penetration_pct": 0.0,
+        "is_near_10pct_inflection": False,
+        "inflection_desc": "미검증 침투율 제거(v5.3.2) — 실측 출처(--penetration-source) 확인 전 AMD 독점 총판·기술지원 해자 기준 평가",
         "bottleneck_grade": "A",
         "bottleneck_factors": [
             "특허/벤더 Lock-in: AMD(구 자일링스) 코리아 국내 유일 독점 기술파트너 지위",
@@ -828,10 +832,10 @@ VERIFIED_BOTTLENECK_AND_KGOV_DB = {
         "kgov_mult": 1.02,
     },
     "131970": {  # 두산테스나
-        "penetration_pct": 18.0,
-        "second_penetration_pct": 11.0,
-        "is_near_10pct_inflection": True,
-        "inflection_desc": "차량용 전장 SoC & AI NPU 후공정 웨이퍼 테스트 침투율 ~11~18% (🔥10% 언저리 변곡점)",
+        "penetration_pct": 0.0,
+        "second_penetration_pct": 0.0,
+        "is_near_10pct_inflection": False,
+        "inflection_desc": "미검증 침투율 제거(v5.3.2) — 실측 출처(--penetration-source) 확인 전 비메모리 OSAT 가동률 사이클 기준 평가",
         "bottleneck_grade": "B",
         "bottleneck_factors": [
             "생산 Capa: 고가의 Advantest V93000 비메모리 테스터 장비 대규모 선제 확보",
@@ -849,10 +853,10 @@ VERIFIED_BOTTLENECK_AND_KGOV_DB = {
         "kgov_mult": 1.00,
     },
     "005930": {  # 삼성전자
-        "penetration_pct": 36.5,
-        "second_penetration_pct": 12.0,
-        "is_near_10pct_inflection": True,
-        "inflection_desc": "HBM3E/HBM4 선단 메모리 전환(36.5%) & 2nm GAA 파운드리 전환(~12.0% 2차 S-Curve 초입)",
+        "penetration_pct": 0.0,
+        "second_penetration_pct": 0.0,
+        "is_near_10pct_inflection": False,
+        "inflection_desc": "미검증 침투율 제거(v5.3.2) — 실측 출처(--penetration-source) 확인 전 종합 반도체 메모리·파운드리 본업 기준 평가",
         "bottleneck_grade": "A",
         "bottleneck_factors": [
             "생산 Capa: 글로벌 최대 메모리 클린룸(평택/용인) 및 턴키(메모리+파운드리+패키징) 인프라",
@@ -892,10 +896,10 @@ VERIFIED_BOTTLENECK_AND_KGOV_DB = {
         "kgov_mult": 1.00,
     },
     "214180": {  # 헥토이노베이션
-        "penetration_pct": 12.0,
-        "second_penetration_pct": 10.0,
-        "is_near_10pct_inflection": True,
-        "inflection_desc": "IT 본인인증·금융결제(헥토파이낸셜) 캐시카우 + 글로벌 헬스케어(드시모네) B2B 확장 초입(~10~12%)",
+        "penetration_pct": 0.0,
+        "second_penetration_pct": 0.0,
+        "is_near_10pct_inflection": False,
+        "inflection_desc": "미검증 침투율 제거(v5.3.2) — 실측 출처(--penetration-source) 확인 전 본인인증·결제망 라이선스 해자 기준 평가",
         "bottleneck_grade": "A",
         "bottleneck_factors": [
             "특허/벤더 Lock-in: 통신 3사·금융권 본인인증 및 펌뱅킹 결제망 독과점 라이선스 장벽",
@@ -912,7 +916,7 @@ VERIFIED_BOTTLENECK_AND_KGOV_DB = {
         "kgov_mult": 1.00,
     },
     "051900": {  # LG생활건강
-        "penetration_pct": 3.0,
+        "penetration_pct": 0.0,
         "second_penetration_pct": 0.0,
         "is_near_10pct_inflection": False,
         "inflection_desc": "🚫 수혜 제외 (북미 인디 뷰티 익스포저 미달 및 중국/면세 레거시 잠식 구간)",
@@ -990,7 +994,7 @@ def _detect_scurve_phase2_status(
             "is_early_ignition": False,
             "theme_name": "사용자/리포트 S-Curve Phase 2 지정 (--s-curve-phase2)",
             "exposure_pct": exp_val,
-            "source_pdf": "Global_Trend 80p+ 심층 리포트 검증",
+            "source_pdf": None,
         })
 
     reg_path = S_CURVE_REGISTRY_PATH
@@ -1002,10 +1006,11 @@ def _detect_scurve_phase2_status(
                 reg = json.load(f)
             for th in reg.get("themes", []):
                 stage = th.get("stage", "")
-                pen = float(th.get("current_penetration_pct", 0.0))
-                sec_pen = float(th.get("second_scurve_penetration_pct", 0.0) or 0.0)
-                near_10 = bool(th.get("is_near_10pct_inflection", (8.0 <= pen <= 18.0) or (8.0 <= sec_pen <= 18.0)))
-                is_p2_stage = ("Phase 2" in stage) or (10.0 <= pen <= 40.0)
+                pen_verified = bool(th.get("penetration_verified", False))
+                pen = float(th.get("current_penetration_pct", 0.0) or 0.0) if pen_verified else 0.0
+                sec_pen = float(th.get("second_scurve_penetration_pct", 0.0) or 0.0) if pen_verified else 0.0
+                near_10 = bool(pen_verified and ((8.0 <= pen <= 18.0) or (pen >= 18.0 and 8.0 <= sec_pen <= 18.0)))
+                is_p2_stage = ("Phase 2" in stage) or (pen_verified and 10.0 <= pen <= 40.0)
                 vp = th.get("verification_pointer", {})
                 src_pdf = f"{vp.get('source_pdf', '')} p.{vp.get('source_page', '')}".strip()
 
@@ -1043,13 +1048,14 @@ def _detect_scurve_phase2_status(
                                 "is_phase2": True,
                                 "is_early_ignition": False,
                                 "penetration_pct": pen,
-                                "second_penetration_pct": sec_pen or v_meta.get("second_penetration_pct", 0.0),
+                                "second_penetration_pct": sec_pen,
+                                "penetration_from_registry": pen_verified,
                                 "is_near_10pct_inflection": near_10,
                                 "bottleneck_grade": tp.get("bottleneck_grade") or v_meta.get("bottleneck_grade", "A"),
                                 "bottleneck_lead_time_months": tp.get("bottleneck_lead_time_months") or v_meta.get("bottleneck_lead_time_months", 18),
-                                "theme_name": f"{th.get('theme_name')} (침투율 {pen:.1f}%, {stage})",
+                                "theme_name": f"{th.get('theme_name')} ({f'침투율 {pen:.1f}%' if pen_verified else '침투율 미검증·본업 병목 중심'}, {stage})",
                                 "exposure_pct": exp_pct,
-                                "source_pdf": src_pdf,
+                                "source_pdf": src_pdf if pen_verified else None,
                             })
                     for hg in th.get("hidden_gems", []):
                         if hg.get("ticker") == code_str or (corp_name and hg.get("name") == corp_name):
@@ -1058,10 +1064,12 @@ def _detect_scurve_phase2_status(
                                 "is_phase2": True,
                                 "is_early_ignition": False,
                                 "penetration_pct": pen,
+                                "second_penetration_pct": sec_pen,
+                                "penetration_from_registry": pen_verified,
                                 "is_near_10pct_inflection": near_10,
-                                "theme_name": f"{th.get('theme_name')} [히든챔피언] (침투율 {pen:.1f}%, {stage})",
+                                "theme_name": f"{th.get('theme_name')} [히든챔피언] ({f'침투율 {pen:.1f}%' if pen_verified else '침투율 미검증'}, {stage})",
                                 "exposure_pct": exp_pct,
-                                "source_pdf": src_pdf,
+                                "source_pdf": src_pdf if pen_verified else None,
                             })
         except Exception as _exc:
             record_warning('s_curve_registry.json parse failed (registry themes ignored)', _exc, 'degraded')
@@ -1097,6 +1105,182 @@ def _detect_scurve_phase2_status(
     })
 
 
+_INVALID_SOURCE_TOKENS = {
+    "추정", "임의", "임의추정", "미상", "미확인", "없음", "미기재", "불명",
+    "n/a", "na", "none", "null", "tbd", "unknown", "estimate", "estimated",
+    "manual", "수동", "수동지정", "수동 지정", "사용자지정", "사용자 지정",
+    "global_trend 80p+ 심층 리포트 검증", "사용자/리포트",
+    "verified_db", "verifed_db", "검증db", "검증 db", "s_curve_registry", "s_curve_registry.json",
+}
+
+
+def _strip_laundered_db_suffix(src):
+    """Strips '/ VERIFIED_DB' or '(VERIFIED_DB)' laundering suffixes before real citation checks."""
+    if not src or not isinstance(src, str):
+        return ""
+    s = re.sub(r'\s*[/|]\s*verified_db\b', '', src, flags=re.IGNORECASE)
+    s = re.sub(r'\(\s*verified_db\s*\)', '', s, flags=re.IGNORECASE)
+    s = re.sub(r'\bverified_db\b', '', s, flags=re.IGNORECASE)
+    return s.strip(" /|-")
+
+
+def is_valid_source_citation(src):
+    """Returns True only when a non-generic source citation (report/page/institution/DART) is provided."""
+    if not src or not isinstance(src, str):
+        return False
+    s = _strip_laundered_db_suffix(src)
+    if len(s) < 4:
+        return False
+    low = " ".join(s.lower().split())
+    if low in _INVALID_SOURCE_TOKENS:
+        return False
+    if low.replace(" ", "") in {t.replace(" ", "") for t in _INVALID_SOURCE_TOKENS}:
+        return False
+    if "80p+" in low and "리포트" in low and ".pdf" not in low:
+        return False
+    return True
+
+
+def _locate_local_pdf(pdf_filename, corp_name=None):
+    """Locates a cited PDF across company 1_Raw_Data, Global_Trend, and korean cycle folders."""
+    target = os.path.basename(str(pdf_filename or "").strip()).lower()
+    if not target or not target.endswith(".pdf"):
+        return None
+    search_roots = []
+    if corp_name:
+        raw_d = os.path.join(STOCK_RESEARCH_ROOT, corp_name, "1_Raw_Data")
+        if os.path.isdir(raw_d):
+            search_roots.append(raw_d)
+    gt_d = os.path.join(STOCK_RESEARCH_ROOT, "Global_Trend")
+    if os.path.isdir(gt_d):
+        search_roots.append(gt_d)
+    kc_d = os.path.dirname(os.path.dirname(S_CURVE_REGISTRY_PATH))
+    if os.path.isdir(kc_d):
+        search_roots.append(kc_d)
+
+    partial_match = None
+    for root in search_roots:
+        for r, _ds, fs in os.walk(root):
+            for f in fs:
+                fl = f.lower()
+                if fl == target:
+                    return os.path.join(r, f)
+                if partial_match is None and (target in fl or fl in target) and fl.endswith(".pdf"):
+                    partial_match = os.path.join(r, f)
+    return partial_match
+
+
+def _page_contains_penetration_value(page_text, val):
+    """Checks strictly whether penetration numeric value `val` appears on `page_text` (ignoring bare page headers)."""
+    if not page_text or val <= 0:
+        return True
+    v_str = f"{val:.1f}".rstrip("0").rstrip(".")
+    is_decimal = "." in v_str
+    ctx_kw = re.compile(r"(침투|비중|채택|잠식|점유|penetration|adoption|share|s-curve|%)", re.IGNORECASE)
+    if not ctx_kw.search(page_text):
+        return False
+    if is_decimal:
+        pat = re.compile(rf"(?<!\d){re.escape(v_str)}0*(?!\d)")
+        return bool(pat.search(page_text))
+    # Integer value (e.g. 12.0 -> 12): require % suffix OR same-line penetration/share context (exclude page numbers)
+    pct_pat = re.compile(rf"(?<!\d){re.escape(v_str)}(?:\.0)?\s*%")
+    if pct_pat.search(page_text):
+        return True
+    num_pat = re.compile(rf"(?<!\d){re.escape(v_str)}(?:\.0)?(?!\d)")
+    header_pat = re.compile(r"(research|page|ls securities|dart\.fss\.or\.kr)", re.IGNORECASE)
+    for ln in page_text.splitlines():
+        if header_pat.search(ln):
+            continue
+        if num_pat.search(ln) and ctx_kw.search(ln):
+            return True
+    return False
+
+
+def verify_penetration_source_against_pdf(source_str, pen1, pen2, corp_name=None):
+    """
+    [NEW v5.3.2] Hard citation & PDF cross-check for S-Curve penetration rates (Anti-Citation-Laundering).
+    Returns: (is_ok: bool, status_code: str, detail_msg: str, cleaned_source: Optional[str])
+    """
+    p1 = float(pen1 or 0.0)
+    p2 = float(pen2 or 0.0)
+    if p1 <= 0.0 and p2 <= 0.0:
+        return True, "none", "", None
+
+    cleaned = _strip_laundered_db_suffix(source_str)
+    if not is_valid_source_citation(cleaned):
+        return (
+            False,
+            "unsourced_blocked",
+            "출처(--penetration-source) 미기재 또는 일반문구/VERIFIED_DB 단독 기재 — No-Source-No-Boost 차단",
+            None,
+        )
+
+    pdf_matches = re.findall(r'([^/\\|;,"\n&]+?\.pdf)', cleaned, flags=re.IGNORECASE)
+    page_matches = re.findall(r'(?:p\.?\s*|page\s*|쪽\s*)(\d+)|(\d+)\s*(?:p\b|쪽)', cleaned, flags=re.IGNORECASE)
+    pages = sorted({int(a or b) for a, b in page_matches if (a or b)})
+
+    if pdf_matches:
+        if not pages:
+            return (
+                False,
+                "pdf_page_missing_blocked",
+                f"PDF 출처('{pdf_matches[0].strip()}') 인용 시 구체적 페이지 번호(p.N / N쪽) 필수 — 페이지 미기재 차단",
+                None,
+            )
+        # Try locating any cited PDF locally for hard text verification
+        found_pdfs = []
+        for pm in pdf_matches:
+            loc = _locate_local_pdf(pm.strip(), corp_name=corp_name)
+            if loc:
+                found_pdfs.append((pm.strip(), loc))
+
+        if found_pdfs:
+            try:
+                import pymupdf as _fitz  # PyMuPDF
+            except Exception:
+                try:
+                    import fitz as _fitz
+                except Exception:
+                    return True, "cited_source", f"PyMuPDF 미설치로 수동 출처 허용({cleaned[:70]})", cleaned
+
+            vals_to_check = [v for v in (p1, p2) if v > 0.0]
+            matched_vals = set()
+            checked_desc = []
+            for _raw_nm, pdf_path in found_pdfs:
+                try:
+                    doc = _fitz.open(pdf_path)
+                    n_pages = len(doc)
+                    window_idxs = set()
+                    for pg in pages:
+                        for delta in (0, -1, 1):
+                            idx = pg - 1 + delta
+                            if 0 <= idx < n_pages:
+                                window_idxs.add(idx)
+                    checked_desc.append(f"{os.path.basename(pdf_path)} p.{','.join(str(x) for x in pages)}(±1)")
+                    for idx in sorted(window_idxs):
+                        txt = doc[idx].get_text() or ""
+                        for v in vals_to_check:
+                            if _page_contains_penetration_value(txt, v):
+                                matched_vals.add(v)
+                    doc.close()
+                except Exception:
+                    continue
+
+            missing = [v for v in vals_to_check if v not in matched_vals]
+            if missing:
+                miss_str = " / ".join(f"{v:.1f}%" for v in missing)
+                return (
+                    False,
+                    "pdf_mismatch_blocked",
+                    f"인용 PDF({', '.join(checked_desc)}) 원문에서 침투율 수치({miss_str}) 미발견 — 출처 세탁 차단(할증 0%)",
+                    None,
+                )
+            return True, "pdf_verified", f"PDF 원문 수치 교차확인 완료({', '.join(checked_desc)})", cleaned
+
+    # Non-local PDF with explicit page, or external research institution citation (e.g. 'Omdia 2026 Q3 p.14')
+    return True, "cited_source", f"외부 출처 기재({cleaned[:70]})", cleaned
+
+
 def compute_step1_2_scurve_bottleneck_matrix(
     stock_code,
     corp_name,
@@ -1112,10 +1296,14 @@ def compute_step1_2_scurve_bottleneck_matrix(
     shortage_easing=False,
     slope_decel=False,
     policy_headwind=False,
+    penetration_source=None,
+    bottleneck_source=None,
+    require_penetration_source=False,
 ):
     """
-    [NEW v4.3 / v5.1] Step 1.2: S-Curve 10% 변곡점 & 3축 구조적 병목(Capa·기술격차·특허) · 리드타임 & 3대 매도(디레이팅) 시그널 판독기
+    [NEW v4.3 / v5.1 / v5.3.1] Step 1.2: S-Curve 10% 변곡점 & 3축 구조적 병목(Capa·기술격차·특허) · 리드타임 & 3대 매도(디레이팅) 시그널 판독기
     - 질문 1: 해당 기술이 관련 시장에서 침투율이 10% 언저리(8.0%~18.0% 변곡점 초입)인가? (또는 2차 S-Curve가 10% 언저리인가?)
+      * [v5.3.1 No-Source-No-Boost]: require_penetration_source=True 시 verified_db / s_curve_registry / 유효한 --penetration-source 출처가 없으면 침투율 할증을 0% 차단한다.
     - 질문 2: 해당 기업의 비즈니스가 구조적 병목을 유발하는가? (① 생산 Capa 한계, ② 기술격차 해자, ③ 특허/벤더인증 Lock-in)
     - 질문 3: 구조적 병목을 해결하기 위해 예상되는 소요기간(Lead Time)이 얼마나 긴가? (>=24M 장기 / 12~23M 중기 / <12M 단기)
     - 질문 4 (v5.1 신설): S-Curve 3대 매도·디레이팅 시그널(① 쇼티지 해소/리드타임 축소, ② 침투율·실적 성장 기울기 둔화, ③ 정책·보조금 역풍)이 발생했는가?
@@ -1146,6 +1334,48 @@ def compute_step1_2_scurve_bottleneck_matrix(
     ]
     bn_lead_reason = sc_info.get("bottleneck_lead_reason") or f"신규 설비 증설 및 고객사 공정 Qual 인증에 약 {bn_months}개월 소요 추정"
 
+    # [v5.3.2] Penetration & Bottleneck Provenance Resolution (Strict Anti-Citation-Laundering + PDF Cross-Check)
+    # VERIFIED_DB whitelist bypass has been PERMANENTLY REMOVED.
+    has_pen = (pen1 > 0.0) or (pen2 > 0.0)
+    pen_verify_note = ""
+    reg_matches = bool(
+        sc_info.get("penetration_from_registry")
+        and is_valid_source_citation(sc_info.get("source_pdf"))
+        and abs(pen1 - float(sc_info.get("penetration_pct", 0.0) or 0.0)) < 1e-6
+    )
+    if not has_pen:
+        penetration_source_status = "none"
+        resolved_pen_source = None
+    elif penetration_source is not None and str(penetration_source).strip():
+        _v_ok, _v_st, _v_msg, _v_clean = verify_penetration_source_against_pdf(
+            penetration_source, pen1, pen2, corp_name=corp_name
+        )
+        penetration_source_status = _v_st
+        resolved_pen_source = _v_clean if _v_ok else None
+        pen_verify_note = _v_msg
+    elif reg_matches:
+        _reg_src = str(sc_info.get("source_pdf")).strip()
+        _v_ok, _v_st, _v_msg, _v_clean = verify_penetration_source_against_pdf(
+            _reg_src, pen1, pen2, corp_name=corp_name
+        )
+        penetration_source_status = "registry_verified" if _v_ok else _v_st
+        resolved_pen_source = _v_clean if _v_ok else None
+        pen_verify_note = _v_msg
+    elif require_penetration_source:
+        penetration_source_status = "unsourced_blocked"
+        resolved_pen_source = None
+        pen_verify_note = "출처(--penetration-source) 미기재 — No-Source-No-Boost 차단"
+    else:
+        penetration_source_status = "unverified_legacy"
+        resolved_pen_source = None
+        pen_verify_note = "출처 미확인 구버전 추정치"
+
+    resolved_bn_source = (
+        str(bottleneck_source).strip()
+        if is_valid_source_citation(bottleneck_source)
+        else (str(v_meta.get("bottleneck_lead_reason")).strip()[:100] if v_meta.get("bottleneck_lead_reason") else None)
+    )
+
     # Compute current OPM from DART sheet3 to cross-verify pricing power moat
     s3 = dart_ts.get("sheet3", pd.DataFrame())
     curr_opm_pct = 15.0
@@ -1155,18 +1385,32 @@ def compute_step1_2_scurve_bottleneck_matrix(
             curr_opm_pct = round((float(s3_m["영업이익"].iloc[-1]) / float(s3_m["매출액"].iloc[-1])) * 100.0, 2)
 
     # Axis 1: Is penetration near ~10% inflection (8.0% ~ 18.0%)?
-    # [PATCH v5.1 Option A] Enforce Principle 4 (Free Call Option): if sc_info["is_phase2"] is False
-    # (standalone new-tech revenue < 30% or undisclosed / --no-s-curve / excluded), S-Curve penetration boost MUST be 0.0%!
+    # [PATCH v5.1 Option A] Enforce Principle 4 (0-won Isolated Call Option): if sc_info["is_phase2"] is False,
+    # S-Curve penetration boost MUST be 0.0%!
+    # [PATCH v5.3.2] Enforce Strict No-Source-No-Boost & PDF Cross-Check: ANY *_blocked status strips boost to 0.0%!
     is_p2_qualified = bool(sc_info.get("is_phase2"))
-    is_10pct_zone_primary = is_p2_qualified and (8.0 <= pen1 <= 18.0)
-    is_10pct_zone_secondary = is_p2_qualified and (8.0 <= pen2 <= 18.0)
-    is_near_10pct = is_p2_qualified and (
-        is_10pct_zone_primary or is_10pct_zone_secondary or bool(sc_info.get("is_near_10pct_inflection")) or early_ignition
+    is_pen_blocked = str(penetration_source_status or "").endswith("_blocked")
+    is_10pct_zone_primary = is_p2_qualified and (not is_pen_blocked) and (8.0 <= pen1 <= 18.0)
+    is_10pct_zone_secondary = is_p2_qualified and (not is_pen_blocked) and (pen1 >= 18.0) and (8.0 <= pen2 <= 18.0)
+    is_near_10pct = is_p2_qualified and (not is_pen_blocked) and (
+        is_10pct_zone_primary or is_10pct_zone_secondary or early_ignition
     )
 
     if not is_p2_qualified:
         pen_zone_code = f"Zone D [0원 격리 콜옵션(R&D 선반영)/비해당 — 단독매출 30% 미달·미공시로 침투율({pen1:.1f}%/{pen2:.1f}%) 할증 0% 차단]"
         pen_base_boost, pen_bull_boost = 0.00, 0.00
+    elif is_pen_blocked:
+        _blk_tag = (
+            "PDF 원문 수치 불일치"
+            if penetration_source_status == "pdf_mismatch_blocked"
+            else ("PDF 페이지 번호 미기재" if penetration_source_status == "pdf_page_missing_blocked" else "출처 미기재")
+        )
+        pen_zone_code = f"Zone D [🚫 {_blk_tag} 침투율({pen1:.1f}%/{pen2:.1f}%) 할증 0% 차단]"
+        pen_base_boost, pen_bull_boost = 0.00, 0.00
+        print(
+            f"    - 🚫 [v5.3.2 No-Source-No-Boost 침투율 할증 차단 ({penetration_source_status})]: "
+            f"1차 {pen1:.1f}% / 2차 {pen2:.1f}% — {pen_verify_note}"
+        )
     elif is_10pct_zone_primary:
         pen_zone_code = "Zone A (10% 언저리 골든 변곡점 초입)"
         pen_base_boost, pen_bull_boost = 0.12, 0.16
@@ -1180,7 +1424,7 @@ def compute_step1_2_scurve_bottleneck_matrix(
         pen_zone_code = f"Zone C (스위트스팟 후반부 {pen1:.1f}% — 멀티플 할증 축소·익절 준비)"
         pen_base_boost, pen_bull_boost = 0.06, 0.08
     else:
-        pen_zone_code = f"Zone D (침투율 {pen1:.1f}% / 2차 {pen2:.1f}% — 전통 시클리컬 또는 0원 격리 콜옵션)"
+        pen_zone_code = f"Zone D (검증 침투율 미적용 0.0% — 본업 구조적 병목·0원 격리 콜옵션 기준 평가)"
         pen_base_boost, pen_bull_boost = 0.00, 0.00
 
     # Axis 2 & Axis 3: Structural Bottleneck Grade (S/A/B/NA) & Resolution Lead Time (Months)
@@ -1197,7 +1441,7 @@ def compute_step1_2_scurve_bottleneck_matrix(
     peg_factor = 0.80
     core_bottleneck_only_mode = False
 
-    if sc_info.get("is_phase2"):
+    if sc_info.get("is_phase2") and (pen_base_boost > 0.0 or is_pen_blocked or early_ignition):
         if bn_grade == "S" and bn_months >= 24:
             bn_base_bonus, bn_bull_bonus = 0.05, 0.07
             peg_factor = 0.90
@@ -1213,15 +1457,17 @@ def compute_step1_2_scurve_bottleneck_matrix(
             bn_bull_bonus = -round(pen_bull_boost * 0.40, 3)
             peg_factor = 0.70
     else:
-        # Even if standalone new-tech S-Curve is <30% (Free Call Option, e.g., 하이록코리아),
-        # if the core business itself has an S/A-grade Structural Bottleneck (util >= 85% or OPM >= 20%) with Lead Time >= 18M,
+        # Clean core-business bottleneck evaluation (no verified S-Curve penetration boost -> pen_boost=0%):
+        # if the core business itself has an S/A-grade Structural Bottleneck (util >= 85% or OPM >= 18%) with Lead Time >= 18M,
         # grant a dedicated Structural Bottleneck Moat Premium in Model A!
         if bn_grade in ("S", "A") and bn_months >= 18 and (curr_opm_pct >= 18.0 or util_pct >= 85.0):
             core_bottleneck_only_mode = True
             if bn_grade == "S" and bn_months >= 24 and util_pct >= 90.0:
                 bn_base_bonus, bn_bull_bonus = 0.08, 0.10
+                peg_factor = 0.90
             else:
                 bn_base_bonus, bn_bull_bonus = 0.05, 0.07
+                peg_factor = 0.85
 
     # [NEW v5.1] Axis 4: S-Curve 3-Axis Sell / De-rating Signals (with Strict Noise-Prevention Guardrails)
     # 1) Shortage Easing (리드타임 축소 / 경쟁사 진입 / 가동률 급락):
@@ -1330,6 +1576,9 @@ def compute_step1_2_scurve_bottleneck_matrix(
         "source_pdf": sc_info.get("source_pdf"),
         "penetration_pct": pen1,
         "second_penetration_pct": pen2,
+        "penetration_source": resolved_pen_source,
+        "penetration_source_status": penetration_source_status,
+        "penetration_verify_note": pen_verify_note,
         "is_near_10pct_inflection": is_near_10pct,
         "penetration_zone": pen_zone_code,
         "inflection_desc": inflection_str,
@@ -1338,6 +1587,7 @@ def compute_step1_2_scurve_bottleneck_matrix(
         "bottleneck_lead_time_months": bn_months,
         "bottleneck_duration_label": duration_label,
         "bottleneck_lead_reason": bn_lead_reason,
+        "bottleneck_source": resolved_bn_source,
         "capa_util_pct": util_pct,
         "curr_opm_pct": curr_opm_pct,
         "core_bottleneck_only_mode": core_bottleneck_only_mode,
@@ -5304,6 +5554,30 @@ def export_pipeline_ssot(
         if sec_pen_val
         else ""
     )
+    _pen_st = s12.get("penetration_source_status")
+    _pen_src = str(s12.get("penetration_source") or "").replace("|", "/").strip()
+    if _pen_st == "pdf_verified" and _pen_src:
+        pen_src_tag = f" · 출처: `{_pen_src}` (PDF원문검증✅)"
+    elif _pen_st == "cited_source" and _pen_src:
+        pen_src_tag = f" · 출처: `{_pen_src}`"
+    elif _pen_st == "registry_verified" and _pen_src:
+        pen_src_tag = f" · 출처: `{_pen_src}` (레지스트리검증✅)"
+    elif _pen_st == "pdf_mismatch_blocked":
+        pen_src_tag = " · 🚫 `PDF 원문 수치 불일치(할증 0% 차단)`"
+    elif _pen_st == "pdf_page_missing_blocked":
+        pen_src_tag = " · 🚫 `PDF 페이지 미기재(할증 0% 차단)`"
+    elif _pen_st == "unsourced_blocked":
+        pen_src_tag = " · 🚫 `출처 미기재(할증 0% 차단)`"
+    elif _pen_st == "unverified_legacy":
+        pen_src_tag = " · ⚠️ `출처 미확인(구버전 추정)`"
+    else:
+        pen_src_tag = ""
+    _bn_src = str(s12.get("bottleneck_source") or "").replace("|", "/").strip()
+    bn_src_tag = (
+        f" · 근거: `{_bn_src}`"
+        if (_bn_src and _bn_src != str(s12.get("bottleneck_lead_reason") or "").strip())
+        else ""
+    )
 
     pe_block = format_price_eq_markdown_block(price_eq_eval)
 
@@ -5441,11 +5715,11 @@ def export_pipeline_ssot(
 ### 📌 [코드 자동 생성 1-B] Step 1.2 S-Curve 10% 변곡점 · 3축 구조적 병목(Capa·기술·특허) · 리드타임 & Step 1.8 K-주주환원 진단표 (v5.3)
 | 진단 축 (3-Axis + K-Return) | 실측 지표 및 근거 | 코드 판정 및 Phase 3 목표주가 가중치 |
 | :--- | :--- | :--- |
-| **① 전방 시장 침투율 (10% 변곡점 여부)** | 1차 침투율 **`{s12.get('penetration_pct', 0.0):.1f}%`**{sec_pen_str} (`{s12.get('penetration_zone', 'N/A')}`) | {'🔥 **10% 골든 변곡점 발화 구간**' if s12.get('is_near_10pct_inflection') else '📌 **확산/성숙 구간 진행**'} (3축 통합 Base `×{s12.get('total_sc_bn_base_mult', 1.0):.2f}` / Bull `×{s12.get('total_sc_bn_bull_mult', 1.0):.2f}`) |
+| **① 전방 시장 침투율 (10% 변곡점 여부)** | 1차 침투율 **`{s12.get('penetration_pct', 0.0):.1f}%`**{sec_pen_str} (`{s12.get('penetration_zone', 'N/A')}`){pen_src_tag} | {'🚫 **출처 검증 실패 · 침투율 할증 0% 차단**' if str(_pen_st or '').endswith('_blocked') else ('🔒 **본업 단독 구조적 병목 평가 (침투율 할증 0%)**' if s12.get('core_bottleneck_only_mode') else ('🔥 **10% 골든 변곡점 발화 구간**' if s12.get('is_near_10pct_inflection') else '📌 **확산/성숙 구간 진행**'))} (3축 통합 Base `×{s12.get('total_sc_bn_base_mult', 1.0):.2f}` / Bull `×{s12.get('total_sc_bn_bull_mult', 1.0):.2f}`) |
 | **②-A 물리적 Capa 병목 (가동률/증설)** | 공장 가동률 **`{s12.get('capa_util_pct', 0.0):.1f}%`** — {bn_f_capa} | {'🔒 **풀가동 공급 병목 확인**' if s12.get('capa_util_pct', 0) >= 85 else '🟢 **여유 Capa 보유**'} |
 | **②-B 기술격차 해자 (OPM/수율/단가결정력)** | 현 OPM **`{s12.get('curr_opm_pct', 0.0):.1f}%`** — {bn_f_tech} | 고마진 가격전가력(Pricing Power · FX 중립 점검) |
 | **②-C 원천특허 · 글로벌 벤더 퀄(Qual) 락인** | {bn_f_pat} | 후발주자 진입장벽(Switching Cost) 점검 |
-| **③ 병목 해소 예상 소요기간 (Lead Time)** | **`{s12.get('bottleneck_grade', 'C')}등급`** (해소 리드타임 **`{s12.get('bottleneck_lead_time_months', 0)}개월`**) | {s12.get('bottleneck_lead_reason', 'N/A')} (PEG 계수 `{s12.get('peg_factor', 0.80):.2f}`) |
+| **③ 병목 해소 예상 소요기간 (Lead Time)** | **`{s12.get('bottleneck_grade', 'C')}등급`** (해소 리드타임 **`{s12.get('bottleneck_lead_time_months', 0)}개월`**) | {s12.get('bottleneck_lead_reason', 'N/A')}{bn_src_tag} (PEG 계수 `{s12.get('peg_factor', 0.80):.2f}`) |
 | **③-B S-Curve 3대 매도·디레이팅 시그널** | {s12.get('sell_signal_summary', '🟢 해당 없음')} | {'🚨 **S-Curve 할증 박탈 & 목표주가 디레이팅 반영**' if s12.get('scurve_sell_triggered') else '🟢 **매도 시그널 미감지 (정상 평가)**'} |
 | **④-A K-주주환원 (배당 · TSR · 분리과세)** | DPS **`{s18_dps:,.0f}원`** (배당수익률 **`{s18.get('div_yield_pct', 0.0):.2f}%`** / 성향 `{s18.get('payout_ratio_pct', 0.0):.1f}%` / TSR `{s18_tsr:.1f}%`) | {s18.get('tax_incentive_status', 'N/A')} |
 | **④-B 자사주 · 환원절벽 · 메자닌(CB/BW)** | 자사주 **`{s18_tr_sh:,}주`** (`{s18_tr_pct:.2f}%`) / 미상환 메자닌 **`{s18_mezz_eok:,.1f}억`** (희석 `{s18_mezz_pct:.1f}%`) | {s18.get('cliff_status', 'N/A')} / {s18.get('overhang_status', 'N/A')} |
@@ -5508,9 +5782,12 @@ def run_valuation_backtest(
     export_json=None,
     penetration_pct=None,
     second_penetration_pct=None,
+    penetration_source=None,
     bottleneck_grade=None,
     bottleneck_months=None,
+    bottleneck_source=None,
     capa_util_pct=None,
+    require_penetration_source=True,
     payout_ratio=None,
     buyback_cliff=None,
     related_party_eok=None,
@@ -5654,6 +5931,9 @@ def run_valuation_backtest(
         shortage_easing=shortage_easing,
         slope_decel=slope_decel,
         policy_headwind=policy_headwind,
+        penetration_source=penetration_source,
+        bottleneck_source=bottleneck_source,
+        require_penetration_source=require_penetration_source,
     )
 
     # [v5.0 Step 1.8] K-Market Specifics & Shareholder Return Scorecard
@@ -5898,10 +6178,12 @@ if __name__ == "__main__":
     parser.add_argument("--s-curve-phase2", action="store_true", help="Force enable S-Curve Phase 2 (+10%% Base / +12%% Bull) boost")
     parser.add_argument("--early-ignition", action="store_true", help="Enable DART Early Ignition S-Curve gate (+15%% Base / +20%% Bull)")
     parser.add_argument("--no-s-curve", action="store_true", help="Force disable S-Curve Phase 2 boost")
-    parser.add_argument("--penetration-pct", type=float, default=None, help="Override 1st S-Curve market penetration %%")
-    parser.add_argument("--second-penetration-pct", type=float, default=None, help="Override 2nd S-Curve market penetration %%")
+    parser.add_argument("--penetration-pct", type=float, default=None, help="Override 1st S-Curve market penetration %% (requires --penetration-source)")
+    parser.add_argument("--second-penetration-pct", type=float, default=None, help="Override 2nd S-Curve market penetration %% (requires --penetration-source)")
+    parser.add_argument("--penetration-source", type=str, default=None, help="Mandatory source citation for penetration_pct (e.g. 'Yole 2026 Report p.14')")
     parser.add_argument("--bottleneck-grade", type=str, default=None, help="Override structural bottleneck grade: S (>=24M), A (12~23M), B (<12M), C (None)")
     parser.add_argument("--bottleneck-months", type=int, default=None, help="Override structural bottleneck resolution lead time in months")
+    parser.add_argument("--bottleneck-source", type=str, default=None, help="Optional source citation for bottleneck grade/lead-time")
     parser.add_argument("--capa-util-pct", type=float, default=None, help="Override plant capacity utilization %%")
     parser.add_argument("--payout-ratio", type=float, default=None, help="Override dividend payout ratio %%")
     parser.add_argument("--tsr-pct", type=float, default=None, help="Override Total Shareholder Return (TSR, dividends + buybacks) %%")
@@ -5960,8 +6242,10 @@ if __name__ == "__main__":
         export_json=args.export_json,
         penetration_pct=args.penetration_pct,
         second_penetration_pct=args.second_penetration_pct,
+        penetration_source=args.penetration_source,
         bottleneck_grade=args.bottleneck_grade,
         bottleneck_months=args.bottleneck_months,
+        bottleneck_source=args.bottleneck_source,
         capa_util_pct=args.capa_util_pct,
         payout_ratio=args.payout_ratio,
         buyback_cliff=bb_cliff,

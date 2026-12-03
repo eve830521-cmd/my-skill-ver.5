@@ -47,6 +47,12 @@ $$P(t) = \frac{100}{1 + e^{-k(t - t_0)}}$$
 - **1차 S-Curve**는 높은 OPM(20~35%+)과 현금흐름으로 **하방 지지선(Bear Floor)**을 단단하게 받쳐주고,
 - **2차 S-Curve(10% 언저리)**는 **상방 멀티플 리레이팅(`Zone A` 계수 적용)**을 촉발하는 **'더블 S-Curve 골든 변곡점'**으로 판정합니다.
 
+### 2.4. 침투율 출처 의무화 (`No-Source-No-Boost`) · PDF 원문 자동 교차검증 & 안전 계승 차단 규율 (`★v5.3.2 강화`)
+전방 시장 침투율(`8.0%~18.0%`)은 `🚀 대안 A` 목표주가를 단독으로 `+12% / +16%` 끌어올리는 초고영향 변수이므로, 근거 없는 추정치나 밸류체인 명단 페이지를 침투율 출처로 세탁(`Citation Laundering`)해 과거 SSOT에서 자동 계승되는 현상을 코드 레벨에서 원천 차단합니다:
+- **`VERIFIED_DB` 프리패스 전면 폐지**: 내부 하드코딩 DB(`VERIFIED_BOTTLENECK_AND_KGOV_DB`)의 미검증 침투율은 전부 `0.0%`로 정화했으며, 더 이상 출처 면제를 허용하지 않습니다.
+- **검증 출처 인정 범위**: ① `s_curve_registry.json`에서 **`penetration_verified: true`** + 원문 인용구(`evidence_quote`) + PDF 교차검증이 완료된 테마, ② 실행 시 `--penetration-source "[리포트명 p.XX / 시장조사기관명]"`을 명시 입력한 경우(`.pdf` 인용 시 페이지 번호 필수, `"추정"`·`"임의"`·`"N/A"`·`"VERIFIED_DB"` 자동 배제).
+- **PDF 원문 자동 교차검증 & 차단**: 인용된 `.pdf`가 로컬(`1_Raw_Data` / `Global_Trend` / `korean cycle`)에 존재하면 코드가 실제 `p.N(±1)` 텍스트를 열어 청구된 침투율 수치와 침투/비중 키워드 실존 여부를 자동 검증합니다. 미발견(`pdf_mismatch_blocked`)·페이지 누락(`pdf_page_missing_blocked`)·출처 미기재(`unsourced_blocked`) 시 **침투율 기초 할증을 `0%` 강제 박탈**하고 직전 `valuation_metrics.json` 계승값도 **`0.0%` 초기화**하며(`validate_report.py` 독립 PDF 검증 위반 시 `[FAIL]`), 침투율이 없는 DART 검증 S/A등급 병목주는 `본업 단독 구조적 병목 프리미엄`으로 정직 평가합니다.
+
 ---
 
 ## 3. 제2원칙: 구조적 병목(Structural Bottleneck) & 병목 해소 소요기간(Lead Time) 정량 평가 모델 (★v4.3 핵심 신설)

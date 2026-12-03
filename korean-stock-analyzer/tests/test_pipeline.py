@@ -1893,5 +1893,415 @@ class PatchV53IntegrityAndHierarchyTests(unittest.TestCase):
             self.assertNotIn("20일선 41,628원", auto_txt)
 
 
+class SsotProvenanceAndSafeInheritanceTests(unittest.TestCase):
+    """[v5.3.1] No-Source-No-Boost S-Curve penetration guard + 3-Tier safe SSOT inheritance."""
+
+    @classmethod
+    def setUpClass(cls):
+        import backtest_valuation as bv
+        import ksa_orchestrator as ko
+        cls.bv = bv
+        cls.ko = ko
+
+    def _empty_prep_args(self, **overrides):
+        import types
+        base = dict(
+            corp_name="테스트기업",
+            code=None,
+            years=10,
+            sector_type=None,
+            rerating_date=None,
+            base_target=None,
+            bull_target=None,
+            dart_exposure=None,
+            forward_eps=None,
+            forward_eps_g=None,
+            forward_eps_source=None,
+            clear_forward_eps=False,
+            expected_dps=None,
+            non_op_assets=None,
+            net_debt=None,
+            distb_shares=0,
+            total_shares=0,
+            fcf=None,
+            norm_fcf=None,
+            mid_cycle_fcf=None,
+            lead_kpi_gate=None,
+            s_curve_phase2=False,
+            early_ignition=False,
+            no_early_ignition=False,
+            no_s_curve=False,
+            penetration_pct=None,
+            second_penetration_pct=None,
+            penetration_source=None,
+            bottleneck_grade=None,
+            bottleneck_months=None,
+            bottleneck_source=None,
+            clear_scurve=False,
+            fresh_assumptions=False,
+            capa_util_pct=None,
+            payout_ratio=None,
+            tsr_pct=None,
+            buyback_cliff=False,
+            mezzanine_eok=None,
+            mezzanine_pct=None,
+            related_party_eok=None,
+            listed_parent_sales=False,
+            governance_discount=None,
+            gov_note=None,
+            anchor_price=None,
+            shortage_easing=False,
+            slope_decel=False,
+            policy_headwind=False,
+            clear_sell_signals=False,
+            bm_core_driver=None,
+            fixed_cost_ratio=None,
+            var_cost_ratio=None,
+            prev_var_cost_ratio=None,
+            util_trend=None,
+            var_cost_trend=None,
+            op_slope=None,
+            slope_evidence=None,
+            capa_expand=False,
+            no_capa_expand=False,
+            asp_up=False,
+            no_asp_up=False,
+            clear_bm_slope=False,
+            value_trap=False,
+            no_value_trap=False,
+            clear_value_trap=False,
+        )
+        base.update(overrides)
+        return types.SimpleNamespace(**base)
+
+    def test_no_source_no_boost_blocks_unsourced_and_generic_penetration(self):
+        for bad_src in (None, "", "추정", "N/A", "Global_Trend 80p+ 심층 리포트 검증"):
+            with self.subTest(bad_src=bad_src):
+                r = self.bv.compute_step1_2_scurve_bottleneck_matrix(
+                    "140860", "파크시스템스", {},
+                    scurve_override=True,
+                    dart_exposure=69.0,
+                    penetration_pct=12.5,
+                    second_penetration_pct=11.0,
+                    bottleneck_grade="S",
+                    bottleneck_months=24,
+                    capa_util_pct=98.5,
+                    penetration_source=bad_src,
+                    require_penetration_source=True,
+                )
+                self.assertEqual(r["penetration_source_status"], "unsourced_blocked")
+                self.assertEqual(r["pen_base_boost"], 0.0)
+                self.assertEqual(r["pen_bull_boost"], 0.0)
+                self.assertFalse(r["is_near_10pct_inflection"])
+                self.assertIn("출처 미기재", r["penetration_zone"])
+                # Core DART-backed bottleneck S-grade (+5%/+7%) still works independently
+                self.assertAlmostEqual(r["total_sc_bn_base_mult"], 1.05)
+                self.assertAlmostEqual(r["total_sc_bn_bull_mult"], 1.07)
+
+    def test_cited_penetration_source_grants_zone_a_boost(self):
+        r = self.bv.compute_step1_2_scurve_bottleneck_matrix(
+            "140860", "파크시스템스", {},
+            scurve_override=True,
+            dart_exposure=69.0,
+            penetration_pct=12.5,
+            second_penetration_pct=11.0,
+            bottleneck_grade="S",
+            bottleneck_months=24,
+            capa_util_pct=98.5,
+            penetration_source="Yole 2026 Hybrid Bonding Report p.14",
+            require_penetration_source=True,
+        )
+        self.assertEqual(r["penetration_source_status"], "cited_source")
+        self.assertEqual(r["penetration_source"], "Yole 2026 Hybrid Bonding Report p.14")
+        self.assertAlmostEqual(r["pen_base_boost"], 0.12)
+        self.assertAlmostEqual(r["pen_bull_boost"], 0.16)
+        self.assertAlmostEqual(r["total_sc_bn_base_mult"], 1.17)
+        self.assertAlmostEqual(r["total_sc_bn_bull_mult"], 1.23)
+
+    def test_verified_db_whitelist_removed_uses_core_bottleneck_only(self):
+        # v5.3.2: VERIFIED_BOTTLENECK_AND_KGOV_DB hardcoded penetration estimates are purged to 0.0%
+        # and no longer bypass No-Source-No-Boost; DART-backed S-grade bottleneck uses core_bottleneck_only_mode.
+        r = self.bv.compute_step1_2_scurve_bottleneck_matrix(
+            "064760", "티씨케이", {},
+            capa_util_pct=96.4,
+            require_penetration_source=True,
+        )
+        self.assertEqual(r["penetration_pct"], 0.0)
+        self.assertEqual(r["second_penetration_pct"], 0.0)
+        self.assertEqual(r["penetration_source_status"], "none")
+        self.assertEqual(r["pen_base_boost"], 0.0)
+        self.assertEqual(r["pen_bull_boost"], 0.0)
+        self.assertFalse(r["is_near_10pct_inflection"])
+        self.assertTrue(r["core_bottleneck_only_mode"])
+        self.assertAlmostEqual(r["bn_base_bonus"], 0.08)
+        self.assertAlmostEqual(r["bn_bull_bonus"], 0.10)
+
+    def test_pdf_citation_laundering_and_missing_page_blocked(self):
+        # v5.3.2: Citing a real local PDF page that lacks the claimed numbers (or omitting p.N) MUST be blocked!
+        r_no_pg = self.bv.compute_step1_2_scurve_bottleneck_matrix(
+            "093520", "매커스", {},
+            scurve_override=True,
+            dart_exposure=82.0,
+            penetration_pct=22.0,
+            second_penetration_pct=14.0,
+            penetration_source="26.09.29.LS증권.AI병목의 전이.pdf",
+            require_penetration_source=True,
+        )
+        self.assertEqual(r_no_pg["penetration_source_status"], "pdf_page_missing_blocked")
+        self.assertEqual(r_no_pg["pen_base_boost"], 0.0)
+        self.assertEqual(r_no_pg["pen_bull_boost"], 0.0)
+
+        r_vdb_only = self.bv.compute_step1_2_scurve_bottleneck_matrix(
+            "058470", "리노공업", {},
+            scurve_override=True,
+            dart_exposure=85.0,
+            penetration_pct=28.5,
+            second_penetration_pct=12.0,
+            penetration_source="VERIFIED_DB",
+            require_penetration_source=True,
+        )
+        self.assertEqual(r_vdb_only["penetration_source_status"], "unsourced_blocked")
+        self.assertEqual(r_vdb_only["pen_base_boost"], 0.0)
+
+        # Synthetic local PDF cross-check using a temporary PDF file
+        import tempfile
+        try:
+            import pymupdf as _fitz
+        except Exception:
+            import fitz as _fitz
+        with tempfile.TemporaryDirectory() as td:
+            pdf_path = os.path.join(td, "sample_report.pdf")
+            doc = _fitz.open()
+            p1 = doc.new_page()
+            p1.insert_text((72, 72), "Semiconductor value chain list: TCK, Hana Materials")
+            p2 = doc.new_page()
+            p2.insert_text((72, 72), "HBM penetration rate reached 12.5% in 2026E.")
+            doc.save(pdf_path)
+            doc.close()
+
+            orig_locate = self.bv._locate_local_pdf
+            try:
+                self.bv._locate_local_pdf = lambda fn, corp_name=None: pdf_path if "sample_report.pdf" in fn else None
+                # Page 1 has no penetration numbers -> MUST fail as pdf_mismatch_blocked
+                ok1, st1, _m1, _c1 = self.bv.verify_penetration_source_against_pdf(
+                    "sample_report.pdf p.1 / VERIFIED_DB", 28.5, 12.0
+                )
+                self.assertFalse(ok1)
+                self.assertEqual(st1, "pdf_mismatch_blocked")
+
+                # Page 2 actually contains 12.5% + penetration keyword -> MUST pass as pdf_verified
+                ok2, st2, _m2, cl2 = self.bv.verify_penetration_source_against_pdf(
+                    "sample_report.pdf p.2", 12.5, 0.0
+                )
+                self.assertTrue(ok2)
+                self.assertEqual(st2, "pdf_verified")
+                self.assertEqual(cl2, "sample_report.pdf p.2")
+            finally:
+                self.bv._locate_local_pdf = orig_locate
+
+    def test_resolve_prep_inheritance_blocks_laundered_pdf_citation(self):
+        # Legacy SSOT with laundered PDF citation lacking page number MUST be auto-cleared on next prep
+        laundered_ssot = {
+            "stock_code": "093520",
+            "corp_name": "매커스",
+            "generated_at": "2026-12-01 10:00:00",
+            "step1_2_bottleneck": {
+                "penetration_pct": 22.0,
+                "second_penetration_pct": 14.0,
+                "penetration_source": "26.09.29.LS증권.AI병목의 전이.pdf",
+                "penetration_source_status": "cited_source",
+                "bottleneck_grade": "A",
+                "bottleneck_lead_time_months": 24,
+            },
+            "input_params": {
+                "code": "093520",
+                "penetration_source": "26.09.29.LS증권.AI병목의 전이.pdf",
+            },
+        }
+        resolved, prov = self.ko.resolve_prep_inheritance(self._empty_prep_args(), laundered_ssot, today_str="2026-12-03")
+        self.assertEqual(resolved["penetration_pct"], 0.0)
+        self.assertEqual(resolved["second_penetration_pct"], 0.0)
+        self.assertIsNone(resolved["penetration_source"])
+        self.assertTrue(any("penetration_pct" in b["field"] for b in prov["blocked_unsourced"]))
+
+    def test_validator_rejects_verified_db_and_missing_page_pdf_boost(self):
+        d = _load(GOLDEN[0])
+        d["step1_2_bottleneck"]["penetration_pct"] = 28.5
+        d["step1_2_bottleneck"]["second_penetration_pct"] = 12.0
+        d["step1_2_bottleneck"]["pen_base_boost"] = 0.11
+        d["step1_2_bottleneck"]["pen_bull_boost"] = 0.14
+        d["step1_2_bottleneck"]["penetration_source_status"] = "verified_db"
+        res1 = vr.Result("vdb_reject")
+        vr.check_ssot(d, res1)
+        self.assertTrue(any("VERIFIED_DB whitelist removed" in e for e in res1.errors), res1.errors)
+
+        d["step1_2_bottleneck"]["penetration_source_status"] = "cited_source"
+        d["step1_2_bottleneck"]["penetration_source"] = "26.09.29.LS증권.AI병목의 전이.pdf"
+        res2 = vr.Result("pdf_no_pg_reject")
+        vr.check_ssot(d, res2)
+        self.assertTrue(any("pdf_page_missing_blocked" in e for e in res2.errors), res2.errors)
+
+    def test_resolve_prep_inheritance_blocks_legacy_unsourced_penetration(self):
+        # Exact reproduction of Park Systems legacy unsourced 12.5%/11.0% SSOT
+        legacy_ssot = {
+            "stock_code": "140860",
+            "generated_at": "2026-11-26 12:56:42",
+            "reverse_dcf": {"distb_shares": 6959874, "total_shares": 7002469, "fcf_eok": -539.7, "norm_fcf_eok": 209.1, "net_debt_eok": -301.3},
+            "step1_2_bottleneck": {
+                "penetration_pct": 12.5,
+                "second_penetration_pct": 11.0,
+                "bottleneck_grade": "S",
+                "bottleneck_lead_time_months": 24,
+                "capa_util_pct": 98.51,
+            },
+            "input_params": {
+                "code": "140860",
+                "sector_type": "B",
+                "sc_override": True,
+                "fixed_cost_ratio": 54.6,
+                "var_cost_ratio": 33.5,
+            },
+        }
+        resolved, prov = self.ko.resolve_prep_inheritance(self._empty_prep_args(), legacy_ssot, today_str="2026-12-03")
+        # Tier B unsourced penetration MUST be blocked and reset to 0.0%
+        self.assertEqual(resolved["penetration_pct"], 0.0)
+        self.assertEqual(resolved["second_penetration_pct"], 0.0)
+        self.assertIsNone(resolved["penetration_source"])
+        self.assertTrue(any("penetration_pct" in b["field"] for b in prov["blocked_unsourced"]))
+        # Tier A DART financial facts MUST stay intact
+        self.assertEqual(resolved["distb_shares"], 6959874)
+        self.assertAlmostEqual(resolved["fcf"], -539.7)
+        self.assertAlmostEqual(resolved["fixed_cost_ratio"], 54.6)
+
+    def test_resolve_prep_inheritance_keeps_cited_penetration_and_flags_stale_90d(self):
+        cited_ssot = {
+            "stock_code": "140860",
+            "generated_at": "2026-06-01 10:00:00",
+            "step1_2_bottleneck": {
+                "penetration_pct": 12.5,
+                "second_penetration_pct": 0.0,
+                "penetration_source": "Yole 2026 Hybrid Bonding Report p.14",
+                "penetration_source_status": "cited_source",
+                "bottleneck_grade": "S",
+                "bottleneck_lead_time_months": 24,
+            },
+            "input_params": {
+                "code": "140860",
+                "penetration_source": "Yole 2026 Hybrid Bonding Report p.14",
+                "forward_eps": 4750.0,
+                "forward_eps_source": "FnGuide 컨센서스 26.06.01",
+            },
+            "ssot_provenance": {
+                "fields": {
+                    "penetration_pct": {"set_at": "2026-06-01"},
+                    "forward_eps": {"set_at": "2026-06-01"},
+                }
+            },
+        }
+        resolved, prov = self.ko.resolve_prep_inheritance(self._empty_prep_args(), cited_ssot, today_str="2026-12-03")
+        self.assertEqual(resolved["penetration_pct"], 12.5)
+        self.assertEqual(resolved["penetration_source"], "Yole 2026 Hybrid Bonding Report p.14")
+        self.assertEqual(prov["blocked_unsourced"], [])
+        self.assertTrue(any("penetration_pct" in w and "185일" in w for w in prov["stale_warnings"]), prov["stale_warnings"])
+        self.assertTrue(any("forward_eps" in w and "185일" in w for w in prov["stale_warnings"]), prov["stale_warnings"])
+
+    def test_explicit_off_clear_and_fresh_assumptions_switches(self):
+        old_ssot = {
+            "stock_code": "140860",
+            "generated_at": "2026-11-26 12:00:00",
+            "reverse_dcf": {"distb_shares": 6959874, "fcf_eok": 200.0, "net_debt_eok": -300.0},
+            "step1_2_bottleneck": {
+                "penetration_pct": 12.5,
+                "penetration_source": "Yole 2026 p.14",
+                "penetration_source_status": "cited_source",
+                "bottleneck_grade": "S",
+                "bottleneck_lead_time_months": 24,
+            },
+            "input_params": {
+                "code": "140860",
+                "sector_type": "B",
+                "sc_override": True,
+                "early_ignition": True,
+                "forward_eps": 4750.0,
+                "forward_eps_g": 18.0,
+                "op_slope": "accel",
+                "capa_expand": True,
+                "asp_up": True,
+                "fixed_cost_ratio": 54.6,
+                "var_cost_ratio": 33.5,
+            },
+        }
+        # Individual OFF switches must unset sticky booleans without wiping unrelated fields
+        res_off, _ = self.ko.resolve_prep_inheritance(
+            self._empty_prep_args(no_early_ignition=True, no_capa_expand=True, no_asp_up=True),
+            old_ssot,
+            today_str="2026-12-03",
+        )
+        self.assertFalse(res_off["early_ignition"])
+        self.assertFalse(res_off["capa_expand"])
+        self.assertFalse(res_off["asp_up"])
+        self.assertEqual(res_off["forward_eps"], 4750.0)
+
+        # --fresh-assumptions clears ALL Tier B/C subjective assumptions while keeping Tier A DART SSOT
+        res_fresh, prov_fresh = self.ko.resolve_prep_inheritance(
+            self._empty_prep_args(fresh_assumptions=True),
+            old_ssot,
+            today_str="2026-12-03",
+        )
+        self.assertTrue(prov_fresh["fresh_assumptions"])
+        self.assertEqual(res_fresh["penetration_pct"], 0.0)
+        self.assertIsNone(res_fresh["sc_override"])
+        self.assertFalse(res_fresh["early_ignition"])
+        self.assertIsNone(res_fresh["bottleneck_grade"])
+        self.assertIsNone(res_fresh["forward_eps"])
+        self.assertIsNone(res_fresh["op_slope"])
+        self.assertFalse(res_fresh["capa_expand"])
+        self.assertFalse(res_fresh["asp_up"])
+        # Tier A preserved!
+        self.assertEqual(res_fresh["distb_shares"], 6959874)
+        self.assertAlmostEqual(res_fresh["fixed_cost_ratio"], 54.6)
+
+    def test_validator_rejects_unsourced_penetration_boost_in_v531_ssot(self):
+        d = _load(GOLDEN[0])
+        d["ssot_provenance"] = {"schema_version": "5.3.1", "blocked_unsourced": [], "stale_warnings": []}
+        d["step1_2_bottleneck"]["penetration_pct"] = 12.5
+        d["step1_2_bottleneck"]["pen_base_boost"] = 0.12
+        d["step1_2_bottleneck"]["pen_bull_boost"] = 0.16
+        d["step1_2_bottleneck"]["penetration_source_status"] = "unsourced_blocked"
+        res = vr.Result("unsourced_test")
+        vr.check_ssot(d, res)
+        self.assertTrue(any("unsourced_blocked" in e for e in res.errors), res.errors)
+
+    def test_diff_summary_and_digest_surface_provenance_audit(self):
+        new_ssot = {
+            "anchor_price": 195900,
+            "data_quarter": "2026.2Q",
+            "step1_2_bottleneck": {
+                "penetration_pct": 0.0,
+                "second_penetration_pct": 0.0,
+                "penetration_source_status": "none",
+                "pen_base_boost": 0.0,
+                "pen_bull_boost": 0.0,
+                "capa_util_pct": 98.5,
+                "bottleneck_grade": "S",
+                "bottleneck_lead_time_months": 24,
+            },
+            "step1_3_bm_slope": {"bm_core_driver": "테스트", "guardrail_summary": "정상"},
+            "ssot_provenance": {
+                "blocked_unsourced": [
+                    {"field": "penetration_pct/second_penetration_pct", "old_value": "12.5% / 11.0%", "new_value": "0.0% / 0.0%", "reason": "출처 미기재 차단"}
+                ],
+                "stale_warnings": ["`forward_eps=4750.0` (2026-06-01 설정, 185일 경과)"],
+                "missing_source_warnings": [],
+                "inherited_assumptions": [],
+            },
+        }
+        md = self.ko.format_ssot_comparison_table({}, new_ssot, "파크시스템스")
+        self.assertIn("전방 침투율 / 출처 (Step 1.2)", md)
+        self.assertIn("Provenance Audit v5.3.1", md)
+        self.assertIn("12.5% / 11.0%", md)
+        self.assertIn("185일 경과", md)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -192,9 +192,68 @@ def check_ssot(d, res):
     if pen2 is not None and 8.0 <= pen2 <= 18.0 and pen1 is not None and pen1 >= 18.0:
         near.append(pen2)
     if near and is_p2_b and "Zone A" not in zone:
-        res.warn(f"penetration {pen1}/{pen2} in 8~18% but zone is '{zone[:20]}' (spec: Zone A)")
+        if not str(b.get("penetration_source_status") or "").endswith("_blocked"):
+            res.warn(f"penetration {pen1}/{pen2} in 8~18% but zone is '{zone[:20]}' (spec: Zone A)")
     if (not near or not is_p2_b) and "Zone A" in zone:
         res.warn(f"zone says Zone A but penetration {pen1}/{pen2} not in 8~18% or is_phase2=False")
+
+    # --- [NEW v5.3.2] Strict S-Curve Penetration Provenance (Anti-Citation-Laundering & PDF Auto-Verify) ---
+    pen_st = str(b.get("penetration_source_status") or "") if b.get("penetration_source_status") is not None else None
+    pen_b_boost = _num(b.get("pen_base_boost")) or 0.0
+    pen_u_boost = _num(b.get("pen_bull_boost")) or 0.0
+    if pen_st and pen_st.endswith("_blocked") and (pen_b_boost > EPS or pen_u_boost > EPS):
+        res.err(
+            f"step1_2_bottleneck: penetration_source_status='{pen_st}' must strip pen_base_boost/pen_bull_boost to 0.0 "
+            f"(got {pen_b_boost}/{pen_u_boost})"
+        )
+    if pen_st is not None and (pen_b_boost > EPS or pen_u_boost > EPS):
+        if pen_st not in ("pdf_verified", "cited_source", "registry_verified"):
+            res.err(
+                f"step1_2_bottleneck: S-Curve penetration boost ({pen_b_boost*100:.0f}%/{pen_u_boost*100:.0f}%) "
+                f"applied without verified source citation (status={pen_st}; VERIFIED_DB whitelist removed in v5.3.2)"
+            )
+        else:
+            # Independent PDF cross-check on any active penetration boost to stop citation laundering!
+            try:
+                from backtest_valuation import verify_penetration_source_against_pdf  # noqa: E402
+                _chk_src = b.get("penetration_source") or b.get("source_pdf")
+                _v_ok, _v_st, _v_msg, _ = verify_penetration_source_against_pdf(
+                    _chk_src, pen1 or 0.0, pen2 or 0.0, corp_name=d.get("corp_name")
+                )
+                if not _v_ok:
+                    res.err(
+                        f"step1_2_bottleneck: active penetration boost ({pen_b_boost*100:.0f}%/{pen_u_boost*100:.0f}%) "
+                        f"failed PDF citation verification ({_v_st}): {_v_msg}"
+                    )
+            except Exception:
+                pass
+    elif (pen_b_boost > EPS or pen_u_boost > EPS) and not b.get("penetration_source"):
+        _leg_src = str(b.get("source_pdf") or "").strip()
+        try:
+            from backtest_valuation import verify_penetration_source_against_pdf  # noqa: E402
+            _v_ok, _v_st, _v_msg, _ = verify_penetration_source_against_pdf(
+                _leg_src, pen1 or 0.0, pen2 or 0.0, corp_name=d.get("corp_name")
+            )
+            if not _v_ok:
+                res.warn(
+                    f"step1_2_bottleneck: legacy penetration {pen1}/{pen2}% grants boost ({pen_b_boost*100:.0f}%/{pen_u_boost*100:.0f}%) "
+                    f"but source '{_leg_src}' failed PDF check ({_v_st}: {_v_msg}) — re-run prep with --clear-scurve"
+                )
+        except Exception:
+            res.warn(
+                f"step1_2_bottleneck: penetration {pen1}/{pen2}% grants boost ({pen_b_boost*100:.0f}%/{pen_u_boost*100:.0f}%) "
+                f"without recorded penetration_source (legacy unsourced estimate; verify or clear with --clear-scurve)"
+            )
+
+    prov = d.get("ssot_provenance") or {}
+    if isinstance(prov, dict) and prov:
+        for b_item in prov.get("blocked_unsourced") or []:
+            res.warn(
+                f"ssot_provenance: unsourced assumption blocked — {b_item.get('field')} "
+                f"({b_item.get('old_value')} -> {b_item.get('new_value')}): {b_item.get('reason')}"
+            )
+        for st_w in prov.get("stale_warnings") or []:
+            res.warn(f"ssot_provenance stale assumption (>90d): {st_w}")
 
     # --- Step 1.3 BM Core Driver & Forward OP Slope (v5.2, Model A exclusive + Track 2 block) ---
     s13 = d.get("step1_3_bm_slope")
@@ -710,7 +769,7 @@ def diff_json(a_path, b_path, rel_tol=1e-9):
     a, b = _flatten(json.loads(_read(a_path))), _flatten(json.loads(_read(b_path)))
     diffs = []
     for k in sorted(set(a) | set(b)):
-        if k in ("generated_at", "data_quality.status") or k.startswith("data_quality."):
+        if k in ("generated_at", "data_quality.status", "ssot_provenance.audited_at") or k.startswith("data_quality."):
             continue
         va, vb = a.get(k, "<absent>"), b.get(k, "<absent>")
         if isinstance(va, (int, float)) and isinstance(vb, (int, float)):

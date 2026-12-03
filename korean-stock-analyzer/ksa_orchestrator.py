@@ -37,8 +37,11 @@ from ssot_common import (  # noqa: E402
     update_model_config,
 )
 from backtest_valuation import (  # noqa: E402
+    VERIFIED_BOTTLENECK_AND_KGOV_DB,
+    is_valid_source_citation,
     refresh_price_eq_in_ssot,
     run_valuation_backtest,
+    verify_penetration_source_against_pdf,
 )
 from calc_reverse_dcf import (  # noqa: E402
     analyze_reverse_dcf,
@@ -444,6 +447,32 @@ def format_ssot_comparison_table(old_ssot, new_ssot, corp_name):
             return "🔄 비함정 확정 (--no-value-trap)"
         return "🔴 유형 B" if s2.get("is_type_b") else "🟢 유형 A"
 
+    def _s12_pen(b):
+        if not b:
+            return "N/A"
+        p1 = float(b.get("penetration_pct", 0.0) or 0.0)
+        p2 = float(b.get("second_penetration_pct", 0.0) or 0.0)
+        st = str(b.get("penetration_source_status") or "")
+        src = str(b.get("penetration_source") or "").strip()
+        pen_txt = f"{p1:.1f}% / {p2:.1f}%" if p2 > 0 else f"{p1:.1f}%"
+        if st == "pdf_mismatch_blocked":
+            return f"{pen_txt} (🚫PDF원문불일치·차단)"
+        if st == "pdf_page_missing_blocked":
+            return f"{pen_txt} (🚫PDF페이지누락·차단)"
+        if st.endswith("_blocked"):
+            return f"{pen_txt} (🚫출처미기재·할증차단)"
+        if st == "pdf_verified" and src:
+            return f"{pen_txt} (✅PDF검증:{src[:20]})"
+        if st == "cited_source" and src:
+            return f"{pen_txt} (✅{src[:24]})"
+        if st == "registry_verified" and src:
+            return f"{pen_txt} (📚{src[:24]})"
+        if b.get("core_bottleneck_only_mode") and p1 == 0 and p2 == 0:
+            return "0.0% (🔒본업병목단독)"
+        if (p1 > 0 or p2 > 0) and not src:
+            return f"{pen_txt} (⚠️출처미기재)"
+        return pen_txt
+
     rows = [
         ("단일 기준 주가 / DART 기준 분기", f"{_fnum(o.get('anchor_price'), '원')} ({o.get('data_quarter') or (o_s2.get('latest_quarter_label') or 'N/A')})", f"{_fnum(n.get('anchor_price'), '원')} ({n.get('data_quarter') or (n_s2.get('latest_quarter_label') or 'N/A')})", _fdelta(o.get("anchor_price"), n.get("anchor_price"), "원")),
         ("가치함정 판정 / 사이클 위치 (Sec 2)", f"{_vt_mode(o_s2)} / {o_s2.get('cycle_level_label', '-')}", f"{_vt_mode(n_s2)} / {n_s2.get('cycle_level_label', '-')}", "B=함정 / A=정상화 분리" if n_s2.get("is_dual_split") else ("사용자 확정" if n_s2.get("value_trap_override") is not None else f"적용밴드 {n_s3.get('applied_band_window', '3Y')}")),
@@ -452,6 +481,7 @@ def format_ssot_comparison_table(old_ssot, new_ssot, corp_name):
         ("순차입금 (`-` 순현금)", _fnum(o_dcf.get("net_debt_eok"), "억", 1, True), _fnum(n_dcf.get("net_debt_eok"), "억", 1, True), _fdelta(o_dcf.get("net_debt_eok"), n_dcf.get("net_debt_eok"), "억", 1)),
         ("비영업자산 (SOTP 20% 룰)", f"{_fnum(o_sotp.get('non_op_assets_eok'), '억', 1)} ({'발동' if o_sotp.get('sotp_triggered') else '미발동'})", f"{_fnum(n_sotp.get('non_op_assets_eok'), '억', 1)} ({'발동' if n_sotp.get('sotp_triggered') else '미발동'})", _fdelta(o_sotp.get("non_op_assets_eok"), n_sotp.get("non_op_assets_eok"), "억", 1)),
         ("가동률 / 병목등급·리드타임", f"{_fnum(o_s12.get('capa_util_pct'), '%', 1)} / {o_s12.get('bottleneck_grade', 'N/A')}({o_s12.get('bottleneck_lead_time_months', 0)}M)", f"{_fnum(n_s12.get('capa_util_pct'), '%', 1)} / {n_s12.get('bottleneck_grade', 'N/A')}({n_s12.get('bottleneck_lead_time_months', 0)}M)", _fdelta(o_s12.get("capa_util_pct"), n_s12.get("capa_util_pct"), "%p", 1)),
+        ("전방 침투율 / 출처 (Step 1.2)", _s12_pen(o_s12), _s12_pen(n_s12), "🚫출처검증실패 차단" if str(n_s12.get("penetration_source_status") or "").endswith("_blocked") else (f"침투0%·병목단독 Base+{float(n_s12.get('bn_base_bonus', 0) or 0)*100:.0f}%/Bull+{float(n_s12.get('bn_bull_bonus', 0) or 0)*100:.0f}%" if n_s12.get("core_bottleneck_only_mode") else f"할증 Base+{float(n_s12.get('pen_base_boost', 0) or 0)*100:.0f}%/Bull+{float(n_s12.get('pen_bull_boost', 0) or 0)*100:.0f}%")),
         ("배당성향 / TSR / kgov", f"{_fnum(o_s18.get('payout_ratio_pct'), '%', 1)} / {_fnum(o_s18.get('tsr_pct'), '%', 1)} / ×{_fnum(o_s18.get('kgov_mult'), '', 2)}", f"{_fnum(n_s18.get('payout_ratio_pct'), '%', 1)} / {_fnum(n_s18.get('tsr_pct'), '%', 1)} / ×{_fnum(n_s18.get('kgov_mult'), '', 2)}", _fdelta(o_s18.get("kgov_mult"), n_s18.get("kgov_mult"), "", 4)),
         ("메자닌(억·희석%) / 내부거래", f"{_fnum(o_s18.get('mezzanine_eok'), '억', 1)}({_fnum(o_s18.get('mezzanine_pct'), '%', 1)}) / {_fnum(o_s18.get('related_party_eok'), '억', 1)}", f"{_fnum(n_s18.get('mezzanine_eok'), '억', 1)}({_fnum(n_s18.get('mezzanine_pct'), '%', 1)}) / {_fnum(n_s18.get('related_party_eok'), '억', 1)}", _fdelta(o_s18.get("mezzanine_eok"), n_s18.get("mezzanine_eok"), "억", 1)),
         ("**⚙️ Step 1.3 비용구조 · DOL**", _s13_cost(o_s13), _s13_cost(n_s13), "🔥 고고정비" if n_s13.get("is_high_fixed_cost") else "표준"),
@@ -495,89 +525,129 @@ def format_ssot_comparison_table(old_ssot, new_ssot, corp_name):
     ])
     for lbl, ov, nv, dv in rows:
         lines.append(f"| {lbl} | {ov} | {nv} | {dv} |")
+
+    prov = n.get("ssot_provenance") or {}
+    blocked = prov.get("blocked_unsourced") or []
+    inherited = prov.get("inherited_assumptions") or []
+    stale = prov.get("stale_warnings") or []
+    miss_src = prov.get("missing_source_warnings") or []
+    if blocked or inherited or stale or miss_src:
+        lines.append("")
+        lines.append("### 🔍 SSOT 자동 계승 · 출처 감사 (Provenance Audit v5.3.1)")
+        for b_item in blocked:
+            lines.append(
+                f"- 🚫 **[출처 미기재 계승/할증 차단]**: `{b_item.get('field')}` "
+                f"({b_item.get('old_value')} ➔ {b_item.get('new_value')}) — {b_item.get('reason')}"
+            )
+        for st_w in stale:
+            lines.append(f"- ⏰ **[장기 계승(90일+) 재검증 권고]**: {st_w}")
+        for ms_w in miss_src:
+            lines.append(f"- ⚠️ **[출처 미기재 추정 가정 주의]**: {ms_w}")
+        if inherited:
+            inh_parts = []
+            for item in inherited:
+                age_txt = f", {item['age_days']}일 경과" if item.get("age_days") is not None else ""
+                src_txt = f" · 출처:{item['source']}" if item.get("source") else " · 출처:미기재"
+                inh_parts.append(f"`{item['field']}={item['value']}`(설정:{item.get('set_at') or '미상'}{age_txt}{src_txt})")
+            lines.append(
+                "- 📋 **자동 계승된 프리미엄/추정 가정 (리셋: `--fresh-assumptions` / `--clear-scurve` / `--clear-forward-eps`)**: "
+                + " / ".join(inh_parts)
+            )
     return "\n".join(lines) + "\n"
 
 
-def cmd_prep(args):
-    comp_dir = ensure_company_structure(args.corp_name, args.code)
-    ssot_path = os.path.join(comp_dir, "2_Translated_DB", "valuation_metrics.json")
+STALE_ASSUMPTION_DAYS = 90
 
-    # 1. Load existing SSOT parameters if present for zero-friction inheritance
-    old_ssot = {}
-    if os.path.exists(ssot_path):
-        try:
-            with open(ssot_path, "r", encoding="utf-8") as f:
-                old_ssot = json.load(f)
-            # Save a backup snapshot before updating so `build --patch-ssot` knows what old numbers to replace
-            prev_backup = os.path.join(comp_dir, "2_Translated_DB", "prev_valuation_metrics.json")
-            with open(prev_backup, "w", encoding="utf-8") as bf:
-                json.dump(old_ssot, bf, ensure_ascii=False, indent=2)
-        except Exception:
-            old_ssot = {}
 
-    saved_params = old_ssot.get("input_params", {})
+def _calc_age_days(set_at_str, today_str):
+    if not set_at_str or not today_str:
+        return None
+    try:
+        d_set = datetime.strptime(str(set_at_str)[:10], "%Y-%m-%d").date()
+        d_now = datetime.strptime(str(today_str)[:10], "%Y-%m-%d").date()
+        return max(0, (d_now - d_set).days)
+    except Exception:
+        return None
+
+
+def resolve_prep_inheritance(args, old_ssot, today_str=None):
+    """
+    [NEW v5.3.1] 3-Tier Safe SSOT Inheritance & Provenance Tracker.
+      - Tier A (Objective DART / financial / governance SSOT): seamless auto-inheritance.
+      - Tier B (Citation-required S-Curve penetration): NEVER auto-inherited without verified DB
+        or valid `--penetration-source`; unsourced legacy values are blocked and reset to 0.0%.
+      - Tier C (High-impact subjective/premium levers: sc_override, early_ignition, bottleneck,
+        forward_eps, op_slope, capa_expand, asp_up): tracked with origin/source/set_at/age_days,
+        stale (>90d) warnings, and explicit reset/OFF switches (`--fresh-assumptions`,
+        `--clear-scurve`, `--clear-forward-eps`, `--no-early-ignition`, `--no-capa-expand`, `--no-asp-up`).
+    """
+    today_str = today_str or datetime.now().strftime("%Y-%m-%d")
+    old_ssot = old_ssot or {}
+    saved_params = old_ssot.get("input_params", {}) or {}
     old_dcf = old_ssot.get("reverse_dcf", {}) or {}
     old_sotp = old_ssot.get("sotp", {}) or {}
     old_s12 = old_ssot.get("step1_2_bottleneck", {}) or {}
     old_s13 = old_ssot.get("step1_3_bm_slope", {}) or {}
     old_s18 = old_ssot.get("step1_8_k_return", {}) or {}
     old_s2 = old_ssot.get("section2", {}) or {}
+    old_prov_fields = (old_ssot.get("ssot_provenance") or {}).get("fields") or {}
+    old_gen_date = str(old_ssot.get("generated_at") or "")[:10] or None
 
-    code = args.code or old_ssot.get("stock_code") or saved_params.get("code")
+    code = getattr(args, "code", None) or old_ssot.get("stock_code") or saved_params.get("code")
     if not code:
-        print(f"[Error] 종목코드(--code)가 필요합니다. ({args.corp_name})")
-        return 1
+        return None, None
+    code_str = str(code).zfill(6)
+    v_meta = VERIFIED_BOTTLENECK_AND_KGOV_DB.get(code_str, {})
+    in_verified_db = code_str in VERIFIED_BOTTLENECK_AND_KGOV_DB
 
-    sector_type = args.sector_type or saved_params.get("sector_type") or "A"
-    rerating_date = args.rerating_date or saved_params.get("rerating_date")
-    distb_shares = args.distb_shares or old_dcf.get("distb_shares") or saved_params.get("distb_shares") or 0
-    total_shares = args.total_shares or old_dcf.get("total_shares") or saved_params.get("total_shares") or distb_shares
-    fcf = args.fcf if args.fcf is not None else (old_dcf.get("fcf_eok") or saved_params.get("fcf") or 0.0)
-    norm_fcf = args.norm_fcf if args.norm_fcf is not None else (old_dcf.get("norm_fcf_eok") or saved_params.get("norm_fcf"))
+    fresh_assumptions = bool(getattr(args, "fresh_assumptions", False))
+    clear_scurve = bool(getattr(args, "clear_scurve", False))
+    clear_forward_eps = bool(getattr(args, "clear_forward_eps", False))
+    clear_bm_slope = bool(getattr(args, "clear_bm_slope", False))
+
+    # --- Tier A: Objective Financial / DART / Governance SSOT ---
+    sector_type = getattr(args, "sector_type", None) or saved_params.get("sector_type") or "A"
+    rerating_date = getattr(args, "rerating_date", None) or saved_params.get("rerating_date")
+    distb_shares = getattr(args, "distb_shares", 0) or old_dcf.get("distb_shares") or saved_params.get("distb_shares") or 0
+    total_shares = getattr(args, "total_shares", 0) or old_dcf.get("total_shares") or saved_params.get("total_shares") or distb_shares
+    fcf = args.fcf if getattr(args, "fcf", None) is not None else (old_dcf.get("fcf_eok") if old_dcf.get("fcf_eok") is not None else (saved_params.get("fcf") if saved_params.get("fcf") is not None else 0.0))
+    norm_fcf = args.norm_fcf if getattr(args, "norm_fcf", None) is not None else (old_dcf.get("norm_fcf_eok") or saved_params.get("norm_fcf"))
     mid_cycle_fcf = (
         getattr(args, "mid_cycle_fcf", None)
         if getattr(args, "mid_cycle_fcf", None) is not None
         else (saved_params.get("mid_cycle_fcf") if saved_params.get("mid_cycle_fcf") is not None else None)
     )
     lead_kpi_gate = getattr(args, "lead_kpi_gate", None) or saved_params.get("lead_kpi_gate")
-    net_debt = args.net_debt if args.net_debt is not None else (old_dcf.get("net_debt_eok") or saved_params.get("net_debt") or 0.0)
+    net_debt = args.net_debt if getattr(args, "net_debt", None) is not None else (old_dcf.get("net_debt_eok") if old_dcf.get("net_debt_eok") is not None else (saved_params.get("net_debt") if saved_params.get("net_debt") is not None else 0.0))
     non_op_assets = (
         args.non_op_assets
-        if args.non_op_assets is not None
+        if getattr(args, "non_op_assets", None) is not None
         else (old_sotp.get("non_op_assets_eok") or old_dcf.get("non_op_assets_eok") or saved_params.get("non_op_assets"))
     )
-    dart_exposure = args.dart_exposure if args.dart_exposure is not None else (old_s12.get("dart_exposure_pct") or saved_params.get("dart_exposure"))
-    forward_eps = args.forward_eps if args.forward_eps is not None else saved_params.get("forward_eps")
-    forward_eps_g = args.forward_eps_g if args.forward_eps_g is not None else saved_params.get("forward_eps_g")
-    expected_dps = args.expected_dps if args.expected_dps is not None else (saved_params.get("expected_dps") or 0.0)
-    penetration_pct = args.penetration_pct if args.penetration_pct is not None else old_s12.get("penetration_pct")
-    second_penetration_pct = args.second_penetration_pct if args.second_penetration_pct is not None else old_s12.get("second_penetration_pct")
-    bottleneck_grade = args.bottleneck_grade or old_s12.get("bottleneck_grade")
-    bottleneck_months = args.bottleneck_months if args.bottleneck_months is not None else old_s12.get("bottleneck_lead_time_months")
-    capa_util_pct = args.capa_util_pct if args.capa_util_pct is not None else old_s12.get("capa_util_pct")
-    payout_ratio = args.payout_ratio if args.payout_ratio is not None else old_s18.get("payout_ratio_pct")
+    dart_exposure = args.dart_exposure if getattr(args, "dart_exposure", None) is not None else (old_s12.get("dart_exposure_pct") or saved_params.get("dart_exposure"))
+    expected_dps = args.expected_dps if getattr(args, "expected_dps", None) is not None else (saved_params.get("expected_dps") or 0.0)
+    capa_util_pct = args.capa_util_pct if getattr(args, "capa_util_pct", None) is not None else (saved_params.get("capa_util_pct") if saved_params.get("capa_util_pct") is not None else old_s12.get("capa_util_pct"))
+    payout_ratio = args.payout_ratio if getattr(args, "payout_ratio", None) is not None else old_s18.get("payout_ratio_pct")
     tsr_pct = args.tsr_pct if getattr(args, "tsr_pct", None) is not None else old_s18.get("tsr_pct")
     buyback_cliff = (
         True
-        if args.buyback_cliff
+        if getattr(args, "buyback_cliff", False)
         else (old_s18.get("buyback_cliff_warn") if old_s18.get("buyback_cliff_warn") is not None else old_s18.get("buyback_cliff_risk"))
     )
     mezzanine_eok = args.mezzanine_eok if getattr(args, "mezzanine_eok", None) is not None else old_s18.get("mezzanine_eok")
     mezzanine_pct = args.mezzanine_pct if getattr(args, "mezzanine_pct", None) is not None else old_s18.get("mezzanine_pct")
-    related_party_eok = args.related_party_eok if args.related_party_eok is not None else old_s18.get("related_party_eok")
+    related_party_eok = args.related_party_eok if getattr(args, "related_party_eok", None) is not None else old_s18.get("related_party_eok")
     listed_parent_sales = (
         True
         if getattr(args, "listed_parent_sales", False)
         else old_s18.get("is_listed_parent_sales")
     )
-    governance_discount = args.governance_discount if args.governance_discount is not None else old_s18.get("gov_discount_pct")
+    governance_discount = args.governance_discount if getattr(args, "governance_discount", None) is not None else old_s18.get("gov_discount_pct")
     _default_gov_note = "DART 특수관계자 주석 및 메자닌(CB/BW) 리픽싱 잔액 0건 여부 확인 필수"
     _old_gov_note = old_s18.get("k_gov_note")
     gov_note = getattr(args, "gov_note", None) or (
         _old_gov_note if (_old_gov_note and _old_gov_note != _default_gov_note) else None
     )
-    sc_override = True if args.s_curve_phase2 else (False if args.no_s_curve else saved_params.get("sc_override"))
-    early_ignition = True if args.early_ignition else bool(saved_params.get("early_ignition", False))
     if getattr(args, "clear_value_trap", False):
         value_trap_override = None
     elif getattr(args, "value_trap", False):
@@ -597,17 +667,13 @@ def cmd_prep(args):
         slope_decel = True if getattr(args, "slope_decel", False) else bool(old_s12.get("slope_decel", False))
         policy_headwind = True if getattr(args, "policy_headwind", False) else bool(old_s12.get("policy_headwind", False))
 
-    if getattr(args, "clear_bm_slope", False):
+    if clear_bm_slope:
         bm_core_driver = None
         fixed_cost_ratio = None
         var_cost_ratio = None
         prev_var_cost_ratio = None
         util_trend = None
         var_cost_trend = None
-        op_slope = None
-        slope_evidence = None
-        capa_expand = False
-        asp_up = False
     else:
         bm_core_driver = (
             getattr(args, "bm_core_driver", None)
@@ -631,18 +697,375 @@ def cmd_prep(args):
         )
         util_trend = getattr(args, "util_trend", None) or saved_params.get("util_trend") or old_s13.get("util_trend")
         var_cost_trend = getattr(args, "var_cost_trend", None) or saved_params.get("var_cost_trend") or old_s13.get("var_cost_trend")
-        op_slope = (
-            getattr(args, "op_slope", None)
-            or saved_params.get("op_slope")
-            or (old_s13.get("raw_grade") if old_s13.get("input_mode") == "explicit_op_slope" else None)
+
+    # --- Provenance Helpers for Tier B & Tier C ---
+    fields_meta = {}
+    blocked_unsourced = []
+    inherited_assumptions = []
+    stale_warnings = []
+    missing_source_warnings = []
+
+    def _prev_set_at(key):
+        pf = old_prov_fields.get(key) or {}
+        return pf.get("set_at") or old_gen_date
+
+    def _record_field(key, val, origin, source=None, set_at=None, active_val=None):
+        is_active = active_val if active_val is not None else (val not in (None, False, "", 0, 0.0))
+        eff_set_at = set_at if set_at is not None else (today_str if origin == "cli_explicit" else _prev_set_at(key))
+        age = _calc_age_days(eff_set_at, today_str) if (is_active and origin.startswith("inherited")) else 0
+        fields_meta[key] = {
+            "value": val,
+            "origin": origin,
+            "source": source,
+            "set_at": eff_set_at if is_active else None,
+            "age_days": age if is_active else None,
+        }
+        if is_active and origin.startswith("inherited"):
+            inherited_assumptions.append({
+                "field": key,
+                "value": val,
+                "origin": origin,
+                "source": source,
+                "set_at": eff_set_at,
+                "age_days": age,
+            })
+            if age is not None and age > STALE_ASSUMPTION_DAYS:
+                stale_warnings.append(
+                    f"`{key}={val}` ({eff_set_at} 설정, {age}일 경과) — 최신 분기 공시/리포트 재검증 또는 `--fresh-assumptions` 리셋 권장"
+                )
+
+    # --- Tier B: Citation-Required & PDF-Cross-Checked S-Curve Penetration (v5.3.2 — VERIFIED_DB bypass removed) ---
+    corp_name_ctx = getattr(args, "corp_name", None) or old_ssot.get("corp_name")
+    arg_pen1 = getattr(args, "penetration_pct", None)
+    arg_pen2 = getattr(args, "second_penetration_pct", None)
+    arg_pen_src = getattr(args, "penetration_source", None)
+    old_pen1 = old_s12.get("penetration_pct") if old_s12.get("penetration_pct") is not None else saved_params.get("penetration_pct")
+    old_pen2 = old_s12.get("second_penetration_pct") if old_s12.get("second_penetration_pct") is not None else saved_params.get("second_penetration_pct")
+    old_pen_src = saved_params.get("penetration_source") or old_s12.get("penetration_source")
+    old_pen_status = str(old_s12.get("penetration_source_status") or "")
+    old_has_pen = (old_pen1 is not None and float(old_pen1) > 0) or (old_pen2 is not None and float(old_pen2) > 0)
+
+    if clear_scurve or fresh_assumptions:
+        penetration_pct = 0.0
+        second_penetration_pct = 0.0
+        penetration_source = None
+        _record_field("penetration_pct", 0.0, "cleared", source=None, active_val=False)
+    elif arg_pen1 is not None or arg_pen2 is not None:
+        penetration_pct = float(arg_pen1) if arg_pen1 is not None else (float(old_pen1) if (old_pen1 and is_valid_source_citation(old_pen_src)) else 0.0)
+        second_penetration_pct = float(arg_pen2) if arg_pen2 is not None else (float(old_pen2) if (old_pen2 and is_valid_source_citation(old_pen_src)) else 0.0)
+        same_as_old = (
+            abs(float(penetration_pct or 0) - float(old_pen1 or 0)) < 1e-6
+            and abs(float(second_penetration_pct or 0) - float(old_pen2 or 0)) < 1e-6
         )
+        penetration_source = (
+            arg_pen_src.strip() if (isinstance(arg_pen_src, str) and arg_pen_src.strip())
+            else (old_pen_src if (same_as_old and is_valid_source_citation(old_pen_src)) else None)
+        )
+        if penetration_pct > 0 or second_penetration_pct > 0:
+            _v_ok, _v_st, _v_msg, _v_clean = verify_penetration_source_against_pdf(
+                penetration_source, penetration_pct, second_penetration_pct, corp_name=corp_name_ctx
+            )
+            if not _v_ok:
+                blocked_unsourced.append({
+                    "field": "penetration_pct/second_penetration_pct",
+                    "old_value": f"{penetration_pct:.1f}% / {second_penetration_pct:.1f}%",
+                    "new_value": "할증 0% 차단",
+                    "reason": _v_msg,
+                })
+                _record_field("penetration_pct", f"{penetration_pct:.1f}%/{second_penetration_pct:.1f}%", _v_st, source=None, set_at=today_str)
+            else:
+                penetration_source = _v_clean
+                _record_field("penetration_pct", f"{penetration_pct:.1f}%/{second_penetration_pct:.1f}%", f"cli_{_v_st}", source=penetration_source, set_at=today_str, active_val=True)
+        else:
+            penetration_source = None
+            _record_field("penetration_pct", 0.0, "cli_explicit", source=None, set_at=today_str, active_val=False)
+    else:
+        if old_has_pen:
+            _v_ok, _v_st, _v_msg, _v_clean = verify_penetration_source_against_pdf(
+                old_pen_src, float(old_pen1 or 0.0), float(old_pen2 or 0.0), corp_name=corp_name_ctx
+            )
+            if _v_ok and not old_pen_status.endswith("_blocked"):
+                penetration_pct = float(old_pen1 or 0.0)
+                second_penetration_pct = float(old_pen2 or 0.0)
+                penetration_source = _v_clean
+                _record_field("penetration_pct", f"{penetration_pct:.1f}%/{second_penetration_pct:.1f}%", f"inherited_{_v_st}", source=penetration_source)
+            else:
+                # [v5.3.2 CORE GUARD] Block blind inheritance of unsourced or PDF-mismatched legacy penetration estimates!
+                penetration_pct = 0.0
+                second_penetration_pct = 0.0
+                penetration_source = None
+                blocked_unsourced.append({
+                    "field": "penetration_pct/second_penetration_pct",
+                    "old_value": f"{float(old_pen1 or 0):.1f}% / {float(old_pen2 or 0):.1f}%",
+                    "new_value": "0.0% / 0.0%",
+                    "reason": f"과거 추정치/세탁 출처 자동 계승 차단(0.0% 초기화): {_v_msg}",
+                })
+                _record_field("penetration_pct", 0.0, _v_st if not _v_ok else "blocked_unsourced", source=None, active_val=False)
+        else:
+            penetration_pct = None
+            second_penetration_pct = None
+            penetration_source = None
+            _record_field("penetration_pct", None, "none", source=None, active_val=False)
+
+    # --- Tier C: High-Impact Subjective / Premium Levers (Tracked Inheritance + Reset/OFF Switches) ---
+    # 1) S-Curve override & Early Ignition
+    if clear_scurve or fresh_assumptions:
+        sc_override = None
+        early_ignition = False
+        _record_field("sc_override", None, "cleared", active_val=False)
+        _record_field("early_ignition", False, "cleared", active_val=False)
+    else:
+        if getattr(args, "s_curve_phase2", False):
+            sc_override = True
+            _record_field("sc_override", True, "cli_explicit", set_at=today_str)
+        elif getattr(args, "no_s_curve", False):
+            sc_override = False
+            _record_field("sc_override", False, "cli_explicit", set_at=today_str, active_val=False)
+        else:
+            sc_override = saved_params.get("sc_override")
+            _record_field("sc_override", sc_override, "inherited_from_prev" if sc_override is True else "none", active_val=(sc_override is True))
+
+        if getattr(args, "no_early_ignition", False):
+            early_ignition = False
+            _record_field("early_ignition", False, "cleared", active_val=False)
+        elif getattr(args, "early_ignition", False):
+            early_ignition = True
+            _record_field("early_ignition", True, "cli_explicit", set_at=today_str)
+        else:
+            early_ignition = bool(saved_params.get("early_ignition", False))
+            _record_field("early_ignition", early_ignition, "inherited_from_prev" if early_ignition else "none", active_val=early_ignition)
+
+    # 2) Bottleneck Grade / Months / Source
+    arg_bn_grade = getattr(args, "bottleneck_grade", None)
+    arg_bn_months = getattr(args, "bottleneck_months", None)
+    arg_bn_src = getattr(args, "bottleneck_source", None)
+    old_bn_src = saved_params.get("bottleneck_source") or old_s12.get("bottleneck_source")
+    if clear_scurve or fresh_assumptions:
+        bottleneck_grade = None
+        bottleneck_months = None
+        bottleneck_source = None
+        _record_field("bottleneck_grade", None, "cleared", active_val=False)
+    elif arg_bn_grade is not None or arg_bn_months is not None:
+        bottleneck_grade = arg_bn_grade or old_s12.get("bottleneck_grade")
+        bottleneck_months = arg_bn_months if arg_bn_months is not None else old_s12.get("bottleneck_lead_time_months")
+        bottleneck_source = arg_bn_src.strip() if (isinstance(arg_bn_src, str) and arg_bn_src.strip()) else (old_bn_src if is_valid_source_citation(old_bn_src) else None)
+        _record_field("bottleneck_grade", f"{bottleneck_grade}({bottleneck_months}M)", "cli_explicit", source=bottleneck_source, set_at=today_str)
+    else:
+        bottleneck_grade = old_s12.get("bottleneck_grade")
+        bottleneck_months = old_s12.get("bottleneck_lead_time_months")
+        bottleneck_source = arg_bn_src.strip() if (isinstance(arg_bn_src, str) and arg_bn_src.strip()) else (old_bn_src if is_valid_source_citation(old_bn_src) else None)
+        bn_origin = "verified_db" if in_verified_db else ("inherited_from_prev" if bottleneck_grade else "none")
+        _record_field("bottleneck_grade", f"{bottleneck_grade}({bottleneck_months}M)" if bottleneck_grade else None, bn_origin, source=bottleneck_source, active_val=(bottleneck_grade in ("S", "A")))
+    if bottleneck_grade in ("S", "A") and (not in_verified_db) and (not is_valid_source_citation(bottleneck_source)):
+        missing_source_warnings.append(f"`bottleneck_grade={bottleneck_grade}({bottleneck_months}M)`: `--bottleneck-source` 근거 출처 기재 권장")
+
+    # 3) Forward EPS / Growth / Source
+    arg_feps = getattr(args, "forward_eps", None)
+    arg_feps_g = getattr(args, "forward_eps_g", None)
+    arg_feps_src = getattr(args, "forward_eps_source", None)
+    old_feps_src = saved_params.get("forward_eps_source")
+    if clear_forward_eps or fresh_assumptions:
+        forward_eps = None
+        forward_eps_g = None
+        forward_eps_source = None
+        _record_field("forward_eps", None, "cleared", active_val=False)
+    elif arg_feps is not None or arg_feps_g is not None:
+        forward_eps = arg_feps if arg_feps is not None else saved_params.get("forward_eps")
+        forward_eps_g = arg_feps_g if arg_feps_g is not None else saved_params.get("forward_eps_g")
+        forward_eps_source = arg_feps_src.strip() if (isinstance(arg_feps_src, str) and arg_feps_src.strip()) else (old_feps_src if (arg_feps is None and is_valid_source_citation(old_feps_src)) else None)
+        _record_field("forward_eps", forward_eps, "cli_explicit", source=forward_eps_source, set_at=today_str)
+    else:
+        forward_eps = saved_params.get("forward_eps")
+        forward_eps_g = saved_params.get("forward_eps_g")
+        forward_eps_source = arg_feps_src.strip() if (isinstance(arg_feps_src, str) and arg_feps_src.strip()) else old_feps_src
+        _record_field("forward_eps", forward_eps, "inherited_from_prev" if forward_eps is not None else "none", source=forward_eps_source, active_val=(forward_eps is not None))
+    if forward_eps is not None and not is_valid_source_citation(forward_eps_source):
+        missing_source_warnings.append(f"`forward_eps={forward_eps}`: `--forward-eps-source` 출처(예: FnGuide 컨센서스/자체추정) 기재 권장")
+
+    # 4) Step 1.3 Subjective Slope & Ceiling Overrides (op_slope, slope_evidence, capa_expand, asp_up)
+    if clear_bm_slope or fresh_assumptions:
+        op_slope = None
+        slope_evidence = None
+        capa_expand = False
+        asp_up = False
+        _record_field("op_slope", None, "cleared", active_val=False)
+        _record_field("capa_expand", False, "cleared", active_val=False)
+        _record_field("asp_up", False, "cleared", active_val=False)
+    else:
+        arg_slope = getattr(args, "op_slope", None)
+        arg_ev = getattr(args, "slope_evidence", None)
+        if arg_slope is not None:
+            op_slope = arg_slope
+            _record_field("op_slope", op_slope, "cli_explicit", set_at=today_str)
+        else:
+            op_slope = saved_params.get("op_slope") or (old_s13.get("raw_grade") if old_s13.get("input_mode") == "explicit_op_slope" else None)
+            _record_field("op_slope", op_slope, "inherited_from_prev" if op_slope else "none", active_val=bool(op_slope))
+
         slope_evidence = (
-            getattr(args, "slope_evidence", None)
+            arg_ev
             or saved_params.get("slope_evidence")
             or (old_s13.get("slope_evidence") if old_s13.get("slope_evidence") not in (None, "auto") else None)
         )
-        capa_expand = True if getattr(args, "capa_expand", False) else bool(saved_params.get("capa_expand", old_s13.get("capa_expand", False)))
-        asp_up = True if getattr(args, "asp_up", False) else bool(saved_params.get("asp_up", old_s13.get("asp_up", False)))
+
+        if getattr(args, "no_capa_expand", False):
+            capa_expand = False
+            _record_field("capa_expand", False, "cleared", active_val=False)
+        elif getattr(args, "capa_expand", False):
+            capa_expand = True
+            _record_field("capa_expand", True, "cli_explicit", set_at=today_str)
+        else:
+            capa_expand = bool(saved_params.get("capa_expand", old_s13.get("capa_expand", False)))
+            _record_field("capa_expand", capa_expand, "inherited_from_prev" if capa_expand else "none", active_val=capa_expand)
+
+        if getattr(args, "no_asp_up", False):
+            asp_up = False
+            _record_field("asp_up", False, "cleared", active_val=False)
+        elif getattr(args, "asp_up", False):
+            asp_up = True
+            _record_field("asp_up", True, "cli_explicit", set_at=today_str)
+        else:
+            asp_up = bool(saved_params.get("asp_up", old_s13.get("asp_up", False)))
+            _record_field("asp_up", asp_up, "inherited_from_prev" if asp_up else "none", active_val=asp_up)
+
+    resolved = {
+        "code": code_str,
+        "sector_type": sector_type,
+        "rerating_date": rerating_date,
+        "distb_shares": distb_shares,
+        "total_shares": total_shares,
+        "fcf": fcf,
+        "norm_fcf": norm_fcf,
+        "mid_cycle_fcf": mid_cycle_fcf,
+        "lead_kpi_gate": lead_kpi_gate,
+        "net_debt": net_debt,
+        "non_op_assets": non_op_assets,
+        "dart_exposure": dart_exposure,
+        "forward_eps": forward_eps,
+        "forward_eps_g": forward_eps_g,
+        "forward_eps_source": forward_eps_source,
+        "expected_dps": expected_dps,
+        "penetration_pct": penetration_pct,
+        "second_penetration_pct": second_penetration_pct,
+        "penetration_source": penetration_source,
+        "bottleneck_grade": bottleneck_grade,
+        "bottleneck_months": bottleneck_months,
+        "bottleneck_source": bottleneck_source,
+        "capa_util_pct": capa_util_pct,
+        "payout_ratio": payout_ratio,
+        "tsr_pct": tsr_pct,
+        "buyback_cliff": buyback_cliff,
+        "mezzanine_eok": mezzanine_eok,
+        "mezzanine_pct": mezzanine_pct,
+        "related_party_eok": related_party_eok,
+        "listed_parent_sales": listed_parent_sales,
+        "governance_discount": governance_discount,
+        "gov_note": gov_note,
+        "sc_override": sc_override,
+        "early_ignition": early_ignition,
+        "value_trap_override": value_trap_override,
+        "shortage_easing": shortage_easing,
+        "slope_decel": slope_decel,
+        "policy_headwind": policy_headwind,
+        "bm_core_driver": bm_core_driver,
+        "fixed_cost_ratio": fixed_cost_ratio,
+        "var_cost_ratio": var_cost_ratio,
+        "prev_var_cost_ratio": prev_var_cost_ratio,
+        "util_trend": util_trend,
+        "var_cost_trend": var_cost_trend,
+        "op_slope": op_slope,
+        "slope_evidence": slope_evidence,
+        "capa_expand": capa_expand,
+        "asp_up": asp_up,
+    }
+    provenance = {
+        "schema_version": "5.3.1",
+        "audited_at": today_str,
+        "fresh_assumptions": fresh_assumptions,
+        "blocked_unsourced": blocked_unsourced,
+        "inherited_assumptions": inherited_assumptions,
+        "stale_warnings": stale_warnings,
+        "missing_source_warnings": missing_source_warnings,
+        "fields": fields_meta,
+    }
+    return resolved, provenance
+
+
+def cmd_prep(args):
+    comp_dir = ensure_company_structure(args.corp_name, args.code)
+    ssot_path = os.path.join(comp_dir, "2_Translated_DB", "valuation_metrics.json")
+
+    # 1. Load existing SSOT parameters & apply 3-tier safe inheritance (v5.3.1)
+    old_ssot = {}
+    if os.path.exists(ssot_path):
+        try:
+            with open(ssot_path, "r", encoding="utf-8") as f:
+                old_ssot = json.load(f)
+            # Save a backup snapshot before updating so `build --patch-ssot` knows what old numbers to replace
+            prev_backup = os.path.join(comp_dir, "2_Translated_DB", "prev_valuation_metrics.json")
+            with open(prev_backup, "w", encoding="utf-8") as bf:
+                json.dump(old_ssot, bf, ensure_ascii=False, indent=2)
+        except Exception:
+            old_ssot = {}
+
+    old_dcf = old_ssot.get("reverse_dcf", {}) or {}
+    resolved, provenance = resolve_prep_inheritance(args, old_ssot)
+    if resolved is None:
+        print(f"[Error] 종목코드(--code)가 필요합니다. ({args.corp_name})")
+        return 1
+
+    for b_item in provenance.get("blocked_unsourced") or []:
+        print(
+            f"🚫 [SSOT 안전 계승 가드] {b_item['field']}: {b_item['old_value']} ➔ {b_item['new_value']} ({b_item['reason']})"
+        )
+
+    code = resolved["code"]
+    sector_type = resolved["sector_type"]
+    rerating_date = resolved["rerating_date"]
+    distb_shares = resolved["distb_shares"]
+    total_shares = resolved["total_shares"]
+    fcf = resolved["fcf"]
+    norm_fcf = resolved["norm_fcf"]
+    mid_cycle_fcf = resolved["mid_cycle_fcf"]
+    lead_kpi_gate = resolved["lead_kpi_gate"]
+    net_debt = resolved["net_debt"]
+    non_op_assets = resolved["non_op_assets"]
+    dart_exposure = resolved["dart_exposure"]
+    forward_eps = resolved["forward_eps"]
+    forward_eps_g = resolved["forward_eps_g"]
+    forward_eps_source = resolved["forward_eps_source"]
+    expected_dps = resolved["expected_dps"]
+    penetration_pct = resolved["penetration_pct"]
+    second_penetration_pct = resolved["second_penetration_pct"]
+    penetration_source = resolved["penetration_source"]
+    bottleneck_grade = resolved["bottleneck_grade"]
+    bottleneck_months = resolved["bottleneck_months"]
+    bottleneck_source = resolved["bottleneck_source"]
+    capa_util_pct = resolved["capa_util_pct"]
+    payout_ratio = resolved["payout_ratio"]
+    tsr_pct = resolved["tsr_pct"]
+    buyback_cliff = resolved["buyback_cliff"]
+    mezzanine_eok = resolved["mezzanine_eok"]
+    mezzanine_pct = resolved["mezzanine_pct"]
+    related_party_eok = resolved["related_party_eok"]
+    listed_parent_sales = resolved["listed_parent_sales"]
+    governance_discount = resolved["governance_discount"]
+    gov_note = resolved["gov_note"]
+    sc_override = resolved["sc_override"]
+    early_ignition = resolved["early_ignition"]
+    value_trap_override = resolved["value_trap_override"]
+    shortage_easing = resolved["shortage_easing"]
+    slope_decel = resolved["slope_decel"]
+    policy_headwind = resolved["policy_headwind"]
+    bm_core_driver = resolved["bm_core_driver"]
+    fixed_cost_ratio = resolved["fixed_cost_ratio"]
+    var_cost_ratio = resolved["var_cost_ratio"]
+    prev_var_cost_ratio = resolved["prev_var_cost_ratio"]
+    util_trend = resolved["util_trend"]
+    var_cost_trend = resolved["var_cost_trend"]
+    op_slope = resolved["op_slope"]
+    slope_evidence = resolved["slope_evidence"]
+    capa_expand = resolved["capa_expand"]
+    asp_up = resolved["asp_up"]
 
     # 2. Run backtest_valuation
     run_valuation_backtest(
@@ -669,9 +1092,12 @@ def cmd_prep(args):
         export_json=ssot_path,
         penetration_pct=penetration_pct,
         second_penetration_pct=second_penetration_pct,
+        penetration_source=penetration_source,
         bottleneck_grade=bottleneck_grade,
         bottleneck_months=bottleneck_months,
+        bottleneck_source=bottleneck_source,
         capa_util_pct=capa_util_pct,
+        require_penetration_source=True,
         payout_ratio=payout_ratio,
         buyback_cliff=buyback_cliff,
         related_party_eok=related_party_eok,
@@ -733,10 +1159,21 @@ def cmd_prep(args):
 
         refresh_price_eq_in_ssot(ssot_path)
 
-        # Persist input_params & run cross-system drift check against korean cycle
+        # Persist input_params, ssot_provenance & run cross-system drift check against korean cycle
         with open(ssot_path, "r", encoding="utf-8") as f:
             final_ssot = json.load(f)
         final_ssot["cross_system_check"] = check_korean_cycle_drift(code, args.corp_name, final_ssot)
+        # Reconcile backtest-level *_blocked status into provenance audit
+        _fin_s12 = final_ssot.get("step1_2_bottleneck") or {}
+        if str(_fin_s12.get("penetration_source_status") or "").endswith("_blocked"):
+            if not any(b.get("field") == "penetration_pct/second_penetration_pct" for b in provenance["blocked_unsourced"]):
+                provenance["blocked_unsourced"].append({
+                    "field": "penetration_pct/second_penetration_pct",
+                    "old_value": f"{float(_fin_s12.get('penetration_pct', 0) or 0):.1f}% / {float(_fin_s12.get('second_penetration_pct', 0) or 0):.1f}%",
+                    "new_value": "할증 0% 차단",
+                    "reason": _fin_s12.get("penetration_verify_note") or "출처(--penetration-source) 검증 실패 — No-Source-No-Boost 차단",
+                })
+        final_ssot["ssot_provenance"] = provenance
         final_ssot["input_params"] = {
             "code": str(code).zfill(6),
             "sector_type": sector_type,
@@ -751,12 +1188,23 @@ def cmd_prep(args):
             "dart_exposure": dart_exposure,
             "forward_eps": forward_eps,
             "forward_eps_g": forward_eps_g,
+            "forward_eps_source": forward_eps_source,
             "expected_dps": expected_dps,
+            "penetration_pct": penetration_pct,
+            "second_penetration_pct": second_penetration_pct,
+            "penetration_source": penetration_source,
+            "bottleneck_grade": bottleneck_grade,
+            "bottleneck_months": bottleneck_months,
+            "bottleneck_source": bottleneck_source,
+            "capa_util_pct": capa_util_pct,
             "sc_override": sc_override,
             "early_ignition": early_ignition,
+            "payout_ratio": payout_ratio,
             "tsr_pct": tsr_pct,
+            "buyback_cliff": buyback_cliff,
             "mezzanine_eok": mezzanine_eok,
             "mezzanine_pct": mezzanine_pct,
+            "related_party_eok": related_party_eok,
             "listed_parent_sales": listed_parent_sales,
             "governance_discount": governance_discount,
             "gov_note": gov_note,
@@ -926,6 +1374,25 @@ def build_ai_prep_digest(comp_dir, corp_name):
                 _notes.append(f"- {_s13_d['var_cost_contradiction_note']}")
             if _s13_d.get("dol_divergence_note"):
                 _notes.append(f"- {_s13_d['dol_divergence_note']}")
+            _s12_d = _ssot_d.get("step1_2_bottleneck") or {}
+            _s12_st = str(_s12_d.get("penetration_source_status") or "")
+            if _s12_st.endswith("_blocked"):
+                _notes.append(
+                    f"- 🚫 **[출처 검증 실패 침투율 할증 차단 (`{_s12_st}`)]**: 1차 `{float(_s12_d.get('penetration_pct', 0) or 0):.1f}%` / 2차 `{float(_s12_d.get('second_penetration_pct', 0) or 0):.1f}%` — {_s12_d.get('penetration_verify_note') or '검증 출처 부재로 할증 0% 차단'}. 보고서에 해당 침투율을 실측 사실로 인용하지 마십시오."
+                )
+            elif (float(_s12_d.get("penetration_pct", 0) or 0) > 0 or float(_s12_d.get("second_penetration_pct", 0) or 0) > 0) and not _s12_d.get("penetration_source") and _s12_st not in ("pdf_verified", "registry_verified", "cited_source"):
+                _notes.append(
+                    "- ⚠️ **[출처 미확인 구버전 침투율 주의]**: `step1_2_bottleneck.penetration_source`가 비어 있습니다. DART/리포트 실측치로 단정하지 말고 출처 검증 또는 `--clear-scurve` 초기화를 안내하십시오."
+                )
+            _prov_d = _ssot_d.get("ssot_provenance") or {}
+            for _b_it in _prov_d.get("blocked_unsourced") or []:
+                _notes.append(
+                    f"- 🚫 **[SSOT 안전 계승 차단]**: `{_b_it.get('field')}` ({_b_it.get('old_value')} ➔ {_b_it.get('new_value')}) — {_b_it.get('reason')}"
+                )
+            for _st_w in _prov_d.get("stale_warnings") or []:
+                _notes.append(f"- ⏰ **[90일+ 장기 계승 가정 재검증 필요]**: {_st_w}")
+            for _ms_w in _prov_d.get("missing_source_warnings") or []:
+                _notes.append(f"- ⚠️ **[출처 미기재 추정 가정 — 실측치로 단정 금지]**: {_ms_w}")
             if _notes:
                 vt_digest_note = "\n" + "\n".join(_notes)
         except Exception:
@@ -1429,6 +1896,7 @@ def cmd_init(args):
         args.dart_exposure = None
         args.forward_eps = None
         args.forward_eps_g = None
+        args.forward_eps_source = None
         args.expected_dps = None
         args.non_op_assets = None
         args.net_debt = None
@@ -1440,11 +1908,17 @@ def cmd_init(args):
         args.lead_kpi_gate = None
         args.s_curve_phase2 = False
         args.early_ignition = False
+        args.no_early_ignition = False
         args.no_s_curve = False
         args.penetration_pct = None
         args.second_penetration_pct = None
+        args.penetration_source = None
         args.bottleneck_grade = None
         args.bottleneck_months = None
+        args.bottleneck_source = None
+        args.clear_scurve = False
+        args.clear_forward_eps = False
+        args.fresh_assumptions = False
         args.capa_util_pct = None
         args.payout_ratio = None
         args.tsr_pct = None
@@ -1469,7 +1943,9 @@ def cmd_init(args):
         args.op_slope = None
         args.slope_evidence = None
         args.capa_expand = False
+        args.no_capa_expand = False
         args.asp_up = False
+        args.no_asp_up = False
         args.clear_bm_slope = False
         args.value_trap = False
         args.no_value_trap = False
@@ -1502,7 +1978,7 @@ def cmd_set_models(args):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Unified One-Shot Orchestrator for Korean Stock Analyzer v5.0"
+        description="Unified One-Shot Orchestrator for Korean Stock Analyzer v5.3.1"
     )
     sub = parser.add_subparsers(dest="subcmd", required=True)
 
@@ -1523,6 +1999,8 @@ def main():
     p_prep.add_argument("--dart-exposure", type=float, default=None)
     p_prep.add_argument("--forward-eps", type=float, default=None)
     p_prep.add_argument("--forward-eps-g", type=float, default=None)
+    p_prep.add_argument("--forward-eps-source", type=str, default=None, help="Source citation for forward EPS (e.g. 'FnGuide 컨센서스 26.12.03')")
+    p_prep.add_argument("--clear-forward-eps", action="store_true", help="Clear inherited forward_eps / forward_eps_g / forward_eps_source")
     p_prep.add_argument("--expected-dps", type=float, default=None)
     p_prep.add_argument("--non-op-assets", type=float, default=None)
     p_prep.add_argument("--net-debt", type=float, default=None)
@@ -1534,11 +2012,16 @@ def main():
     p_prep.add_argument("--lead-kpi-gate", type=str, default=None, help="Tier-1 leading KPI Kill-Switch & Buy-ladder fundamental gate")
     p_prep.add_argument("--s-curve-phase2", action="store_true")
     p_prep.add_argument("--early-ignition", action="store_true")
+    p_prep.add_argument("--no-early-ignition", action="store_true", help="Disable previously inherited early_ignition flag")
     p_prep.add_argument("--no-s-curve", action="store_true")
-    p_prep.add_argument("--penetration-pct", type=float, default=None)
-    p_prep.add_argument("--second-penetration-pct", type=float, default=None)
+    p_prep.add_argument("--penetration-pct", type=float, default=None, help="1st S-Curve penetration %% (requires --penetration-source for boost)")
+    p_prep.add_argument("--second-penetration-pct", type=float, default=None, help="2nd S-Curve penetration %% (requires --penetration-source for boost)")
+    p_prep.add_argument("--penetration-source", type=str, default=None, help="Mandatory source citation for penetration_pct (e.g. 'Yole 2026 p.14')")
     p_prep.add_argument("--bottleneck-grade", default=None)
     p_prep.add_argument("--bottleneck-months", type=int, default=None)
+    p_prep.add_argument("--bottleneck-source", type=str, default=None, help="Source citation for bottleneck grade & lead time")
+    p_prep.add_argument("--clear-scurve", action="store_true", help="Clear inherited penetration / S-Curve / bottleneck assumptions")
+    p_prep.add_argument("--fresh-assumptions", action="store_true", help="Keep Tier A DART financial SSOT only; reset all Tier B/C subjective assumptions")
     p_prep.add_argument("--capa-util-pct", type=float, default=None)
     p_prep.add_argument("--payout-ratio", type=float, default=None)
     p_prep.add_argument("--tsr-pct", type=float, default=None)
@@ -1563,7 +2046,9 @@ def main():
     p_prep.add_argument("--op-slope", type=str, default=None, help="Step 1.3: 선행 영업이익 기울기 전망 등급 (strong_accel | accel | neutral | decel | contraction)")
     p_prep.add_argument("--slope-evidence", type=str, default=None, help="Step 1.3: 근거 신뢰도 등급 (high | medium | low)")
     p_prep.add_argument("--capa-expand", action="store_true", help="Step 1.3: 확정 신규 Capa 증설 보유 (가동률 92%% 천장 가드 해제)")
+    p_prep.add_argument("--no-capa-expand", action="store_true", help="Step 1.3: 기존 계승된 capa_expand 플래그 해제")
     p_prep.add_argument("--asp-up", action="store_true", help="Step 1.3: 확정 ASP 인상 / 고마진 믹스 전환 보유 (가동률 92%% 천장 가드 해제)")
+    p_prep.add_argument("--no-asp-up", action="store_true", help="Step 1.3: 기존 계승된 asp_up 플래그 해제")
     p_prep.add_argument("--clear-bm-slope", action="store_true", help="기존 저장된 Step 1.3 BM 핵심인자·기울기 오버라이드 초기화")
     p_prep.add_argument("--value-trap", action="store_true", help="사용자 확정: 구조적 가치함정(유형 B) — B안·A안·SOP 모두 보수적 잠금")
     p_prep.add_argument("--no-value-trap", action="store_true", help="사용자 확정: 가치함정 아님(유형 A-2/A) — B안·A안·SOP 모두 5년 사이클 정상화")

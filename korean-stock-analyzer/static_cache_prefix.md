@@ -150,6 +150,13 @@
    - **`--clear-value-trap`**: 저장된 수동 확정을 초기화하고 기본 `⚖️ A/B 분리 판독`으로 복귀.
 4. **레드팀 연간 내재 영업이익 PER 정상화**: 저점 왜곡 PER을 캡핑(`min(3Y 평균, p65, 28x)`, Bull 리레이팅 상한 제한)하여 `implied_op_bull_a_eok ≥ implied_op_base_a_eok` 수리 일관성을 100% 유지한다.
 
+### 7. `[SSOT Provenance]` 출처 의무화 (`No-Source-No-Boost`) · PDF 원문 교차검증 & 3티어 안전 계승 규율 (v5.3.2)
+1. **3티어 자동 계승 분류 (`ksa_orchestrator.py prep`)**:
+   - **Tier A (객관적 DART·재무·지배구조 SSOT)**: 주식수·FCF·순차입금·비영업자산·비용구조·가동률·배당/메자닌/거버넌스·가치함정 확정 스위치는 무마찰 자동 계승한다.
+   - **Tier B (출처 필수 & PDF 원문 교차검증 S-Curve 침투율 `penetration_pct` / `second_penetration_pct`)**: `VERIFIED_BOTTLENECK_AND_KGOV_DB` 프리패스를 영구 폐지하고 `s_curve_registry.json`도 `penetration_verified: true` 항목만 인정한다. 유효한 **`--penetration-source`**(`.pdf` 인용 시 페이지 번호 필수 + 로컬 PDF 실제 페이지 내 수치·키워드 자동 교차검증 통과, `"추정"`/`"N/A"`/`"VERIFIED_DB"` 배제)가 없으면 **과거 추정치·세탁 출처의 자동 계승을 차단(`0.0%` 초기화)하고 침투율 할증을 `0%` 강제 박탈**한다(`No-Source-No-Boost`).
+   - **Tier C (고영향 추정·프리미엄 가정: `sc_override`, `early_ignition`, `bottleneck_grade`, `forward_eps`, `op_slope`, `capa_expand`, `asp_up`)**: `ssot_provenance`에 출처(`source`)·최초 설정일(`set_at`)·경과일수(`age_days`, `>90일` 시 재검증 경보)를 영구 기록하며, `--fresh-assumptions` / `--clear-scurve` / `--clear-forward-eps` / `--no-early-ignition` / `--no-capa-expand` / `--no-asp-up`으로 명시적 리셋·해제한다.
+2. **보고서 작성 절대 금지 규율**: `[코드 자동 생성 1-B]`에 `🚫 PDF 원문 수치 불일치` / `🚫 출처 미기재(할증 0% 차단)` 또는 `⚠️ 출처 미확인`으로 표기된 수치, 또는 `ai_prep_digest.md`의 `ssot_provenance` 경보가 붙은 추정 가정을 DART·리포트 실측 사실인 것처럼 서술하지 않는다.
+
 ---
 
 ## PART D. Phase 1~3 절대 저장 경로 및 표준 목차 고정 스켈레톤 (Canonical Paths & Section Skeleton v5.2)
