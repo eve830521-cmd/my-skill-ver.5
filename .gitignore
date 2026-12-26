@@ -10,3 +10,9 @@ Thumbs.db
 
 # Temporary update folder
 update/
+
+# Environment / cache / logs
+.env
+.pytest_cache/
+*.log
+*.bak

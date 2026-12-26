@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-    <title>📱 내 보유·관심종목 모바일 1페이지 통합 요약본 (v4.2.3)</title>
+    <title>📱 내 보유·관심종목 모바일 1페이지 통합 요약본 (v5.0)</title>
     <style>
         :root {
             --bg: #0b1120;
@@ -454,10 +454,10 @@
 <body>
     <div class="top-bar">
         <h1>📱 내 투자 종목 모바일 1페이지 통합 요약본</h1>
-        <div class="sub">총 13개 분석 종목 | 최종 갱신: 2026-10-24 22:00 | v4.2.3 포트폴리오(보유/관심) 연동</div>
+        <div class="sub">총 14개 분석 종목 | 최종 갱신: 2026-12-26 16:28 | v5.0 포트폴리오(보유/관심) 연동</div>
         <div class="portfolio-stats-bar">
             <div class="stat-pills">
-                <span class="stat-pill holding">💼 보유 <strong id="holdingCount">13</strong>개</span>
+                <span class="stat-pill holding">💼 보유 <strong id="holdingCount">14</strong>개</span>
                 <span class="stat-pill watchlist">👀 관심 <strong id="watchlistCount">0</strong>개</span>
             </div>
             <button type="button" class="sync-copy-btn" onclick="copyPortfolioStatus()">📋 분류 상태 복사</button>
@@ -468,7 +468,7 @@
     <!-- 1. 보유 종목 섹션 (상단) -->
     <div class="section-wrap" id="holdingSectionWrap">
         <div class="section-title-bar holding-title">
-            <h2>💼 현재 보유 종목 (<span id="holdingHeaderCount">13</span>)</h2>
+            <h2>💼 현재 보유 종목 (<span id="holdingHeaderCount">14</span>)</h2>
             <span class="sec-desc">정기/일괄 분석 업데이트 대상</span>
         </div>
         <div class="container" id="holdingContainer">
@@ -481,64 +481,69 @@
                     <button type="button" class="status-btn btn-holding active" onclick="updateStockStatus('GST', 'holding', event)">💼 보유</button>
                     <button type="button" class="status-btn btn-watchlist " onclick="updateStockStatus('GST', 'watchlist', event)">👀 관심</button>
                 </div>
-                <span class="chip-metric">👑 PER 1위</span>
+                <span class="chip-metric">👑 PBR 1위</span>
                 <span class="chip-free-opt">🎁 무상콜옵션 (할증0%)</span>
                 
                 
+                <span class="chip-cyc">🚨 피크멀티플제한(Mid-Cycle캡)</span>
                 
-                
-                
-                
-                <span class="update-date">(26.10.21)</span>
+                <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목A등급(18M·가동75%)</span>
+                <span class="chip-regime" style="background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.42);color:#7dd3fc;">💰 분리과세적격(성향26%)</span>
+                <span class="update-date">(26.12.23)</span>
             </div>
-            <div class="price-pill">현재가: 45,600원</div>
+            <div class="price-pill">현재가: 44,400원</div>
         </div>
         <div class="badges-row">
-            <div class="badge-line">🧭 <strong>S-Curve:</strong> <span class='code-badge'>[🎁 본업 저평가 + 신사업 무상 콜옵션(단독 매출 미공시·할증 0%)]</span> *(AIDC 액체냉각 장비 시장 내 액침냉각 비중 약 7.0% 선택적 틈새, DART 단독 매출 미공시로 <span class='code-badge'>sc_mult = 1.00</span>)*</div>
-            <div class="badge-line">🛡️ <strong>밸류체인:</strong> <span class='code-badge'>[💎 병목 밸류체인 히든 챔피언 (반도체 Sub-fab 본업 100%)]</span> + <span class='code-badge'>[🎁 무상 콜옵션 보유주 (AIDC 액침냉각)]</span></div>
+            <div class="badge-line">🧭 <strong>S-Curve:</strong> -</div>
+            <div class="badge-line">🛡️ <strong>밸류체인:</strong> -</div>
         </div>
         
         <div class="core-action-bar">
             <div class="action-card stop-card">
                 <div class="act-label">🚨 1단계 고정 안전핀 (Hard Stop)</div>
-                <div class="act-val stop-val">29,040원</div>
-                <div class="act-sub">분할매수가: 1차 31,570원 | 2차 33,540원 | 3차 35,510원</div>
+                <div class="act-val stop-val">23,570원</div>
+                <div class="act-sub">분할매수가: 1차 24,810원 | 2차 26,360원 | 3차 27,910원</div>
             </div>
             <div class="action-card target-card">
                 <div class="act-label">🎯 1차 목표가 (Base / TP1)</div>
-                <div class="act-val target-val">TP1: 🛡️B: <strong><span class='code-badge'>50,780원</span> (대안B)</strong> (<strong><span class='code-badge'>+11.4%</span> (대안B)</strong>)</div>
-                <div class="act-sub">실전 손익비: G1 음수 | G2 1.32:1</div>
+                <div class="act-val target-val">Base: 🛡️B: 31,010원 (-30.2%)</div>
+                <div class="act-sub">실전 손익비: G1 0.00:1 | G2 1.67:1</div>
             </div>
         </div>
         
         <div class="metrics-grid">
             <div class="metric-box bull">
                 <div class="m-label">Bull (호황 목표가)</div>
-                <div class="m-val"><span class='code-badge'>+5.3%</span> (B) / <span class='code-badge'>+5.3%</span> (A) (익절 전용 트레일링 타겟 (진입 판단 시 분자 제외))</div>
+                <div class="m-val">🛡️B: 44,730원 (+0.7%)<br>🚀A: 44,730원 (+0.7%)</div>
             </div>
             <div class="metric-box base">
                 <div class="m-label">Base (기본 적정가)</div>
-                <div class="m-val"><span class='code-badge'>-6.7%</span> (B) / <span class='code-badge'>-6.7%</span> (A) (진입 판단 기준점 (정규분포 중심 닻 — 현재가 초과 상태))<br><span class='rr-sub'>🎯 TP1(단기1차): 🛡️B: <strong><span class='code-badge'>50,780원</span> (대안B)</strong> (<strong><span class='code-badge'>+11.4%</span> (대안B)</strong>)<br>🚀A: <strong><span class='code-badge'>50,780원</span> (대안A)</strong> (<strong><span class='code-badge'>+11.4%</span> (대안A)</strong>)</span></div>
+                <div class="m-val">🛡️B: 31,010원 (-30.2%)<br>🚀A: 31,010원 (-30.2%)</div>
             </div>
             <div class="metric-box bear">
                 <div class="m-label">Bear (하방 지지선)</div>
-                <div class="m-val"><span class='code-badge'>−13.6%</span> (공통) (과거 3년 하위 20% PBR(<span class='code-badge'>1.15배</span>)/PER(<span class='code-badge'>6.95배</span>) 펀더멘털 바닥)</div>
+                <div class="m-val">19,620원 (-55.8%)</div>
             </div>
             <div class="metric-box dcf">
                 <div class="m-label">역DCF 실질 요구성장률 / 손익비</div>
                 
-        <div class="m-val">연간 +18.46% <span class="rr-sub">(R:R G1 음수 | G2 1.32:1)</span></div>
+        <div class="growth-chips-row">
+            <span class="growth-chip eq">주주(Eq) -2.28%</span>
+            <span class="growth-chip ev">실질(EV) -5.90%</span>
+            
+        </div>
+        <div class="rr-line">손익비: <strong>G1 0.00:1 | G2 1.67:1</strong></div>
         
             </div>
         </div>
         <div class="triggers-box">
-            <div class="t-row"><strong>🎯 의견/밴드:</strong> <strong><span class='code-badge'>⏳ 보유 및 눌림목 대기 (Hold & Wait for Pullback — 현재가 45,600원 추격매수 금지)</span></strong></div>
-            <div class="t-row buy-t"><strong>🔵 매수 트리거:</strong><br>• <strong>1차 정찰병 (비중 30% — Base 대비 -20% 눌림목 / 주봉 장기 지지권):</strong> 주가 <strong><span class='code-badge'>31,570원</span></strong> (주가가 <span class='code-badge'>Base 적정주가 39,460원</span>의 80% 안전마진 구간까지 충분히 조정받고, 일봉 Slow Stochastic(12,5,5)이 침체권 <span class='code-badge'>%K ≤ 20</span>에서 골든크로스를 발생할 때 30% 선진입. <strong>현재 일봉 Slow Stochastic <span class='code-badge'>%K = 31.5% / %D = 61.1%</span> 데드크로스 조정 중으로 대기</strong>).<br>• <strong>2차 본대 투입 (비중 40% — Base 대비 -15% 중심 지지 / 거래량 동반 반등):</strong> 주가 <strong><span class='code-badge'>33,540원</span></strong> (1차 진입 후 주봉 60주 이동평균선(<span class='code-badge'>36,868원</span>) 하단 언더슈팅 구간에서 <strong>20일 평균 거래량(<span class='code-badge'>155,337주</span>) 대비 1.25배(<span class='code-badge'>vol_ratio ≥ 1.25</span>, 현재 <span class='code-badge'>0.86배</span>) 이상</strong> 거래량을 동반한 양봉 반등 및 지지 확인 시 40% 본대 투입).<br>• <strong>3차 확인사살 (비중 30% — Base 대비 -10% 추세 복귀 안착):</strong> 주가 <strong><span class='code-badge'>35,510원</span></strong> (주봉 볼린저밴드 하단(<span class='code-badge'>36,914원</span>) 및 주봉 60주 이동평균선(<span class='code-badge'>36,868원</span>) 회복 흐름 속에서 <strong>주봉 MACD(12,26,9) Histogram(현재 <span class='code-badge'>-227.3</span> 음전환 조정 중)이 음(-) 축소 및 양(+) 전환</strong>될 때 잔여 30% 투입 완성. <strong>3분할 완성 평균단가 <span class='code-badge'>33,540원</span> < 1차 목표가 Base <span class='code-badge'>39,460원</span>[기대수익 <span class='code-badge'>+17.7%</span>] 및 TP1 <span class='code-badge'>50,780원</span>[<span class='code-badge'>+51.4%</span>] 수리적 검증 완료</strong>).</div>
-            <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>• <strong>[포지션 방어 이원화 (1·2단계 이중 안전핀 vs 상승 허리 주봉 20주선 홀딩)]:</strong><br>• <strong>🚨 1단계 초입 고정 안전핀 (<span class='code-badge'>Hard Stop 1</span>, 진입 직후 ~ 수익률 +15% 미만):</strong> 1차 매수가(<span class='code-badge'>31,570원</span>, <span class='code-badge'>-8.0%</span>) 및 3분할 완성 평단가(<span class='code-badge'>33,540원</span>, <span class='code-badge'>-13.4%</span>) 아래로 엄격히 설정된 <strong><span class='code-badge'>29,040원</span></strong>을 일봉 종가 기준 하향 이탈 시 조건 없이 기계적 손절합니다.<br>• <strong>🔒 2단계 매물대 돌파 후 트레일링 보호핀 (<span class='code-badge'>Trailing Stop 2</span>):</strong> 향후 주가가 상승 추세로 복귀하여 <strong>일봉 20일 매물대(5칸 POC: <span class='code-badge'>52,480원 ~ 55,690원</span>, 거래비중 <span class='code-badge'>27.7%</span>) 상단인 <span class='code-badge'>55,690원</span></strong>을 완전히 돌파·안착한 이후에만 보호핀을 20일 매물대 하단(<span class='code-badge'>52,480원</span>) -3%인 <strong><span class='code-badge'>50,906원</span></strong>으로 격상하여 수익을 방어합니다.<br>• <strong>상승 허리 홀딩 (평단가 대비 수익률 ≥ +15% & 주봉 20주선 위):</strong> 일봉 20일선(<span class='code-badge'>50,582원</span>) 이탈이나 단기 음봉 노이즈에 흔들리지 않고, <strong>주봉 종가가 주봉 20주 이동평균선(<span class='code-badge'>48,532원</span>)을 하향 이탈하기 전까지 추세 홀딩</strong>합니다. *(단, 현재 주가 <span class='code-badge'>45,600원</span>은 주봉 20주선 <span class='code-badge'>48,532원</span> 및 일봉 60일선 <span class='code-badge'>46,532원</span>을 소폭 하향 이탈한 단기 조정 국면이므로 신규 추격 매수를 삼가고 눌림목 지지를 기다립니다.)*<br>• <strong>[1단계 반타작 익절 (보유 물량의 50% 차익 실현 — 🛡️대안 B vs 🚀대안 A 병기)]:</strong><br>• <strong>눌림목 신규 진입자 (완성 평단 <span class='code-badge'>33,540원</span> 기준):</strong> <strong>Base 1차 목표가(<span class='code-badge'>🛡️대안B 39,460원 / 🚀대안A 39,460원</span>)</strong> 도달 시 <strong>주봉 MFI(14)(현재 <span class='code-badge'>53.0</span>) < 50</strong>(수급 고갈)이면 즉시 보유 물량의 50%를 분할 익절하고, <strong>주봉 MFI(14) ≥ 50</strong>이면 익절을 보류하고 <strong>TP1(<span class='code-badge'>50,780원</span>) 및 Bull 목표가(<span class='code-badge'>🛡️대안B 55,190원 / 🚀대안A 55,190원</span>)</strong>까지 추세 추종합니다.<br>• <strong>현재가(<span class='code-badge'>45,600원</span>) 인근 기존 보유자:</strong> 단기 기술적 반등 시 <strong>1차 저항선인 TP1(<span class='code-badge'>50,780원</span>, 일봉 20일선 <span class='code-badge'>50,582원</span> 부근)</strong> 도달 구간에서 주봉 MFI(14) 수급 강도를 점검하여 비중 30~50%를 선제 축소하고, 잔여 물량은 20일 매물대 POC 상단 및 <strong>Bull 목표가(<span class='code-badge'>55,190원</span>)</strong> 도달 시 분할 익절합니다.<br>• <strong>[2단계 잔여 물량(50%) 전량 청산 — 3대 고점경보 시그널 (하나라도 발생 시 즉시 매도)]:</strong></div>
+            <div class="t-row"><strong>🎯 의견/밴드:</strong> -</div>
+            <div class="t-row buy-t"><strong>🔵 매수 트리거:</strong><br>-</div>
+            <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>-</div>
         </div>
         <details class="thesis-details">
-            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (0건)</summary>
-            <ul><li>등록된 가설 로그 없음</li></ul>
+            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (11건)</summary>
+            <ul><li>[**구 H5**] Base 상단 추격매수 차단 & 눌림목 대기 SOP 가설: ➡️ <strong>Phase 3 SOP 이관</strong></li><li>[**구 H2**] 해상 부유식 바지선(FDC) 액침냉각 수혜 가설: ❌ <strong>공식 폐기 (26.10.21)</strong></li><li>[**구 H3**] 우주 위성 AIDC 상용화 지연(2030년대) 가설: 📁 <strong>거시 전제 아카이브</strong></li><li>[**신규 폐기 논리**] 반도체 팹 건설 6단계(Stage 1→5) 기계적 순차 순환매 가설: ❌ <strong>통계적 기각 (26.12.23)</strong></li></ul>
         </details>
     </div>
     
@@ -550,64 +555,69 @@
                     <button type="button" class="status-btn btn-holding active" onclick="updateStockStatus('JW생명과학', 'holding', event)">💼 보유</button>
                     <button type="button" class="status-btn btn-watchlist " onclick="updateStockStatus('JW생명과학', 'watchlist', event)">👀 관심</button>
                 </div>
-                <span class="chip-metric">👑 배당수익률 1위</span>
+                <span class="chip-metric">👑 PER 1위</span>
+                <span class="chip-free-opt">🎁 무상콜옵션 (할증0%)</span>
                 
                 
                 
                 
-                
-                
-                
-                <span class="update-date">(26.10.19)</span>
+                <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목A등급(18M·가동99%)</span>
+                <span class="chip-regime" style="background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.42);color:#7dd3fc;">💰 분리과세적격(성향30%)</span>
+                <span class="update-date">(26.12.23)</span>
             </div>
-            <div class="price-pill">현재가: 10,520원</div>
+            <div class="price-pill">현재가: 10,950원</div>
         </div>
         <div class="badges-row">
-            <div class="badge-line">🧭 <strong>S-Curve:</strong> <span class='code-badge'>[⚪ S-Curve N/A: 전통 시클리컬 / 성숙기 BM]</span></div>
-            <div class="badge-line">🛡️ <strong>밸류체인:</strong> <span class='code-badge'>[⚪ 전통 필수 헬스케어 과점 BM (CAPEX 해자 & 정부 배당소득 분리과세 적격)]</span></div>
+            <div class="badge-line">🧭 <strong>S-Curve:</strong> -</div>
+            <div class="badge-line">🛡️ <strong>밸류체인:</strong> -</div>
         </div>
         
         <div class="core-action-bar">
             <div class="action-card stop-card">
                 <div class="act-label">🚨 1단계 고정 안전핀 (Hard Stop)</div>
-                <div class="act-val stop-val">10,050원</div>
-                <div class="act-sub">분할매수가: 1차 10,520원 | 2차 10,860원 | 3차 11,170원</div>
+                <div class="act-val stop-val">9,710원</div>
+                <div class="act-sub">분할매수가: 1차 10,220원 | 2차 10,700원 | 3차 10,950원</div>
             </div>
             <div class="action-card target-card">
                 <div class="act-label">🎯 1차 목표가 (Base / TP1)</div>
-                <div class="act-val target-val">TP1: — (단기 52주 상단 회귀 목표가)</div>
-                <div class="act-sub">실전 손익비: G1 33.98:1 | G2 3.39:1</div>
+                <div class="act-val target-val">TP1: 🛡️B: 12,830원 (+17.2%)</div>
+                <div class="act-sub">실전 손익비: G1 2.58:1 | G2 2.39:1</div>
             </div>
         </div>
         
         <div class="metrics-grid">
             <div class="metric-box bull">
                 <div class="m-label">Bull (호황 목표가)</div>
-                <div class="m-val">+20.05% (B) / +20.05% (A) (익절 전용 트레일링 타겟)</div>
+                <div class="m-val">🛡️B: 16,590원 (+51.5%)<br>🚀A: 15,440원 (+41.0%)</div>
             </div>
             <div class="metric-box base">
                 <div class="m-label">Base (기본 적정가)</div>
-                <div class="m-val">+22.60% (B) / +22.60% (A) (진입 판단 기준점 (정규분포 중심 닻))<br><span class='rr-sub'>🎯 TP1(단기1차): — (단기 52주 상단 회귀 목표가)</span></div>
+                <div class="m-val">🛡️B: 14,360원 (+31.1%)<br>🚀A: 13,120원 (+19.8%)<br><span class='rr-sub'>🎯 TP1(단기1차): 🛡️B: 12,830원 (+17.2%)<br>🚀A: 12,830원 (+17.2%)</span></div>
             </div>
             <div class="metric-box bear">
                 <div class="m-label">Bear (하방 지지선)</div>
-                <div class="m-val">+0.00% (공통) (과거 10년 역사적 진바닥 펀더멘털 보호막)</div>
+                <div class="m-val">10,220원 (-6.7%)</div>
             </div>
             <div class="metric-box dcf">
                 <div class="m-label">역DCF 실질 요구성장률 / 손익비</div>
                 
-        <div class="m-val">연간 -17.32% <span class="rr-sub">(R:R G1 33.98:1 | G2 3.39:1)</span></div>
+        <div class="growth-chips-row">
+            <span class="growth-chip eq">주주(Eq) -22.96%</span>
+            <span class="growth-chip ev">실질(EV) -21.26%</span>
+            
+        </div>
+        <div class="rr-line">손익비: <strong>G1 2.58:1 | G2 2.39:1</strong></div>
         
             </div>
         </div>
         <div class="triggers-box">
-            <div class="t-row"><strong>🎯 의견/밴드:</strong> <strong>👑 적극 매수 (Strong Buy — 압도적 안전마진)</strong> (확정 배당수익률 5.23% & 10년 최저 PBR 0.72배 지지, 듀얼 R:R 게이트 동시 통과)</div>
-            <div class="t-row buy-t"><strong>🔵 매수 트리거:</strong><br>• <strong>1차 정찰병 (비중 30% — 가치/눌림목 선취매):</strong> 주가 <strong>10,520원</strong> (10년 역사적 최저가 10,380원 부근이자 배당수익률 5.23% 절대 바닥권에서 30% 선진입. 현재 일봉 Slow Stochastic(12,5,5) <span class='code-badge'>%K=24.4% / %D=24.0%</span> 침체권 골든크로스 상승우위 확인 완료)<br>• <strong>2차 본대 투입 (비중 40% — 1차 추세선/매물대 돌파):</strong> 주가 <strong>10,860원</strong> (일봉 종가가 <strong>20일 매물대(5칸 POC: 10,610원 ~ 10,860원, 거래비중 42.0%) 상단</strong> 및 일봉 20일선(10,906원)을 돌파하거나 안착 확인 시 40% 본대 투입).<br>• <strong>3차 확인사살 (비중 30% — 주봉 추세 안착):</strong> 주가 <strong>11,170원</strong> (주봉 종가가 <strong>주봉 20주선(11,167원)</strong> 및 일봉 60일선(11,111원) 위로 안착 시 잔여 30% 투입 완성. <strong>3분할 완성 평단가 <span class='code-badge'>10,851원</span> < 1차 목표가 <span class='code-badge'>13,150원</span> 검증 완료</strong>).</div>
-            <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>• <strong>[포지션 방어 이원화 (1·2단계 이중 안전핀 vs 상승 허리 주봉 20주선 홀딩)]:</strong><br>• <strong>🚨 1단계 초입 고정 안전핀 (Hard Stop 1 — 진입 직후 ~ 수익률 +15% 미만):</strong> 1차 매수가(10,520원) 및 완성 평단가(10,851원) 아래로 설정된 <strong><span class='code-badge'>10,050원</span></strong>(1차 매수가 대비 -4.5%, 완성 평단 대비 -7.4%)을 일봉 종가 기준 하향 이탈 시 기계적 손절. (<span class='code-badge'>10,050원 < min(10,520, 10,851)</span> 위계 엄수)<br>• <strong>🔒 2단계 매물대 돌파 후 트레일링 보호핀 (Trailing Stop 2):</strong> 주가가 20일 매물대 상단(10,860원)을 돌파 안착 성공 시에만 손절 라인을 <strong><span class='code-badge'>10,292원</span></strong>으로 격상하여 본절 및 수익 방어.<br>• <strong>상승 허리 (평단가 대비 수익률 ≥ +15% & 주봉 20주선 위):</strong> 일봉 단기 노이즈는 무시하고, <strong>주봉 종가가 주봉 20주선(11,167원)을 깨기 전까지 끝까지 추세 홀딩</strong>.<br>• <strong>[1단계 반타작 익절 (보유 물량의 50% 차익 실현 — 🛡️대안 B vs 🚀대안 A 병기)]:</strong><br>• 저변동 박스권주 특성에 따라 <strong>TP1 단기 실전 1차 목표가(<span class='code-badge'>🛡️대안B 13,150원 / 🚀대안A 13,150원</span>, +25.0%) 도달 시 50% 기계적 분할 익절</strong>하여 현금 회전율을 극대화.<br>• 이후 잔여 물량은 <strong>Base 2차 목표가(<span class='code-badge'>🛡️대안B 15,280원 / 🚀대안A 15,280원</span>, +45.2%)</strong>까지 홀딩.<br>• <strong>[2단계 잔여 물량(50%) 전량 청산 — 3대 고점경보 시그널 (하나라도 발생 시 즉시 매도)]:</strong></div>
+            <div class="t-row"><strong>🎯 의견/밴드:</strong> -</div>
+            <div class="t-row buy-t"><strong>🔵 매수 트리거:</strong><br>-</div>
+            <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>-</div>
         </div>
         <details class="thesis-details">
-            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (0건)</summary>
-            <ul><li>등록된 가설 로그 없음</li></ul>
+            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (6건)</summary>
+            <ul><li>[**TH-03** (26.12.23 리빌드)] <strong>[당진공장 98.9% Capa 천장 관리 · 자회사 이익 버퍼 & 수출·신사업 0원 격리]</strong> 가동률 <span class='code-badge'>98.9%</span> 포화에 따른 본업 연간 OP 물리적 상한(<span class='code-badge'>450.6억</span>)을 수용하고 박스터향 해외 수출(<span class='code-badge'>5.35%</span>)·미공시 신사업을 <strong><span class='code-badge'>0원 격리 콜옵션(R&D 비용 선반영 · 할증 0%)</span></strong>으로 철저히 배제하되, 100% 자회사 흑자 기여로 연결 이익 하단을 보강한다. (⚠️ <strong>경계 (CAUTION)</strong>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): • <strong>설비·가동률</strong>: 당진공장 가동률 <span class='code-badge'>98.9%</span>(연간 <span class='code-badge'>2,752/2,784h</span>), 3Q 누적 기계장치 취득 <span class='code-badge'>34.2억</span>(유지보수 수준)<br>• <strong>수출 비중</strong>: 별도 3Q 누적 수출 <span class='code-badge'>92.3억(5.35%)</span> 정체<br>• <strong>레드팀 검증</strong>: 대안 A 내재 OP <span class='code-badge'>379.4억 / 413.6억</span> (<span class='code-badge'>450.6억</span> 상한 이내 통과)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: DART 3Q 분기보고서 <span class='code-badge'>p.10·p.12</span> 실측 및 침투율 할증 <span class='code-badge'>0%</span> 클린업 유지. <strong>[26.12.23 블라인드 대조]</strong>: 신규 증설...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>① [1순위 상방 전환 KPI]</strong> DART 신규 수액공장/충전라인 증설(<span class='code-badge'>CapEx ≥ 300억</span>) 또는 해외 수출 비중 <span class='code-badge'>≥ 15%</span> + 대규모 단일공급계약 공시 시 <span class='code-badge'>[Capa 캡 해제·S-Curve 승격]</span><br><strong>② [2순위 하방 반증]</strong> 자회사 JW바이오사이언스 2개 분기 연속 순손실 전환 또는 연결 영업권 손상차손 <span class='code-badge'>≥ 50억</span> 발생 시 즉시 <span class='code-badge'>[약화]</span> 강등</span></li><li>[**TH-04** (26.12.23 리빌드)] <strong>[디레버리징 재무 유지 & 계열사 신용 공여 거버넌스 통제]</strong> 외화사채 만기 상환 및 통화스왑 정산 완료로 순차입금 <span class='code-badge'>+149.4억</span>·메자닌 <span class='code-badge'>0원(희석 0%)</span>을 유지하며, 상장 계열사 정상 유통(<span class='code-badge'>1,475.1억</span>, 비할인)과 별개인 JW홀딩스 미수금(<span class='code-badge'>154.0억</span>)·JW메디칼 보증(<span class='code-badge'>46.0억</span>, 3Q <span class='code-badge'>+10억↑</span>)·예금담보(<span class='code-badge'>20.0억</span>) 총 <span class='code-badge'>220.0억</span>(시총 <span class='code-badge'>12.8%</span>) 노출이 <span class='code-badge'>-13.0%</span> 할인(<span class='code-badge'>kgov ×0.87</span>) 내에서 통제된다. (⚠️ <strong>경계 (CAUTION)</strong>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): • <strong>재무 건전성</strong>: 순차입금 <span class='code-badge'>+149.4억</span>, 미상환 CB/BW/EB <span class='code-badge'>0원(희석 0%)</span><br>• <strong>금융비용</strong>: 3Q 누적 이자비용 <span class='code-badge'>25.99→13.26억</span> 절반 축소, 통화스왑 잔액 <span class='code-badge'>0원</span><br>• <strong>계열사 노출</strong>: JW메디칼 보증 <span class='code-badge'>46.0억</span> + 담보 <span class='code-badge'>20.0억</span> + JW홀딩스 미수금 <span class='code-badge'>154.0억</span> = <span class='code-badge'>220.0억</span></span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: 2026.3Q 주석 24·25 실측 기반 거버넌스 할인을 <span class='code-badge'>-10% → -13.0%</span>(<span class='code-badge'>×0.8700</span>)로 강화 반영. **[26.12.23 블...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>① [1순위 선행 KPI]</strong> JW메디칼 지급보증+예금담보 <span class='code-badge'>> 80억</span> 돌파(현재 <span class='code-badge'>66.0억</span>) 또는 JW홀딩스 미수금 <span class='code-badge'>> 160억</span> 확대·대위변제 현실화 시 거버넌스 할인 <span class='code-badge'>-20%</span> 확대<br><strong>② [2순위 재무 하한]</strong> 총차입금 <span class='code-badge'>> 450억</span> 재급증 또는 전환사채(CB)·신주인수권부사채(BW) 신규 발행 공시 시 즉시 <span class='code-badge'>[폐기]</span> 강등</span></li><li>[**OLD-TH-02**] 박스터향 유럽/미국 TPN 수출 <span class='code-badge'>0원 격리 콜옵션(R&D 비용 선반영 · 할증 0%)</span> 배제: 2026-11-27</li><li>[**OLD-FAKE-01**] 바이오 신약 R&D / 글로벌 CDMO 멀티플 리레이팅 및 코로나 수액 특수 테마: 2026-11-18</li></ul>
         </details>
     </div>
     
@@ -627,9 +637,9 @@
                 
                 
                 
-                <span class="update-date">(26.10.22)</span>
+                <span class="update-date">(26.12.15)</span>
             </div>
-            <div class="price-pill">현재가: 269,500원</div>
+            <div class="price-pill">현재가: 254,500원</div>
         </div>
         <div class="badges-row">
             <div class="badge-line">🧭 <strong>S-Curve:</strong> -</div>
@@ -639,38 +649,38 @@
         <div class="core-action-bar">
             <div class="action-card stop-card">
                 <div class="act-label">🚨 1단계 고정 안전핀 (Hard Stop)</div>
-                <div class="act-val stop-val">233,520원</div>
-                <div class="act-sub">분할매수가: 1차 245,810원 | 2차 261,500원 | 3차 264,900원</div>
+                <div class="act-val stop-val">197,810원</div>
+                <div class="act-sub">분할매수가: 1차 208,220원 | 2차 219,790원 | 3차 231,360원</div>
             </div>
             <div class="action-card target-card">
                 <div class="act-label">🎯 1차 목표가 (Base / TP1)</div>
-                <div class="act-val target-val">Base: 🛡️B: 347,070원 (+28.8%)</div>
-                <div class="act-sub">실전 손익비: G1 10.28:1 | G2 3.67:1</div>
+                <div class="act-val target-val">Base: 🛡️B: 262,910원 (+3.3%)</div>
+                <div class="act-sub">실전 손익비: G1 0.00:1 | G2 1.96:1</div>
             </div>
         </div>
         
         <div class="metrics-grid">
             <div class="metric-box bull">
                 <div class="m-label">Bull (호황 목표가)</div>
-                <div class="m-val">🛡️B: 399,400원 (+48.2%)<br>🚀A: 399,400원 (+48.2%)</div>
+                <div class="m-val">🛡️B: 305,970원 (+20.2%)<br>🚀A: 279,960원 (+10.0%)</div>
             </div>
             <div class="metric-box base">
                 <div class="m-label">Base (기본 적정가)</div>
-                <div class="m-val">🛡️B: 347,070원 (+28.8%)<br>🚀A: 347,070원 (+28.8%)</div>
+                <div class="m-val">🛡️B: 262,910원 (+3.3%)<br>🚀A: 248,800원 (-2.2%)</div>
             </div>
             <div class="metric-box bear">
                 <div class="m-label">Bear (하방 지지선)</div>
-                <div class="m-val">253,180원 (-6.1%)</div>
+                <div class="m-val">213,620원 (-16.1%)</div>
             </div>
             <div class="metric-box dcf">
                 <div class="m-label">역DCF 실질 요구성장률 / 손익비</div>
                 
         <div class="growth-chips-row">
-            <span class="growth-chip eq">주주(Eq) -1.22%</span>
-            <span class="growth-chip ev">실질(EV) -8.85%</span>
-            <span class="growth-chip sotp">본업EV -11.63%</span>
+            <span class="growth-chip eq">주주(Eq) -8.22%</span>
+            <span class="growth-chip ev">실질(EV) -16.24%</span>
+            
         </div>
-        <div class="rr-line">손익비: <strong>G1 10.28:1 | G2 3.67:1</strong></div>
+        <div class="rr-line">손익비: <strong>G1 0.00:1 | G2 1.96:1</strong></div>
         
             </div>
         </div>
@@ -680,8 +690,8 @@
             <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>-</div>
         </div>
         <details class="thesis-details">
-            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (6건)</summary>
-            <ul><li>[**가설 3**<br>(26.09.30)] <strong>HDB 울산공장 유휴화(가동률 38.2%) 구조조정 및 고정비 다이어트</strong> (<span class='code-badge'>[진행 중]</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): HDB 매출:<br>1Q26 3,745억 ➔ 2Q26 4,010억 (QoQ +7.1%)<br>울산공장 가동률 38.2% 정체</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • 고관여 프리미엄 뷰티로 기능성 라인(닥터그루트·유시몰) 재분류 완료(26기 반기부터 Beauty로 이관).<br>• 저관여 생필품 공장 통폐...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>2026년 말까지 울산공장 가동률이 45.0% 미만에 머물고 구체적 설비 처분·인력 재배치 공시가 부재할 경우 즉시 <span class='code-badge'>[폐기]</span> 강등</strong></span></li><li>[**가설 4**<br>(26.09.30)] <strong>주주환원 확대(중간배당 1,500원) 및 자사주 100% 소각 밸류업 이행</strong> (<span class='code-badge'>[검증 완료]</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 보통주 실질 유통주식수:<br>15,302,459주 ➔ 14,659,784주 (소각 완료)<br>DPS: 2,000원 (중간 1,500원 포함)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • 2026.04.27 감자소각(11,197주 보통주, 3,438주 우선주) 및 2026.05.15 배당가능이익 자기주식 소각(315,739주,...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>차기 연간 주당배당금(DPS)이 2,000원 미만으로 축소되거나 잔여 자기주식 소각 계획이 번복될 경우 즉시 <span class='code-badge'>[약화]</span> 강등</strong></span></li><li>[**가설 5**<br>(26.09.30)] <strong>PBR 0.80배 역사적 바닥(Trough) 자산가치 방어력 기반 Deep Value 접근</strong> (<span class='code-badge'>[검증 완료]</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 10년 백테스트:<br>PBR 밴드 0.67배 ~ 8.37배<br>현재 PBR: 0.80배 (BPS 337,569원 대비 최하단)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • DART 공식 유통주식수(14,659,784주) 기준 BPS 337,569원 및 네이버/FnGuide 공식 PBR 0.80배 정합성 100%...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>주가가 10년 역사적 최저점 PBR 0.67배(주가 226,170원)를 하향 이탈하거나 순현금이 8,000억 원 미만으로 급감 시 즉시 <span class='code-badge'>[폐기]</span> 강등</strong></span></li><li>[**가설 6**<br>(26.10.15)] <strong>북미 직진출(닥터그루트·빌리프)의 사상 첫 대중국 매출 역전 및 체질 개선</strong> (<span class='code-badge'>[진행 중]</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 2026E 북미 자체 브랜드 7,134억 (YoY +24%)<br>중국 예상 매출 6,310억 원<br>사상 첫 북미 > 중국 역전 가시화</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • 2026.10 최신 글로벌 트렌드 리포트(키움증권 26.10.12 p.72, 메리츠증권 26.10.01 p.54, 하나증권 26.10.14 ...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>2026년 3Q26/4Q26 분기보고서 상 북미(미국) 지역 매출액이 중국 매출액을 역전하지 못하거나 북미 매출 성장률이 YoY +10% 미만으로 둔화될 경우 즉시 <span class='code-badge'>[약화]</span> 강등</strong></span></li></ul>
+            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (8건)</summary>
+            <ul><li>[**구 가설 1**<br>(26.09.30)] 북미 적자 자회사 'The Avon Company' 매각 종결을 통한 실적 턴어라운드: 2026.08.24 처분 결정 및 <strong>2026.09.01 매각 완료(거래종결)</strong> 공시 확인. 3Q26P 영업외비용으로 처분손실 <strong><span class='code-badge'>585억</span></strong> 일회성 정산 완료(`26.11.25. 하나증권 p...</li><li>[**구 가설 4**<br>(26.09.30)] 주주환원 확대 및 자사주 100% 소각 밸류업 이행: 2026.04.27 감자소각(보통주 11,197주·우선주 3,438주) 및 2026.05.15 자사주 <span class='code-badge'>315,739주</span> 소각 완료(실질 유통 <span class='code-badge'>14,659,784주</span>). 잔여 자사주 `315,73...</li><li>[**구 가설 5**<br>(26.09.30)] PBR 0.76배 역사적 바닥 자산가치 방어력 기반 Deep Value 접근: 현재 주가 <span class='code-badge'>243,000원</span> 기준 PBR <span class='code-badge'>0.74배</span>(BPS <span class='code-badge'>328,640원</span>), 순현금 <span class='code-badge'>1조 1,736.9억</span> 방어력 확인. 다만 가격·밸류에이션 및 손절 규칙은 포퍼식 펀더멘털 가설과 분...</li><li>[**구 가설 7**<br>(26.11.01)] 최신 글로벌 트렌드(한화·IBK 26.10): 2026E OP 3,570억 ➔ 2027F OP 4,060억 회복: 3Q26P 어닝쇼크(<span class='code-badge'>OP 704억</span> vs 컨센서스 <span class='code-badge'>1,013억</span>) 이후 <span class='code-badge'>26.11.25. 하나증권 p.9</span>가 2026F OP <span class='code-badge'>3,108억</span> / 2027F OP <span class='code-badge'>3,481억</span>으로 추정치를 대...</li></ul>
         </details>
     </div>
     
@@ -693,17 +703,17 @@
                     <button type="button" class="status-btn btn-holding active" onclick="updateStockStatus('NAVER', 'holding', event)">💼 보유</button>
                     <button type="button" class="status-btn btn-watchlist " onclick="updateStockStatus('NAVER', 'watchlist', event)">👀 관심</button>
                 </div>
-                <span class="chip-metric">👑 PBR 1위</span>
+                <span class="chip-metric">👑 PER 1위</span>
                 <span class="chip-free-opt">🎁 무상콜옵션 (할증0%)</span>
-                <span class="chip-sotp">🏛️ SOTP분리(비영업 37%)</span>
+                <span class="chip-sotp">🏛️ SOTP분리(비영업 41%)</span>
                 <span class="chip-regime">🔄 4대레짐변화검토</span>
                 
-                <span class="chip-sotp" style="background:rgba(249,115,22,0.18);border-color:rgba(249,115,22,0.45);color:#fdba74;">🔥 10%변곡점(14.0%)</span>
-                <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목A등급(24M·가동80%)</span>
                 
-                <span class="update-date">(26.10.22)</span>
+                <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목A등급(18M·가동0%)</span>
+                
+                <span class="update-date">(26.12.15)</span>
             </div>
-            <div class="price-pill">현재가: 179,300원</div>
+            <div class="price-pill">현재가: 155,200원</div>
         </div>
         <div class="badges-row">
             <div class="badge-line">🧭 <strong>S-Curve:</strong> -</div>
@@ -713,38 +723,38 @@
         <div class="core-action-bar">
             <div class="action-card stop-card">
                 <div class="act-label">🚨 1단계 고정 안전핀 (Hard Stop)</div>
-                <div class="act-val stop-val">154,130원</div>
-                <div class="act-sub">분할매수가: 1차 162,240원 | 2차 172,600원 | 3차 177,500원</div>
+                <div class="act-val stop-val">126,800원</div>
+                <div class="act-sub">분할매수가: 1차 133,470원 | 2차 144,900원 | 3차 152,100원</div>
             </div>
             <div class="action-card target-card">
                 <div class="act-label">🎯 1차 목표가 (Base / TP1)</div>
-                <div class="act-val target-val">Base: 🛡️B: 272,700원 (+52.1%)</div>
-                <div class="act-sub">실전 손익비: G1 58.00:1 | G2 6.04:1</div>
+                <div class="act-val target-val">Base: 🛡️B: 230,370원 (+48.4%)</div>
+                <div class="act-sub">실전 손익비: G1 6.05:1 | G2 5.15:1</div>
             </div>
         </div>
         
         <div class="metrics-grid">
             <div class="metric-box bull">
                 <div class="m-label">Bull (호황 목표가)</div>
-                <div class="m-val">🛡️B: 311,510원 (+73.7%)<br>🚀A: 361,350원 (+101.5%)</div>
+                <div class="m-val">🛡️B: 254,950원 (+64.3%)<br>🚀A: 234,550원 (+51.1%)</div>
             </div>
             <div class="metric-box base">
                 <div class="m-label">Base (기본 적정가)</div>
-                <div class="m-val">🛡️B: 272,700원 (+52.1%)<br>🚀A: 305,420원 (+70.3%)</div>
+                <div class="m-val">🛡️B: 230,370원 (+48.4%)<br>🚀A: 216,550원 (+39.5%)</div>
             </div>
             <div class="metric-box bear">
                 <div class="m-label">Bear (하방 지지선)</div>
-                <div class="m-val">172,600원 (-3.7%)</div>
+                <div class="m-val">148,040원 (-4.6%)</div>
             </div>
             <div class="metric-box dcf">
                 <div class="m-label">역DCF 실질 요구성장률 / 손익비</div>
                 
         <div class="growth-chips-row">
-            <span class="growth-chip eq">주주(Eq) +2.02%</span>
-            <span class="growth-chip ev">실질(EV) -2.19%</span>
-            <span class="growth-chip sotp">본업EV -10.30%</span>
+            <span class="growth-chip eq">주주(Eq) +18.69%</span>
+            <span class="growth-chip ev">실질(EV) +11.44%</span>
+            <span class="growth-chip sotp">본업EV -0.15%</span>
         </div>
-        <div class="rr-line">손익비: <strong>G1 58.00:1 | G2 6.04:1</strong></div>
+        <div class="rr-line">손익비: <strong>G1 6.05:1 | G2 5.15:1</strong></div>
         
             </div>
         </div>
@@ -754,8 +764,8 @@
             <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>-</div>
         </div>
         <details class="thesis-details">
-            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (4건)</summary>
-            <ul><li>[**가설 1**<br>(26.09.01)] <strong>AI 인프라 에셋라이트 모델 및 1조 원 자사주 소각 절대 안전마진 가설</strong><br>브룩필드 SPV($9B) 활용으로 본체 CapEx 부담을 차단하고 490만 주 소각으로 하방 안전핀 확보 (<strong><span class='code-badge'>[검증 완료]</span></strong>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 매출 QoQ <span class='code-badge'>+4.6%</span><br>영업이익 QoQ <span class='code-badge'>-4.0%</span><br>수정EPS <span class='code-badge'>1,889원 ➔ 4,684원</span><br>(QoQ 반등/흑자유지 ✅)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • DART 8/3 자사주 490만 주(1조 170억 원) 완전 소각 확인 <span class='code-badge'>[반기보고서 p.387]</span><br>• 가용 순현금 4조 5,069억 ...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>차기 분기 영업이익 <span class='code-badge'>< 4,422.6억 원</span>(QoQ -15% 하회) 또는 분기 OCF 적자 전환 시 즉시 <span class='code-badge'>[약화]</span> 강등</strong></span></li><li>[**가설 2**<br>(26.09.16)] <strong>AIDC 1GW 로드맵 내 200MW 임대 상면 활용 초고속 B2B 수익화 가설</strong><br>2027E 100MW, 2028E 200MW 가동을 통해 전력망 병목을 우회하고 조 단위 GPUaaS 창출 (<span class='code-badge'>[진행 중]</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 2Q26 클라우드/엔터프라이즈<br>매출액 1,521억 원<br>(전년동기 대비 +18.2%)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • 10.07 키움증권 리포트: AI 팩토리 운영사 가치 13.6조 원 공식 평가 <span class='code-badge'>[키움증권 p.27]</span><br>• 10.15 대신증권 리포트:...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>2027년 상반기까지 55MW 상면 확보 지연 또는 GPU ASP <span class='code-badge'>< $4.0/hr</span> 하락 시 <span class='code-badge'>[약화]</span> 강등</strong></span></li><li>[**가설 3**<br>(26.09.30)] <strong>에이전틱 커머스(Agent N) 전환 및 광고 레버리지 동반 리레이팅 가설</strong><br>쇼핑 AI 에이전트와 AI 브리핑 지면 도입으로 CTR +30%, 전환율 3배 개선에 따른 OPM 확장 (<span class='code-badge'>[진행 중]</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 커머스 서비스 매출<br>2Q26 4,550억 원<br>(YoY +31.3% 고성장)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • 네이버플러스 스토어 내 쇼핑 AI 에이전트 일간 이용자 +50%, 거래액 2.7배 확대 <span class='code-badge'>[LS증권 p.29]</span><br>• AI 탭 MAU 1...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>차기 분기 커머스 서비스 매출 성장률 <span class='code-badge'>< 15.0%</span>로 급락하거나 AI 탭 MAU 이탈 시 <span class='code-badge'>[약화]</span> 강등</strong></span></li><li>[**가설 4**<br>(26.10.15)] <strong>네이버파이낸셜 지분 100% 완전자회사화 및 중복상장 디스카운트 해소 가설</strong><br>포괄적 주식교환으로 파이낸셜 현금흐름 락인 및 PBR 0.91배 극단적 저평가 탈출 (<span class='code-badge'>[진행 중]</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 파이낸셜 분기 매출<br>4,652억 원 (YoY +17.4%)<br>분기 TPV 25.2조 원</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • 10.07 공시: 네이버파이낸셜 완전자회사화를 위한 포괄적 주식교환 결정 확인 <span class='code-badge'>[공시 팩트]</span><br>• 10년 역사상 최초 PBR < 1....</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>네이버파이낸셜 주식교환 무산되거나 본체 분기 지배주주 EPS <span class='code-badge'>< 3,747원</span> 하회 시 <span class='code-badge'>[약화]</span> 강등</strong></span></li></ul>
+            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (8건)</summary>
+            <ul><li>[아카이브 ID (이관일)] 기존 가설 / 테마명: 이관 사유 및 최종 판정</li><li>[**ARC-1**<br>(26.12.04 완료)] <strong>기존 가설 5: 엔비디아 <span class='code-badge'>1.34조 원(@204,500원)</span> 제3자배정 유상증자 납입 완료 가설</strong>: <strong><span class='code-badge'>[이벤트 완료 · H2 통합]</span></strong> — <span class='code-badge'>2026.11.06</span> <span class='code-badge'>1조 3,412억 원</span>(<span class='code-badge'>6,558,435주</span>, 1년 보호예수, 3대 주주 ~4.1%) 납입 100% 완료(`DART 20261...</li><li>[**ARC-2**<br>(26.12.04 이관 · 12.15 갱신)] <strong>기존 가설 4(일부): 네이버파이낸셜-두나무 포괄적 주식교환(<span class='code-badge'>1:2.5422618</span>) & '기와체인' 온체인 금융 가설</strong>: <strong><span class='code-badge'>[0원 격리 콜옵션 이관]</span></strong> — 규제·법제 정합을 위해 임시주총 <span class='code-badge'>2027.02.26</span> / 교환일 <span class='code-badge'>2027.03.31</span>로 순연(<span class='code-badge'>DART 20261007800306</span>). `현대차 11/3...</li><li>[**ARC-3**<br>(26.11.14 폐기)] <strong>메타버스 제페토(ZEPETO / 네이버제트) 단독 리레이팅 테마</strong>: <strong><span class='code-badge'>[폐기 — 소멸 테마]</span></strong> — 수익 모델 한계로 단독 멀티플 기여 소멸(<span class='code-badge'>3Q26 p.134</span> 관계기업 대여금 <span class='code-badge'>1,000억 원</span> 지원 수준).</li></ul>
         </details>
     </div>
     
@@ -768,68 +778,68 @@
                     <button type="button" class="status-btn btn-watchlist " onclick="updateStockStatus('두산테스나', 'watchlist', event)">👀 관심</button>
                 </div>
                 <span class="chip-metric">👑 PBR 1위</span>
-                <span class="chip-free-opt">🎁 무상콜옵션 (할증0%)</span>
+                
                 
                 <span class="chip-regime">🔄 4대레짐변화검토</span>
                 
-                <span class="chip-sotp" style="background:rgba(249,115,22,0.18);border-color:rgba(249,115,22,0.45);color:#fdba74;">🔥 10%변곡점(11.0%)</span>
                 
+                <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목A등급(15M·가동58%)</span>
                 
-                <span class="update-date">(26.10.21)</span>
+                <span class="update-date">(26.12.24)</span>
             </div>
-            <div class="price-pill">현재가: 111,600원</div>
+            <div class="price-pill">현재가: 63,200원</div>
         </div>
         <div class="badges-row">
-            <div class="badge-line">🧭 <strong>S-Curve:</strong> <span class='code-badge'>[🟢 S-Curve Phase 2: 골든 스위트스팟 (침투율 27.8% | 적극 매수 & 추세추종)]</span></div>
-            <div class="badge-line">🛡️ <strong>밸류체인:</strong> <span class='code-badge'>[💎 병목 밸류체인 히든 챔피언 / 🟢 DART 검증 부분 수혜 합격 (실질 익스포저 35.0%)]</span></div>
+            <div class="badge-line">🧭 <strong>S-Curve:</strong> -</div>
+            <div class="badge-line">🛡️ <strong>밸류체인:</strong> -</div>
         </div>
         
         <div class="core-action-bar">
             <div class="action-card stop-card">
                 <div class="act-label">🚨 1단계 고정 안전핀 (Hard Stop)</div>
-                <div class="act-val stop-val">36,070원</div>
-                <div class="act-sub">분할매수가: 1차 37,970원 | 2차 40,340원 | 3차 42,710원</div>
+                <div class="act-val stop-val">16,350원</div>
+                <div class="act-sub">분할매수가: 1차 17,210원 | 2차 22,660원 | 3차 28,110원</div>
             </div>
             <div class="action-card target-card">
                 <div class="act-label">🎯 1차 목표가 (Base / TP1)</div>
-                <div class="act-val target-val">Base: 🛡️B: 47,460원 (-57.5%)</div>
-                <div class="act-sub">실전 손익비: G1 0.00:1 | G2 1.67:1</div>
+                <div class="act-val target-val">Base: 🛡️B: 31,940원 (-49.5%)</div>
+                <div class="act-sub">실전 손익비: G1 0.00:1 | G2 1.47:1</div>
             </div>
         </div>
         
         <div class="metrics-grid">
             <div class="metric-box bull">
                 <div class="m-label">Bull (호황 목표가)</div>
-                <div class="m-val">🛡️B: 129,670원 (+16.2%)<br>🚀A: 129,670원 (+16.2%)</div>
+                <div class="m-val">🛡️B: 61,040원 (-3.4%)<br>🚀A: 82,010원 (+29.8%)</div>
             </div>
             <div class="metric-box base">
                 <div class="m-label">Base (기본 적정가)</div>
-                <div class="m-val">🛡️B: 47,460원 (-57.5%)<br>🚀A: 47,460원 (-57.5%)</div>
+                <div class="m-val">🛡️B: 31,940원 (-49.5%)<br>🚀A: 56,390원 (-10.8%)</div>
             </div>
             <div class="metric-box bear">
                 <div class="m-label">Bear (하방 지지선)</div>
-                <div class="m-val">17,580원 (-84.2%)</div>
+                <div class="m-val">17,210원 (-72.8%)</div>
             </div>
             <div class="metric-box dcf">
                 <div class="m-label">역DCF 실질 요구성장률 / 손익비</div>
                 
         <div class="growth-chips-row">
-            <span class="growth-chip eq">주주(Eq) +51.14%</span>
-            <span class="growth-chip ev">실질(EV) +52.30%</span>
+            <span class="growth-chip eq">주주(Eq) +13.39%(정규화)</span>
+            <span class="growth-chip ev">실질(EV) +17.82%</span>
             
         </div>
-        <div class="rr-line">손익비: <strong>G1 0.00:1 | G2 1.67:1</strong></div>
+        <div class="rr-line">손익비: <strong>G1 0.00:1 | G2 1.47:1</strong></div>
         
             </div>
         </div>
         <div class="triggers-box">
             <div class="t-row"><strong>🎯 의견/밴드:</strong> -</div>
-            <div class="t-row buy-t"><strong>🔵 매수 트리거:</strong><br>-</div>
+            <div class="t-row buy-t"><strong>🔵 매수 트리거:</strong><br>🚫 신규 진입 전면 보류**. 현재가(<span class='code-badge'>63,200원</span>)가 🛡️대안 B(<span class='code-badge'>31,940원</span>)·🚀대안 A(<span class='code-badge'>56,390원</span>) Base 및 확률가중 기대가치(<span class='code-badge'>🛡️ 35,530원 / 🚀 53,000원</span>)를 모두 상회하며, Step 1.3 <span class='code-badge'>decel</span> + Step 1.3-B <span class='code-badge'>Stage 4 · ⚪ Q4(무촉매·침체기)</span> · 주봉 C등급(<span class='code-badge'>26점</span>)으로 <span class='code-badge'>Track 2</span> 돌파매수까지 차단되어 있습니다.<br>• <strong>기보유자 (상단 + 보호핀 + Kill-Switch 지배)</strong>: <strong>⚠️ 비중 축소 및 방어 우선</strong>. 확률가중 기대값이 모두 음수(<span class='code-badge'>🛡️ -43.8% / 🚀 -16.1%</span>)이므로, 반등 시 2단계 보호핀(<span class='code-badge'>67,434원</span>) 이탈 여부와 4Q26 Kill-Switch(3Q+4Q 합 OP <span class='code-badge'><92.4억</span> 또는 GPM <span class='code-badge'><15%</span> 지속)를 엄격히 준수해 리스크를 통제해야 합니다. *(기대값 음수에도 잔여 보유를 유지하는 유일한 조건부 사유: 4Q26 LPU 신규매출 개시 및 OPM <span class='code-badge'>≥8%</span> 회복 여부가 차기 실적 공시에서 1개 분기 내 검증 가능하므로, 소액 잔여분에 한해 Kill-Switch 엄수 조건부로만 관찰 허용).*<br>• <strong>타이밍·비중 (주봉 스윙 전담)</strong>: 주봉 <span class='code-badge'>26점 (C등급)</span> · 5/20/60주선 역배열 · MACD Hist <span class='code-badge'>-2,709.7</span> 하락 추세로 추격 매수 금지 구간입니다.</div>
             <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>-</div>
         </div>
         <details class="thesis-details">
-            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (4건)</summary>
-            <ul><li>[**가설 1**<br>(26.09.03)] <strong>"두산테스나의 가동률은 AI HBM/DRAM이 아닌 시스템 반도체(스마트폰 AP/CIS)에 직접 좌우되며, 테슬라 수주는 차량용 비메모리(SoC) 테스트인가?"</strong> (<strong><span class='code-badge'>[검증 완료]</span></strong><br>(완전 유효))<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 매출액: <span class='code-badge'>768.3억 ➔ 809.3억</span> (QoQ <strong><span class='code-badge'>+5.3%</span></strong>)<br>영업이익: <span class='code-badge'>54.8억 ➔ 98.5억</span> (QoQ <strong><span class='code-badge'>+79.6%</span></strong>)<br>수정EPS: <span class='code-badge'>439원 ➔ 366원</span></span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: DART 반기보고서 확인 결과 매출의 91.66%가 Wafer Test이며, 삼성 파운드리가 수주한 테슬라 FSD 전장 자율주행 SoC의 양산 ...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>차기 분기 차량용·SoC 매출 비중 < 25.0% 미달 시 가설 [약화]</strong></span></li><li>[**가설 2**<br>(26.09.18)] <strong>"Global Trend의 IDM 외주화 논리에서 테스나는 이미 외주 모델이고 CIS가 주력인데 수혜 논리가 맞지 않는다. 삼성 인하우스 이전 물량은 R&D 위주라 수량이 적어 시장 수혜론이 과장된 것 아닌가?"</strong> (<strong><span class='code-badge'>[검증 완료]</span></strong><br>(반론 100% 타당, 시장 착시 교정))<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 영업이익률(OPM): <span class='code-badge'>7.13% ➔ 12.17%</span> (QoQ <strong><span class='code-badge'>+5.04%p</span></strong>)<br>Wafer Test 가동률: <span class='code-badge'>45.5% ➔ 57.8%</span> (반기 기준 <strong><span class='code-badge'>+12.3%p</span></strong>)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: 비메모리 테스터 장비 가격(30~100억) 감가상각 부담으로 삼성전자는 애초부터 외주 분업 체계 유지. 인하우스 이전 자체는 소량이며, 수혜의 ...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>삼성전자 향 단일 매출 비중이 98% 이상으로 고착되며 외부 팹리스 고객사 유입 확인 불가 시 가설 [약화]</strong></span></li><li>[**가설 3**<br>(26.09.21)] <strong>"매년 갤럭시가 출시되므로 R&D는 멈추지 않는데 검증 끝난 칩을 안 넘겼다는 건 비약 아닌가? 2024~2025년 가동률 폭락의 진짜 원인과 테슬라 전장 SoC 양산 본격화 시 매출 비중은 얼마인가?"</strong> (<strong><span class='code-badge'>[검증 완료]</span></strong><br>(완전 규명 및 모델링 반영))<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): DP 사업부 매출: <span class='code-badge'>18억</span> (비중 1.1%로 축소 후 26.07 영업 중단 완료)<br>유형자산 취득(CapEx): <span class='code-badge'>2025년 228억 ➔ 2026.1H 710억</span> 재개</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: 가동률 폭락(45.5%)의 진짜 원인은 엑시노스 2300 취소 및 중국 CIS 이탈에 따른 '양산 발주(PO) 실종' 때문이었음. 테슬라 전장 ...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>2026년 4분기 전사 Wafer Test 가동률 < 52.0% 하향 이탈 시 본 턴어라운드 가설 즉시 [약화]</strong></span></li><li>[**가설 4**<br>(26.10.15)] <strong>"글로벌 AI ASIC 서버 침투율(27.8%) 급증 및 삼성 파운드리 선단공정 회복에 따라, 두산테스나의 차량용·온디바이스 AI SoC가 S-Curve Phase 2(골든 스위트스팟)에 진입하여 턴어라운드 실적 가시성이 확보되었는가?"</strong> (<strong><span class='code-badge'>[진행 중]</span></strong><br>(유효성 높음, S-Curve Phase 2 진입))<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 2026.1Q ➔ 2026.2Q 실적:<br>매출액 <strong><span class='code-badge'>+5.3%</span></strong> (809.3억)<br>영업이익 <strong><span class='code-badge'>+79.6%</span></strong> (98.5억)<br>수정EPS 366원 (흑자 지속)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: 키움증권 리포트 p.4, 9, 10 확인: 삼성 4nm 수율 80% 돌파 및 국내 4nm 라인 완전가동(Full-Run), 파운드리 단가 5~1...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>차기 분기 영업이익 < 83.7억 원(직전분기 대비 -15% 하회) 또는 분기 지배주주 EPS < 293원 기록 시 즉시 <span class='code-badge'>[약화]</span> 강등</strong></span></li></ul>
+            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (9건)</summary>
+            <ul><li>[**구 가설 1** (26.09.03)] 가동률은 HBM이 아닌 시스템 반도체(AP/CIS/SoC)에 좌우, 테슬라 수주는 차량 SoC 테스트: <strong><span class='code-badge'>[검증 완료 → H4 병합]</span></strong></li><li>[**구 가설 2** (26.09.18)] IDM 외주화 수혜론은 과장, 진짜 본질은 PO 정상화와 외부 빅테크 유입: <strong><span class='code-badge'>[검증 완료 → H4 병합]</span></strong></li><li>[**구 가설 3** (26.09.21)] 고정비 70%·DOL 구조에서 6,265억 증설 램프업이 감가상각·순차입금을 압도: <strong><span class='code-badge'>[분할 → H2·H3]</span></strong></li><li>[**구 가설 4** (26.10.15)] SSOT 마스터: 차기 분기 OP <span class='code-badge'><83.7억</span> 또는 EPS <span class='code-badge'><293원</span> 시 약화: <strong><span class='code-badge'>[Kill-Switch 발동 → 폐기]</span></strong></li></ul>
         </details>
     </div>
     
@@ -841,69 +851,69 @@
                     <button type="button" class="status-btn btn-holding active" onclick="updateStockStatus('리노공업', 'holding', event)">💼 보유</button>
                     <button type="button" class="status-btn btn-watchlist " onclick="updateStockStatus('리노공업', 'watchlist', event)">👀 관심</button>
                 </div>
-                <span class="chip-metric">👑 PBR 1위</span>
+                <span class="chip-metric">👑 PER 1위</span>
                 <span class="chip-free-opt">🎁 무상콜옵션 (할증0%)</span>
                 
                 <span class="chip-regime">🔄 4대레짐변화검토</span>
+                <span class="chip-cyc">🚨 피크멀티플제한(Mid-Cycle캡)</span>
                 
-                <span class="chip-sotp" style="background:rgba(249,115,22,0.18);border-color:rgba(249,115,22,0.45);color:#fdba74;">🔥 10%변곡점(12.0%)</span>
                 <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목S등급(30M·가동85%)</span>
-                <span class="chip-regime" style="background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.42);color:#7dd3fc;">💰 분리과세적격(성향36%)</span>
-                <span class="update-date">(26.10.22)</span>
+                <span class="chip-regime" style="background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.42);color:#7dd3fc;">💰 분리과세적격(성향40%)</span>
+                <span class="update-date">(26.12.24)</span>
             </div>
-            <div class="price-pill">현재가: 63,800원</div>
+            <div class="price-pill">현재가: 52,500원</div>
         </div>
         <div class="badges-row">
-            <div class="badge-line">🧭 <strong>S-Curve:</strong> <span class='code-badge'>[🟢 S-Curve Phase 2: 골든 스위트스팟 (침투율 28.5% | 적극 매수 & 추세추종)]</span></div>
-            <div class="badge-line">🛡️ <strong>밸류체인:</strong> <span class='code-badge'>[👑 DART 검증 순수 주도 대장주 (테마 단독 익스포저 91.73%)]</span></div>
+            <div class="badge-line">🧭 <strong>S-Curve:</strong> -</div>
+            <div class="badge-line">🛡️ <strong>밸류체인:</strong> -</div>
         </div>
         
         <div class="core-action-bar">
             <div class="action-card stop-card">
                 <div class="act-label">🚨 1단계 고정 안전핀 (Hard Stop)</div>
-                <div class="act-val stop-val">49,220원</div>
-                <div class="act-sub">분할매수가: 1차 51,810원 | 2차 61,300원 | 3차 62,530원</div>
+                <div class="act-val stop-val">42,890원</div>
+                <div class="act-sub">분할매수가: 1차 45,150원 | 2차 46,700원 | 3차 49,880원</div>
             </div>
             <div class="action-card target-card">
                 <div class="act-label">🎯 1차 목표가 (Base / TP1)</div>
-                <div class="act-val target-val">Base: 🛡️B: 81,250원 (+27.4%)</div>
-                <div class="act-sub">실전 손익비: G1 2.10:1 | G2 2.34:1</div>
+                <div class="act-val target-val">Base: 🛡️B: 68,220원 (+29.9%)</div>
+                <div class="act-sub">실전 손익비: G1 3.30:1 | G2 4.89:1</div>
             </div>
         </div>
         
         <div class="metrics-grid">
             <div class="metric-box bull">
                 <div class="m-label">Bull (호황 목표가)</div>
-                <div class="m-val">🛡️B: 119,860원 (+87.9%)<br>🚀A: 156,630원 (+145.5%)</div>
+                <div class="m-val">🛡️B: 101,240원 (+92.8%)<br>🚀A: 108,330원 (+106.3%)</div>
             </div>
             <div class="metric-box base">
                 <div class="m-label">Base (기본 적정가)</div>
-                <div class="m-val">🛡️B: 81,250원 (+27.4%)<br>🚀A: 101,790원 (+59.5%)</div>
+                <div class="m-val">🛡️B: 68,220원 (+29.9%)<br>🚀A: 71,630원 (+36.4%)</div>
             </div>
             <div class="metric-box bear">
                 <div class="m-label">Bear (하방 지지선)</div>
-                <div class="m-val">51,810원 (-18.8%)</div>
+                <div class="m-val">47,740원 (-9.1%)</div>
             </div>
             <div class="metric-box dcf">
                 <div class="m-label">역DCF 실질 요구성장률 / 손익비</div>
                 
         <div class="growth-chips-row">
-            <span class="growth-chip eq">주주(Eq) +33.32%</span>
-            <span class="growth-chip ev">실질(EV) +30.54%</span>
+            <span class="growth-chip eq">주주(Eq) +24.91%</span>
+            <span class="growth-chip ev">실질(EV) +21.44%</span>
             
         </div>
-        <div class="rr-line">손익비: <strong>G1 2.10:1 | G2 2.34:1</strong></div>
+        <div class="rr-line">손익비: <strong>G1 3.30:1 | G2 4.89:1</strong></div>
         
             </div>
         </div>
         <div class="triggers-box">
-            <div class="t-row"><strong>🎯 의견/밴드:</strong> <strong>적극 매수 (Strong Buy — 사이클 저점 3분할 매수 셋업)</strong></div>
-            <div class="t-row buy-t"><strong>🔵 매수 트리거:</strong><br>• <strong>1차 매수 (30% · 가치/눌림목 선취매):</strong> <strong><span class='code-badge'>51,810원</span></strong><br>• Bear 하방 지지선(PBR 5.06배 51,810원)에 도달하거나 일봉 Slow Stochastic(12,5,5) 침체권(%K=11.5%, %D=18.4%) 골든크로스 발생 시 30% 선진입.<br>• <strong>2차 매수 (40% · 1차 추세선 돌파):</strong> <strong><span class='code-badge'>63,800원</span></strong><br>• 현재 단일 기준 주가(63,800원) 수준에서 일봉 5일선(68,100원) 및 60일선(69,517원) 돌파 시도 시 40% 본대 투입.<br>• <strong>3차 매수 (30% · 상단 매물대/추세 안착):</strong> <strong><span class='code-badge'>65,080원</span></strong><br>• 일봉 매물대 하단(63,800~69,000원 구간)을 20일 평균 거래량의 1.25배 이상 거래량으로 돌파하고 안착할 때 잔여 30% 투입 완성.<br>• ▶ <strong>3분할 완성 평균단가:</strong> <strong><span class='code-badge'>60,587원</span></strong><br>• (대안 B Base 81,250원 대비 기대수익률 <strong>+34.1%</strong>, 대안 A Base 96,520원 대비 <strong>+59.3%</strong> 확보 검증 완료 ✅)*</div>
-            <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>• <strong>[포지션 방어 이원화 (이중 안전핀 vs 상승 허리 주봉 20주선 홀딩)]:</strong><br>• 🚨 <strong>1단계 초입 고정 안전핀 (Hard Stop 1 — 진입 직후 ~ 수익률 +15% 미만):</strong> <strong><span class='code-badge'>49,220원</span></strong><br>• (1차 매수가 51,810원 대비 -5.0%, 완성 평단가 60,587원 대비 -18.8%로 1차 매수가 및 평단가 아래 완벽 배치. 일봉 종가 이탈 시 기계적 손절)*<br>• 🛡️ <strong>2단계 매물대 돌파 후 트레일링 보호핀 (Trailing Stop 2):</strong> <strong><span class='code-badge'>71,974원</span></strong><br>• (주가가 20일 매물대 POC 상단 79,400원 돌파 안착 성공 시 손절선을 71,974원으로 격상하여 본절 및 수익 보호)*<br>• <strong>상승 허리 (평단가 대비 수익률 ≥ +15% & 주봉 20주선 위):</strong> 단기 일봉 음봉 노이즈는 100% 무시하고, 주봉 종가가 <strong>주봉 20주 이동평균선(74,630원)</strong>을 하향 이탈하기 전까지 끝까지 추세 홀딩.<br>• <strong>[1단계 반타작 익절 (보유 물량의 50% 차익 실현)]:</strong><br>• 1차 목표가인 <strong>Base(🛡️대안 B 81,250원 / 🚀대안 A 96,520원)</strong> 또는 실전 목표가인 <strong>TP1(🛡️대안 B 104,600원 / 🚀대안 A 112,970원)</strong> 도달 시:</div>
+            <div class="t-row"><strong>🎯 의견/밴드:</strong> -</div>
+            <div class="t-row buy-t"><strong>🔵 매수 트리거:</strong><br>현재가(<span class='code-badge'>52,500원</span>)는 <span class='code-badge'>🛡️ 대안 B Base(68,220원)</span> 대비 <span class='code-badge'>-23.0%</span> 할인 구간이자 팹건설 마스터보고서(ver.3) <strong><span class='code-badge'>Q2 (순수 선반영 초입 — 믹스매칭)</span></strong> 사분면(평택 P4·ID1 <span class='code-badge'>HI·S4</span>, TSMC Fab20/22 <span class='code-badge'>HI·S5</span>)이지만, <strong>주봉 C등급(<span class='code-badge'>36점</span>) 완전 역배열</strong>과 <strong>섹터 D등급(<span class='code-badge'>14점</span>)</strong>으로 인해 현재가 즉시 추격 매수를 금지합니다. 오직 ① <strong>하단 지지선(<span class='code-badge'>45,150~49,880원</span>) 도달 시 4Q26 출하 회복·관세청 수출·변동비율 <span class='code-badge'><30%</span>·OPM <span class='code-badge'>≥45%</span> 관측 게이트 통과를 확인한 뒤 1차 소량(<span class='code-badge'>20~30%</span>) 정찰 진입</strong>하거나, ② <strong>주봉 20주선(<span class='code-badge'>62,555원</span>)·MACD 양(+)전환(B등급↑) 및 2027.02 빅테크 CapEx·AI 채권 스프레드(<span class='code-badge'>120~130bp</span>) 안정화 확인 후 추세 본대 진입</strong> 중 하나를 선택합니다.<br>• <strong>기보유자 (상단 + 2단계 보호핀 + Kill-Switch)</strong>: 단기 매물대 하단 직하 <strong><span class='code-badge'>52,050원</span></strong>(2단계 보호핀) 이탈 시 기계적 비중 축소/방어를 우선하며, 4Q26 잠정/확정 실적에서 <span class='code-badge'>2개 분기 합 OP < 959.9억 원</span> 또는 <span class='code-badge'>단일 분기 OP < 335.1억 원</span>이 확인되면 미련 없이 가설 강등 및 포지션 축소를 실행합니다. 반등 시에는 <span class='code-badge'>TP1 81,440원</span>(5Y 풀사이클 Bull <span class='code-badge'>86,160원</span> 인접)에서 1차 분할 익절 후 <span class='code-badge'>Bull 🛡️ 101,240원 / 🚀 108,330원</span>을 최종 목표로 대응합니다.</div>
+            <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>-</div>
         </div>
         <details class="thesis-details">
-            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (5건)</summary>
-            <ul><li>[**가설 2**<br>(26.09.17)] <strong>"과거 5년 연결 영업이익 CAGR 약 16% 수준 대비, 주가 85,100원 당시 요구성장률(35.89%)은 극단적 과열(Priced for Perfection) 상태였다. 최근 63,800원 조정(-25.0%)으로 역DCF 요구성장률과 밸류에이션 부담이 정상화되었는가?"</strong> (<span class='code-badge'>[검증 완료]</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): • 매출 QoQ <span class='code-badge'>+43.5%</span><br>• 영업익 QoQ <span class='code-badge'>+55.4%</span><br>• 수정EPS <span class='code-badge'>532원 ➔ 869원</span></span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: <span class='code-badge'>calc_reverse_dcf.py</span> 실측 결과, 주가 63,800원 기준 5개년 요구성장률이 Equity 기준 <strong>연간 27.78%</strong>, 실...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>분기 영업이익 <span class='code-badge'>< 624.9억 원</span>(직전분기 대비 -15% 하회) 또는 분기 지배주주 EPS <span class='code-badge'>< 695원</span> 기록 시 즉시 <span class='code-badge'>[약화]</span> 강등</strong></span></li><li>[**가설 3**<br>(26.09.22)] <strong>"① 리노공업은 완전한 무사이클이 아니며 모바일 세트 업황 및 R&D 예산 사이클에 종속(22.4Q~23년 모바일 재고조정으로 매출 -20.7%, 핀 생산량 -39.5% 급감). ② ISC(실리콘 러버)의 비메모리 진출은 대면적 서버 AI 양산 소켓에 집중되어 리노공업의 모바일/엣지 R&D 포고핀 해자를 침탈하지 못하며 타겟 시장 분화."</strong> (<span class='code-badge'>[검증 완료]</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): • 2026.2Q OPM 51.3% (역대 최고)<br>• PIN 생산량 3,558만 개 (2022년 피크 대비 53% 수준이나 ASP 수배 상승)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: 2022~2023년 침체기에도 OPM 44.75% 수호. ISC는 대면적 서버 AI 가속기 양산 테스트(러버) 집중, 리노공업은 1~2주 초단납...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>분기 영업이익률(OPM) <span class='code-badge'>< 40.0%</span>로 2분기 연속 하락하거나 러버 소켓 업체의 모바일 미세피치 R&D 침투 공시 확인 시 즉시 <span class='code-badge'>[약화]</span> 강등</strong></span></li><li>[**가설 4**<br>(26.09.23)] <strong>"① 메타 뮤즈(Muse), ChatGPT 등은 '클라우드 AI'로 구형 폰에서도 구동되어 하드웨어 교체 수요(Q)를 촉발하는 온디바이스 킬러 앱이 아님. ② 빅테크 자체 ASIC/브로드컴 칩도 TSMC 제작 후 출하 테스트를 거치며, R&D는 리노공업이 독점하나 대량 양산(HVM)은 대만 윈웨이/CHPT와 분점. TSMC 생태계에서 빅테크 '지정 구매(Directed Buy)'가 관건이며 대만 윈웨이 기득권 경쟁 리스크 상존."</strong> (<span class='code-badge'>[검증 완료]</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): • 수출 비중 83.74%<br>• 미국/해외 직수출 견조<br>• 2Q26 매출 1,431.9억 (사상 최대)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: 빅테크의 독자 AI 가속기(TPU, MTIA 등)는 팹리스의 Directed Buy로 리노공업 소켓 사급 투입 확인. 단, 대만 윈웨이의 202...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>글로벌 빅테크향 해외 직수출 비중 <span class='code-badge'>< 75%</span> 축소 또는 미국 빅테크 공급선 이원화 공시 확인 시 즉시 <span class='code-badge'>[약화]</span> 강등</strong></span></li><li>[**가설 5**<br>(26.10.22)] <strong>"글로벌 트렌드 10월 델타(키움증권 26.10.12 AI ASIC '내 칩 마련' 폭발 & LS증권 26.09.29 4Q26 에코델타 Capa 2배 증설) 및 주가 63,800원 바닥권 안착: ① 추론 중심 AI 에이전트(Muse 등) 확산과 빅테크 맞춤형 AI ASIC 서버 급증(+44.6%)으로 비메모리 R&D 신규 칩 프로젝트 폭증 확인. ② 4Q26(11월) 부산 에코델타 Capa 2배 증설 신공장 이전 및 자동화 라인 구축. ③ 주가 63,800원 기준 10년 풀사이클 백테스트 '🟢 유형 A: 일시적 사이클 저점' 및 S-Curve Phase 2 골든 스위트스팟 유효 판정."</strong> (<strong><span class='code-badge'>[진행 중]</span></strong>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): • 매출 QoQ <span class='code-badge'>+43.5%</span><br>• 영업익 QoQ <span class='code-badge'>+55.4%</span><br>• 수정EPS QoQ <span class='code-badge'>+63.3%</span></span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: TrendForce 2026년 AI ASIC 서버 출하량 +44.6% 급증 및 전체 AI 서버 27.8% 차지 `[키움증권 26.10.12 p....</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>차기 분기 영업이익 <span class='code-badge'>< 624.9억 원</span>(직전분기 대비 -15% 하회) 또는 에코델타 신공장 준공 일정이 2027년 1분기 이후로 지연 시 즉시 <span class='code-badge'>[약화]</span> 강등</strong></span></li></ul>
+            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (13건)</summary>
+            <ul><li>[**구 가설 5**] 역발상: 빅테크 ASIC·CPO 다변화의 모바일 둔화 상쇄: 모바일 역풍·고객사 이원화 반론을 통합하여 <span class='code-badge'>H2</span>로 일원화</li><li>[**구 가설 6**] 3Q26 파업·실적 쇼크 일시성 및 4Q26~1Q27 이연 정상화: 노사 공동 TF·재고회전율·OCF 현금창출력 선행 KPI 결합하여 <span class='code-badge'>H4</span>로 격상</li><li>[**구 가설 7**] 10년 역추적: 공정 난이도+신규 폼팩터+OPM 45%+ 리레이팅 법칙: 역사적 실증 분석 및 구조적 마진 레짐으로 <span class='code-badge'>company_timeline.md</span>·<span class='code-badge'>H1/H3</span> 흡수</li><li>[**구 가설 8**] 주봉 C등급 하락추세 칼날받기 차단 및 3분할 지지선 매집 규칙: <strong>순수 기술적 타점·비중 규칙이므로 포퍼식 펀더멘털 가설에서 완전 분리</strong></li></ul>
         </details>
     </div>
     
@@ -920,53 +930,53 @@
                 
                 <span class="chip-regime">🔄 4대레짐변화검토</span>
                 
-                <span class="chip-sotp" style="background:rgba(249,115,22,0.18);border-color:rgba(249,115,22,0.45);color:#fdba74;">🔥 10%변곡점(12.0%)</span>
-                <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목A등급(24M·가동82%)</span>
                 
-                <span class="update-date">(26.10.21)</span>
+                <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목A등급(24M·가동100%)</span>
+                
+                <span class="update-date">(26.12.24)</span>
             </div>
-            <div class="price-pill">현재가: 223,500원</div>
+            <div class="price-pill">현재가: 183,400원</div>
         </div>
         <div class="badges-row">
-            <div class="badge-line">🧭 <strong>S-Curve:</strong> <span class='code-badge'>[🟢 S-Curve Phase 2: 골든 스위트스팟 (침투율 36.5% | 적극 매수 & 추세추종)]</span></div>
-            <div class="badge-line">🛡️ <strong>밸류체인:</strong> <span class='code-badge'>[👑 DART 검증 순수 주도 대장주 (테마 익스포저 64.1%)]</span></div>
+            <div class="badge-line">🧭 <strong>S-Curve:</strong> -</div>
+            <div class="badge-line">🛡️ <strong>밸류체인:</strong> -</div>
         </div>
         
         <div class="core-action-bar">
             <div class="action-card stop-card">
                 <div class="act-label">🚨 1단계 고정 안전핀 (Hard Stop)</div>
-                <div class="act-val stop-val">140,900원</div>
-                <div class="act-sub">분할매수가: 1차 148,320원 | 2차 157,590원 | 3차 166,860원</div>
+                <div class="act-val stop-val">74,140원</div>
+                <div class="act-sub">분할매수가: 1차 78,040원 | 2차 175,460원 | 3차 184,220원</div>
             </div>
             <div class="action-card target-card">
                 <div class="act-label">🎯 1차 목표가 (Base / TP1)</div>
-                <div class="act-val target-val">Base: 🛡️B: 185,400원 (-17.0%)</div>
-                <div class="act-sub">실전 손익비: G1 0.00:1 | G2 1.67:1</div>
+                <div class="act-val target-val">Base: 🛡️B: 605,770원 (+230.3%)</div>
+                <div class="act-sub">실전 손익비: G1 4.01:1 | G2 6.11:1</div>
             </div>
         </div>
         
         <div class="metrics-grid">
             <div class="metric-box bull">
                 <div class="m-label">Bull (호황 목표가)</div>
-                <div class="m-val">🛡️B: 637,340원 (+185.2%)<br>🚀A: 819,110원 (+266.5%)</div>
+                <div class="m-val">🛡️B: 847,180원 (+361.9%)<br>🚀A: 906,480원 (+394.3%)</div>
             </div>
             <div class="metric-box base">
                 <div class="m-label">Base (기본 적정가)</div>
-                <div class="m-val">🛡️B: 185,400원 (-17.0%)<br>🚀A: 228,260원 (+2.1%)</div>
+                <div class="m-val">🛡️B: 605,770원 (+230.3%)<br>🚀A: 636,060원 (+246.8%)</div>
             </div>
             <div class="metric-box bear">
                 <div class="m-label">Bear (하방 지지선)</div>
-                <div class="m-val">85,330원 (-61.8%)</div>
+                <div class="m-val">78,040원 (-57.4%)</div>
             </div>
             <div class="metric-box dcf">
                 <div class="m-label">역DCF 실질 요구성장률 / 손익비</div>
                 
         <div class="growth-chips-row">
-            <span class="growth-chip eq">주주(Eq) +34.82%</span>
-            <span class="growth-chip ev">실질(EV) +30.84%</span>
-            <span class="growth-chip sotp">본업EV +30.08%</span>
+            <span class="growth-chip eq">주주(Eq) -20.25%</span>
+            <span class="growth-chip ev">실질(EV) -24.46%</span>
+            
         </div>
-        <div class="rr-line">손익비: <strong>G1 0.00:1 | G2 1.67:1</strong></div>
+        <div class="rr-line">손익비: <strong>G1 4.01:1 | G2 6.11:1</strong></div>
         
             </div>
         </div>
@@ -976,8 +986,8 @@
             <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>-</div>
         </div>
         <details class="thesis-details">
-            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (3건)</summary>
-            <ul><li>[**가설 1**<br>(26.09.02)] <strong>HBM4 주도권 확보 및 P4/P5 증설을 통한 메모리 슈퍼사이클 장기화</strong><br>HBM4 조기 양산과 평택 P4 전환, P5 신규 팹 인프라 선점 투자를 통해 글로벌 메모리 공급 부족(외화내빈)의 최대 수혜를 누리며 사상 최대 실적을 경신할 것이다. (<span class='code-badge'>[진행 중]</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 매출 QoQ <span class='code-badge'>+28.1%</span><br>영업이익 QoQ <span class='code-badge'>+56.4%</span><br>수정EPS <span class='code-badge'>7,123원 ➔ 10,827원</span></span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • 2026.1H 영업이익 146.7조 원(OPM 48.05%) 달성 <span class='code-badge'>[DART 반기 p.65]</span><br>• 3Q26 잠정 영업이익 107.4조...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>차기 분기 연결 영업이익 <span class='code-badge'>< 760,685.5억 원</span>(직전분기 대비 -15% 하회) 또는 분기 지배주주 EPS <span class='code-badge'>< 8,662원</span> 기록 시 핵심 가설 즉시 <span class='code-badge'>[약화]</span> 강등</strong></span></li><li>[**가설 2**<br>(26.09.16)] <strong>역외 파생/지정학 노이즈에 따른 단기 주가 하락은 저가 매수의 기회</strong><br>중동 전쟁, 고유가, 역외 무기한선물/ETF의 단기 자금 유출에 의한 주가 조정은 실물 펀더멘털과 무관한 가격 채널 노이즈이며, 압도적 FCF 기반 자사주 취득/소각이 하방 안전마진을 제공할 것이다. (<span class='code-badge'>[진행 중]</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 매출 QoQ <span class='code-badge'>+28.1%</span><br>영업이익 QoQ <span class='code-badge'>+56.4%</span><br>수정EPS <span class='code-badge'>7,123원 ➔ 10,827원</span></span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • 상반기 FCF 114.1조 원 폭증 및 4월 자사주 5.35조 원 소각 완료 <span class='code-badge'>[DART 반기 p.16, 72]</span><br>• 2026년 8~1...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>분기 영업현금흐름(OCF) 음수(-) 전환 또는 연결 순현금 <span class='code-badge'>< 100조 원</span> 하향 이탈 시 가설 즉시 <span class='code-badge'>[약화]</span> 강등</strong></span></li><li>[**가설 3**<br>(26.10.15)] <strong>파운드리 4nm 완전가동 & S-Curve 골든 스위트스팟(침투율 36.5%) 수혜</strong><br>TSMC 3nm 공급 병목 속 삼성 4nm 생산라인 완전가동 및 판가(5~15%) 인상, Tesla 22조 장기 수주와 HBM 고성장으로 선단공정 수익성 레버리지가 본격화될 것이다. (<span class='code-badge'>[진행 중]</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 매출 QoQ <span class='code-badge'>+28.1%</span><br>영업이익 QoQ <span class='code-badge'>+56.4%</span><br>수정EPS <span class='code-badge'>7,123원 ➔ 10,827원</span></span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • TSMC 쇼티지 속 삼성 4nm 완전가동 및 2026.07 판가 5~15% 인상 <span class='code-badge'>[키움증권 26.10.12 p.9~10]</span><br>• Tes...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>고객사(CSP) 서버용 DRAM 재고 DOI <span class='code-badge'>> 12주</span> 급증 또는 파운드리 신규 수주 잔고 QoQ 감소 시 즉시 <span class='code-badge'>[약화]</span> 강등</strong></span></li></ul>
+            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (6건)</summary>
+            <ul><li>[**H3**<br>(26.09.16<br>v5.4.2 26.12.24)] <strong>연결 순현금 <span class='code-badge'>197.6조</span> · <span class='code-badge'>Modexus 19조</span> 자본배분 규율 & <span class='code-badge'>2027.01</span> 차기 3개년 주주환원 촉매</strong><br>본사(별도) 현금 <span class='code-badge'>70.18조(32.7%)</span>·미지급 법인세 <span class='code-badge'>24.39조</span>·개정 조특법('배당총액 미감소' 역기저) 제약을 해외 자회사 배당 환류로 돌파하며, <span class='code-badge'>Modexus 19.02조</span>(<span class='code-badge'>27.3Q</span> 종결)를 소화하고 <span class='code-badge'>2027.01말</span> 신규 주주환원 정책 및 자사주 소각을 이행할 것이다. (<span class='code-badge'>[진행 중 / 현금·세법 점검]</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): • <strong>QoQ</strong>: 3Q26 누적 배당 <span class='code-badge'>34.91조</span>(<span class='code-badge'>5,347원/주</span>), 보통주 <span class='code-badge'>15조</span> 자사주 매입 100% 완료<br>• <strong>YoY</strong>: 배당성향 <span class='code-badge'>18.0%</span> · TSR <span class='code-badge'>32.6%</span> · 미상환 메자닌 <span class='code-badge'>0%</span><br>• <strong>TTM</strong>: 보고 FCF <span class='code-badge'>201.02조</span> · 오너 FCF <span class='code-badge'>184.66조</span> · 연결 순현금 <span class='code-badge'>197.58조</span>(유통시총 <span class='code-badge'>18.9%</span>)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • <span class='code-badge'>DART 26.12.09</span>: <span class='code-badge'>Modexus 19.02조</span> 인수 확정(연결 순현금 <span class='code-badge'>9.6%</span>, <span class='code-badge'>27.3Q</span> 납입; 단 **인수 PER ...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>① [1순위 선행 KPI]</strong> <span class='code-badge'>2027년 1월 말</span> 신규 3개년 주주환원 정책에서 별도 현금 제약·<span class='code-badge'>Modexus</span>/텍사스 증설을 사유로 환원율 축소·<strong>분리과세(<span class='code-badge'>C60</span> 포함) 미충족 고착</strong>, 또는 보유 자사주(<span class='code-badge'>2.34%</span>) 소각 미이행·임직원 전용 공시<br><strong>② [2순위 재무 하한]</strong> 분기 연결 영업현금흐름(OCF) 음수(<span class='code-badge'>-</span>) 전환 또는 연결 순현금 <strong><span class='code-badge'>< 100조 원</span></strong> 하향 이탈(혹은 <span class='code-badge'>Modexus</span> 종결 후 대규모 영업권 손상) 시 즉시 <span class='code-badge'>[약화]</span> 강등</span></li><li>[**H4**<br>(26.10.15<br>v5.4.2 26.12.24)] <strong>DX 연속 적자(<span class='code-badge'>-0.8조</span>)·파운드리(<span class='code-badge'>5.4%</span>) 하방 통제 & <span class='code-badge'>0원 격리 콜옵션</span> 축적</strong><br>밸류에이션에는 <span class='code-badge'>0원 격리 콜옵션(할증 0%)</span>으로 격리한 파운드리(테일러 2nm·Tesla AI6)·<span class='code-badge'>Modexus</span>(매출 <span class='code-badge'>4.18조</span> = 전사 <span class='code-badge'>0.7%</span>)·CES 2027 휴머노이드(<span class='code-badge'>HE/HR</span>)가 옵션을 쌓는 동안, DX 연속 적자와 파운드리 열위(SMIC <span class='code-badge'>5.1%</span> 추격)가 전사 이익을 훼손하지 않을 것이다. (<span class='code-badge'>[진행 중 / DX 적자 경계]</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): • <strong>QoQ</strong>: <strong>DX <span class='code-badge'>2Q·3Q</span> 연속 영업적자 <span class='code-badge'>-0.8조</span>(OPM <span class='code-badge'>-1.5%</span>, <span class='code-badge'>DR:DRP220261224-C61</span>)</strong>, MX/NW <span class='code-badge'>-0.6조</span>·VD/DA <span class='code-badge'>-0.2조</span>(<span class='code-badge'>C62</span>) · DX 가동률 TV <span class='code-badge'>81.1%</span>·스마트폰 <span class='code-badge'>83.5%</span> · SDC <span class='code-badge'>100.0%</span><br>• <strong>YoY</strong>: DX 원재료 모바일메모리 <span class='code-badge'>+263%</span>·AP <span class='code-badge'>+8%</span> 급등(<span class='code-badge'>DART p.11</span>)<br>• <strong>TTM</strong>: DS 메모리(<span class='code-badge'>OP 98.1%</span>)가 비메모리 부담을 압도 중이나 파운드리 점유율 <span class='code-badge'>5.9%→5.4%</span> 하락(<span class='code-badge'>C68/C69 DR 부분검증</span>)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • <span class='code-badge'>DART p.21,283</span> Tesla <span class='code-badge'>16,544백만 달러</span> 계약, <span class='code-badge'>팹건설 ver.3</span> 테일러 1공장 <span class='code-badge'>2027년</span> 2nm 양산 추진,...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>① [1순위 선행 KPI]</strong> 미국 테일러 팹 2nm 양산 <strong><span class='code-badge'>1년 이상</span> 공식 지연</strong> 또는 Tesla <span class='code-badge'>16,544백만 달러</span> 계약 축소·취소, 혹은 갤럭시 A 오더컷 확산으로 <strong>DX 스마트폰 가동률 <span class='code-badge'>< 70%</span></strong> 급락·파운드리 점유율 <span class='code-badge'>< 4.5%</span> 이탈<br><strong>② [2순위 실적 하한]</strong> 파운드리·System LSI 분기 적자 <span class='code-badge'>2개 분기 연속 QoQ 확대</span> 및 DX+파운드리 비메모리 합산 영업손실 분기 <strong><span class='code-badge'>5조 원</span> 초과</strong> 시 즉시 <span class='code-badge'>[약화]</span> 강등</span></li><li>[아카이브 ID (종료일)] 기존 가설 요약: 이관·종료 사유</li><li>[**Arch-1**<br>(26.12.05)] 구버전 <span class='code-badge'>가설 1~4</span> (<span class='code-badge'>26.11.20</span> v5.1 작성 — 2Q26 단일 기준점 QoQ 표기, 미검증 침투율 <span class='code-badge'>36.5%/12.0%</span> 전제, 단일 분기 OP 하한 <span class='code-badge'>760,685.5억 원</span> 기반): <span class='code-badge'>2026.3Q</span> DART 확정 실적(매출 <span class='code-badge'>195.25조</span>·OP <span class='code-badge'>107.44조</span>) 반영, v5.3.2 <span class='code-badge'>No-Source-No-Boost</span> 침투율 <span class='code-badge'>0.0%</span> 초기화, 3기준점(QoQ·YoY·T...</li></ul>
         </details>
     </div>
     
@@ -995,11 +1005,11 @@
                 
                 
                 
-                <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목A등급(24M·가동85%)</span>
+                <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목A등급(18M·가동85%)</span>
                 <span class="chip-regime" style="background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.42);color:#7dd3fc;">💰 분리과세적격(성향51%)</span>
-                <span class="update-date">(26.10.24)</span>
+                <span class="update-date">(26.12.15)</span>
             </div>
-            <div class="price-pill">현재가: 17,690원</div>
+            <div class="price-pill">현재가: 16,750원</div>
         </div>
         <div class="badges-row">
             <div class="badge-line">🧭 <strong>S-Curve:</strong> -</div>
@@ -1009,38 +1019,38 @@
         <div class="core-action-bar">
             <div class="action-card stop-card">
                 <div class="act-label">🚨 1단계 고정 안전핀 (Hard Stop)</div>
-                <div class="act-val stop-val">15,120원</div>
-                <div class="act-sub">분할매수가: 1차 15,920원 | 2차 17,690원 | 3차 17,780원</div>
+                <div class="act-val stop-val">13,680원</div>
+                <div class="act-sub">분할매수가: 1차 14,400원 | 2차 15,270원 | 3차 16,420원</div>
             </div>
             <div class="action-card target-card">
                 <div class="act-label">🎯 1차 목표가 (Base / TP1)</div>
-                <div class="act-val target-val">TP1: 🛡️B: 19,420원 (+9.8%)</div>
-                <div class="act-sub">실전 손익비: G1 2.51:1 | G2 1.08:1</div>
+                <div class="act-val target-val">TP1: 🛡️B: 19,420원 (+15.9%)</div>
+                <div class="act-sub">실전 손익비: G1 1.99:1 | G2 2.43:1</div>
             </div>
         </div>
         
         <div class="metrics-grid">
             <div class="metric-box bull">
                 <div class="m-label">Bull (호황 목표가)</div>
-                <div class="m-val">🛡️B: 29,700원 (+67.9%)<br>🚀A: 32,730원 (+85.0%)</div>
+                <div class="m-val">🛡️B: 25,440원 (+51.9%)<br>🚀A: 28,040원 (+67.4%)</div>
             </div>
             <div class="metric-box base">
                 <div class="m-label">Base (기본 적정가)</div>
-                <div class="m-val">🛡️B: 26,110원 (+47.6%)<br>🚀A: 28,240원 (+59.6%)<br><span class='rr-sub'>🎯 TP1(단기1차): 🛡️B: 19,420원 (+9.8%)<br>🚀A: 19,420원 (+9.8%)</span></div>
+                <div class="m-val">🛡️B: 21,980원 (+31.2%)<br>🚀A: 23,770원 (+41.9%)<br><span class='rr-sub'>🎯 TP1(단기1차): 🛡️B: 19,420원 (+15.9%)<br>🚀A: 19,420원 (+15.9%)</span></div>
             </div>
             <div class="metric-box bear">
                 <div class="m-label">Bear (하방 지지선)</div>
-                <div class="m-val">17,000원 (-3.9%)</div>
+                <div class="m-val">17,270원 (+3.1%)</div>
             </div>
             <div class="metric-box dcf">
                 <div class="m-label">역DCF 실질 요구성장률 / 손익비</div>
                 
         <div class="growth-chips-row">
-            <span class="growth-chip eq">주주(Eq) -29.99%</span>
-            <span class="growth-chip ev">실질(EV) -40.62%</span>
+            <span class="growth-chip eq">주주(Eq) -13.37%</span>
+            <span class="growth-chip ev">실질(EV) -34.56%</span>
             
         </div>
-        <div class="rr-line">손익비: <strong>G1 2.51:1 | G2 1.08:1</strong></div>
+        <div class="rr-line">손익비: <strong>G1 1.99:1 | G2 2.43:1</strong></div>
         
             </div>
         </div>
@@ -1050,8 +1060,8 @@
             <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>-</div>
         </div>
         <details class="thesis-details">
-            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (10건)</summary>
-            <ul><li>[**2026.10.15**] <strong>"글로벌 자동차 빙하기(피크아웃) 우려 속에서 현대차그룹 캡티브 광고 집행이 위축되어 이노션의 4분기 실적이 훼손될 위험은 없는가?"</strong>: 10월 Global Trend 업데이트 과정에서 제기된 전방 완성차 업황 피크아웃 우려 검증.</li><li>[**2026.10.20**] <strong>"한국에서 테슬라 Model Y 급성장으로 현대·기아차 점유율이 하락하고 로봇 테마도 꺾이고 있는데 이노션에 부정적 타격이 불가피한 것 아닌가?"</strong>: 국내 전기차 시장 판도 변화 및 로봇 테마 둔화가 현대차그룹 캡티브 에이전시에 미치는 실질 익스포저 점검.</li><li>[**2026.10.20**] <strong>"세계적으로 고금리 환경이 구조적으로 진행 중인데 고금리가 이노션에 어떤 악영향을 미칠 것인가?"</strong>: 글로벌 고금리 장기화(H4L) 국면이 무차입 순현금 광고대행사의 재무·영업·밸류에이션에 미치는 실질 영향 점검.</li><li>[**2026.10.23**] <strong>"배당수익률이 6.5%를 넘지만 주가가 수년간 장기 우하향해 왔는데, 배당을 노리고 샀다가 주가 하락으로 인한 원금 손실이 더 큰 것(배당 함정) 아닌가?"</strong>: 장기 주가 추락 이력에 따른 투자자의 원금 손실 공포 및 배당 함정(Yield Trap) 가능성 점검.</li></ul>
+            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (12건)</summary>
+            <ul><li>[**2026.10.20**] <strong>"세계적으로 고금리 환경이 구조적으로 진행 중인데 고금리가 이노션에 어떤 악영향을 미칠 것인가?"</strong>: 글로벌 고금리 장기화(H4L) 국면이 무차입 순현금 광고대행사에 미치는 실질 영향 점검.</li><li>[**2026.10.23**] <strong>"배당수익률이 6.5%를 넘지만 주가가 수년간 장기 우하향해 왔는데, 배당을 노리고 샀다가 주가 하락으로 인한 원금 손실이 더 큰 것(배당 함정) 아닌가?"</strong>: 장기 주가 추락 이력에 따른 투자자의 원금 손실 공포 및 배당 함정(Yield Trap) 가능성 점검.</li><li>[**2026.11.20**] <strong>[3Q26 신규 공시 비판 점검] "3Q26 영업이익이 YoY <span class='code-badge'>-4.2%</span> 감소하고 호주 Wellcom(WLLAU) 순손실이 <span class='code-badge'>-21.4억</span>으로 확대되었는데 괜찮은가?"</strong>: <span class='code-badge'>2026.11.16</span> 3분기보고서 공시 직후 YoY 이익 소폭 감소 및 해외 자회사 적자 확대 리스크 점검.</li><li>[**2026.12.15**] <strong>[격주 Track B 점검 — S-Curve 3대 매도 시그널 & Step 1.3 OP 기울기] "원/달러 급락(원화 강세)과 현대차 10월 도매 부진, 그리고 10년 최저가(<span class='code-badge'>16,750원</span>) 경신 속에서 매도 시그널이나 OP 기울기 꺾임이 발생했는가?"</strong>: <span class='code-badge'>26.11.16~12.15 Global_Trend</span> 및 최근 2주 공시(<span class='code-badge'>0건</span>)·주가(<span class='code-badge'>16,750원</span>) 반영, S-Curve 3대 매도 시그널 및 Step 1.3 선행 OP 기울기 정밀 검증.</li></ul>
         </details>
     </div>
     
@@ -1064,68 +1074,68 @@
                     <button type="button" class="status-btn btn-watchlist " onclick="updateStockStatus('코미코', 'watchlist', event)">👀 관심</button>
                 </div>
                 <span class="chip-metric">👑 PBR 1위</span>
-                <span class="chip-free-opt">🎁 무상콜옵션 (할증0%)</span>
+                
                 
                 <span class="chip-regime">🔄 4대레짐변화검토</span>
                 
-                <span class="chip-sotp" style="background:rgba(249,115,22,0.18);border-color:rgba(249,115,22,0.45);color:#fdba74;">🔥 10%변곡점(12.5%)</span>
-                <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목A등급(24M·가동76%)</span>
+                
+                <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목A등급(18M·가동77%)</span>
                 <span class="chip-regime" style="background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.42);color:#7dd3fc;">💰 분리과세적격(성향28%)</span>
-                <span class="update-date">(26.10.24)</span>
+                <span class="update-date">(26.12.24)</span>
             </div>
-            <div class="price-pill">현재가: 23,850원</div>
+            <div class="price-pill">현재가: 14,660원</div>
         </div>
         <div class="badges-row">
             <div class="badge-line">🧭 <strong>S-Curve:</strong> -</div>
-            <div class="badge-line">🛡️ <strong>밸류체인:</strong> <span class='code-badge'>[👑 DART 검증 순수 주도주]</span> (테마 직결 익스포저 77.6% & ⚡ 2026.10.19 미코세라믹스 1,500억 신규 부지 취득 CapEx 선행 발화 확인)</div>
+            <div class="badge-line">🛡️ <strong>밸류체인:</strong> -</div>
         </div>
         
         <div class="core-action-bar">
             <div class="action-card stop-card">
                 <div class="act-label">🚨 1단계 고정 안전핀 (Hard Stop)</div>
-                <div class="act-val stop-val">17,040원</div>
-                <div class="act-sub">분할매수가: 1차 17,940원 | 2차 19,070원 | 3차 20,190원</div>
+                <div class="act-val stop-val">3,590원</div>
+                <div class="act-sub">분할매수가: 1차 3,780원 | 2차 7,560원 | 3차 11,330원</div>
             </div>
             <div class="action-card target-card">
                 <div class="act-label">🎯 1차 목표가 (Base / TP1)</div>
-                <div class="act-val target-val">Base: 🛡️B: 22,430원 (-6.0%)</div>
-                <div class="act-sub">실전 손익비: G1 0.00:1 | G2 1.66:1</div>
+                <div class="act-val target-val">Base: 🛡️B: 12,870원 (-12.2%)</div>
+                <div class="act-sub">실전 손익비: G1 0.00:1 | G2 1.34:1</div>
             </div>
         </div>
         
         <div class="metrics-grid">
             <div class="metric-box bull">
                 <div class="m-label">Bull (호황 목표가)</div>
-                <div class="m-val">🛡️B: 29,650원 (+24.3%)<br>🚀A: 35,280원 (+47.9%)</div>
+                <div class="m-val">🛡️B: 19,670원 (+34.2%)<br>🚀A: 21,200원 (+44.6%)</div>
             </div>
             <div class="metric-box base">
                 <div class="m-label">Base (기본 적정가)</div>
-                <div class="m-val">🛡️B: 22,430원 (-6.0%)<br>🚀A: 25,570원 (+7.2%)</div>
+                <div class="m-val">🛡️B: 12,870원 (-12.2%)<br>🚀A: 16,100원 (+9.8%)</div>
             </div>
             <div class="metric-box bear">
                 <div class="m-label">Bear (하방 지지선)</div>
-                <div class="m-val">9,240원 (-61.3%)</div>
+                <div class="m-val">3,780원 (-74.2%)</div>
             </div>
             <div class="metric-box dcf">
                 <div class="m-label">역DCF 실질 요구성장률 / 손익비</div>
                 
         <div class="growth-chips-row">
-            <span class="growth-chip eq">주주(Eq) +4.24%(정규화)</span>
-            <span class="growth-chip ev">실질(EV) +11.60%</span>
+            <span class="growth-chip eq">주주(Eq) -7.11%(정규화)</span>
+            <span class="growth-chip ev">실질(EV) +6.19%</span>
             
         </div>
-        <div class="rr-line">손익비: <strong>G1 0.00:1 | G2 1.66:1</strong></div>
+        <div class="rr-line">손익비: <strong>G1 0.00:1 | G2 1.34:1</strong></div>
         
             </div>
         </div>
         <div class="triggers-box">
-            <div class="t-row"><strong>🎯 의견/밴드:</strong> <strong>보유 및 눌림목 대기 (Hold & Wait for Pullback — 현재가 추격매수 금지)</strong></div>
-            <div class="t-row buy-t"><strong>🔵 매수 트리거:</strong><br>• <strong>1차 정찰병 (비중 30% — 눌림목 1차 지지):</strong> 주가 <strong><span class='code-badge'>17,940원</span></strong><br>• (일봉 Slow Stochastic(12,5,5) 침체권 <span class='code-badge'>%K ≤ 20</span> 골든크로스 확인 시 30% 선진입. 현재 <span class='code-badge'>%K=14.1% / %D=11.0%</span> 골든크로스 초입)<br>• <strong>2차 본대 투입 (비중 40% — 중심 지지선 안착):</strong> 주가 <strong><span class='code-badge'>19,070원</span></strong><br>• (일봉 종가가 하방 지지 매물대 안착 및 거래량 반등 확인 시 40% 투입)<br>• <strong>3차 확인사살 (비중 30% — 추세 전환 안착):</strong> 주가 <strong><span class='code-badge'>20,190원</span></strong><br>• (주가 바닥 확인 후 주봉 MACD Histogram 음(-)폭 축소 시 잔여 30% 투입 완성. <strong>3분할 완성 평단가 <span class='code-badge'>19,067원</span> < 1차 목표가 <span class='code-badge'>22,430원</span> 대비 기대수익 +17.6% 검증 완료</strong>)</div>
-            <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>• <strong>[포지션 방어 이원화 (1·2단계 이중 안전핀 vs 상승 허리 주봉 20주선 홀딩)]:</strong><br>• <strong>🚨 1단계 초입 고정 안전핀 (진입 직후 ~ 수익률 +15% 미만):</strong> 1차 매수가(17,940원) 및 완성 평단가(19,067원) 아래로 설정된 <strong><span class='code-badge'>17,040원</span></strong>을 일봉 종가 기준 하향 이탈 시 기계적 전량 손절 (1차 매수가 대비 -5.0%, 완성 평단 대비 -10.6%).<br>• <strong>🛡️ 2단계 매물대 돌파 후 트레일링 보호핀:</strong> 주가가 20일 매물대 상단(33,460원)을 완전히 돌파·안착한 이후에는 손절선을 20일 매물대 하단 -3%인 <strong><span class='code-badge'>29,798원</span></strong>으로 격상하여 본절 및 수익 방어.<br>• <strong>상승 허리 (수익률 ≥ +15% & 주봉 20주선 위):</strong> 단기 노이즈를 무시하고 <strong>주봉 종가가 주봉 20주선(<span class='code-badge'>29,791원</span>)을 깨기 전까지 추세 완주 홀딩</strong>.<br>• <strong>[1단계 반타작 익절 (보유 물량의 50% 차익 실현)]:</strong><br>• <strong>Base 1차 목표가(<span class='code-badge'>🛡️22,430원 / 🚀25,570원</span>)</strong> 또는 단기 실전 <strong>TP1 목표가(<span class='code-badge'>31,010원</span>)</strong> 도달 시, <strong>주봉 MFI(14)(현재 64.9) < 50</strong>(수급 고갈)이면 50% 즉시 익절, <strong>주봉 MFI ≥ 50</strong>이면 익절을 보류하고 Bull 목표가(<span class='code-badge'>🛡️29,650원 / 🚀35,280원</span>)까지 추세 완주.<br>• <strong>[2단계 잔여 물량(50%) 전량 청산 — 3대 고점경보 시그널]:</strong><br>• <strong>🚨 고점경보 1호:</strong> 주봉 MFI(14)가 80 이상 과열권 진입 후 <strong>80 아래로 하향 이탈</strong> 시 (현재 주봉 MFI 64.9, 최근 12주 최고 72.4).</div>
+            <div class="t-row"><strong>🎯 의견/밴드:</strong> -</div>
+            <div class="t-row buy-t"><strong>🔵 매수 트리거:</strong><br>-</div>
+            <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>-</div>
         </div>
         <details class="thesis-details">
-            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (6건)</summary>
-            <ul><li>[**가설 3**<br>(26.10.01)] <strong>오스틴 세정(92.3%) 풀가동 vs 코팅(41.1%) 급락과 삼성 테일러 팹 'Ready to Run' 대기 설비의 진실</strong> (<strong><span class='code-badge'>[검증 완료]</span></strong><br>(실수요 대기 입증))<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 미국 법인 매출 QoQ 회복세<br>오스틴 코팅 Capa 16,288개 유지</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • DART 주석3 "고객사 신규 Fab 대응 전략적 예비능력(Ready to Run)" 공식 명시.<br>• 282억 선제 증설 자산이며, 테...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>2026.4Q~2027.1Q 오스틴 법인 분기 매출 < 100억 원 지속 또는 코팅 가동률 < 35% 하락 시 즉시 <span class='code-badge'>[약화]</span> 강등</strong></span></li><li>[**가설 4**<br>(26.10.15)] <strong>HBM 침투율(36.5%) 골든 스위트스팟 진입 및 글로벌 신규 선단 팹 인프라 증설 사이클의 First Install ➔ Recurring 레버리지</strong> (<strong><span class='code-badge'>[진행 중]</span></strong><br>(스위트스팟 향유))<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 매출 <span class='code-badge'>QoQ +12.0%</span><br>영업이익 <span class='code-badge'>QoQ +32.3%</span><br>테마 익스포저 77.6%</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • HBM 테마 침투율 36.5% (<span class='code-badge'>s_curve_registry.json</span>, IM증권 p.14 실측).<br>• 미코세라믹스 1,500억 부...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>HBM 시장 침투율 40% 도달 이후 산업 성장률 둔화 및 코미코 분기 영업이익 < 229.9억 원 기록 시 즉시 <span class='code-badge'>[약화]</span> 강등</strong></span></li><li>[**가설 5**<br>(26.10.20)] <strong>삼성 테일러 2nm 부분양산 및 국내외 선단 팹(P4/P5, M15X, 용인) 증설 진행률과 미코세라믹스 1,500억 부지 취득의 실수요 정합성</strong> (<strong><span class='code-badge'>[검증 완료]</span></strong><br>(100% 실수요 확인))<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 매출 <span class='code-badge'>QoQ +12.0%</span><br>선행 발화 공식 인정 (<span class='code-badge'>--early-ignition</span>)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • 테일러 1공장 2나노 시범 가동(20~30%) 돌입, M15X 웨이퍼 투입 램프업 중.<br>• 미코세라믹스 LG디스플레이 공장(건물 38....</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>삼성 테일러 대량 양산 시점이 2027년 하반기 이후로 2차 순연되거나 미코세라믹스 신규 부지 인수(27.2 잔금) 철회 시 즉시 <span class='code-badge'>[폐기]</span> 강등</strong></span></li><li>[**가설 6**<br>(26.10.20)] <strong>26.4Q~27.1Q 영업레버리지 진입 국면에서 FCF 적자 착시 해소 및 P&L 3대 누수와 현재 PBR 4.63배의 선반영 프리미엄 정합성</strong> (<strong><span class='code-badge'>[진행 중]</span></strong><br>(선반영 프리미엄 규명))<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 직전분기 OP QoQ <span class='code-badge'>+32.3%</span><br>(204.5억 ➔ 270.5억 반등)<br>현재 PBR 4.63배(p70 수준)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • CapEx 집행기 FCF 적자는 정규화 FCF(750억) 및 PBR/ROE 밴드로 가치평가 교정.<br>• 단, 지배주주 귀속률(70.3%/...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>차기 분기 지배주주 순이익 < 80억 원(분기 환산) 미달 또는 전사 OPM < 12.0% 하락 시 영업레버리지 가설 즉시 <span class='code-badge'>[약화]</span> 강등</strong></span></li></ul>
+            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (8건)</summary>
+            <ul><li>[**구 H1 무희석 방어 & 파주 오기 (26.12.15)**] 본업 오너 FCF(<span class='code-badge'>+760억</span>)로 증자·희석 CB 없이 유동성 방어 + 파주 클린룸 <span class='code-badge'>1,500억</span> 인수: <span class='code-badge'>2026.12.21</span> 제6회 사모 CB <span class='code-badge'>1,500억</span>(희석 <span class='code-badge'>16.81%</span>) 발행으로 '무희석 방어' 전제 반증 + 양수 소재지 '파주→경북 구미 3공단' 오기 정정 후 **`[Zone 1] H...</li><li>[**구 가설 1 & 5 (26.11.20)**] 순차입금 방어(<span class='code-badge'>가설 1</span>) + 양수 <span class='code-badge'>1,500억</span> 정합성(<span class='code-badge'>가설 5</span>): 동일 재무·유동성 리스크 축으로 <strong><span class='code-badge'>[Zone 1] H1</span></strong>에 통합 압축.</li><li>[**구 가설 2 & 3 (26.11.20)**] 미코세라믹스 부품 비중 <span class='code-badge'>50%</span>(<span class='code-badge'>가설 2</span>) + 글로벌 16개 거점 램프업(<span class='code-badge'>가설 3</span>): <span class='code-badge'>Step 1.3</span>·<span class='code-badge'>Step 1.3-B</span> 고고정비·변동비·Stage 5 HVM 램프업 축으로 <strong><span class='code-badge'>[Zone 1] H2</span></strong>에 통합 압축.</li><li>[**구 가설 4 & 6 (26.11.20)**] 더블 S-Curve 구버전 및 SOP 매매 문구 혼입 가설: SOP 매매 규칙을 Phase 3 Section 4로 분리하고 <strong><span class='code-badge'>[Zone 1] H3·H4</span></strong>로 재정비.</li></ul>
         </details>
     </div>
     
@@ -1138,68 +1148,142 @@
                     <button type="button" class="status-btn btn-watchlist " onclick="updateStockStatus('티씨케이', 'watchlist', event)">👀 관심</button>
                 </div>
                 <span class="chip-metric">👑 PBR 1위</span>
-                
+                <span class="chip-free-opt">🎁 무상콜옵션 (할증0%)</span>
                 
                 <span class="chip-regime">🔄 4대레짐변화검토</span>
                 
-                <span class="chip-sotp" style="background:rgba(249,115,22,0.18);border-color:rgba(249,115,22,0.45);color:#fdba74;">🔥 10%변곡점(12.0%)</span>
-                <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목S등급(24M·가동82%)</span>
-                <span class="chip-regime" style="background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.42);color:#7dd3fc;">💰 분리과세적격(성향30%)</span>
-                <span class="update-date">(26.10.20)</span>
+                
+                <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목S등급(24M·가동96%)</span>
+                
+                <span class="update-date">(26.12.24)</span>
             </div>
-            <div class="price-pill">현재가: 225,000원</div>
+            <div class="price-pill">현재가: 175,800원</div>
         </div>
         <div class="badges-row">
-            <div class="badge-line">🧭 <strong>S-Curve:</strong> <span class='code-badge'>[🟢 더블 S-Curve Phase 2: 골든 스위트스팟 (복합 침투율 28.5% | 적극 매수 & 추세추종)]</span></div>
-            <div class="badge-line">🛡️ <strong>밸류체인:</strong> <span class='code-badge'>[👑 DART 검증 순수 주도 대장주 (Solid SiC 익스포저 89.8%)]</span> / <span class='code-badge'>[💎 식각 공정 병목 밸류체인 히든 챔피언]</span></div>
+            <div class="badge-line">🧭 <strong>S-Curve:</strong> -</div>
+            <div class="badge-line">🛡️ <strong>밸류체인:</strong> -</div>
         </div>
         
         <div class="core-action-bar">
             <div class="action-card stop-card">
                 <div class="act-label">🚨 1단계 고정 안전핀 (Hard Stop)</div>
-                <div class="act-val stop-val">148,140원</div>
-                <div class="act-sub">분할매수가: 1차 155,940원 | 2차 165,680원 | 3차 175,430원</div>
+                <div class="act-val stop-val">74,670원</div>
+                <div class="act-sub">분할매수가: 1차 78,600원 | 2차 175,800원 | 3차 178,580원</div>
             </div>
             <div class="action-card target-card">
                 <div class="act-label">🎯 1차 목표가 (Base / TP1)</div>
-                <div class="act-val target-val">Base: 🛡️B: 194,920원 (-13.4%)</div>
-                <div class="act-sub">실전 손익비: G1 0.00:1 | G2 1.67:1</div>
+                <div class="act-val target-val">Base: 🛡️B: 195,230원 (+11.1%)</div>
+                <div class="act-sub">실전 손익비: G1 0.20:1 | G2 0.66:1</div>
             </div>
         </div>
         
         <div class="metrics-grid">
             <div class="metric-box bull">
                 <div class="m-label">Bull (호황 목표가)</div>
-                <div class="m-val">🛡️B: 293,390원 (+30.4%)<br>🚀A: 383,400원 (+70.4%)</div>
+                <div class="m-val">🛡️B: 297,560원 (+69.3%)<br>🚀A: 340,410원 (+93.6%)</div>
             </div>
             <div class="metric-box base">
                 <div class="m-label">Base (기본 적정가)</div>
-                <div class="m-val">🛡️B: 194,920원 (-13.4%)<br>🚀A: 244,200원 (+8.5%)</div>
+                <div class="m-val">🛡️B: 195,230원 (+11.1%)<br>🚀A: 217,170원 (+23.5%)</div>
             </div>
             <div class="metric-box bear">
                 <div class="m-label">Bear (하방 지지선)</div>
-                <div class="m-val">99,230원 (-55.9%)</div>
+                <div class="m-val">78,600원 (-55.3%)</div>
             </div>
             <div class="metric-box dcf">
                 <div class="m-label">역DCF 실질 요구성장률 / 손익비</div>
                 
         <div class="growth-chips-row">
-            <span class="growth-chip eq">주주(Eq) +27.69%</span>
-            <span class="growth-chip ev">실질(EV) +24.25%</span>
+            <span class="growth-chip eq">주주(Eq) +19.00%</span>
+            <span class="growth-chip ev">실질(EV) +14.59%</span>
             
         </div>
-        <div class="rr-line">손익비: <strong>G1 0.00:1 | G2 1.67:1</strong></div>
+        <div class="rr-line">손익비: <strong>G1 0.20:1 | G2 0.66:1</strong></div>
         
             </div>
         </div>
         <div class="triggers-box">
-            <div class="t-row"><strong>🎯 의견/밴드:</strong> <strong>보유 및 눌림목 대기 (Hold & Wait for Pullback — 현재가 추격매수 금지 / 눌림목 분할 진입)</strong></div>
-            <div class="t-row buy-t"><strong>🔵 매수 트리거:</strong><br>• <strong>1차 정찰병 (비중 30% — 가치/눌림목 선취매):</strong> 주가 <strong>155,940원</strong> (Base 적정가 대비 -20% 안전마진 구간 및 주봉 볼린저 하단 165,739원 지지 확인 시 30% 선진입).<br>• <strong>2차 본대 투입 (비중 40% — 1차 추세선 지지 확인):</strong> 주가 <strong>165,680원</strong> (눌림목 반등 후 일봉 5일선 골든크로스 및 거래량 증가 확인 시 40% 투입).<br>• <strong>3차 확인사살 (비중 30% — 상단 매물대/추세 안착):</strong> 주가 <strong>175,430원</strong> (일봉 20일선 안착 확인 시 잔여 30% 투입 완성).<br>• ▶ <strong>3분할 완성 평균단가: <span class='code-badge'>165,683원</span> < 1차 목표가 <span class='code-badge'>194,920원</span> (기대수익 +17.6% 확보 완료)</strong></div>
-            <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>• <strong>[포지션 방어 이원화 (1·2단계 이중 안전핀 vs 허리 주봉 20주선 홀딩)]</strong>:<br>• <strong>🚨 1단계 초입 고정 안전핀 (진입 직후 ~ 수익률 +15% 미만):</strong> 1차 매수가 및 완성 평단가 아래로 설정된 <strong><span class='code-badge'>143,460원</span></strong>(1차 매수가 대비 -8.0%)을 일봉 종가 기준 하향 이탈 시 기계적 손절.<br>• <strong>🔒 2단계 매물대 돌파 후 트레일링 보호핀:</strong> 주가가 향후 20일 매물대 상단(<span class='code-badge'>296,000원</span>)을 완전히 돌파·안착한 이후에는 보호핀을 20일 매물대 하단 -3%인 <strong><span class='code-badge'>267,720원</span></strong>으로 격상하여 본절·수익 방어.<br>• <strong>상승 허리 (평단가 대비 수익률 ≥ +15% & 주봉 20주선 위):</strong> 일봉 20일선 이탈 노이즈는 무시하고, <strong>주봉 종가가 주봉 20주선(<span class='code-badge'>241,650원</span>)을 깨기 전까지 추세 홀딩</strong>.<br>• <strong>[1단계 반타작 익절 (보유 물량의 50% 차익 실현)]</strong>:<br>• <strong>1차 목표가(<span class='code-badge'>대안 B Base 194,920원</span> 또는 단기 실전 <span class='code-badge'>TP1 278,000원</span>)</strong> 도달 시 <strong>보유 물량의 50% 기계적 분할 익절</strong>.<br>• <strong>주봉 MFI(14)(현재 62.5) ≥ 50</strong> 유지 시 잔여 50% 익절을 보류하고 Bull 목표가(<span class='code-badge'>대안 B 293,390원 / 대안 A 362,480원</span>)까지 추세 추종.<br>• <strong>[2단계 잔여 물량(50%) 전량 청산 — 3대 고점경보 시그널]</strong>:</div>
+            <div class="t-row"><strong>🎯 의견/밴드:</strong> -</div>
+            <div class="t-row buy-t"><strong>🔵 매수 트리거:</strong><br>현재가 <span class='code-badge'>175,800원</span>은 순수 DART Base(<span class='code-badge'>195,230원</span>, <span class='code-badge'>+11.1%</span>)·대안 A Base(<span class='code-badge'>217,170원</span>, <span class='code-badge'>+23.5%</span>) 대비 저평가 영역이며 104주 POC 중심가(<span class='code-badge'>166,370원</span>, 비중 <span class='code-badge'>22.9%</span>) 상단 안착(<span class='code-badge'>+5.7%</span>, 주봉 스윙 <span class='code-badge'>74점 A등급</span>) 상태입니다. 다만 ① <span class='code-badge'>korean cycle (02_semiconductor)</span> 섹터 스냅샷(<span class='code-badge'>B 57점</span>)과 종목(<span class='code-badge'>A 74점</span>) 간 <strong>크로스 시스템 스윙 등급 괴리</strong>가 존재하고, ② 20주선(<span class='code-badge'>218,875원</span>, <span class='code-badge'>-19.7%</span>)·60주선(<span class='code-badge'>218,078원</span>, <span class='code-badge'>-19.4%</span>) 하방 역배열 및 MACD 음(-) 영역 조정 중이므로 일괄 매수를 지양하고, <strong><span class='code-badge'>2026.12.31</span> 신공장 부지 공시 · <span class='code-badge'>2027.02</span> 초 빅테크 CapEx/AI 스프레드(<span class='code-badge'>166bp→120~130bp</span>) 안정화 · <span class='code-badge'>2027.02.08</span> <span class='code-badge'>Stage 5</span> <span class='code-badge'>preBars(HI)</span>(P4·M15X) 창구 진입</strong> 이벤트를 확인하며 <span class='code-badge'>Buy2(175,800원)</span>~<span class='code-badge'>Buy3(178,580원)</span> 및 하방 눌림 시 <span class='code-badge'>Buy1(78,600원)</span> 오름차순 분할 집행을 엄수합니다.<br>• <strong>기보유자 관리 전략 (상단 목표가 + 2단계 보호핀 + 2차 사이클 선행성 경계)</strong>: 확률가중 기대가치가 양(+) (<span class='code-badge'>🛡️ +9.0% / 🚀 +21.4%</span>)이므로 추세 보유가 유효합니다. 20일 POC 상단(<span class='code-badge'>186,740원</span>) 돌파 안착 시 2단계 본절 보호핀 <strong><span class='code-badge'>173,223원</span></strong>을 가동하고, 과거 2차 사이클에서 실적 피크보다 <strong>14~17개월 선행</strong>해 주가 고점을 형성했던 패턴과 PER 30배+ 과열 후 <span class='code-badge'>-46~-62%</span> 급락 이력을 잊지 말고 <strong>TP1(<span class='code-badge'>🛡️ 261,000원 / 🚀 268,830원</span>)</strong> 및 주봉 MFI(14) 80 도달 시 기계적 분할 익절을 실행합니다.</div>
+            <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>-</div>
         </div>
         <details class="thesis-details">
-            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (5건)</summary>
-            <ul><li>[26.09.16] [투자자 가설 2] [검증 완료]: HBM 및 후공정 위주의 AI 투자 랠리 속에서 레거시 전공정 식각 소모품(SiC Ring)의 실적 턴어라운드 강도와 낸드 고단화 수혜가 과장된 것 아닌가?</li><li>[26.10.06] [투자자 가설 3] [검증 완료]: Solid SiC는 전통적으로 3D NAND의 수혜주로 알려져 있는데, 선단 DRAM(1b/1c 및 HBM)에서의 SiC 링 침투율(현재 5~10%)이 S-Curve Phase 2(10% 돌파)로 ...</li><li>[26.10.09] [투자자 가설 4] [검증 완료]: 순수 DART 3Y 멀티플 기반 보수적 목표가(🛡️대안 B) 대비, 2026.2Q 영업이익 YoY +37.7%·ROE 15.1% 고성장(+8%)과 S-Curve Phase 2 골든 스위트스팟(+10...</li><li>[26.10.15] [투자자 가설 5] [검증 완료]: 10월 중순 글로벌 트렌드 3Q 실적 차별화 국면에서 주가가 222,000원으로 단기 조정받아 20주선(242,800원)을 하회했는데, 60주선(214,293원) 지지와 배당수익률(0.64%) 상승...</li></ul>
+            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (8건)</summary>
+            <ul><li>[아카이브 ID] 구 가설 내용 (v5.2 이하): 처리 상태</li><li>[**ARC-1**] 구 가설 1·2 (V-NAND 1차 <span class='code-badge'>28.5%</span> + HBM/DRAM 2차 <span class='code-badge'>12.0%</span> 더블 S-Curve): <strong>🚫 침투율 제거 후 <span class='code-badge'>H1</span> 통합</strong></li><li>[**ARC-2**] 구 가설 3 (OPM <span class='code-badge'>28~31%+</span>) + 구 가설 5 (DOL & 케이씨 수수료 2% 통설): <strong>🔄 <span class='code-badge'>H3</span> 통합 + 수치 교정</strong></li><li>[**ARC-3**] 구 가설 4 (Capa 병목) & 구 가설 6 (현금흐름·역DCF): <strong>🔄 <span class='code-badge'>H2</span>·<span class='code-badge'>H4</span> 승계 고도화</strong></li></ul>
+        </details>
+    </div>
+    
+    <div class="stock-card" data-name="파크시스템스" data-status="holding">
+        <div class="card-header">
+            <div class="title-wrap">
+                <span class="stock-title">파크시스템스</span>
+                <div class="status-btn-group">
+                    <button type="button" class="status-btn btn-holding active" onclick="updateStockStatus('파크시스템스', 'holding', event)">💼 보유</button>
+                    <button type="button" class="status-btn btn-watchlist " onclick="updateStockStatus('파크시스템스', 'watchlist', event)">👀 관심</button>
+                </div>
+                <span class="chip-metric">👑 PBR 1위</span>
+                
+                
+                <span class="chip-regime">🔄 4대레짐변화검토</span>
+                
+                
+                <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목S등급(24M·가동99%)</span>
+                
+                <span class="update-date">(26.12.25)</span>
+            </div>
+            <div class="price-pill">현재가: 163,100원</div>
+        </div>
+        <div class="badges-row">
+            <div class="badge-line">🧭 <strong>S-Curve:</strong> -</div>
+            <div class="badge-line">🛡️ <strong>밸류체인:</strong> -</div>
+        </div>
+        
+        <div class="core-action-bar">
+            <div class="action-card stop-card">
+                <div class="act-label">🚨 1단계 고정 안전핀 (Hard Stop)</div>
+                <div class="act-val stop-val">32,380원</div>
+                <div class="act-sub">분할매수가: 1차 34,080원 | 2차 92,060원 | 3차 150,050원</div>
+            </div>
+            <div class="action-card target-card">
+                <div class="act-label">🎯 1차 목표가 (Base / TP1)</div>
+                <div class="act-val target-val">Base: 🛡️B: 363,260원 (+122.7%)</div>
+                <div class="act-sub">실전 손익비: G1 0.00:1 | G2 4.54:1</div>
+            </div>
+        </div>
+        
+        <div class="metrics-grid">
+            <div class="metric-box bull">
+                <div class="m-label">Bull (호황 목표가)</div>
+                <div class="m-val">🛡️B: 406,850원 (+149.4%)<br>🚀A: 520,430원 (+219.1%)</div>
+            </div>
+            <div class="metric-box base">
+                <div class="m-label">Base (기본 적정가)</div>
+                <div class="m-val">🛡️B: 363,260원 (+122.7%)<br>🚀A: 453,590원 (+178.1%)</div>
+            </div>
+            <div class="metric-box bear">
+                <div class="m-label">Bear (하방 지지선)</div>
+                <div class="m-val">34,080원 (-79.1%)</div>
+            </div>
+            <div class="metric-box dcf">
+                <div class="m-label">역DCF 실질 요구성장률 / 손익비</div>
+                
+        <div class="growth-chips-row">
+            <span class="growth-chip eq">주주(Eq) +36.02%(정규화)</span>
+            <span class="growth-chip ev">실질(EV) +35.24%</span>
+            
+        </div>
+        <div class="rr-line">손익비: <strong>G1 0.00:1 | G2 4.54:1</strong></div>
+        
+            </div>
+        </div>
+        <div class="triggers-box">
+            <div class="t-row"><strong>🎯 의견/밴드:</strong> -</div>
+            <div class="t-row buy-t"><strong>🔵 매수 트리거:</strong><br>-</div>
+            <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>-</div>
+        </div>
+        <details class="thesis-details">
+            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (6건)</summary>
+            <ul><li>[**H3**<br/>(`2026-12-25` 유지)] <strong>[무증설 Capa 천장 돌파 — 미사용 <span class='code-badge'>1,000억</span> 영구 BW · 의왕 청계 부지(<span class='code-badge'>391억</span>) 증설 집행 및 본업 ROE 정상화]</strong>:<br/>수원 생산시설 재포화(<span class='code-badge'>98.51%</span>, <span class='code-badge'>43명</span> 고정) 및 <span class='code-badge'>1,000억</span> 영구 BW 자본 계상에 따른 표면 ROE(<span class='code-badge'>5.21%</span>·본업 NOPAT ROE <span class='code-badge'>6.17%</span>) 하락(<span class='code-badge'>⚖️ A/B 분리 판독</span> 촉발)을 신규 증설(<span class='code-badge'>연 100대+</span>) 및 고부가 계측 M&A 집행으로 돌파한다. (<strong>🟡 관찰 (천장 가드 · A/B 분리판독 유지)</strong>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): • <strong>① QoQ (자본·Capa)</strong>: 산업용 생산능력 <span class='code-badge'>1Q 21대 ➔ 1H 44대 ➔ 9M 67대</span>(분기 <span class='code-badge'>~22~23대</span> 정체), 생산인원 <span class='code-badge'>43명</span> 고정<br/>• <strong>② YoY 단독 (자본·환원)</strong>: <span class='code-badge'>26.06.08</span> 0% 영구 BW <span class='code-badge'>1,000억</span>(행사가 <span class='code-badge'>267,747원</span>, 희석 <span class='code-badge'>5.33%</span>, 리픽싱 <span class='code-badge'>0건</span>, 전액 은행 예금 미사용) / <span class='code-badge'>26.12.16</span> 50억 자사주 신탁계약(<span class='code-badge'>26.12~27.06</span>) 체결 / <span class='code-badge'>26.12.09</span> 캐피탈그룹 <span class='code-badge'>7.26%</span> 보유<br/>• <strong>③ TTM/연간 추이</strong>: 지배주주지분 <span class='code-badge'>3,388.7억</span>(<span class='code-badge'>+50.5%</span>, 실질 보통주 <span class='code-badge'>~2,389억</span>), 본업 NOPAT ROE <span class='code-badge'>6.17%</span> vs 5Y 중위 <span class='code-badge'>18.20%</span></span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • <span class='code-badge'>3분기보고서(2026.11.13)</span> p.80·131: 영구 BW <span class='code-badge'>1,000억</span> 은행 예금 전액 예치, 의왕 청계 부지 <span class='code-badge'>391.0억</span> 양...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: • <strong>① [1순위 선행 KPI]</strong>: <span class='code-badge'>2027.1H</span> 내 신규 생산라인 증설 착공(연간 산업용 Capa <span class='code-badge'>≥ 100대</span> 또는 생산인원 <span class='code-badge'>> 55명</span>) 공시 부재 시 <span class='code-badge'>--capa-expand</span> 영구 보류 / <span class='code-badge'>1,000억</span>의 비본업 고밸류 적자 기업 집행 시 즉시 <strong><span class='code-badge'>[약화]</span></strong>.<br/>• <strong>② [2순위 재무 하한]</strong>: 해외 인수 자회사(<span class='code-badge'>Accurion·Lyncee Tec·RMN</span>) 합산 연간 영업적자 <strong><span class='code-badge'>> 30억</span></strong> 장기화 및 영업권 손상차손 발생 시 즉시 <strong><span class='code-badge'>[약화]</span></strong> 강등.</span></li><li>[**H4**<br/>(`2026-12-25` 보강)] <strong>[과천 신사옥 CapEx 종료 후 현금창출(OCF→FCF) 정상화 & 무헤지 원화 강세(FX) 리스크 통제]</strong>:<br/>과천 사옥(<span class='code-badge'>781.4억</span>, <span class='code-badge'>2026.03</span> 준공) CapEx 종료로 보고 FCF(<span class='code-badge'>-539.7억</span>)가 오너 정규화 FCF(<span class='code-badge'>+209.1억</span>) 이상으로 회귀하고, 무헤지 외환손실(<span class='code-badge'>3Q26 84억</span>) 충격을 본업 OCF 확대와 외환 관리로 흡수한다. (<strong>🟡 검증 중 (무헤지 FX 잠식 · OCF 전환 대기)</strong>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): • <strong>① QoQ (현금·환손익)</strong>: 3Q26 외환손실 <strong><span class='code-badge'>84억</span></strong>(분기 OP의 <span class='code-badge'>69.7%</span> 잠식, <span class='code-badge'>DR:DRP220261225-A48</span>) vs 2Q26말 재고 <span class='code-badge'>611.9억</span>·채권 <span class='code-badge'>569.1억</span>(<span class='code-badge'>DR:DRP220261225-A44</span>)<br/>• <strong>② YoY 단독 (9M 누적)</strong>: 9M26 외화환산손실 <strong><span class='code-badge'>55.30억</span></strong>(<span class='code-badge'>+167.8% YoY</span>) + 파생상품거래손실 <span class='code-badge'>10.37억</span>, 분기순이익 <span class='code-badge'>118.43억</span>(<span class='code-badge'>-58.7% YoY</span>, PDF p.80)<br/>• <strong>③ TTM 추이</strong>: SSOT 보고 FCF <strong><span class='code-badge'>-539.7억</span></strong> / 오너 FCF <strong><span class='code-badge'>+209.1억</span></strong> / Mid-Cycle 5Y FCF <strong><span class='code-badge'>+227.0억</span></strong> / SSOT 순차입금 <strong><span class='code-badge'>-301.3억</span></strong>(순현금)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • <span class='code-badge'>3분기보고서(2026.11.13)</span> p.80: 9M26 감가상각 <span class='code-badge'>73.07억</span> + 무형상각 <span class='code-badge'>6.63억</span> + 외화환산손실 <span class='code-badge'>55.30억</span>...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: • <strong>① [1순위 선행 KPI]</strong>: 통화 헤지 <span class='code-badge'>0원</span> 상태에서 원/달러 <strong><span class='code-badge'>< 1,300원</span></strong> 하회 장기화 및 순금융손실 2개 분기 연속 <strong><span class='code-badge'>> 50억</span></strong> 발생 시 경보.<br/>• <strong>② [2순위 현금흐름 하한]</strong>: <span class='code-badge'>4Q26~1H27</span> 2개 분기 합산 연결 영업현금흐름(OCF) <strong><span class='code-badge'>< +100억</span></strong> 또는 <span class='code-badge'>FY2027</span> 연간 보고 FCF <strong><span class='code-badge'>< -50억</span></strong> 재발 시 즉시 <strong><span class='code-badge'>[약화]</span></strong> 강등.</span></li><li>[아카이브 ID (이관일)] 기존 가설 요지: 이관 / 폐기 사유</li><li>[**구 H4**<br/>(`2026-11-26` ➔ `2026-12-02` 이관)] 펀더멘털(유형 A) vs 주봉 <span class='code-badge'>C등급(34점)</span> 역배열 괴리 해소 및 <span class='code-badge'>1단계 초입 고정 안전핀</span> 손절: <span class='code-badge'>Rule 12(v5.3)</span>에 따라 기술적 추세(주봉 스윙·20주선·MACD) 및 가격 손절선(안전핀) 등 <strong>SOP 매매 규칙은 펀더멘털 가설 매트릭스에서 완전 분리</strong></li></ul>
         </details>
     </div>
     
@@ -1213,15 +1297,15 @@
                 </div>
                 <span class="chip-metric">👑 PBR 1위</span>
                 <span class="chip-free-opt">🎁 무상콜옵션 (할증0%)</span>
-                <span class="chip-sotp">🏛️ SOTP분리(비영업 45%)</span>
+                <span class="chip-sotp">🏛️ SOTP분리(비영업 54%)</span>
                 <span class="chip-regime">🔄 4대레짐변화검토</span>
                 
-                <span class="chip-sotp" style="background:rgba(249,115,22,0.18);border-color:rgba(249,115,22,0.45);color:#fdba74;">🔥 10%변곡점(12.0%)</span>
-                <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목A등급(20M·가동88%)</span>
+                
+                <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목A등급(20M·가동85%)</span>
                 <span class="chip-regime" style="background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.42);color:#7dd3fc;">💰 분리과세적격(성향15%)</span>
-                <span class="update-date">(26.10.24)</span>
+                <span class="update-date">(26.12.25)</span>
             </div>
-            <div class="price-pill">현재가: 52,000원</div>
+            <div class="price-pill">현재가: 41,400원</div>
         </div>
         <div class="badges-row">
             <div class="badge-line">🧭 <strong>S-Curve:</strong> -</div>
@@ -1231,38 +1315,38 @@
         <div class="core-action-bar">
             <div class="action-card stop-card">
                 <div class="act-label">🚨 1단계 고정 안전핀 (Hard Stop)</div>
-                <div class="act-val stop-val">44,850원</div>
-                <div class="act-sub">분할매수가: 1차 47,210원 | 2차 52,000원 | 3차 53,040원</div>
+                <div class="act-val stop-val">32,820원</div>
+                <div class="act-sub">분할매수가: 1차 34,550원 | 2차 40,070원 | 3차 42,950원</div>
             </div>
             <div class="action-card target-card">
                 <div class="act-label">🎯 1차 목표가 (Base / TP1)</div>
-                <div class="act-val target-val">Base: 🛡️B: 80,940원 (+55.7%)</div>
-                <div class="act-sub">실전 손익비: G1 6.04:1 | G2 4.99:1</div>
+                <div class="act-val target-val">Base: 🛡️B: 49,030원 (+18.4%)</div>
+                <div class="act-sub">실전 손익비: G1 1.11:1 | G2 1.51:1</div>
             </div>
         </div>
         
         <div class="metrics-grid">
             <div class="metric-box bull">
                 <div class="m-label">Bull (호황 목표가)</div>
-                <div class="m-val">🛡️B: 114,100원 (+119.4%)<br>🚀A: 133,500원 (+156.7%)</div>
+                <div class="m-val">🛡️B: 61,580원 (+48.7%)<br>🚀A: 65,890원 (+59.2%)</div>
             </div>
             <div class="metric-box base">
                 <div class="m-label">Base (기본 적정가)</div>
-                <div class="m-val">🛡️B: 80,940원 (+55.7%)<br>🚀A: 91,460원 (+75.9%)</div>
+                <div class="m-val">🛡️B: 49,030원 (+18.4%)<br>🚀A: 51,480원 (+24.3%)</div>
             </div>
             <div class="metric-box bear">
                 <div class="m-label">Bear (하방 지지선)</div>
-                <div class="m-val">47,210원 (-9.2%)</div>
+                <div class="m-val">34,550원 (-16.5%)</div>
             </div>
             <div class="metric-box dcf">
                 <div class="m-label">역DCF 실질 요구성장률 / 손익비</div>
                 
         <div class="growth-chips-row">
-            <span class="growth-chip eq">주주(Eq) +6.55%</span>
-            <span class="growth-chip ev">실질(EV) +8.21%</span>
-            <span class="growth-chip sotp">본업EV +3.50%</span>
+            <span class="growth-chip eq">주주(Eq) -2.26%</span>
+            <span class="growth-chip ev">실질(EV) -1.74%</span>
+            <span class="growth-chip sotp">본업EV -8.94%</span>
         </div>
-        <div class="rr-line">손익비: <strong>G1 6.04:1 | G2 4.99:1</strong></div>
+        <div class="rr-line">손익비: <strong>G1 1.11:1 | G2 1.51:1</strong></div>
         
             </div>
         </div>
@@ -1272,8 +1356,8 @@
             <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>-</div>
         </div>
         <details class="thesis-details">
-            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (3건)</summary>
-            <ul><li>[**가설 1 (본업 레버리지 & Step 1.2 3축 병목)**:<br>아산 제2공장 초기 감가상각비 부담을 가동률 상승(`87.8%`)과 잉곳 수직계열화(원재료 단가 `-23.2%`)로 돌파하며, TEL 극저온(Cryo) 식각 장비 도입(침투율 `~11.5%`, 🔥10% 언저리 변곡점)의 최대 OEM 수혜를 독식한다.] <span class='code-badge'>2026-09-11</span> /<br><strong><span class='code-badge'>2026-10-23</span></strong> (<strong>① 차기 분기(3Q26) 영업이익 <span class='code-badge'>< 221.1억 원</span>(직전분기 260.2억 대비 <span class='code-badge'>-15%</span> 하회) 또는 분기 지배주주 EPS <span class='code-badge'>< 819원</span> 기록 시 즉시 <span class='code-badge'>[약화]</span>로 강등</strong><br><strong>② 아산 공장 합산 가동률 <span class='code-badge'>< 75.0%</span> 또는 분기 OPM <span class='code-badge'>< 20.0%</span> 하락 시 <span class='code-badge'>[약화]</span> 강등</strong>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): • 아산 1·2공장 시간 가동률 (<span class='code-badge'>2Q26 87.77%</span>, 원가기준 <span class='code-badge'>88.89%</span>)<br>• 잉곳 평균 매입단가 (<span class='code-badge'>141,094원/kg</span>, YoY <span class='code-badge'>-23.2%</span>)<br>• 분기 영업이익률 (<span class='code-badge'>2Q26 28.88%</span>, 반기 <span class='code-badge'>25.79%</span>)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: <strong>[2026.1Q ➔ 2026.2Q 실측]</strong><br>• 매출액: <span class='code-badge'>934.0억 ➔ 900.9억</span> (<strong>QoQ <span class='code-badge'>-3.5%</span></strong>, YoY **`...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>🔥 [강화]</strong><br>(매출 소폭 조정에도 고부가 믹스·원가 절감으로 OP QoQ <span class='code-badge'>+22.2%</span> 서프라이즈)</span></li><li>[**가설 2 (Step 1.5 SOTP & 무이자 EB 리파이낸싱 + 365억 비과세 감액배당)**:<br>보유 하나마이크론 지분(`3,231.5억`)을 활용한 1,000억 무이자(0.0%) EB 발행(동사 신주 희석 0%)으로 차입금 이자부담을 절감하고, 364.96억(주당 `1,892원`) 비과세 감액배당으로 코리아 디스카운트를 해소한다.] <span class='code-badge'>2026-10-16</span> /<br><strong><span class='code-badge'>2026-10-23</span></strong> (<strong>① <span class='code-badge'>2026.10.28</span> 임시주총 감액배당 안건 부결 또는 2026~2027년 결산 시 실제 비과세 배당 미집행(DPS <span class='code-badge'>< 500원</span>) 시 즉시 <span class='code-badge'>[약화]</span>로 강등</strong><br><strong>② 하나마이크론 주가가 <span class='code-badge'>20,000원</span> 하회하여 2027.09 이후 1,000억 EB 조기상환(Put Option) 현금 유출 발생 시 <span class='code-badge'>[약화]</span> 강등</strong>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): • <span class='code-badge'>2026.09.14</span> 1,000억 0.0% EB 발행 (은행차입금 900억 상환)<br>• <span class='code-badge'>2026.10.28</span> 임시주총 자본준비금 <span class='code-badge'>364.96억</span> 전입 (세율 0% 비과세 배당)<br>• SOTP 순수 본업 ROIC (<span class='code-badge'>18.53%</span>)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: <strong>[재무·현금흐름 QoQ/반기 추이]</strong><br>• 반기 OCF: <span class='code-badge'>662.2억</span>(YoY <span class='code-badge'>+57.1%</span>) / 반기 FCF: **`+440.9억...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>🔥 [강화]</strong><br>(신주 희석 0% 차환 + 세율 0% 감액배당 365억 전입으로 주주환원 질적 도약)</span></li><li>[**가설 3 (단독 미공시 SiC 링 & 702억 실리콘 음극재 — 무상 콜옵션 분리 및 리스크 통제)**:<br>기타 부품(`10.11%`) 내 SiC 링과 702억 실리콘 음극재(`27.06.30` 준공 연기, 매출 `0.0%`)는 현시점 멀티플 할증에서 0원으로 배제(무상 콜옵션)하고 초기 상각비만 선차감하여 보수적 정합성을 유지한다.] <span class='code-badge'>2026-09-11</span> /<br><strong><span class='code-badge'>2026-10-23</span></strong> (<strong>① 702억 실리콘 음극재 라인 준공(<span class='code-badge'>27.06.30</span>) 후 가동 지연으로 연간 영업적자 <span class='code-badge'>> 70억 원</span> 발생 시 <span class='code-badge'>[폐기]</span>(가치 차감 전환)</strong><br><strong>② 베트남 <span class='code-badge'>HANA MICRON VINA</span> 채무보증(<span class='code-badge'>2,608.6억</span>) 대위변제 발생 또는 최대주주 담보주식(<span class='code-badge'>472.5만 주</span>) 반대매매 실행 시 전체 투자의견 <span class='code-badge'>[폐기]</span></strong>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): • 기타 부품(SiC 등 묶음) 매출 비중 (<span class='code-badge'>26.1H 10.11% < 30%</span>)<br>• 실리콘 음극재 702억 투자 종료일 (<span class='code-badge'>2025.06.30 ➔ 2027.06.30</span> 2년 연기)<br>• 베트남 계열사(<span class='code-badge'>VINA</span>) 채무보증 (<span class='code-badge'>2,608.6억</span>, 자기자본 <span class='code-badge'>42.5%</span>) 및 모회사 주식담보 (<span class='code-badge'>472.5만 주</span>)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: <strong>[기타 부품(SiC 등) 반기 추이]</strong><br>• 2025년 연간 <span class='code-badge'>350.0억(12.53%)</span> ➔ 2026.1H `185.6억(10.11%...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>🟡 [유지 / 보수적 통제]</strong><br>(음극재 일정 연기 및 채무보증·담보 오버행 존재 ➔ 할증 0% 및 Base PBR 할인 유지)</span></li></ul>
+            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (7건)</summary>
+            <ul><li>[**`H4` [`0원 격리 콜옵션` 신사업 & 최대주주 담보(`73.49%`)·VINA 보증 통제]**:<br>단독 미공시 기타부품(SiC `10.9%`)과 702억 음극재(`27.08` 지연)는 **`0원 격리 콜옵션`**으로 격리하고, 최대주주 담보(`12/28` 400억 만기 임박) 및 VINA `USD 2억` 연대보증의 본업 전이를 차단한다.] <span class='code-badge'>2026-09-11</span> /<br><strong><span class='code-badge'>2026-12-25</span></strong> (<strong>① [1순위 신사업 KPI]</strong> 702억 음극재 라인 준공(<span class='code-badge'>27.08</span>) 후 양산 수주 부재로 연 영업적자 <strong><span class='code-badge'>> 70억 원</span></strong> 또는 자산 손상차손 인식 시 <span class='code-badge'>[폐기]</span>(가치 차감 전환)<br><strong>② [2순위 거버넌스 치명타]</strong> <strong><span class='code-badge'>12/28</span> 대신증권 400억 등 최대주주 담보주식 반대매매 실행</strong> 또는 <span class='code-badge'>HANA MICRON VINA</span> <span class='code-badge'>USD 2억</span> 연대보증 대위변제 발생 시 전체 의견 즉시 <span class='code-badge'>[폐기]</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): • 기타부품(SiC 등) <span class='code-badge'>9M 303.3억(10.9%)</span>, 단독 미공시(<span class='code-badge'>DR:DRP120261225-A09[S]</span>); 건설중인자산 <span class='code-badge'>528.5억</span>(+53.2%, 음극재 <span class='code-badge'>702억</span> 혼재·<span class='code-badge'>27.08</span> 지연, <span class='code-badge'>CE-A6961D</span>)<br>• <strong><span class='code-badge'>12.21</span> 최대주주 지분 <span class='code-badge'>73.49%</span>(<span class='code-badge'>472.5만주</span>) 담보 3건 3개월 단기연장 & 대신증권 <span class='code-badge'>400억</span> <span class='code-badge'>12/28</span> 만기 임박(<span class='code-badge'>CE-3C377B</span>)</strong><br>• 4년 연속 순손실 <span class='code-badge'>VINA</span> 누적 <span class='code-badge'>-941.6억</span> · <span class='code-badge'>USD 2억</span> 연대보증(자본 43.8%, <span class='code-badge'>CE-E3D65D</span>)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • <strong>① QoQ(<span class='code-badge'>2Q26→3Q26</span>)</strong>: 건설중인자산 <span class='code-badge'>528.5억</span> 확대, 전사 매출 <span class='code-badge'>+5.3%</span>·OP <span class='code-badge'>+4.2%</span><br>• **② ...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>🟠 [경계 / 12/28 담보 집중감시]</strong><br>*(직전 <span class='code-badge'>🟡 리스크 통제</span> → <span class='code-badge'>12/28</span> 400억 만기·음극재 지연 반영 수위 격상)*</span></li><li>[**구 가설 4 (`TEL 극저온 Cryo 식각 10% 변곡점 — 침투율 12.0% 리레이팅`)**] <span class='code-badge'>2026-12-03</span>: v5.3.2 <span class='code-badge'>No-Source-No-Boost</span> 교차검증 결과 전방 침투율 실측 출처 부재로 차단(<span class='code-badge'>0.0%</span>, <span class='code-badge'>Zone D</span>) 및 <span class='code-badge'>2026-12-25</span> 기준 관련 근거(`DR:DRP12026...</li><li>[**구 가설 5 (`2nm GAA / HBM4 SiC 링 차세대 S-Curve`)**] <span class='code-badge'>2026-12-03</span>: DART 단독 매출 분리 공시 전까지 <span class='code-badge'>0원 격리 콜옵션</span> 상태이므로 신사업 격리·통제 축으로 통합.</li><li>[**구 가설 6 (`H5 — K자형 낸드 양극화 & 본업 저평가`)**] <span class='code-badge'>2026-12-03</span>: 활성 가설 4개 압축 원칙에 따라 아카이브 분리.</li></ul>
         </details>
     </div>
     
@@ -1287,15 +1371,15 @@
                 </div>
                 <span class="chip-metric">👑 PBR 1위</span>
                 <span class="chip-free-opt">🎁 무상콜옵션 (할증0%)</span>
-                <span class="chip-sotp">🏛️ SOTP분리(비영업 21%)</span>
+                
                 <span class="chip-regime">🔄 4대레짐변화검토</span>
                 
-                <span class="chip-sotp" style="background:rgba(249,115,22,0.18);border-color:rgba(249,115,22,0.45);color:#fdba74;">🔥 10%변곡점(14.8%)</span>
-                <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목S등급(24M·가동95%)</span>
+                
+                <span class="chip-metric" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">🔒 병목A등급(18M·가동95%)</span>
                 <span class="chip-regime" style="background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.42);color:#7dd3fc;">⚠️ 자사주환원절벽주의</span>
-                <span class="update-date">(26.10.24)</span>
+                <span class="update-date">(26.12.26)</span>
             </div>
-            <div class="price-pill">현재가: 31,000원</div>
+            <div class="price-pill">현재가: 33,100원</div>
         </div>
         <div class="badges-row">
             <div class="badge-line">🧭 <strong>S-Curve:</strong> -</div>
@@ -1305,49 +1389,49 @@
         <div class="core-action-bar">
             <div class="action-card stop-card">
                 <div class="act-label">🚨 1단계 고정 안전핀 (Hard Stop)</div>
-                <div class="act-val stop-val">28,120원</div>
-                <div class="act-sub">분할매수가: 1차 29,140원 | 2차 31,000원 | 3차 31,870원</div>
+                <div class="act-val stop-val">24,980원</div>
+                <div class="act-sub">분할매수가: 1차 26,300원 | 2차 30,830원 | 3차 32,600원</div>
             </div>
             <div class="action-card target-card">
                 <div class="act-label">🎯 1차 목표가 (Base / TP1)</div>
-                <div class="act-val target-val">Base: 🛡️B: 43,240원 (+39.5%)</div>
-                <div class="act-sub">실전 손익비: G1 8.74:1 | G2 4.85:1</div>
+                <div class="act-val target-val">Base: 🛡️B: 35,810원 (+8.2%)</div>
+                <div class="act-sub">실전 손익비: G1 0.40:1 | G2 1.16:1</div>
             </div>
         </div>
         
         <div class="metrics-grid">
             <div class="metric-box bull">
                 <div class="m-label">Bull (호황 목표가)</div>
-                <div class="m-val">🛡️B: 50,810원 (+63.9%)<br>🚀A: 55,890원 (+80.3%)</div>
+                <div class="m-val">🛡️B: 41,960원 (+26.8%)<br>🚀A: 33,570원 (+1.4%)</div>
             </div>
             <div class="metric-box base">
                 <div class="m-label">Base (기본 적정가)</div>
-                <div class="m-val">🛡️B: 43,240원 (+39.5%)<br>🚀A: 46,700원 (+50.6%)</div>
+                <div class="m-val">🛡️B: 35,810원 (+8.2%)<br>🚀A: 30,050원 (-9.2%)</div>
             </div>
             <div class="metric-box bear">
                 <div class="m-label">Bear (하방 지지선)</div>
-                <div class="m-val">29,600원 (-4.5%)</div>
+                <div class="m-val">26,300원 (-20.5%)</div>
             </div>
             <div class="metric-box dcf">
                 <div class="m-label">역DCF 실질 요구성장률 / 손익비</div>
                 
         <div class="growth-chips-row">
-            <span class="growth-chip eq">주주(Eq) -11.27%</span>
-            <span class="growth-chip ev">실질(EV) -26.41%</span>
-            <span class="growth-chip sotp">본업EV -33.41%</span>
+            <span class="growth-chip eq">주주(Eq) -3.13%</span>
+            <span class="growth-chip ev">실질(EV) -18.00%</span>
+            
         </div>
-        <div class="rr-line">손익비: <strong>G1 8.74:1 | G2 4.85:1</strong></div>
+        <div class="rr-line">손익비: <strong>G1 0.40:1 | G2 1.16:1</strong></div>
         
             </div>
         </div>
         <div class="triggers-box">
-            <div class="t-row"><strong>🎯 의견/밴드:</strong> <strong>적극 매수 (Strong Buy — 압도적 안전마진 & S등급 24개월 본업 구조적 병목 리레이팅)</strong></div>
-            <div class="t-row buy-t"><strong>🔵 매수 트리거:</strong><br>• <strong>1차 정찰병 (비중 30% — 과매도 침체권 눌림목 선취매):</strong> 주가 <strong><span class='code-badge'>29,140원</span></strong><br>• (일봉 Slow Stochastic(12,5,5) <strong><span class='code-badge'>%K = 10.4% / %D = 12.3%</span></strong>로 <span class='code-badge'>%K ≤ 20</span> 과매도 침체권에 진입한 상태이며, 주봉 볼린저밴드 하단(<span class='code-badge'>28,892원</span>) 및 Bear 지지선(<span class='code-badge'>29,600원</span>, PBR 0.74배) 인접 구간이므로 하단 눌림 및 <span class='code-badge'>%K</span> 골든크로스 확인 시 30% 선진입).<br>• <strong>2차 본대 투입 (비중 40% — 현재가 지지 & 5일선 회복 안착):</strong> 주가 <strong><span class='code-badge'>31,000원</span></strong><br>• (현재 일봉 종가 <span class='code-badge'>31,000원</span> 지지 및 5일선(<span class='code-badge'>31,490원</span>) 회복 확인 시 40% 본대 투입).<br>• <strong>3차 확인사살 (비중 30% — 일봉 20일 최다 매물대 진입 안착):</strong> 주가 <strong><span class='code-badge'>31,870원</span></strong><br>• (일봉 20일 최다 매물대(5칸 POC: <span class='code-badge'>31,870원 ~ 33,690원</span>, 거래비중 <span class='code-badge'>35.1%</span>) 하단 진입 및 거래량(20일 평균 <span class='code-badge'>23,370주</span>, 현 <span class='code-badge'>0.58배</span>) 반등 확인 시 잔여 30% 투입 완성. <strong>3분할 완성 평단가 <span class='code-badge'>30,703원</span> < 1차 목표가 <span class='code-badge'>43,240원</span> 대비 기대수익 <span class='code-badge'>+40.8%</span> [대안A <span class='code-badge'>46,700원</span> 대비 <span class='code-badge'>+52.1%</span>] 검증 완료 ✅</strong>).</div>
-            <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>• <strong>[포지션 방어 이원화 (1·2단계 이중 안전핀 vs 상승 허리 주봉 20주선 홀딩)]:</strong><br>• <strong>🚨 1단계 초입 고정 안전핀 (진입 직후 ~ 수익률 +15% 미만):</strong> 1차 매수가(<span class='code-badge'>29,140원</span>, <span class='code-badge'>-3.5%</span>) 및 3분할 완성 평단가(<span class='code-badge'>30,703원</span>, <span class='code-badge'>-8.4%</span>) 아래로 설정된 <strong><span class='code-badge'>28,120원</span></strong>을 일봉 종가 기준 하향 이탈 시 기계적 손절.<br>• <strong>🛡️ 2단계 매물대 돌파 후 트레일링 보호핀:</strong> 주가가 일봉 20일 매물대 상단(<span class='code-badge'>33,690원</span>)을 완전히 돌파·안착한 이후에만 보호핀을 20일 매물대 하단(<span class='code-badge'>31,870원</span>) -3%인 <strong><span class='code-badge'>30,914원</span></strong>으로 격상하여 완성 평단가(<span class='code-badge'>30,703원</span>) 이상의 본절·수익을 철벽 방어.<br>• <strong>상승 허리 (평단가 대비 수익률 ≥ +15% & 주봉 20주선 위):</strong> 단기 음봉 노이즈는 <strong>100% 무시</strong>하고, <strong>주봉 종가가 주봉 20주 이동평균선(<span class='code-badge'>33,235원</span>)을 깨기 전까지 끝까지 추세 홀딩</strong>.<br>• <strong>[1단계 반타작 익절 (보유 물량의 50% 차익 실현 — 🛡️대안 B vs 🚀대안 A 병기)]:</strong><br>• 단기 회전이 필요할 경우 <strong>TP1(<span class='code-badge'>37,250원</span>, +20.2%)</strong>에서 일부 비중을 조절할 수 있으며, 주력 <strong>Base 1차 목표가(<span class='code-badge'>🛡️대안B 43,240원 / 🚀대안A 46,700원</span>)</strong> 도달 시 <strong>주봉 MFI(14)(현재 <span class='code-badge'>63.7</span>) < 50</strong>(수급 고갈)이면 즉시 50% 분할 익절하고, <strong>주봉 MFI(14) ≥ 50</strong>이면 익절을 보류하고 <strong>Bull 목표가(<span class='code-badge'>🛡️대안B 50,810원 / 🚀대안A 55,890원</span>)</strong>까지 추세 추종.<br>• <strong>[2단계 잔여 물량(50%) 전량 청산 — 3대 고점경보 시그널 (하나라도 발생 시 즉시 매도)]:</strong><br>• <strong>🚨 고점경보 1호 (수급 과열 이탈):</strong> 주봉 MFI(14)가 80 이상 과열권 진입 후 <strong>80 아래로 하향 이탈</strong> 시 (현재 주봉 MFI <strong><span class='code-badge'>63.7</span></strong>, 최근 12주 최고 <strong><span class='code-badge'>66.6</span></strong>으로 과열 징후 전혀 없음 — <strong>정상 ✅</strong>).</div>
+            <div class="t-row"><strong>🎯 의견/밴드:</strong> -</div>
+            <div class="t-row buy-t"><strong>🔵 매수 트리거:</strong><br>-</div>
+            <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>-</div>
         </div>
         <details class="thesis-details">
-            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (5건)</summary>
-            <ul><li>[**가설 2**<br>(26.10.17 /<br>26.10.24 갱신)] <strong>피팅 3사 중 'OPM 1위(28.8%) vs PER 최하위(6.41배)·PBR 0.77배' 밸류에이션 역전 해소 & 행동주의·승계 배당 모멘텀</strong> (<strong><span class='code-badge'>[진행 중 / 강력 유효]</span></strong><br>(저평가 역전 해소))<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 매출 <span class='code-badge'>QoQ +9.4%</span><br>영업이익 <span class='code-badge'>QoQ +8.3%</span><br>수정EPS <span class='code-badge'>1,288원 ➔ 1,252원</span></span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • 태광(26E PER 9.5배·OPM 19.7%)·성광벤드(PER 13.6배·OPM 23.4%) 대비 하이록은 OPM 28.82% 1위임에도 ...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>차기 분기 영업이익 < <span class='code-badge'>144.4억 원</span>(QoQ -15% 하회) 또는 분기 지배EPS < <span class='code-badge'>1,002원</span> 기록 시 핵심 가설 즉시 <span class='code-badge'>[약화]</span> 강등</strong></span></li><li>[**가설 3**<br>(26.10.17 /<br>26.10.24 갱신)] <strong>본업 시클리컬 대호황(정유·조선·한미 3대 에너지) + 2차 신성장(반도체·AIDC 14.8% 10% 변곡점) 무상 콜옵션 가설</strong> (<strong><span class='code-badge'>[진행 중]</span></strong><br>(본업 대호황 + 무상콜옵션))<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 매출 <span class='code-badge'>QoQ +9.4%</span><br>영업이익 <span class='code-badge'>QoQ +8.3%</span><br>수주 B/B <span class='code-badge'>1.13배</span></span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • 국내 정유 4사 윤활기유 초호황(OPM 35~52%, 석유화학 비중 41.6%) 및 한미 3대 에너지(`Project Star·Power·N...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>DART 분기 Book-to-Bill 비율 < <span class='code-badge'>0.90배</span> (2분기 연속) 하락 또는 석유화학·조선 수주잔고 YoY -20% 급감 시 <span class='code-badge'>[약화]</span> 강등</strong></span></li><li>[**가설 4**<br>(26.10.22 /<br>26.10.24 갱신)] <strong>거버넌스 팩트체크 — 3개년 자사주 소각(13.55%) 완료 후 '주주환원 절벽(Cliff)' 및 오너 개인회사(협동정공·하이록단조) 내부거래 리스크</strong> (<strong><span class='code-badge'>[진행 중 / 요주의 감시]</span></strong><br>(신규 신탁·DPS 추적))<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): 반기 내부거래 <span class='code-badge'>53.8억</span><br>(연환산 <span class='code-badge'>107.6억</span>)<br>현재 자기주식 <span class='code-badge'>0주(0%)</span></span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • 2023년 쿼드운용 합의로 시작된 3개년 자사주 소각(184.5만 주, 399억)이 25.09 완료되어 잔여 자사주 0주(추가 신탁 없을 시...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>2026 결산 DPS < <span class='code-badge'>1,350원</span> 삭감, 배당성향 < <span class='code-badge'>25.0%</span> 후퇴, 또는 협동정공·하이록단조 연간 내부거래 > <span class='code-badge'>150.0억 원</span> 초과 시 목표가 Bear(<span class='code-badge'>29,600원</span>) 강등</strong></span></li><li>[**가설 5**<br>(26.10.24<br>★v4.3 신설)] <strong>Step 1.2 본업 S등급 장기 구조적 병목(가동률 95% · OPM 28.8% · 리드타임 24개월) 해자 프리미엄(<span class='code-badge'>대안 A +8~10%</span>) 및 레드팀 Capa 검증</strong> (<strong><span class='code-badge'>[진행 중 / 강력 유효]</span></strong><br>(S등급 병목 & 레드팀 통과))<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): Fitting 가동률 <span class='code-badge'>95.0%</span><br>Valve 가동률 <span class='code-badge'>73.0%</span><br>OPM 과거중위 대비 <span class='code-badge'>+9.7%p</span></span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • Fitting 95% 풀가동(축A) + 12단계 일원화 OPM 28.82%(축B) + 7대 선급·ASME 원전·API 인증 리드타임 **24...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>경쟁사 Dual-Vendor 진입으로 주력 Valve ASP -10% 이상 인하되거나 Hy-Lok Fitting 가동률 < <span class='code-badge'>80.0%</span> 하락 시 S등급 병목 할증(<span class='code-badge'>+8~10%</span>) 즉시 박탈</strong></span></li></ul>
+            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (7건)</summary>
+            <ul><li>[**H4**<br>(26.10.22 /<br>26.12.26 갱신)] <strong>Step 1.8 K-주주환원 절벽(자사주 <span class='code-badge'>0주</span> · TSR <span class='code-badge'>31.6%</span>) 및 오너 개인회사 내부거래·담보 거버넌스 감시</strong> (<strong><span class='code-badge'>[진행 중 / 요주의 감시]</span></strong><br>(환원절벽 현실화 · 26 결산 대기))<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): • <strong>환원</strong>: 4분기 연속 자사주 <strong><span class='code-badge'>0주</span></strong> · 배당성향 <span class='code-badge'>31.6%</span>(DPS <span class='code-badge'>1,350원</span>)<br>• <strong>내부거래</strong>: 26.3Q 누적 <span class='code-badge'>81.4억</span>(연환산 <span class='code-badge'>108.5억</span>, <span class='code-badge'>YoY +15.0%</span>)<br>• <strong>담보</strong>: <span class='code-badge'>144만주(12.24%)</span> 연장 (<span class='code-badge'>26.12.08</span>)</span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: • DPS <span class='code-badge'>1,350원</span>(배당수익률 <span class='code-badge'>4.07%</span>) 배당소득 분리과세 요건 충족 및 피델리티(<span class='code-badge'>9.96%</span>)·국민연금(<span class='code-badge'>6.20%</span>) 지분 유...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>① [1순위 주주환원 KPI]</strong> 2026 결산 <strong>DPS <span class='code-badge'>< 1,350원</span></strong> 삭감 또는 별도 배당성향 <strong><span class='code-badge'>< 25.0%</span></strong> 후퇴(분리과세 탈락) / <strong>② [2순위 거버넌스 하한]</strong> 오너 개인회사 연간 내부거래 <strong><span class='code-badge'>> 150.0억 원</span></strong> 초과 또는 대주주 담보주식 <strong><span class='code-badge'>> 15.0%</span></strong> 추가 확대 시 즉시 Bear(<span class='code-badge'>26,300원</span>) 강등</span></li><li>[**구 가설 1**<br>(26.09.01 ➔ 26.12.15 병합)] 원화 강세 시 외화자산 환산손실에도 본업 마진으로 방어 가능한가?: <span class='code-badge'>26.3Q</span> 공시에서 외화환산손실(<span class='code-badge'>61.2억</span>) 발생에도 본업 TTM OPM <span class='code-badge'>28.3%</span>·<span class='code-badge'>Core ROIC 11.88%</span> 방어가 실증되어 <strong><span class='code-badge'>[검증 완료]</span></strong> 종료 후, 마진·ASP 방어...</li><li>[**구 가설 6**<br>(26.10.29 ➔ 26.12.15 이관)] <span class='code-badge'>주가 = (수급 + 실적) × 기대감</span> 역학 기반 POC Track 1 분할 매집 및 안전핀 관리: v5.3 가설 압축 규율에 따라 실전 분할 매수가(<span class='code-badge'>26,300 / 30,830 / 32,600원</span>)·안전핀(<span class='code-badge'>24,980원</span>)·주봉 스윙(<span class='code-badge'>75점 A등급</span>) 관리는 **Phase 3 Section...</li><li>[**구 H2 하위 내러티브**<br>(26.12.15 ➔ 26.12.26 폐기)] 미 BAAJA 하원 통과·지상 BTM 가스발전이 단기 북미 수출 순풍으로 직결: Pass 1 블라인드 재검증 및 <span class='code-badge'>dr_claims_verified.md</span> 검증 결과, 확정된 미 Section 232(50%)·USITC 반덤핑 5년 연장 역풍이 실질 별도 수출(<span class='code-badge'>-8.9%</span>)을...</li></ul>
         </details>
     </div>
     
@@ -1361,62 +1445,67 @@
                 </div>
                 <span class="chip-metric">👑 PBR 1위</span>
                 <span class="chip-free-opt">🎁 무상콜옵션 (할증0%)</span>
+                <span class="chip-sotp">🏛️ SOTP분리(비영업 41%)</span>
+                <span class="chip-regime">🔄 4대레짐변화검토</span>
                 
                 
                 
                 
-                
-                
-                <span class="update-date">(26.10.19)</span>
+                <span class="update-date">(26.12.26)</span>
             </div>
-            <div class="price-pill">현재가: 13,380원</div>
+            <div class="price-pill">현재가: 16,680원</div>
         </div>
         <div class="badges-row">
-            <div class="badge-line">🧭 <strong>S-Curve:</strong> <span class='code-badge'>[⚪ S-Curve N/A: 플랫폼·지식서비스 / 안정적 독점 구독 캐시카우 BM]</span></div>
-            <div class="badge-line">🛡️ <strong>밸류체인:</strong> <span class='code-badge'>[🎁 본업 저평가 + 신사업 무상 콜옵션 보유주 (단독 미공시·할증 0%)]</span></div>
+            <div class="badge-line">🧭 <strong>S-Curve:</strong> -</div>
+            <div class="badge-line">🛡️ <strong>밸류체인:</strong> -</div>
         </div>
         
         <div class="core-action-bar">
             <div class="action-card stop-card">
                 <div class="act-label">🚨 1단계 고정 안전핀 (Hard Stop)</div>
-                <div class="act-val stop-val">12,490원</div>
-                <div class="act-sub">분할매수가: 1차 13,380원 | 2차 13,750원 | 3차 14,110원</div>
+                <div class="act-val stop-val">11,880원</div>
+                <div class="act-sub">분할매수가: 1차 12,510원 | 2차 13,290원 | 3차 14,080원</div>
             </div>
             <div class="action-card target-card">
                 <div class="act-label">🎯 1차 목표가 (Base / TP1)</div>
-                <div class="act-val target-val">TP1: 🛡️B: <strong>18,410원</strong> (<strong>+37.6%</strong>)</div>
-                <div class="act-sub">실전 손익비: G1 15.16:1 | G2 5.67:1</div>
+                <div class="act-val target-val">Base: 🛡️B: 15,640원 (-6.2%)</div>
+                <div class="act-sub">실전 손익비: G1 0.00:1 | G2 1.66:1</div>
             </div>
         </div>
         
         <div class="metrics-grid">
             <div class="metric-box bull">
                 <div class="m-label">Bull (호황 목표가)</div>
-                <div class="m-val">+18.83% (B) / +18.83% (A) (익절 전용 트레일링 타겟 (진입 시 분자 제외))</div>
+                <div class="m-val">🛡️B: 17,140원 (+2.8%)<br>🚀A: 17,140원 (+2.8%)</div>
             </div>
             <div class="metric-box base">
                 <div class="m-label">Base (기본 적정가)</div>
-                <div class="m-val">+28.05% (B) / +28.05% (A) (진입 판단 기준점 (정규분포 중심 닻))<br><span class='rr-sub'>🎯 TP1(단기1차): 🛡️B: <strong>18,410원</strong> (<strong>+37.6%</strong>)<br>🚀A: <strong>18,410원</strong> (<strong>+37.6%</strong>)</span></div>
+                <div class="m-val">🛡️B: 15,640원 (-6.2%)<br>🚀A: 15,640원 (-6.2%)</div>
             </div>
             <div class="metric-box bear">
                 <div class="m-label">Bear (하방 지지선)</div>
-                <div class="m-val">−0.93% (공통) (과거 10년 역사적 지하실 펀더멘털 바닥)</div>
+                <div class="m-val">9,940원 (-40.4%)</div>
             </div>
             <div class="metric-box dcf">
                 <div class="m-label">역DCF 실질 요구성장률 / 손익비</div>
                 
-        <div class="m-val">연간 −18.73% <span class="rr-sub">(R:R G1 15.16:1 | G2 5.67:1)</span></div>
+        <div class="growth-chips-row">
+            <span class="growth-chip eq">주주(Eq) -37.62%</span>
+            <span class="growth-chip ev">실질(EV) -45.58%</span>
+            <span class="growth-chip sotp">본업EV -56.55%</span>
+        </div>
+        <div class="rr-line">손익비: <strong>G1 0.00:1 | G2 1.66:1</strong></div>
         
             </div>
         </div>
         <div class="triggers-box">
-            <div class="t-row"><strong>🎯 의견/밴드:</strong> <strong>적극 매수 (Strong Buy — 압도적 안전마진)</strong> (가치함정 경보 0개 & 유형 A 판정, 듀얼 R:R 게이트 압도적 통과)</div>
-            <div class="t-row buy-t"><strong>🔵 매수 트리거:</strong><br>• <strong>1차 정찰병 (비중 30% — Bear 지지선 / 1차 눌림목 선취매):</strong> 주가 <strong>13,380원</strong> (현재 단일 기준 주가이자 일봉 Slow Stochastic(12,5,5) 침체권 <span class='code-badge'>%K=19.9% / %D=25.3%</span> 바닥권 안착 시 30% 선진입).<br>• <strong>2차 본대 투입 (비중 40% — 중심 지지선 / 매물대+20일선 돌파):</strong> 주가 <strong>13,750원</strong> (일봉 종가가 <strong>20일 매물대 POC(13,568~13,992원)</strong> 및 <strong>일봉 20일 이동평균선(13,754원)</strong>을 <strong>20일 평균 거래량(40,232주) 대비 1.25배 이상 거래량</strong>으로 돌파하거나 눌림목 지지 확인 시 40% 본대 투입).<br>• <strong>3차 확인사살 (비중 30% — 주봉 추세 안착):</strong> 주가 <strong>14,110원</strong> (주봉 종가가 <strong>주봉 20주 이동평균선(14,105원)</strong> 위에 안착하고 <strong>주봉 MACD Histogram(+34.2)이 양(+) 확장</strong>될 때 잔여 30% 투입 완성. <strong>3분할 완성 평단가 <span class='code-badge'>13,747원</span> < 1차 목표가 <span class='code-badge'>18,410원 / 20,880원</span> 검증 완료</strong>).</div>
-            <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>• <strong>[포지션 방어 이원화 (1·2단계 이중 안전핀 vs 상승 허리 주봉 20주선 홀딩)]:</strong><br>• <strong>🚨 1단계 초입 고정 안전핀 (진입 직후 ~ 수익률 +15% 미만):</strong> 1차 매수가(13,380원) 및 완성 평단가(13,747원) 아래로 설정된 <strong><span class='code-badge'>12,490원</span></strong>(1차 대비 −6.7%, 완성 평단 대비 −9.1%)을 일봉 종가 기준 하향 이탈 시 기계적 손절.<br>• <strong>🛡️ 2단계 매물대 돌파 후 트레일링 보호핀:</strong> 주가가 20일 매물대 상단(13,992원)을 완전히 돌파·안착한 이후에는 보호핀을 20일 매물대 하단 −3%인 <strong><span class='code-badge'>13,161원</span></strong>으로 격상하여 본절·수익 방어.<br>• <strong>상승 허리 (평단가 대비 수익률 ≥ +15% & 주봉 20주선 위):</strong> 일봉 20일선 이탈 노이즈는 <strong>100% 무시</strong>하고, <strong>주봉 종가가 주봉 20주 이동평균선(<span class='code-badge'>14,105원</span>)을 깨기 전까지 끝까지 추세 홀딩</strong>.<br>• <strong>[1단계 반타작 익절 (보유 물량의 50% 차익 실현 — 🛡️대안 B vs 🚀대안 A 병기)]:</strong><br>• <strong>TP1 단기 실전 1차 목표가(<span class='code-badge'>18,410원</span>, +37.6%)</strong> 또는 <strong>Base 목표가(<span class='code-badge'>20,880원</span>, +56.1%)</strong> 도달 시 <strong>주봉 MFI(14)(현재 59.7) < 50</strong>(수급 고갈)이면 <strong>50% 기계적 분할 익절</strong>, <strong>주봉 MFI(14) ≥ 50</strong>이면 익절을 보류하고 Bull 목표가(<span class='code-badge'>23,460원</span>, +75.3%)까지 추세 추종.<br>• <strong>[2단계 잔여 물량(50%) 전량 청산 — 3대 고점경보 시그널]:</strong><br>• <strong>🚨 고점경보 1호 (수급 과열 이탈):</strong> 주봉 MFI(14)가 80 이상 과열권 진입 후 80 아래로 하향 이탈 시 (현재 59.7, 최근 12주 최고 61.7).</div>
+            <div class="t-row"><strong>🎯 의견/밴드:</strong> -</div>
+            <div class="t-row buy-t"><strong>🔵 매수 트리거:</strong><br>-</div>
+            <div class="t-row sell-t"><strong>🔴 매도 트리거:</strong><br>-</div>
         </div>
         <details class="thesis-details">
-            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (0건)</summary>
-            <ul><li>등록된 가설 로그 없음</li></ul>
+            <summary>💡 핵심 투자 가설 · 직전분기(QoQ) · 반증 기준 보기 (4건)</summary>
+            <ul><li>[**H1. 가상자산/스테이블코인 신사업 = 본업 무관 '0원 격리 콜옵션' & 본업 현금창출력 유지**] <strong>🟢 유지 (격리 확인)</strong> (<span class='code-badge'>2026-12-26</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): <strong>QoQ</strong>: 매출 <span class='code-badge'>+5.8%</span>·OP <span class='code-badge'>+18.5%</span>·EPS <span class='code-badge'>+42.3%</span><br><strong>YoY</strong>: 매출 <span class='code-badge'>+13.8%</span>·OP <span class='code-badge'>+4.0%</span><br><strong>TTM</strong>: 매출 <span class='code-badge'>+16.0%</span>·OP <span class='code-badge'>-1.2%</span></span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: 스테이블코인·웹3 단독 매출 <span class='code-badge'>0.0%</span>(Zone D, <strong>0원 격리 콜옵션 · R&D 선반영 · 할증 <span class='code-badge'>0%</span></strong>). 관계기업 헥토월렛원(`2...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>① [1순위 선행 KPI]</strong> 별도 IT정보서비스·간편현금결제 합산 매출 YoY <span class='code-badge'>+10%</span> 미달 지속<br><strong>② [2순위 실적 하한]</strong> 2개 분기 합 연결 영업이익 <span class='code-badge'>< 239.2억</span> (또는 Base 정합 단일분기 <span class='code-badge'>< 82.2억</span> · 지배주주 EPS <span class='code-badge'>< 635원</span>) 기록 시 즉시 <strong><span class='code-badge'>[약화]</span></strong> 강등</span></li><li>[**H2. 규제 3중 압박(다크패턴·전금법·우대수수료) 하 광고·대손 통제를 통한 OPM 12%대 방어**] <strong>🟡 관찰 (경계 강화)</strong> (<span class='code-badge'>2026-12-26</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): <strong>OPM</strong>: 3Q <span class='code-badge'>14.0%</span>(QoQ <span class='code-badge'>+1.5%p</span> · YoY <span class='code-badge'>-1.3%p</span>) · TTM <span class='code-badge'>12.6%</span><br><strong>변동비율</strong>: <span class='code-badge'>56.8% → 58.5%</span>(<span class='code-badge'>+1.7%p</span> 🔴상승)<br><strong>DOL</strong>: 이론 <span class='code-badge'>3.31x</span> / 실측 <span class='code-badge'>2.38x</span></span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: 3Q26 단독 OP <span class='code-badge'>152.6억</span>·OPM <span class='code-badge'>14.0%</span>·대손상각비 <span class='code-badge'>11.8억</span>(전년 <span class='code-badge'>30.3억</span> 대비 <span class='code-badge'>-61.1%</span>)·광고선전비율 `12...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>① [1순위 선행 KPI]</strong> 연결 광고선전비율 <span class='code-badge'>> 14.0%</span> 재돌파 또는 분기 신규 대손상각비 <span class='code-badge'>> 30억 원</span> 초과<br><strong>② [2순위 마진 하한]</strong> 연결 OPM <span class='code-badge'>< 12.0%</span> 2개 분기 연속 하회 (또는 단일분기 <span class='code-badge'>< 10.5%</span>) 시 즉시 <strong><span class='code-badge'>[약화/폐기]</span></strong> 강등</span></li><li>[**H3. SOTP 순현금(`711.7억`)·비영업 안전마진(PG 예수금 분리) 및 리츠 우발채무(`480억`) 방어**] <strong>🟢 유지 (예수금 분리)</strong> (<span class='code-badge'>2026-12-26</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): <strong>순현금</strong>: <span class='code-badge'>711.7억</span>(시총 <span class='code-badge'>34.1%</span>)<br><strong>비영업 비중</strong>: 장부 <span class='code-badge'>36.0%</span> / 시총 <span class='code-badge'>40.9%</span><br><strong>Core EV</strong>: <span class='code-badge'>780.2억</span></span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: 순현금 <span class='code-badge'>711.7억</span> + 비영업 안전가치 <span class='code-badge'>598.1억</span>(30% 할인) 차감 시 Core EV <span class='code-badge'>780.2억</span>(Mid-Cycle 5Y FCF ...</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>① [1순위 선행 KPI]</strong> 펨코오피스제10호 리츠 풋옵션 행사 통지 또는 리츠 공실·가치 급락으로 연대책임 현실화<br><strong>② [2순위 재무 하한]</strong> 리츠·투자손실 유출로 연결 실질 순현금 <span class='code-badge'>< 350억 원</span> 축소 시 즉시 <strong><span class='code-badge'>[약화]</span></strong> 강등</span></li><li>[**H4. 자사주 소각·배당 연속성(배당성향 25% 진입) vs 임원보상 자사주 처분 감시**] <strong>🟡 관찰 (중립 조정)</strong> (<span class='code-badge'>2026-12-26</span>)<br><span style='color:#38bdf8;font-size:0.75rem;'>📊 직전분기(QoQ): <strong>자사주</strong>: <span class='code-badge'>333,587주(2.59%)</span><br><strong>환원</strong>: DPS <span class='code-badge'>500원</span>(수익률 <span class='code-badge'>2.98%</span>) · 성향 <span class='code-badge'>20.6%</span> · TSR <span class='code-badge'>26.5%</span><br><strong>메자닌</strong>: <span class='code-badge'>0억(0.0%)</span></span><br><span style='color:#cbd5e1;font-size:0.75rem;'>✅ 근거: <span class='code-badge'>11.11</span> <span class='code-badge'>129,934주</span> 소각·<span class='code-badge'>11.23</span> <span class='code-badge'>128,634주</span> 장내취득·<span class='code-badge'>12.02</span> FY26 배당기준일 <span class='code-badge'>12/31</span> 공시·`12....</span><br><span style='color:#fca5a5;font-size:0.75rem;font-weight:700;'>🚨 약화/반증 기준: <strong>① [1순위 선행 KPI]</strong> 신규 취득 자사주(<span class='code-badge'>128,634주</span>) 소각 미이행(제3자 처분·보상 전용) 또는 2027년 정기주총 신규 중기 환원정책 부재<br><strong>② [2순위 환원 하한]</strong> 연간 DPS <span class='code-badge'>< 450원</span> 삭감 또는 TSR <span class='code-badge'>< 20%</span> 후퇴 시 즉시 <strong><span class='code-badge'>[약화]</span></strong> 강등</span></li></ul>
         </details>
     </div>
     

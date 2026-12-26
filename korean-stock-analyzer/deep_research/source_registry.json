@@ -1,0 +1,35 @@
+{
+  "_doc": "출처 신뢰등급 레지스트리 (URL 도메인 + 문서유형 기준). S=법정공시·정부통계·규제기관·회사 공식 IR, A=글로벌 고객/경쟁사 공식 IR·학회·표준·시장조사기관 원문·협회, B=증권사·주요 언론, C=블로그·커뮤니티·영상·AI 요약, X=URL 없음/열리지 않음/원문 미존재. 매칭은 도메인 접미사(suffix) 기준이며 위에서부터 우선 적용. buffett ref_scanner도 이 파일을 공유한다.",
+  "tiers": {
+    "S": [
+      "dart.fss.or.kr", "opendart.fss.or.kr", "kind.krx.co.kr", "data.krx.co.kr", "krx.co.kr",
+      "sec.gov", "edinet-fsa.go.jp", "twse.com.tw", "mops.twse.com.tw",
+      "fss.or.kr", "fisis.fss.or.kr", "fsc.go.kr", "bok.or.kr", "ecos.bok.or.kr",
+      "kostat.go.kr", "kosis.kr", "customs.go.kr", "unipass.customs.go.kr", "bandtrass.or.kr", "tradedata.go.kr",
+      "motie.go.kr", "msit.go.kr", "mfds.go.kr", "nedrug.mfds.go.kr", "hira.or.kr", "nhis.or.kr",
+      "clinicaltrials.gov", "fda.gov", "ema.europa.eu", "ftc.go.kr", "kcc.go.kr",
+      "census.gov", "bls.gov", "federalreserve.gov", "go.kr"
+    ],
+    "A": [
+      "ieee.org", "ieeexplore.ieee.org", "semi.org", "jedec.org", "imec-int.com", "nature.com", "sciencedirect.com", "acs.org", "pubmed.ncbi.nlm.nih.gov", "ncbi.nlm.nih.gov",
+      "trendforce.com", "yole.fr", "yolegroup.com", "techinsights.com", "gartner.com", "idc.com", "omdia.com", "counterpointresearch.com", "delloro.com", "iqvia.com", "evaluate.com",
+      "semiconductors.org", "kosa.or.kr", "kita.net", "kdia.org", "kpbma.or.kr", "kofia.or.kr", "kbia.or.kr",
+      "samsung.com", "skhynix.com", "tsmc.com", "investor.tsmc.com", "micron.com", "intel.com", "appliedmaterials.com", "lamresearch.com", "asml.com", "tel.com", "kla.com", "nvidia.com",
+      "annualreports.com"
+    ],
+    "B": [
+      "reuters.com", "bloomberg.com", "ft.com", "wsj.com", "nikkei.com", "asia.nikkei.com", "digitimes.com", "eetimes.com", "theelec.kr", "thelec.kr",
+      "etnews.com", "hankyung.com", "mk.co.kr", "sedaily.com", "edaily.co.kr", "chosun.com", "joongang.co.kr", "donga.com", "yna.co.kr", "yonhapnews.co.kr", "newsis.com", "news1.kr", "mt.co.kr", "hankookilbo.com", "biz.chosun.com", "zdnet.co.kr", "ddaily.co.kr", "bloter.net", "pharmnews.com", "yakup.com", "dailypharm.com", "hitnews.co.kr",
+      "consensus.hankyung.com", "finance.naver.com", "ssl.pstatic.net", "stock.pstatic.net",
+      "miraeasset.com", "samsungpop.com", "kbsec.com", "nhqv.com", "kiwoom.com", "shinhansec.com", "hanaw.com", "daishin.com", "ebestsec.co.kr", "ls-sec.co.kr", "koreainvestment.com", "truefriend.com", "meritz.co.kr", "hi-ib.com", "yuantakorea.com", "kyobo.com", "dbfi.co.kr", "cape.co.kr", "sks.co.kr", "ibks.com", "hmsec.com"
+    ],
+    "C": [
+      "blog.naver.com", "m.blog.naver.com", "cafe.naver.com", "tistory.com", "brunch.co.kr", "medium.com", "substack.com", "youtube.com", "youtu.be",
+      "reddit.com", "x.com", "twitter.com", "facebook.com", "instagram.com", "threads.net", "paxnet.co.kr", "stockplus.com", "fmkorea.com", "dcinside.com", "clien.net",
+      "seekingalpha.com", "investing.com", "wikipedia.org", "namu.wiki", "quora.com", "linkedin.com"
+    ]
+  },
+  "default_unknown_tier": "B",
+  "self_issuer_rule": "회사 자체 보도자료·IR은 '회사가 실행한 사실(계약·착공·공시)'에는 S, '시장 전망·점유율 주장'에는 B로 하향",
+  "freshness_months": {"market": 12, "tech_moat": 36, "default": 18}
+}

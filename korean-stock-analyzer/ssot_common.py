@@ -18,16 +18,28 @@ from pathlib import Path
 
 _SKILL_DIR = Path(__file__).resolve().parent
 _WORKSPACE = _SKILL_DIR.parent  # ...\my-skill
+_ANTIGRAVITY_ROOT = _WORKSPACE.parent
 
 STOCK_RESEARCH_ROOT = os.environ.get(
     "KSA_STOCK_RESEARCH_ROOT", str(_WORKSPACE / "Stock_Research")
 )
 MY_LIST_ROOT = os.environ.get(
-    "KSA_MY_LIST_ROOT", r"e:\antigravity-work\my-stock\my-list"
+    "KSA_MY_LIST_ROOT", str(_ANTIGRAVITY_ROOT / "my-stock" / "my-list")
 )
 S_CURVE_REGISTRY_PATH = os.environ.get(
     "KSA_S_CURVE_REGISTRY",
-    r"e:\antigravity-work\korean cycle\00_megatrend\docs\s_curve_registry.json",
+    str(_ANTIGRAVITY_ROOT / "korean cycle" / "00_megatrend" / "docs" / "s_curve_registry.json"),
+)
+BUFFETT_FAB_CAPEX_DIR = os.environ.get(
+    "KSA_FAB_CAPEX_DIR",
+    str(_ANTIGRAVITY_ROOT / "buffett" / "참고자료" / "팹건설"),
+)
+KC_FAB_CAPEX_DIR = os.environ.get(
+    "KSA_KC_FAB_CAPEX_DIR",
+    str(_ANTIGRAVITY_ROOT / "korean cycle" / "02_semiconductor" / "docs" / "capex cycle"),
+)
+GDRIVE_ROOT = os.environ.get(
+    "ANTIGRAVITY_GDRIVE_ROOT", r"G:\내 드라이브\01.현탁\01.재테크(G)"
 )
 REPORT_CSS_PATH = os.environ.get(
     "KSA_REPORT_CSS", str(_SKILL_DIR / "report_style.css")

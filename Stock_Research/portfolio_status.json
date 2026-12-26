@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-23T15:05:06.661127",
+  "updated_at": "2026-12-26T16:28:29.670459",
   "description": "Korean Stock Analyzer Portfolio Tracking SSOT (holding vs watchlist)",
   "items": {
     "GST": {
@@ -71,6 +71,27 @@
       "status": "holding",
       "status_changed_at": "2026-10-22T00:00:00",
       "last_updated": "2026-10-22"
+    },
+    "삼성증권": {
+      "status": "tier1",
+      "status_changed_at": "2026-12-26T16:28:29.639940",
+      "last_updated": "2026-12-24"
+    },
+    "파크시스템스": {
+      "status": "holding",
+      "status_changed_at": "2026-12-26T16:28:29.639940",
+      "last_updated": "2026-12-25"
     }
+  },
+  "gdrive_sync": {
+    "synced_at": "2026-12-26T16:28:29.639940",
+    "root": "G:\\내 드라이브\\01.현탁\\01.재테크(G)",
+    "skipped_etfs": [
+      "KODEX 미국30년국채울트라선물(H)",
+      "TIGER 200",
+      "TIGER 골드선물(H)",
+      "TIGER미국배당다우존스",
+      "TIGER코스닥150"
+    ]
   }
 }

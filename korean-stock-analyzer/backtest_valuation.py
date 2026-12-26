@@ -32,6 +32,7 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ssot_common import (  # noqa: E402
     STOCK_RESEARCH_ROOT, MY_LIST_ROOT, S_CURVE_REGISTRY_PATH,
+    BUFFETT_FAB_CAPEX_DIR, KC_FAB_CAPEX_DIR,
     record_warning, reset_warnings, data_quality_summary,
 )
 
@@ -313,6 +314,28 @@ def _parse_dart_fnltt_list(raw_list):
     return res
 
 
+def _get_kr_corp_tax_rate(income, year):
+    """국세청 공시 기준 연도별 법인세 한계세율 (my-stock/data_processor.py::get_tax_rate 동일)."""
+    if income is None or pd.isna(income) or income <= 0:
+        return 0.0
+    yr = int(year)
+    if yr >= 2023:
+        if income <= 200_000_000:
+            return 0.09
+        if income <= 20_000_000_000:
+            return 0.19
+        if income <= 300_000_000_000:
+            return 0.21
+        return 0.24
+    if income <= 200_000_000:
+        return 0.10
+    if income <= 20_000_000_000:
+        return 0.20
+    if income <= 300_000_000_000:
+        return 0.22
+    return 0.25
+
+
 def _reconstruct_from_cache_db(db_path, corp_code, stock_code, corp_name):
     """Reconstructs sheet2 (Quarterly), sheet3 (TTM), and sheet5 (Band) from cache.db api_cache with split-adjusted EPS."""
     reprt_to_q = {"11013": "1Q", "11012": "2Q", "11014": "3Q", "11011": "4Q"}
@@ -421,9 +444,15 @@ def _reconstruct_from_cache_db(db_path, corp_code, stock_code, corp_name):
         ni_col = np.where(sheet3["지배순이익"] != 0, sheet3["지배순이익"], sheet3["당기순이익"])
         sheet3["ROE"] = np.where(eq_col > 0, (ni_col / eq_col) * 100.0, np.nan)
         sheet3["BPS"] = np.where(sheet3["현재주식수"] > 0, eq_col / sheet3["현재주식수"], np.nan)
+        sheet3["법인세율"] = sheet3.apply(
+            lambda r: _get_kr_corp_tax_rate(r.get("당기순이익"), r.get("Year")), axis=1
+        )
+        sheet3["지배비율"] = np.where(
+            sheet3["당기순이익"] != 0, sheet3["지배순이익"] / sheet3["당기순이익"], 1.0
+        )
         sheet3["정상화EPS"] = np.where(
             sheet3["현재주식수"] > 0,
-            (sheet3["영업이익"] * 0.79) / sheet3["현재주식수"],
+            ((sheet3["영업이익"] * (1.0 - sheet3["법인세율"])) * sheet3["지배비율"]) / sheet3["현재주식수"],
             sheet3["EPS"],
         )
 
@@ -452,10 +481,20 @@ def _reconstruct_from_cache_db(db_path, corp_code, stock_code, corp_name):
                         "price": wdf["close"],
                     })
             if not pdf.empty and not sheet3.empty:
-                q_end_map = {"1Q": "03-31", "2Q": "06-30", "3Q": "09-30", "4Q": "12-31"}
+                # 법정 공시 시한 기준 매핑 (선행편향 Look-Ahead Bias 원천 제거)
+                def _statutory_filing_date(yr, q_str):
+                    yr_i = int(yr)
+                    if q_str == "1Q":
+                        return f"{yr_i}-05-15"
+                    if q_str == "2Q":
+                        return f"{yr_i}-08-15"
+                    if q_str == "3Q":
+                        return f"{yr_i}-11-15"
+                    return f"{yr_i + 1}-03-31"
+
                 s3_b = sheet3.copy()
                 s3_b["rdate"] = pd.to_datetime(
-                    s3_b["Year"].astype(str) + "-" + s3_b["Quarter"].map(q_end_map)
+                    [_statutory_filing_date(y, q) for y, q in zip(s3_b["Year"], s3_b["Quarter"])]
                 )
                 s3_b = s3_b.sort_values("rdate")
                 pdf = pdf.sort_values("dt")
@@ -1215,6 +1254,64 @@ def verify_penetration_source_against_pdf(source_str, pen1, pen2, corp_name=None
             None,
         )
 
+    # [NEW v5.4] Deep Research claim-level citation verification (`--penetration-source "DR:<ID>"`)
+    dr_match = re.search(r"\bDR:([A-Za-z0-9_\-]+)", cleaned)
+    if dr_match:
+        cid = dr_match.group(1)
+        if not corp_name:
+            return (
+                False,
+                "dr_missing_corp_blocked",
+                f"DR 주장 인용(DR:{cid}) 검증에는 기업명(corp_name) 지정이 필수입니다 — 할증 0% 차단",
+                None,
+            )
+        comp_dir = os.path.join(STOCK_RESEARCH_ROOT, corp_name)
+        try:
+            from deep_research.ingest import lookup_verified_claim  # noqa: E402
+        except Exception:
+            lookup_verified_claim = None
+        claim = lookup_verified_claim(comp_dir, cid) if lookup_verified_claim else None
+        if not claim:
+            return (
+                False,
+                "dr_missing_blocked",
+                f"Deep Research 검증 원장(dr_claims.json)에 `DR:{cid}` 주장이 존재하지 않음 — 할증 0% 차단",
+                None,
+            )
+        c_verdict = str(claim.get("verdict") or "")
+        c_tier = str(claim.get("tier") or "X")
+        if c_verdict != "Verified" or c_tier not in ("S", "A"):
+            return (
+                False,
+                "dr_unverified_blocked",
+                f"`DR:{cid}` 판정({c_verdict} · {c_tier}등급)은 Verified + S/A 등급 요건 미달 — S-Curve 할증 0% 차단",
+                None,
+            )
+        if claim.get("stale") or claim.get("tam_denominator_ok") is False or claim.get("ttl_expired"):
+            reason_tag = "TAM 분모 미명시" if claim.get("tam_denominator_ok") is False else "구데이터/TTL 만료"
+            return (
+                False,
+                "dr_stale_or_no_tam_blocked",
+                f"`DR:{cid}` ({reason_tag}) — S-Curve 침투율 할증 근거 부적격(0% 차단)",
+                None,
+            )
+        m_num = re.search(r"-?\d[\d,]*(?:\.\d+)?", str(claim.get("value") or ""))
+        c_num = float(m_num.group(0).replace(",", "")) if m_num else None
+        active_pens = [v for v in (p1, p2) if v > 0.0]
+        if c_num is None or not any(abs(c_num - ap) <= 0.5 for ap in active_pens):
+            return (
+                False,
+                "dr_mismatch_blocked",
+                f"`DR:{cid}` 원장 수치({claim.get('value')})가 입력 침투율({' / '.join(f'{v:.1f}%' for v in active_pens)})과 불일치 — 할증 0% 차단",
+                None,
+            )
+        return (
+            True,
+            "dr_verified",
+            f"Deep Research S/A 주장 검증 통과(DR:{cid} · {c_tier}등급 · {claim.get('domain') or claim.get('source_name') or '원문확인'})",
+            cleaned,
+        )
+
     pdf_matches = re.findall(r'([^/\\|;,"\n&]+?\.pdf)', cleaned, flags=re.IGNORECASE)
     page_matches = re.findall(r'(?:p\.?\s*|page\s*|쪽\s*)(\d+)|(\d+)\s*(?:p\b|쪽)', cleaned, flags=re.IGNORECASE)
     pages = sorted({int(a or b) for a, b in page_matches if (a or b)})
@@ -1643,7 +1740,17 @@ def compute_step1_3_bm_op_slope(
     s12 = step1_2_res or {}
     ts = tech_snap or {}
     sec_t = str(sector_type or "A").upper()
-    is_mfg_precision = sec_t in ("A", "B")
+    is_mfg_precision = sec_t in ("A", "B", "B2")
+    sector_mode_map = {
+        "A": "제조·고정비 정밀 모드 (연속공정·소재)",
+        "B": "제조·고정비 정밀 모드 (수주장비)",
+        "B2": "제조·고정비 정밀 모드 (테스트·검사 소모성)",
+        "C": "비제조 플랫폼·에이전시 프레임",
+        "D": "브랜드 소비재 채널·원가 프레임",
+        "E": "금융 자본·충당금·PBR-ROE 프레임",
+        "F": "제약·바이오 품목믹스·R&D·규제 프레임",
+    }
+    sector_mode_label = sector_mode_map.get(sec_t, "제조·고정비 정밀 모드" if is_mfg_precision else "비제조/소비재 공통 프레임")
 
     def _norm_choice(val, mapping):
         if val is None:
@@ -1823,8 +1930,11 @@ def compute_step1_3_bm_op_slope(
     default_drivers = {
         "A": "연속공정/장치 고정비 레버리지 · 공장 가동률 · 원재료/변동비율 스프레드",
         "B": "수주잔고(B/B)·리드타임 · 고마진 제품 믹스 · 외주/원가율 추이",
+        "B2": "신규 칩 테이프아웃·R&D 소켓 믹스 · 초미세 피치 ASP · 가동률/원가율 추이",
         "C": "고정 인건비/트래픽 레버리지 · ARPU/테이크레이트 · 변동 마케팅비율",
         "D": "수출/채널 ASP 믹스 · 원재료/OEM 변동원가 · 마케팅 고정비 레버리지",
+        "E": "위탁매매(거래대금)·IB/WM 수수료 · 운용/이자손익(NIM) · PF/대체투자 충당금 및 자본비율(NCR/BIS/K-ICS)",
+        "F": "주력 의약품/수액/CMO 매출·가동률 · 약가/보험급여 정책 · 경상 R&D 비용률(자산화 비중 점검)",
     }
     core_driver_desc = (bm_core_driver or "").strip() or default_drivers.get(sec_t, default_drivers["A"])
 
@@ -2107,7 +2217,7 @@ def compute_step1_3_bm_op_slope(
         f"신규증설: {'✅확정' if capa_expand else '없음'} | ASP인상: {'✅확정' if asp_up else '없음'}"
     )
 
-    print(f"    - [업종 모드]: Type {sec_t} ({'제조·고정비 정밀 모드' if is_mfg_precision else '비제조/소비재 공통 프레임'}) | 현 OPM {curr_opm_pct:.1f}% | 가동률 {util_pct:.1f}%")
+    print(f"    - [업종 모드]: Type {sec_t} ({sector_mode_label}) | 현 OPM {curr_opm_pct:.1f}% | 가동률 {util_pct:.1f}%")
     print(f"    - [BM 영업이익 핵심인자]: {core_driver_desc}")
     print(f"    - [비용구조 & 영업레버리지(DOL)]: {cost_str} [{dol_source}]")
     print(f"    - [핵심인자 추세 & DART 2차 도함수]: {trend_str}")
@@ -2120,6 +2230,7 @@ def compute_step1_3_bm_op_slope(
 
     return {
         "sector_type": sec_t,
+        "sector_mode_label": sector_mode_label,
         "is_mfg_precision_mode": is_mfg_precision,
         "input_mode": input_mode,
         "has_explicit_inputs": has_explicit_inputs,
@@ -2165,6 +2276,998 @@ def compute_step1_3_bm_op_slope(
         "op_slope_bull_mult": eff_bull,
         "op_slope_decel_warn": op_slope_decel_warn,
         "summary_reason": summary_reason,
+    }
+
+
+# ==============================================================================
+# [NEW v5.4.1 Step 1.3-B] Explicit Opt-In Semiconductor Fab 6-Stage CAPEX Cycle
+# - Strictly OFF by default (`semi_capex_enabled=False`): 0 file reads, 0 SSOT impact.
+# - Model A exclusive: Model B (Base/Bull/Bear) & non-Track2 SOP Buy1~3/HardStop1 are 100% immutable.
+# ==============================================================================
+SEMI_CAPEX_REPORT_DIRS = [
+    BUFFETT_FAB_CAPEX_DIR,
+    KC_FAB_CAPEX_DIR,
+]
+SEMI_CAPEX_PARSE_CALLS = 0
+
+
+def _semi_capex_file_sort_key(path):
+    """
+    Ranks candidate Fab CAPEX master reports by:
+      1) Effective date (YYYYMMDD from filename if present, else file mtime date)
+      2) Version tuple from filename (e.g., ver.4 -> (4, 0), v3.2 -> (3, 2))
+      3) Format preference (.html over .md)
+      4) Exact modification timestamp (mtime)
+      5) Path tiebreaker
+    Ensures newly updated reports in `E:\\antigravity-work\\buffett\\참고자료\\팹건설` are always selected
+    whether updated by version bump (`ver.4`), date suffix (`2027.01.15` / `270115`), or newer file save.
+    """
+    fn = os.path.basename(path)
+    mtime = os.path.getmtime(path)
+    mtime_date = int(datetime.fromtimestamp(mtime).strftime("%Y%m%d"))
+
+    # Extract explicit dates in filename (YYYY.MM.DD / YYYY-MM-DD / YYYYMMDD / YY.MM.DD / YYMMDD)
+    fn_dates = []
+    for m in re.finditer(r"(?<!\d)(20\d{2})[.\-_]?(\d{2})[.\-_]?(\d{2})(?!\d)", fn):
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if 1 <= mo <= 12 and 1 <= d <= 31:
+            fn_dates.append(y * 10000 + mo * 100 + d)
+    if not fn_dates:
+        for m in re.finditer(r"(?<!\d)(2[4-9]|3\d)[.\-_]?(\d{2})[.\-_]?(\d{2})(?!\d)", fn):
+            y, mo, d = 2000 + int(m.group(1)), int(m.group(2)), int(m.group(3))
+            if 1 <= mo <= 12 and 1 <= d <= 31:
+                fn_dates.append(y * 10000 + mo * 100 + d)
+    eff_date = max(fn_dates) if fn_dates else mtime_date
+
+    # Extract version number (ver.3, ver.4, v5.1, etc.)
+    vers = []
+    for m in re.finditer(r"(?:ver\.?|v)\s*(\d+)(?:\.(\d+))?", fn, re.IGNORECASE):
+        vers.append((int(m.group(1)), int(m.group(2) or 0)))
+    ver_tuple = max(vers) if vers else (0, 0)
+
+    is_html = 1 if fn.lower().endswith(".html") else 0
+    return (eff_date, ver_tuple, is_html, mtime, fn)
+
+
+def discover_semi_capex_master_report(explicit_path=None, search_dirs=None):
+    """
+    Locates the latest semiconductor fab-construction 6-stage CAPEX master report (.html/.md)
+    across ALL candidate directories using date + version(ver.N) + .html preference + mtime.
+    MUST ONLY be called when explicit opt-in (`semi_capex_enabled=True`) is active.
+    """
+    if explicit_path:
+        ep = str(explicit_path).strip().strip('"').strip("'")
+        return ep if os.path.isfile(ep) else None
+
+    dirs = list(search_dirs) if search_dirs is not None else list(SEMI_CAPEX_REPORT_DIRS)
+    all_preferred = []
+    all_fallback = []
+    for d in dirs:
+        if not d or not os.path.isdir(d):
+            continue
+        for fn in os.listdir(d):
+            low = fn.lower()
+            if not (low.endswith(".html") or low.endswith(".md")):
+                continue
+            full_p = os.path.join(d, fn)
+            if not os.path.isfile(full_p):
+                continue
+            if "반도체_팹건설_6단계_CAPEX_순환매_마스터보고서" in fn or ("팹건설" in fn and "capex" in low):
+                all_preferred.append(full_p)
+            else:
+                all_fallback.append(full_p)
+    cands = all_preferred or all_fallback
+    if cands:
+        cands.sort(key=_semi_capex_file_sort_key, reverse=True)
+        return cands[0]
+    return None
+
+
+def _strip_html_text(raw_s):
+    import html as _html
+    s = re.sub(r"<[^>]+>", " ", str(raw_s or ""))
+    s = _html.unescape(s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _normalize_fab_stage(raw_stage):
+    if not raw_stage:
+        return None
+    s = re.sub(r"\s+", " ", str(raw_stage)).strip()
+    m = re.search(r"(Stage\s*[0-5](?:[-·/]\s*[A-Z0-5])*)", s, re.IGNORECASE)
+    if m:
+        tok = re.sub(r"\s+", " ", m.group(1)).strip()
+        return re.sub(r"^stage", "Stage", tok, flags=re.IGNORECASE)
+    return s[:40]
+
+
+def _cell_matches_stock(cell_text, corp_name=None, stock_code=None):
+    txt = str(cell_text or "").strip()
+    if not txt:
+        return False
+    code_z = str(stock_code or "").strip().zfill(6) if stock_code else ""
+    if code_z and len(code_z) == 6 and code_z.isdigit():
+        if re.search(rf"(?<!\d){re.escape(code_z)}(?!\d)", txt):
+            return True
+    cname = str(corp_name or "").strip()
+    if cname:
+        # Match stock name at start or before '(' or as bold/standalone token; avoid matching note comparisons like "GST 대비"
+        if re.match(rf"^(?:\*{{1,2}})?{re.escape(cname)}(?:\*{{1,2}})?(?:\s*\(|\s+NEW|\s+V4|\s*$)", txt, re.IGNORECASE):
+            return True
+    return False
+
+
+_GANTT_STOCK_ALIASES = {
+    "피에스케이홀딩스": ("피에스케이홀딩스", "PSK홀딩스"),
+    "PSK홀딩스": ("피에스케이홀딩스", "PSK홀딩스"),
+    "피에스케이": ("피에스케이",),
+    "원익머트리얼즈": ("원익머트리얼즈", "원익머티리얼즈", "원익머티"),
+    "원익머티리얼즈": ("원익머트리얼즈", "원익머티리얼즈", "원익머티"),
+    "하나머티리얼즈": ("하나머티리얼즈", "하나머티"),
+    "파크시스템스": ("파크시스템스", "파크"),
+    "이오테크닉스": ("이오테크닉스", "이오"),
+    "리노공업": ("리노공업", "리노"),
+    "주성엔지니어링": ("주성엔지니어링", "주성"),
+    "이엔에프테크놀로지": ("이엔에프테크놀로지", "이엔에프"),
+    "GST": ("GST", "지에스티"),
+    "지에스티": ("GST", "지에스티"),
+    "ISC": ("ISC", "아이에스시"),
+    "아이에스시": ("ISC", "아이에스시"),
+    "티씨케이": ("티씨케이", "TCK"),
+}
+
+_GANTT_CERT_RANK = {"HI": 3, "MD": 2, "LO": 1, "NONE": 0}
+
+
+def _extract_js_gantt_groups(html_txt):
+    """Losslessly parses `const ganttGroups = [...]` from a master HTML report into Python dicts."""
+    if not html_txt:
+        return None
+    m = re.search(r"(?:const|let|var)\s+ganttGroups\s*=\s*\[", html_txt)
+    if not m:
+        return None
+    start = m.end() - 1
+    depth = 0
+    in_str = None
+    esc = False
+    end = -1
+    n = len(html_txt)
+    for i in range(start, n):
+        ch = html_txt[i]
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == in_str:
+                in_str = None
+        else:
+            if ch in ('"', "'"):
+                in_str = ch
+            elif ch == "[":
+                depth += 1
+            elif ch == "]":
+                depth -= 1
+                if depth == 0:
+                    end = i + 1
+                    break
+    if end == -1:
+        return None
+    raw_arr = html_txt[start:end]
+    tok_re = re.compile(r'("(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*.*?\*/)', re.DOTALL)
+    parts = []
+    last = 0
+    for tm in tok_re.finditer(raw_arr):
+        outside = raw_arr[last:tm.start()]
+        outside = re.sub(r'(?<=[{,\s])([A-Za-z_][A-Za-z0-9_]*)\s*:', r'"\1":', outside)
+        parts.append(outside)
+        tok = tm.group(0)
+        if tok.startswith("//") or tok.startswith("/*"):
+            parts.append("")
+        elif tok.startswith("'"):
+            inner = tok[1:-1].replace('\\"', '"').replace('"', '\\"')
+            parts.append(f'"{inner}"')
+        else:
+            parts.append(tok)
+        last = tm.end()
+    tail = re.sub(r'(?<=[{,\s])([A-Za-z_][A-Za-z0-9_]*)\s*:', r'"\1":', raw_arr[last:])
+    parts.append(tail)
+    json_str = re.sub(r",\s*([}\]])", r"\1", "".join(parts))
+    try:
+        parsed = json.loads(json_str)
+        return parsed if isinstance(parsed, list) else None
+    except Exception:
+        return None
+
+
+def _gantt_bar_matches_stock(bar, candidate_names, code_z=""):
+    """Exact token match inside a gantt bar's `stocks` (or fallback `label`), skipping excluded segments."""
+    if not isinstance(bar, dict):
+        return False
+    raw_stocks = str(bar.get("stocks") or "").strip()
+    src_txt = raw_stocks if raw_stocks else str(bar.get("label") or "").strip()
+    if not src_txt:
+        return False
+    active_segs = []
+    for seg in src_txt.split("|"):
+        s = seg.strip()
+        if not s:
+            continue
+        if re.search(r"\[\s*(?:Tier\s*\d+\s*)?(?:제외|배제)\s*\]", s):
+            continue
+        if re.search(r"※[^)]*(?:제외|배제)", s):
+            continue
+        active_segs.append(s)
+    hay = " | ".join(active_segs)
+    if not hay:
+        return False
+    if code_z and len(code_z) == 6 and code_z.isdigit():
+        if re.search(rf"(?<!\d){re.escape(code_z)}(?!\d)", hay):
+            return True
+    for nm in candidate_names:
+        tok = str(nm or "").strip()
+        if not tok:
+            continue
+        if re.search(rf"(?<![가-힣A-Za-z0-9]){re.escape(tok)}(?![가-힣A-Za-z0-9])", hay, re.IGNORECASE):
+            return True
+    return False
+
+
+def _resolve_gantt_ref_date(today_str=None, html_txt=""):
+    """Resolves reference date for `preBars`/`bars` active-window checks."""
+    if today_str is not None and str(today_str).strip():
+        ts = str(today_str).strip()
+        if ts.lower() == "report":
+            m_td = re.search(r'const\s+TODAY_STR\s*=\s*"(\d{4}-\d{2}-\d{2})"', html_txt or "")
+            if m_td:
+                return datetime.strptime(m_td.group(1), "%Y-%m-%d").date()
+        else:
+            norm = ts.replace(".", "-").replace("/", "-")[:10]
+            try:
+                return datetime.strptime(norm, "%Y-%m-%d").date()
+            except ValueError:
+                pass
+    return datetime.now().date()
+
+
+def _extract_canonical_name_from_cell(cell_text):
+    txt = str(cell_text or "").strip()
+    if not txt:
+        return ""
+    head = txt.split("(", 1)[0].strip()
+    head = re.sub(r"\s+(?:NEW|V\d+신규|\*)+$", "", head, flags=re.IGNORECASE).strip()
+    head = head.strip("*").strip()
+    return head
+
+
+def _build_gantt_candidate_names(corp_name=None, canonical_name=None):
+    seeds = []
+    for s in (corp_name, canonical_name):
+        sc = str(s or "").strip()
+        if sc and sc not in seeds:
+            seeds.append(sc)
+    out = []
+    for s in seeds:
+        if s not in out:
+            out.append(s)
+        for alias in _GANTT_STOCK_ALIASES.get(s, ()):
+            if alias not in out:
+                out.append(alias)
+    return out
+
+
+def get_semi_stage_proxy_guide(fab_stage):
+    """Maps Semiconductor Fab Stage (0~5) to ultra-leading 1st-order proxy metrics."""
+    s = str(fab_stage or "")
+    digits = sorted({int(d) for d in re.findall(r"[0-5]", s)})
+    guides = []
+    added = set()
+    for d in digits:
+        if d in (1, 2) and "12" not in added:
+            added.add("12")
+            guides.append("Stage 1~2: 고객사 팹 클린룸 공정률 확정(HI) · 단일판매 수시공시 · 계약부채(선수금)")
+        elif d == 3 and "3" not in added:
+            added.add("3")
+            guides.append("Stage 3: 단일판매 수시공시(PO) · 원재료/재공품 재고 선제 급증 · 고객사 WFE 확정")
+        elif d == 4 and "4" not in added:
+            added.add("4")
+            guides.append("Stage 4: HBM4/1c 퀄 일정(HI) · 테스트장비 수시 PO · CoWoS/HBM 증설 가이던스")
+        elif d == 5 and "5" not in added:
+            added.add("5")
+            guides.append("Stage 5: 확정 팹(HI) HVM 양산 개시(WSPM 램프업) D-1Q · 관세청 수출 · 원재료 선확보/선행 증설 (수주잔고 강요 금지)")
+        elif d == 0 and "0" not in added:
+            added.add("0")
+            guides.append("Stage 0: IDM 메모리·파운드리 ASP/재고일수 · 연간 설비투자 집행 및 HBM LTA 확정")
+    if not guides:
+        return "Stage 미확인: --fab-stage 지정 후 Stage별 1차 초선행 프록시 점검"
+    return " / ".join(guides)
+
+
+def classify_semi_capex_mismatch_quadrant(
+    phase,
+    ev_valid,
+    pre_lane_max_cert,
+    gantt_parsed,
+    sec2_res=None,
+    is_peak_trap=False,
+    cycle_peak_level_blocked=False,
+    sc_sell_triggered=False,
+):
+    """Classifies 2x2 mismatch quadrant between upper pre-pricing lane and lagged DART reports."""
+    s2 = sec2_res or {}
+    op_yoy = s2.get("op_yoy_used")
+    qoq_op = s2.get("qoq_op_pct")
+    dart_strong = bool(
+        (op_yoy is not None and float(op_yoy) >= 15.0)
+        or (qoq_op is not None and float(qoq_op) >= 10.0)
+    )
+    macro_warn = (phase in ("decel", "peak_warn")) or bool(sc_sell_triggered)
+    max_cert_u = str(pre_lane_max_cert or "NONE").upper()
+
+    if macro_warn:
+        upper_hi_on = False
+    elif gantt_parsed or max_cert_u in ("HI", "MD", "LO"):
+        upper_hi_on = (max_cert_u == "HI")
+    else:
+        upper_hi_on = (phase in ("expand", "pre_expand"))
+
+    if upper_hi_on:
+        if dart_strong or (phase == "expand" and ev_valid):
+            return (
+                "Q1",
+                "🟢 Q1 (확증 확장기)",
+                "상단 선반영 ON(HI) + DART 실적/수주 강세 ➔ 본대 진입 / 풀 반영(expand)",
+            )
+        return (
+            "Q2",
+            "⚡ Q2 (순수 선반영 초입 — 믹스매칭)",
+            "상단 선반영 ON(HI) + DART 아직 횡보/미반영(45일 시차) ➔ Stage별 초선행 1차 프록시 검증 + pre_expand 절반 할증(+2%/+3%) + 현재가 ≤ 🛡️대안 B 시 20~30% 정찰 진입",
+        )
+    if dart_strong or bool(is_peak_trap) or bool(cycle_peak_level_blocked) or (phase == "peak_warn" and not s2):
+        return (
+            "Q3",
+            "🚨 Q3 (호실적 피크 함정 — 믹스매칭)",
+            "상단 선반영 OFF/공백(또는 거시 경고) + DART 호실적/고점 부근 ➔ 상방 차단·하향(decel/peak_warn) + Section 4 Track 2 돌파매수 차단",
+        )
+    return (
+        "Q4",
+        "⚪ Q4 (무촉매·침체기)",
+        "상단 선반영 OFF + DART 부진 ➔ 추격 금지 · 🛡️대안 B 안전마진 구간 대기",
+    )
+
+
+def parse_semi_capex_master_report(report_path, corp_name=None, stock_code=None, today_str=None):
+    """
+    Parses the latest semiconductor 6-stage fab CAPEX master report (.html or .md) for a specific stock.
+    Extracts: Stage(0~5), Tier grade & note, 2nd-cycle peak lead-time, Global mega-fab confirmed gates,
+    6-stage sequential rotation rejection + macro pre-pricing warnings, and Section 8 dual-lane
+    (`preBars` active/upcoming-90d & `bars` active) schedule status.
+    """
+    global SEMI_CAPEX_PARSE_CALLS
+    SEMI_CAPEX_PARSE_CALLS += 1
+
+    out = {
+        "parsed": False,
+        "report_path": report_path,
+        "report_filename": os.path.basename(report_path) if report_path else None,
+        "report_format": None,
+        "matched_stock": False,
+        "fab_stage": None,
+        "fab_stage_detail": None,
+        "pure_play_role": None,
+        "tier_grade": None,
+        "tier_note": None,
+        "cycle2_peak_lead": None,
+        "cycle2_peak_date": None,
+        "cycle2_idm_lag": None,
+        "cycle2_dart_peak": None,
+        "cycle3_oos_summary": None,
+        "mega_fab_gates": [],
+        "rotation_rejection_summary": "",
+        "macro_warnings": [],
+        "gantt_parsed": False,
+        "gantt_ref_date": None,
+        "pre_lane_active": [],
+        "pre_lane_max_cert": "NONE",
+        "phys_lane_active": [],
+    }
+    if not report_path or not os.path.isfile(report_path):
+        return out
+
+    with open(report_path, "r", encoding="utf-8", errors="replace") as f:
+        raw_txt = f.read()
+
+    ext = os.path.splitext(report_path)[1].lower()
+    out["report_format"] = "html" if ext in (".html", ".htm") else "md"
+
+    if out["report_format"] == "html":
+        matched_canonical_name = ""
+        code_z = str(stock_code or "").strip().zfill(6) if stock_code else ""
+
+        # 1) Hero / Multi-cycle 6-stage sequential rotation rejection summary
+        m_rej = re.search(
+            r"6단계\s*순차\s*순환매\s*가설\s*통계적\s*기각.*?(?=</li>|</div>)",
+            raw_txt,
+            re.DOTALL,
+        )
+        if m_rej:
+            out["rotation_rejection_summary"] = _strip_html_text(m_rej.group(0))
+        else:
+            m_sp = re.search(r"Spearman[^<\n]{0,180}", raw_txt)
+            if m_sp:
+                out["rotation_rejection_summary"] = _strip_html_text(m_sp.group(0))
+
+        def _extract_section(sec_id):
+            m_s = re.search(
+                rf'id="{re.escape(sec_id)}".*?(?=<div class="section"|<script|\Z)',
+                raw_txt,
+                re.DOTALL,
+            )
+            return m_s.group(0) if m_s else ""
+
+        def _iter_table_rows(html_chunk):
+            for tm in re.finditer(r"<table[^>]*>.*?</table>", html_chunk, re.DOTALL):
+                tbl = tm.group(0)
+                ths = [_strip_html_text(x) for x in re.findall(r"<th[^>]*>.*?</th>", tbl, re.DOTALL)]
+                rows = []
+                for trm in re.finditer(r"<tr[^>]*>.*?</tr>", tbl, re.DOTALL):
+                    tds = [_strip_html_text(x) for x in re.findall(r"<td[^>]*>.*?</td>", trm.group(0), re.DOTALL)]
+                    if tds:
+                        rows.append(tds)
+                yield ths, rows
+
+        # 2) sec-master-table: Stage, Pure-Play, 2nd cycle peak & DART lead-time
+        sec_master = _extract_section("sec-master-table")
+        for _ths, rows in _iter_table_rows(sec_master):
+            for tds in rows:
+                if len(tds) >= 10 and _cell_matches_stock(tds[1], corp_name, stock_code):
+                    out["matched_stock"] = True
+                    if not matched_canonical_name:
+                        matched_canonical_name = _extract_canonical_name_from_cell(tds[1])
+                    out["fab_stage_detail"] = tds[0]
+                    out["fab_stage"] = _normalize_fab_stage(tds[0])
+                    out["pure_play_role"] = tds[2]
+                    out["cycle2_peak_date"] = tds[6]
+                    out["cycle2_dart_peak"] = tds[8]
+                    out["cycle2_peak_lead"] = tds[9]
+                    m_t = re.search(r"(Tier\s*[0-3]\s*[가-힣A-Za-z]*)", tds[1])
+                    if m_t and not out["tier_grade"]:
+                        out["tier_grade"] = m_t.group(1).strip()
+                    break
+
+        # 3) sec-gantt-table: IDM lag in 2nd cycle
+        sec_gantt = _extract_section("sec-gantt-table")
+        for _ths, rows in _iter_table_rows(sec_gantt):
+            for tds in rows:
+                if len(tds) >= 6 and _cell_matches_stock(tds[2], corp_name, stock_code):
+                    out["matched_stock"] = True
+                    if not matched_canonical_name:
+                        matched_canonical_name = _extract_canonical_name_from_cell(tds[2])
+                    if not out["fab_stage"]:
+                        out["fab_stage"] = _normalize_fab_stage(tds[1])
+                    out["cycle2_idm_lag"] = tds[5]
+                    break
+
+        # 4) sec-multi-cycle: 3rd cycle OOS & multi-cycle track
+        sec_multi = _extract_section("sec-multi-cycle")
+        for _ths, rows in _iter_table_rows(sec_multi):
+            for tds in rows:
+                if len(tds) >= 12 and _cell_matches_stock(tds[1], corp_name, stock_code):
+                    out["matched_stock"] = True
+                    if not matched_canonical_name:
+                        matched_canonical_name = _extract_canonical_name_from_cell(tds[1])
+                    if not out["fab_stage"]:
+                        out["fab_stage"] = _normalize_fab_stage(tds[0])
+                    out["cycle3_oos_summary"] = f"1차 {tds[3]} / 2차 {tds[6]} / 3차* {tds[9]} ({tds[11]})"
+                    break
+
+        # 5) sec-universe-upgrade: Ver.3 Tier grade & verification note
+        sec_univ = _extract_section("sec-universe-upgrade")
+        for ths, rows in _iter_table_rows(sec_univ):
+            for tds in rows:
+                if len(tds) >= 10 and _cell_matches_stock(tds[2], corp_name, stock_code):
+                    out["matched_stock"] = True
+                    if not matched_canonical_name:
+                        matched_canonical_name = _extract_canonical_name_from_cell(tds[2])
+                    out["tier_grade"] = tds[0]
+                    if not out["fab_stage"]:
+                        out["fab_stage"] = _normalize_fab_stage(tds[1])
+                    out["tier_note"] = tds[9]
+                    break
+                elif len(tds) >= 5:
+                    sub_match = None
+                    if _cell_matches_stock(tds[1], corp_name, stock_code):
+                        sub_match = tds[1]
+                    else:
+                        for part in re.split(r"[·/]", tds[1]):
+                            if _cell_matches_stock(part.strip(), corp_name, stock_code):
+                                sub_match = part.strip()
+                                break
+                    if sub_match:
+                        out["matched_stock"] = True
+                        if not matched_canonical_name:
+                            matched_canonical_name = _extract_canonical_name_from_cell(sub_match)
+                        if not out["tier_grade"]:
+                            out["tier_grade"] = "신규 보완 병목주"
+                        if not out["fab_stage"]:
+                            out["fab_stage"] = _normalize_fab_stage(tds[0]) or tds[0]
+                        if not out["tier_note"]:
+                            out["tier_note"] = f"{tds[2]} | {tds[3]}"
+                        break
+
+        # 6) sec-macro-prepricing: Table 1 (6 macro warnings) & Table 2 (Global mega fab confirmed gates)
+        sec_macro = _extract_section("sec-macro-prepricing")
+        for ths, rows in _iter_table_rows(sec_macro):
+            hdr_join = " ".join(ths)
+            if "선행 변수" in hdr_join or "관찰 지표" in hdr_join:
+                for tds in rows:
+                    if len(tds) >= 4:
+                        out["macro_warnings"].append(f"{tds[0]}: {tds[2][:120]} → {tds[3][:100]}")
+            elif "메가 팹" in hdr_join or "가동" in hdr_join:
+                for tds in rows:
+                    if len(tds) >= 4:
+                        out["mega_fab_gates"].append({
+                            "hub": tds[0],
+                            "status": tds[1][:130],
+                            "target_ramp": tds[2],
+                            "implication": tds[3][:110],
+                        })
+
+        # 7) Section 8 `ganttGroups` Dual-Lane (`preBars` & `bars`) auto-parsing
+        gantt_groups = _extract_js_gantt_groups(raw_txt)
+        ref_date = _resolve_gantt_ref_date(today_str, raw_txt)
+        out["gantt_ref_date"] = ref_date.strftime("%Y-%m-%d")
+        if isinstance(gantt_groups, list):
+            out["gantt_parsed"] = True
+            cand_names = _build_gantt_candidate_names(corp_name=corp_name, canonical_name=matched_canonical_name)
+            for grp in gantt_groups:
+                if not isinstance(grp, dict):
+                    continue
+                for row in grp.get("rows") or []:
+                    if not isinstance(row, dict):
+                        continue
+                    fab_nm = str(row.get("fab") or "").strip()
+                    for pb in row.get("preBars") or []:
+                        if _gantt_bar_matches_stock(pb, cand_names, code_z):
+                            out["matched_stock"] = True
+                            s_str = str(pb.get("s") or "").strip()
+                            e_str = str(pb.get("e") or "").strip()
+                            try:
+                                s_d = datetime.strptime(s_str, "%Y-%m-%d").date()
+                                e_d = datetime.strptime(e_str, "%Y-%m-%d").date()
+                            except ValueError:
+                                continue
+                            in_prog = (s_d <= ref_date <= e_d)
+                            days_until = (s_d - ref_date).days
+                            up_90 = (0 < days_until <= 90)
+                            if in_prog or up_90:
+                                out["pre_lane_active"].append({
+                                    "fab": fab_nm,
+                                    "s": s_str,
+                                    "e": e_str,
+                                    "targetSt": str(pb.get("targetSt") or "").strip(),
+                                    "cert": str(pb.get("cert") or "LO").strip().upper(),
+                                    "label": str(pb.get("label") or "").strip(),
+                                    "targetGate": str(pb.get("targetGate") or "").strip(),
+                                    "status": "in_progress" if in_prog else "upcoming_90d",
+                                    "days_to_start": 0 if in_prog else days_until,
+                                })
+                    for b in row.get("bars") or []:
+                        if _gantt_bar_matches_stock(b, cand_names, code_z):
+                            out["matched_stock"] = True
+                            s_str = str(b.get("s") or "").strip()
+                            e_str = str(b.get("e") or "").strip()
+                            try:
+                                s_d = datetime.strptime(s_str, "%Y-%m-%d").date()
+                                e_d = datetime.strptime(e_str, "%Y-%m-%d").date()
+                            except ValueError:
+                                continue
+                            if s_d <= ref_date <= e_d:
+                                out["phys_lane_active"].append({
+                                    "fab": fab_nm,
+                                    "s": s_str,
+                                    "e": e_str,
+                                    "st": str(b.get("st") or "").strip(),
+                                    "cert": str(b.get("cert") or "LO").strip().upper(),
+                                    "tag": str(b.get("tag") or "").strip(),
+                                    "label": str(b.get("label") or "").strip(),
+                                })
+            if out["pre_lane_active"]:
+                out["pre_lane_max_cert"] = max(
+                    (pb.get("cert", "LO") for pb in out["pre_lane_active"]),
+                    key=lambda c: _GANTT_CERT_RANK.get(c, 0),
+                )
+            if out["matched_stock"] and not out["fab_stage"]:
+                infer_st = ""
+                if out["phys_lane_active"]:
+                    infer_st = str(out["phys_lane_active"][0].get("st") or "")
+                elif out["pre_lane_active"]:
+                    infer_st = str(out["pre_lane_active"][0].get("targetSt") or "")
+                m_st = re.match(r"^S([0-5])$", infer_st, re.IGNORECASE)
+                if m_st:
+                    out["fab_stage"] = f"Stage {m_st.group(1)}"
+
+        out["parsed"] = bool(out["matched_stock"] or out["mega_fab_gates"] or out["macro_warnings"] or out["gantt_parsed"])
+        return out
+
+    # Markdown (.md) master report parser
+    lines = raw_txt.splitlines()
+    in_sec0 = False
+    for ln in lines:
+        s = ln.strip()
+        if re.match(r"^##\s*0\.", s):
+            in_sec0 = True
+            continue
+        if in_sec0 and re.match(r"^##\s*[1-9]\.", s):
+            in_sec0 = False
+        if in_sec0 and re.match(r"^\d+\.\s+", s):
+            clean_b = re.sub(r"\*\*|`", "", s)
+            if "IC" in clean_b or "상관계수" in clean_b or "순차" in clean_b:
+                out["rotation_rejection_summary"] = clean_b[:220]
+            else:
+                out["macro_warnings"].append(clean_b[:220])
+        if s.startswith("|") and s.endswith("|"):
+            cells = [re.sub(r"\*\*", "", c).strip() for c in s[1:-1].split("|")]
+            if len(cells) >= 6:
+                # Format A: | Stage | 종목명 (코드) | Pure-Play | ... | OPM | 스윙 |
+                # Format B: | 구분 | Stage | 종목명 (코드) | ... | OPM | 스윙 |
+                if _cell_matches_stock(cells[1], corp_name, stock_code):
+                    out["matched_stock"] = True
+                    out["fab_stage"] = _normalize_fab_stage(cells[0]) or cells[0]
+                    out["pure_play_role"] = cells[2]
+                    out["tier_note"] = f"MD 원장 기준: PBR {cells[6] if len(cells) > 6 else 'N/A'} · OPM {cells[7] if len(cells) > 7 else 'N/A'}"
+                elif len(cells) >= 7 and _cell_matches_stock(cells[2], corp_name, stock_code):
+                    out["matched_stock"] = True
+                    out["tier_grade"] = cells[0]
+                    out["fab_stage"] = _normalize_fab_stage(cells[1]) or cells[1]
+                    out["tier_note"] = f"MD 원장 기준: PBR {cells[4]} · OPM {cells[5]} · 스윙 {cells[6]}"
+
+    out["parsed"] = bool(out["matched_stock"] or out["macro_warnings"] or out["rotation_rejection_summary"])
+    return out
+
+
+def compute_step1_3b_semi_capex_cycle(
+    stock_code,
+    corp_name,
+    semi_capex_enabled=False,
+    fab_stage=None,
+    capex_cycle_phase=None,
+    capex_evidence=None,
+    capex_report_path=None,
+    step1_3_res=None,
+    sec2_res=None,
+    step1_2_res=None,
+    tech_snap=None,
+    ev_implied_g=None,
+    curr_pbr=None,
+    pbr_p90=None,
+    is_peak_trap=False,
+    sc_sell_triggered=False,
+    cycle_peak_level_blocked=False,
+    search_dirs=None,
+    today_str=None,
+):
+    """
+    [NEW v5.4.2 Step 1.3-B] Explicit Opt-In Semiconductor Fab 6-Stage CAPEX Cycle Engine.
+    - Default OFF (`semi_capex_enabled=False`): immediately returns None with ZERO disk I/O.
+    - Model A ONLY (`🚀 대안 A`): Model B (`🛡️ 대안 B`) and non-Track2 SOP Buy1~3 / Hard Stop 1 are 100% immutable.
+    - 5-Phase Bidirectional:
+        * `expand`: +4% Base / +6% Bull ONLY with valid `--capex-evidence` (No-Source-No-Boost).
+        * `pre_expand`: +2% Base / +3% Bull (upper `preBars` ON + DART 45d lag) ONLY with BOTH valid
+          `--capex-evidence` (Stage proxy) AND gate certainty guard (blocks `MD`/`LO`-only active `preBars` to ×1.00).
+        * Both `expand`/`pre_expand` are subject to 3-Layer Anti-Peak-Out Guardrails AND Step 1.3 overlap
+          absorption + combined ceiling (1.12x / 1.15x).
+        * `neutral`: ×1.00 / ×1.00.
+        * `decel`: -6% Base / -8% Bull (asymmetric, always applied) + neutralizes optimistic Step 1.3 + blocks Track 2.
+        * `peak_warn`: -10% Base / -12% Bull (asymmetric, always applied) + neutralizes optimistic Step 1.3 + blocks Track 2.
+    """
+    if not semi_capex_enabled:
+        return None
+
+    phase_map = {
+        "expand": "expand",
+        "expansion": "expand",
+        "확장": "expand",
+        "초입": "expand",
+        "pre_expand": "pre_expand",
+        "pre-expand": "pre_expand",
+        "preexpand": "pre_expand",
+        "선반영": "pre_expand",
+        "선반영초입": "pre_expand",
+        "순수선반영": "pre_expand",
+        "neutral": "neutral",
+        "중립": "neutral",
+        "과도기": "neutral",
+        "decel": "decel",
+        "deceleration": "decel",
+        "감속": "decel",
+        "둔화": "decel",
+        "지연": "decel",
+        "peak_warn": "peak_warn",
+        "peak": "peak_warn",
+        "피크": "peak_warn",
+        "피크아웃": "peak_warn",
+        "피크경고": "peak_warn",
+    }
+    raw_phase_key = str(capex_cycle_phase or "neutral").strip().lower()
+    phase = phase_map.get(raw_phase_key, "neutral")
+
+    resolved_report_path = discover_semi_capex_master_report(
+        explicit_path=capex_report_path, search_dirs=search_dirs
+    )
+    parsed_meta = (
+        parse_semi_capex_master_report(
+            resolved_report_path, corp_name=corp_name, stock_code=stock_code, today_str=today_str
+        )
+        if resolved_report_path
+        else {
+            "parsed": False,
+            "report_path": capex_report_path,
+            "report_filename": os.path.basename(capex_report_path) if capex_report_path else None,
+            "report_format": None,
+            "matched_stock": False,
+            "fab_stage": None,
+            "fab_stage_detail": None,
+            "pure_play_role": None,
+            "tier_grade": None,
+            "tier_note": None,
+            "cycle2_peak_lead": None,
+            "cycle2_peak_date": None,
+            "cycle2_idm_lag": None,
+            "cycle2_dart_peak": None,
+            "cycle3_oos_summary": None,
+            "mega_fab_gates": [],
+            "rotation_rejection_summary": "",
+            "macro_warnings": [],
+            "gantt_parsed": False,
+            "gantt_ref_date": None,
+            "pre_lane_active": [],
+            "pre_lane_max_cert": "NONE",
+            "phys_lane_active": [],
+        }
+    )
+
+    if fab_stage and str(fab_stage).strip():
+        eff_stage = _normalize_fab_stage(fab_stage) or str(fab_stage).strip()
+        stage_source = "cli_explicit"
+    elif parsed_meta.get("fab_stage"):
+        eff_stage = parsed_meta["fab_stage"]
+        stage_source = "master_report"
+    else:
+        eff_stage = "미확인 (수동 --fab-stage 지정 권장)"
+        stage_source = "unmatched"
+
+    pre_lane_active = parsed_meta.get("pre_lane_active") or []
+    pre_lane_max_cert = str(parsed_meta.get("pre_lane_max_cert") or "NONE").upper()
+    phys_lane_active = parsed_meta.get("phys_lane_active") or []
+    gantt_parsed = bool(parsed_meta.get("gantt_parsed"))
+
+    ev_clean = str(capex_evidence).strip() if (isinstance(capex_evidence, str) and capex_evidence.strip()) else None
+    ev_valid = is_valid_source_citation(ev_clean)
+
+    guardrail_notes = []
+    capex_decel_warn = False
+    raw_base, raw_bull = 1.0, 1.0
+
+    if phase == "expand":
+        if ev_valid:
+            raw_base, raw_bull = 1.04, 1.06
+            source_status = "cited_evidence"
+        else:
+            raw_base, raw_bull = 1.00, 1.00
+            source_status = "unsourced_blocked"
+            guardrail_notes.append(
+                "🚫[No-Source-No-Boost] `--capex-evidence`(DART 수주잔고·가동률·계약부채 출처) 미기재 ➔ 확장기 상방 할증 0% 차단(×1.00)"
+            )
+    elif phase == "pre_expand":
+        if not ev_valid:
+            raw_base, raw_bull = 1.00, 1.00
+            source_status = "unsourced_blocked"
+            guardrail_notes.append(
+                "🚫[No-Source-No-Boost] `--capex-evidence`(Stage별 초선행 1차 프록시 출처) 미기재 ➔ pre_expand 상방 할증 0% 차단(×1.00)"
+            )
+        elif len(pre_lane_active) > 0 and pre_lane_max_cert in ("MD", "LO"):
+            raw_base, raw_bull = 1.00, 1.00
+            source_status = "cert_below_hi_blocked"
+            guardrail_notes.append(
+                f"🚫[관문 확신도 가드] 활성 상단 선반영 레인(preBars) 최고 확신도가 {pre_lane_max_cert}(계획/희망 · HI 확정 관문 없음) ➔ pre_expand 상방 할증 0% 차단(×1.00)"
+            )
+        else:
+            raw_base, raw_bull = 1.02, 1.03
+            source_status = "cited_evidence"
+    elif phase == "decel":
+        raw_base, raw_bull = 0.94, 0.92
+        source_status = "asymmetric_decel"
+        capex_decel_warn = True
+        guardrail_notes.append(
+            "📉[CAPEX 감속·지연 비대칭 할인] 🚀대안 A 하향(×0.94/×0.92) + Section 4 Track 2 돌파매수 즉시 차단 (🛡️대안 B 100% 불변)"
+        )
+    elif phase == "peak_warn":
+        raw_base, raw_bull = 0.90, 0.88
+        source_status = "asymmetric_peak_warn"
+        capex_decel_warn = True
+        guardrail_notes.append(
+            "🚨[CAPEX 피크아웃 경고 비대칭 할인] 🚀대안 A 하향(×0.90/×0.88) + Section 4 Track 2 돌파매수 즉시 차단 (🛡️대안 B 100% 불변)"
+        )
+    else:
+        raw_base, raw_bull = 1.00, 1.00
+        source_status = "neutral"
+
+    quad_code, quad_label, quad_guide = classify_semi_capex_mismatch_quadrant(
+        phase=phase,
+        ev_valid=ev_valid,
+        pre_lane_max_cert=pre_lane_max_cert,
+        gantt_parsed=gantt_parsed,
+        sec2_res=sec2_res,
+        is_peak_trap=is_peak_trap,
+        cycle_peak_level_blocked=cycle_peak_level_blocked,
+        sc_sell_triggered=sc_sell_triggered,
+    )
+    stage_proxy_guide = get_semi_stage_proxy_guide(eff_stage)
+
+    eff_base, eff_bull = raw_base, raw_bull
+    s2 = sec2_res or {}
+    s13 = step1_3_res or {}
+    ts = tech_snap or {}
+    is_type_b = bool(s2.get("is_type_b", False))
+    s13_decel = bool(s13.get("op_slope_decel_warn", False))
+    s13_ceiling = bool(s13.get("ceiling_guard_triggered", False))
+
+    # 3-Layer Anti-Peak-Out Guardrails on `expand` upside ONLY
+    if eff_base > 1.0:
+        if is_type_b:
+            eff_base, eff_bull = 1.00, 1.00
+            guardrail_notes.append("🚫[유형 B 가치함정 연동] CAPEX 확장 할증 차단(×1.00)")
+        elif is_peak_trap:
+            eff_base, eff_bull = 1.00, 1.00
+            guardrail_notes.append("🚨[Step 3.0 사이클 피크 함정 연동] CAPEX 확장 할증 차단(×1.00)")
+        elif sc_sell_triggered:
+            eff_base, eff_bull = 1.00, 1.00
+            guardrail_notes.append("🚨[Step 1.2 S-Curve 매도 시그널 연동] CAPEX 확장 할증 차단(×1.00)")
+        elif s13_decel:
+            eff_base, eff_bull = 1.00, 1.00
+            guardrail_notes.append("📉[Step 1.3 OP 기울기 둔화 연동] CAPEX 확장 할증 차단(×1.00)")
+        elif s13_ceiling:
+            eff_base, eff_bull = 1.00, 1.00
+            guardrail_notes.append("⚠️[물리적 Capa 천장 가드 연동] 가동률 92%+ 무증설 ➔ CAPEX 확장 할증 차단(×1.00)")
+
+    if eff_base > 1.0:
+        w_mfi14 = float(ts.get("w_mfi14", 50.0))
+        w_mfi12max = float(ts.get("w_mfi14_12w_max", 50.0))
+        ev_hot = (ev_implied_g is not None) and (float(ev_implied_g) > 15.0)
+        pbr_hot = (
+            curr_pbr is not None
+            and curr_pbr > 0
+            and pbr_p90 is not None
+            and pbr_p90 > 0
+            and float(curr_pbr) >= float(pbr_p90) * 0.95
+        )
+        mfi_hot = (w_mfi14 >= 80.0) or (w_mfi12max >= 80.0 and w_mfi14 < 80.0)
+        hot_reasons = []
+        if ev_hot:
+            hot_reasons.append(f"역DCF EV {float(ev_implied_g):+.1f}%>+15%")
+        if pbr_hot:
+            hot_reasons.append(f"PBR {float(curr_pbr):.2f}x≥3Yp90×0.95")
+        if mfi_hot:
+            hot_reasons.append(f"주봉MFI 과열({w_mfi14:.1f}/최고{w_mfi12max:.1f})")
+
+        if cycle_peak_level_blocked or len(hot_reasons) >= 2:
+            eff_base, eff_bull = 1.00, 1.00
+            reason_txt = ", ".join(hot_reasons) if hot_reasons else "5년 사이클 고점 부근 도달"
+            guardrail_notes.append(f"🚨[고점 과열 2중 차단] {reason_txt} ➔ CAPEX 상방 할증 0% 차단(×1.00)")
+        elif len(hot_reasons) == 1:
+            eff_base = round(1.0 + (eff_base - 1.0) * 0.5, 4)
+            eff_bull = round(1.0 + (eff_bull - 1.0) * 0.5, 4)
+            guardrail_notes.append(
+                f"⚠️[고점 과열 경계] {hot_reasons[0]} ➔ CAPEX 상방 할증 50% 축소(×{eff_base:.4f}/×{eff_bull:.4f})"
+            )
+
+    # Anti-double-counting & combined cap with Step 1.3 `op_slope_mult`
+    s13_b = float(s13.get("op_slope_base_mult", 1.0))
+    s13_u = float(s13.get("op_slope_bull_mult", 1.0))
+    overlap_absorbed = False
+    if eff_base > 1.0:
+        if s13_b > 1.0:
+            overlap_absorbed = True
+            eff_base = round(1.0 + (eff_base - 1.0) * 0.5, 4)
+            eff_bull = round(1.0 + (eff_bull - 1.0) * 0.5, 4)
+            comb_b = round(min(1.12, s13_b * eff_base), 4)
+            comb_u = round(min(1.15, s13_u * eff_bull), 4)
+            eff_base = round(comb_b / s13_b, 4)
+            eff_bull = round(comb_u / s13_u, 4)
+            guardrail_notes.append(
+                f"⚖️[Step 1.3 이중가산 흡수·통합캡] OP기울기(×{s13_b:.4f})와 중복 50% 흡수 + 통합상한(1.12/1.15) 적용 ➔ 통합 ×{comb_b:.4f}/×{comb_u:.4f}"
+            )
+        else:
+            comb_b = round(min(1.12, s13_b * eff_base), 4)
+            comb_u = round(min(1.15, s13_u * eff_bull), 4)
+    elif eff_base < 1.0:
+        if s13_b > 1.0:
+            # Sector CAPEX deceleration/peak warning overrides optimistic lagging OP slope on Model A
+            comb_b = eff_base
+            comb_u = eff_bull
+            guardrail_notes.append(
+                f"🛡️[선행 감속 우선 적용] Step 1.3 상방(×{s13_b:.4f}) 중립화 후 CAPEX 하향(×{eff_base:.4f}/×{eff_bull:.4f}) 단독 적용"
+            )
+        elif s13_b < 1.0:
+            overlap_absorbed = True
+            eff_base = round(1.0 + (eff_base - 1.0) * 0.5, 4)
+            eff_bull = round(1.0 + (eff_bull - 1.0) * 0.5, 4)
+            comb_b = round(max(0.85, s13_b * eff_base), 4)
+            comb_u = round(max(0.82, s13_u * eff_bull), 4)
+            guardrail_notes.append(
+                f"⚖️[하방 중복 할인 완화] Step 1.3 둔화(×{s13_b:.4f})와 중복 50% 완화 ➔ 통합 ×{comb_b:.4f}/×{comb_u:.4f}"
+            )
+        else:
+            comb_b, comb_u = eff_base, eff_bull
+    else:
+        comb_b, comb_u = s13_b, s13_u
+
+    phase_labels = {
+        "expand": "🟢 확장·초입기 (expand)",
+        "pre_expand": "⚡ 순수 선반영 초입 (pre_expand · 절반 할증)",
+        "neutral": "⚪ 과도기·중립 (neutral)",
+        "decel": "📉 감속·지연기 (decel · Track 2 차단)",
+        "peak_warn": "🚨 피크아웃 경고 (peak_warn · Track 2 차단)",
+    }
+    guardrail_summary = " / ".join(guardrail_notes) if guardrail_notes else "🟢 정상 통과 (Step 1.3 통합 캡 & 대안 B 100% 불변)"
+
+    print("\n======================================================================")
+    print("🏭 [Step 1.3-B — 반도체 팹건설 6단계 CAPEX 사이클 연동 (옵트인 전용 · v5.4.2)]")
+    print("======================================================================")
+    print(f"    - [참조 마스터보고서]: {parsed_meta.get('report_filename') or '미발견 (CLI 옵션 단독 적용)'} (매칭: {'✅' if parsed_meta.get('matched_stock') else '미매칭'})")
+    print(f"    - [팹 공정 Stage / Tier]: {eff_stage} ({stage_source}) | Tier: {parsed_meta.get('tier_grade') or 'N/A'}")
+    print(f"    - [섹션 8 상단 선반영/하단 물리 Gate]: preBars {len(pre_lane_active)}건 (최고 확신도: {pre_lane_max_cert}) | 물리 bars {len(phys_lane_active)}건")
+    print(f"    - [2×2 믹스매칭 사분면]: {quad_label} — {quad_guide}")
+    print(f"    - [Stage별 초선행 프록시]: {stage_proxy_guide}")
+    print(f"    - [CAPEX 국면 / 검증출처]: {phase_labels.get(phase, phase)} | 출처: {ev_clean or '미기재'}")
+    print(f"    - [가드레일 & 이중가산 방지]: {guardrail_summary}")
+    print(f"    - 🎯 [🚀 대안 A 단독 계수 (🛡️ 대안 B 100% 불변)]: CAPEX Base ×{eff_base:.4f} / Bull ×{eff_bull:.4f} ➔ Step 1.3 통합 Base ×{comb_b:.4f} / Bull ×{comb_u:.4f}")
+
+    return {
+        "semi_capex_enabled": True,
+        "model_b_immutable": True,
+        "fab_stage": eff_stage,
+        "fab_stage_source": stage_source,
+        "fab_stage_detail": parsed_meta.get("fab_stage_detail"),
+        "pure_play_role": parsed_meta.get("pure_play_role"),
+        "tier_grade": parsed_meta.get("tier_grade"),
+        "tier_note": parsed_meta.get("tier_note"),
+        "cycle2_peak_lead": parsed_meta.get("cycle2_peak_lead"),
+        "cycle2_peak_date": parsed_meta.get("cycle2_peak_date"),
+        "cycle2_idm_lag": parsed_meta.get("cycle2_idm_lag"),
+        "cycle2_dart_peak": parsed_meta.get("cycle2_dart_peak"),
+        "cycle3_oos_summary": parsed_meta.get("cycle3_oos_summary"),
+        "mega_fab_gates": parsed_meta.get("mega_fab_gates") or [],
+        "rotation_rejection_summary": parsed_meta.get("rotation_rejection_summary") or "",
+        "macro_warnings": parsed_meta.get("macro_warnings") or [],
+        "gantt_parsed": gantt_parsed,
+        "gantt_ref_date": parsed_meta.get("gantt_ref_date"),
+        "pre_lane_active": pre_lane_active,
+        "pre_lane_max_cert": pre_lane_max_cert,
+        "phys_lane_active": phys_lane_active,
+        "mismatch_quadrant": quad_code,
+        "mismatch_quadrant_label": quad_label,
+        "mismatch_action_guide": quad_guide,
+        "stage_proxy_guide": stage_proxy_guide,
+        "report_path": parsed_meta.get("report_path"),
+        "report_filename": parsed_meta.get("report_filename"),
+        "report_parsed": bool(parsed_meta.get("parsed")),
+        "matched_stock": bool(parsed_meta.get("matched_stock")),
+        "capex_cycle_phase": phase,
+        "capex_cycle_phase_label": phase_labels.get(phase, phase),
+        "capex_evidence": ev_clean,
+        "capex_evidence_valid": ev_valid,
+        "capex_source_status": source_status,
+        "capex_cycle_mult": eff_base,
+        "capex_cycle_base_mult": eff_base,
+        "capex_cycle_bull_mult": eff_bull,
+        "capex_overlap_absorbed": overlap_absorbed,
+        "combined_op_capex_base_mult": comb_b,
+        "combined_op_capex_bull_mult": comb_u,
+        "capex_decel_warn": capex_decel_warn,
+        "capex_guardrail_notes": guardrail_notes,
+        "capex_guardrail_summary": guardrail_summary,
     }
 
 
@@ -2663,6 +3766,11 @@ def compute_section2_value_trap(
     capa_util_pct=None,
     value_trap_override=None,
     lead_kpi_gate=None,
+    semi_capex=False,
+    fab_stage=None,
+    capex_cycle_phase=None,
+    capex_evidence=None,
+    capex_report_path=None,
 ):
     """
     (A) DART 시계열 연동 및 Section 2 가치함정 이원화/삼원화(유형 A / 유형 A-2 선투자 사이클 저점 / 유형 B 구조적 가치함정)
@@ -2724,8 +3832,11 @@ def compute_section2_value_trap(
     default_lead_kpi_map = {
         "A": "주력 설비 가동률·판가/원재료 스프레드",
         "B": "별도 장비 수주잔고(B/B)·대당 FX중립 ASP",
+        "B2": "신규 칩 테이프아웃/소켓 수출 통관액·고마진 R&D 소켓 비중",
         "C": "핵심 트래픽·계약자산·ARPU",
         "D": "수출 통관/해외매출·FX중립 ASP",
+        "E": "순자본비율(NCR/BIS/K-ICS)·PF/대체투자 충당금·일평균 거래대금/순이자마진",
+        "F": "주력 품목 처방/수출액·약가인하/급여 정책·임상/품목허가 일정 및 CMO 가동률",
     }
     kill_switch_tier1_kpi = (lead_kpi_gate or "").strip() or default_lead_kpi_map.get(sec_t_upper, default_lead_kpi_map["A"])
     kill_switch_guide = f"① [1순위 선행 KPI] {kill_switch_tier1_kpi} 임계치 이탈 시 우선 경보 / ② [2순위 실적 하한] 2개 분기 합 영업이익 -15% 하회 또는 지배주주 EPS 적자 전환 시 핵심 가설 즉시 [약화] 강등"
@@ -3240,7 +4351,7 @@ def compute_section2_value_trap(
     # - value_trap_override is None  (default):         When is_type_b_raw triggers, DO NOT force one side mechanically!
     #                                                   Split cleanly: Model B = Value Trap anchor / Model A = 5Y Cycle Normalized + Step 1.3
     #                                                   so the investor studies both side-by-side before confirming --no-value-trap / --value-trap.
-    is_mfg_capex_sector = str(sector_type or "A").upper() in ("A", "B")
+    is_mfg_capex_sector = str(sector_type or "A").upper() in ("A", "B", "B2")
     high_fixed_verified = (fixed_cost_ratio is not None and float(fixed_cost_ratio) >= 35.0)
     has_spare_capa = (capa_util_pct is None or float(capa_util_pct) == 0.0 or float(capa_util_pct) < 85.0)
     proven_mid_cycle_roe = (mid_cycle_roe is not None and float(mid_cycle_roe) >= 10.0)
@@ -3505,6 +4616,8 @@ def compute_section3_stock_nature_and_tp1(
     dart_ts=None,
     bm_slope_params=None,
     step1_3_res=None,
+    semi_capex_params=None,
+    step1_3_capex_res=None,
 ):
     """
     (B) Section 3 종목 체질 판별, 사이클주 '피크 이익 × 높은 멀티플' 함정 차단(Peak-Cycle Trap Guard),
@@ -3618,7 +4731,8 @@ def compute_section3_stock_nature_and_tp1(
     qoq_op_pct = sec2_res.get("qoq_op_pct")
     op_yoy_pre = sec2_res.get("op_yoy_used")
     opm_shift = (regime_res or {}).get("opm_shift_pctp")
-    is_cyclical_sector = str(sector_type).upper() in ("A", "B")
+    sec_u_s3 = str(sector_type or "A").upper()
+    is_cyclical_sector = sec_u_s3 in ("A", "B", "B2")
 
     # Genuine Structural Re-rating exemption: Post-Rerating date specified OR (S-Curve Phase 2 + OPM level shift >= +4.0%p)
     # AND quarterly operating profit is NOT breaking down (QoQ >= -10%)
@@ -3884,8 +4998,34 @@ def compute_section3_stock_nature_and_tp1(
         pbr_dir_ok = float((sec8_res or {}).get("pbr_dir", 50.0)) >= 50.0
         per_dir_ok = float((sec8_res or {}).get("per_dir", 50.0)) >= 50.0
 
+        # [NEW v5.4] Official Sector E (Financials: PBR-ROE & Capital-Return Anchor) & Sector F (Pharma/Bio: Cash-Earnings PER Anchor)
+        fin_low_roe_capped = False
+        eff_pbr_p65_used = pbr_p65
+        if sec_u_s3 == "E" and pbr_base_val > 0:
+            tsr_e = float((step1_8_res or {}).get("tsr_pct") or 0.0)
+            pay_e = float((step1_8_res or {}).get("payout_ratio_pct") or 0.0)
+            if curr_roe is not None and float(curr_roe) < 6.0 and tsr_e < 20.0 and pay_e < 25.0 and pbr_p65 > 0.85:
+                eff_pbr_p65_used = 0.85
+                fin_low_roe_capped = True
+                if sotp_active:
+                    pbr_base_val = (core_fwd_bps * eff_pbr_p65_used) + non_op_per_sh
+                else:
+                    pbr_base_val = forward_bps * eff_pbr_p65_used if forward_bps and forward_bps > 0 else 0
+
         if per_base_val > 0 and pbr_base_val > 0:
-            if primary_m == "PER" and not pbr_dir_ok:
+            if sec_u_s3 == "E":
+                # Financial sector (증권·은행·보험): Book equity (BPS) & PBR-ROE relationship anchor (70% PBR / 30% PER)
+                if primary_m == "PER" and not pbr_dir_ok:
+                    w_per, w_pbr = 0.50, 0.50
+                else:
+                    w_per, w_pbr = 0.30, 0.70
+            elif sec_u_s3 == "F":
+                # Pharma / Bio sector: Weight operating cash earnings (PER 65~75%) over intangible-heavy book value
+                if not pbr_dir_ok:
+                    w_per, w_pbr = 0.75, 0.25
+                else:
+                    w_per, w_pbr = 0.65, 0.35
+            elif primary_m == "PER" and not pbr_dir_ok:
                 # PBR failed directional consistency (<50%): weight primary PER 70% + SOTP/Book PBR 30%
                 w_per, w_pbr = 0.70, 0.30
             elif primary_m == "PBR" and (not per_dir_ok or sotp_active):
@@ -3915,19 +5055,20 @@ def compute_section3_stock_nature_and_tp1(
             bear_auto_b = round((base_auto_b * 0.75) / 10) * 10
             bear_winning_basis = f"Base×0.75 안전 하단 캡 ({bear_auto_b:,}원)"
 
-        valuation_regime_mode = "type_a_peak_cap" if is_peak_earnings else "type_a_normal"
-        sotp_tag = "[SOTP] " if sotp_active else ""
+        valuation_regime_mode = "type_a_peak_cap" if is_peak_earnings else ("type_e_financial_pbr_roe" if sec_u_s3 == "E" else ("type_f_pharma_bio" if sec_u_s3 == "F" else "type_a_normal"))
+        sotp_tag = "[SOTP] " if sotp_active else ("[금융PBR-ROE] " if sec_u_s3 == "E" else ("[제약·바이오] " if sec_u_s3 == "F" else ""))
+        fin_cap_tag = " [저ROE·저환원 PBR캡]" if fin_low_roe_capped else ""
         if applied_w_per > 0 and applied_w_pbr > 0:
             w_pbr_pct, w_per_pct = int(round(applied_w_pbr * 100)), int(round(applied_w_per * 100))
             if is_peak_earnings:
-                base_mult_base_str = f"{sotp_tag}3Y 피크캡: PBR {pbr_p65:.2f}x({bps_basis_lbl},{w_pbr_pct}%)+PER {eff_per_p65:.1f}x({eps_basis_lbl},{w_per_pct}%)"
+                base_mult_base_str = f"{sotp_tag}3Y 피크캡: PBR {eff_pbr_p65_used:.2f}x({bps_basis_lbl},{w_pbr_pct}%)+PER {eff_per_p65:.1f}x({eps_basis_lbl},{w_per_pct}%){fin_cap_tag}"
                 bull_mult_base_str = f"{sotp_tag}3Y 피크캡: PBR {pbr_p90:.2f}x({bps_basis_lbl},{w_pbr_pct}%)+PER {eff_per_p90:.1f}x({eps_basis_lbl},{w_per_pct}%)"
             else:
-                base_mult_base_str = f"{sotp_tag}3Y PBR p65 {pbr_p65:.2f}x({bps_basis_lbl},{w_pbr_pct}%)+PER p65 {eff_per_p65:.1f}x({eps_basis_lbl},{w_per_pct}%)"
+                base_mult_base_str = f"{sotp_tag}3Y PBR p65 {eff_pbr_p65_used:.2f}x({bps_basis_lbl},{w_pbr_pct}%)+PER p65 {eff_per_p65:.1f}x({eps_basis_lbl},{w_per_pct}%){fin_cap_tag}"
                 bull_mult_base_str = f"{sotp_tag}3Y PBR p90 {pbr_p90:.2f}x({bps_basis_lbl},{w_pbr_pct}%)+PER p90 {eff_per_p90:.1f}x({eps_basis_lbl},{w_per_pct}%)"
         elif applied_w_pbr > 0:
             tag_p = "3Y 피크캡 " if is_peak_earnings else "3Y "
-            base_mult_base_str = f"{sotp_tag}{tag_p}PBR p65 {pbr_p65:.2f}x({bps_basis_lbl})"
+            base_mult_base_str = f"{sotp_tag}{tag_p}PBR p65 {eff_pbr_p65_used:.2f}x({bps_basis_lbl}){fin_cap_tag}"
             bull_mult_base_str = f"{sotp_tag}{tag_p}PBR p90 {pbr_p90:.2f}x({bps_basis_lbl})"
         else:
             tag_p = "3Y 피크캡 " if is_peak_earnings else "3Y "
@@ -4064,14 +5205,53 @@ def compute_section3_stock_nature_and_tp1(
     else:
         sc_base_mult = 1.0
         sc_bull_mult = 1.0
-        sc_reason = f"미적용 ⚪ [{sc_info['theme_name']}] → +0.0% (본업 대안 B 기준 평가)"
+        if sec_u_s3 == "F":
+            sc_reason = f"미적용 ⚪ [{sc_info['theme_name']}] → +0.0% (본업 대안 B 평가 · 미출시 파이프라인은 임상 Base Rate 병기 0원 격리 콜옵션)"
+        else:
+            sc_reason = f"미적용 ⚪ [{sc_info['theme_name']}] → +0.0% (본업 대안 B 기준 평가)"
 
     kgov_mult = float((step1_8_res or {}).get("kgov_mult", 1.0)) if allow_model_a_non_trap else 1.0
     kgov_reason = (step1_8_res or {}).get("k_gov_note", "K-주주환원·지배구조 중립 (×1.00)")
 
+    # [NEW v5.4.1 Step 1.3-B] Explicit Opt-In Semiconductor Fab 6-Stage CAPEX Cycle (Model A ONLY; Model B 100% immutable)
+    if step1_3_capex_res is None and semi_capex_params and semi_capex_params.get("semi_capex_enabled"):
+        step1_3_capex_res = compute_step1_3b_semi_capex_cycle(
+            stock_code,
+            corp_name or bench.get("stock_name") or stock_code,
+            semi_capex_enabled=True,
+            fab_stage=semi_capex_params.get("fab_stage"),
+            capex_cycle_phase=semi_capex_params.get("capex_cycle_phase"),
+            capex_evidence=semi_capex_params.get("capex_evidence"),
+            capex_report_path=semi_capex_params.get("capex_report_path"),
+            step1_3_res=step1_3_res,
+            sec2_res=sec2_for_model_a,
+            step1_2_res=step1_2_res,
+            tech_snap=tech_snap,
+            ev_implied_g=ev_implied_g,
+            curr_pbr=curr_pbr,
+            pbr_p90=pbr_p90,
+            is_peak_trap=is_peak_earnings,
+            sc_sell_triggered=sc_sell_triggered,
+            cycle_peak_level_blocked=cycle_peak_level_blocked,
+            search_dirs=semi_capex_params.get("search_dirs"),
+            today_str=semi_capex_params.get("today_str"),
+        )
+    capex_active = bool(step1_3_capex_res and step1_3_capex_res.get("semi_capex_enabled"))
+    capex_decel_warn = bool(capex_active and step1_3_capex_res.get("capex_decel_warn"))
+    eff_op_base_for_a = (
+        float(step1_3_capex_res["combined_op_capex_base_mult"])
+        if capex_active
+        else op_mult
+    )
+    eff_op_bull_for_a = (
+        float(step1_3_capex_res["combined_op_capex_bull_mult"])
+        if capex_active
+        else op_bull_mult
+    )
+
     # Total Model A multiplier with v5.2 Two-Way Bound (Floor >= 0.80x, Cap Base <= 1.38x / Bull <= 1.45x)
-    raw_base_mult_a = op_mult * sc_base_mult * kgov_mult
-    raw_bull_mult_a = op_bull_mult * sc_bull_mult * kgov_mult
+    raw_base_mult_a = eff_op_base_for_a * sc_base_mult * kgov_mult
+    raw_bull_mult_a = eff_op_bull_for_a * sc_bull_mult * kgov_mult
     base_mult_a = round(max(0.80, min(raw_base_mult_a, 1.38)), 4)
     bull_mult_a = round(max(0.80, min(raw_bull_mult_a, 1.45)), 4)
     bear_auto_a = bear_auto_b
@@ -4100,6 +5280,7 @@ def compute_section3_stock_nature_and_tp1(
         and not is_type_a2
         and not sc_sell_triggered
         and not op_slope_decel_warn
+        and not capex_decel_warn
         and not forward_eps_suspended
     ):
         capped_g = min(float(forward_eps_g), 35.0)
@@ -4155,7 +5336,7 @@ def compute_section3_stock_nature_and_tp1(
 
     if is_low_vol_box:
         tp1_price_b = max(bear_auto_b + 100, min(final_bull_b, tech_tp1_raw))
-        tp1_cand_a = round((tp1_price_b * op_mult) / 10) * 10 if op_mult != 1.0 else tp1_price_b
+        tp1_cand_a = round((tp1_price_b * eff_op_base_for_a) / 10) * 10 if eff_op_base_for_a != 1.0 else tp1_price_b
         tp1_price_a = max(bear_auto_b + 100, min(final_bull_a, tp1_cand_a))
         tech_resist_1 = tp1_price_b
         has_pre_base_resist = False
@@ -4170,7 +5351,7 @@ def compute_section3_stock_nature_and_tp1(
             tp1_price_a = max(final_base_a, min(final_bull_a, tech_tp1_raw))
         else:
             tp1_price_b = max(final_base_b, min(final_bull_b, tech_tp1_raw))
-            tp1_cand_a = round((tp1_price_b * op_mult) / 10) * 10 if op_mult != 1.0 else tp1_price_b
+            tp1_cand_a = round((tp1_price_b * eff_op_base_for_a) / 10) * 10 if eff_op_base_for_a != 1.0 else tp1_price_b
             tp1_floor_a = max(final_base_a, tp1_price_b) if base_mult_a >= 1.0 else final_base_a
             tp1_price_a = max(tp1_floor_a, min(final_bull_a, tp1_cand_a))
 
@@ -4390,8 +5571,10 @@ def compute_section3_stock_nature_and_tp1(
         "op_slope_decel_warn": op_slope_decel_warn,
         "op_slope_reason": op_reason,
         "step1_3_bm_slope": step1_3_res,
+        **({"step1_3_capex_cycle": step1_3_capex_res, "capex_decel_warn": capex_decel_warn} if capex_active else {}),
         "sc_base_mult": sc_base_mult,
         "sc_bull_mult": sc_bull_mult,
+        "sc_reason": sc_reason,
         "kgov_mult": kgov_mult,
         "peg_factor_used": peg_factor_used,
         "base_mult_a": base_mult_a,
@@ -4628,18 +5811,29 @@ def compute_technical_snapshot(df_day, df_week, sec2_res):
         divergence_warn = (curr_rsi >= 70.0) and (curr_mfi < 70.0)
         mfi_peakout_warn = (max_12w_mfi >= 80.0) and (curr_mfi < 80.0)
 
-        # [Argon 4.0 최적 작업 1] 주봉 5·20·60·120주선 이격도 + 매물대(POC) + MFI/MACD + DART 영업이익 모멘텀 결합 스윙 점수
-        ma_pts = 12 if (w_ma5 >= w_ma20 >= w_ma60) else (7 if w_ma20 >= w_ma60 else (-10 if curr_w_close < w_ma60 else 0))
+        # [korean cycle/core/opm_scorer.py SSOT 통일] 주봉 OBV_W 4주 이평 추세 실시간 계산
+        obv_dir_w = np.sign(df_week["close"].diff()).fillna(0.0)
+        obv_w_ser = (obv_dir_w * df_week["vol"].fillna(0.0)).cumsum()
+        obv_ma4_ser = obv_w_ser.rolling(4, min_periods=1).mean()
+        curr_obv_w = float(obv_w_ser.iloc[-1])
+        curr_obv_ma4 = float(obv_ma4_ser.iloc[-1])
+        w_obv_trend = "UP" if curr_obv_w > curr_obv_ma4 else ("DOWN" if curr_obv_w < curr_obv_ma4 else "FLAT")
+        obv_pts = 5 if w_obv_trend == "UP" else (-4 if w_obv_trend == "DOWN" else 0)
+
+        # [Argon 4.0 최적 작업 1] 주봉 5·20·60·120주선 이격도 + 매물대(POC) + MFI/OBV/MACD + DART 영업이익 모멘텀 결합 스윙 점수
+        ma_pts = 12 if (w_ma5 >= w_ma20 >= w_ma60) else (7 if w_ma20 >= w_ma60 else (-10 if (curr_w_close < w_ma60 and w_ma20 < w_ma60) else 0))
         if w_ma60 >= w_ma120:
             ma_pts += 4
         if -3.0 <= w_disp20 <= 12.0 and curr_w_close >= w_ma60:
             ma_pts += 10
         elif w_disp20 > 28.0:
             ma_pts -= 12
+        elif w_disp60 < -20.0 and curr_mfi <= 32.0:
+            ma_pts += 6
 
-        mom_pts = (8 if 45.0 <= curr_mfi <= 72.0 else (-8 if curr_mfi > 80.0 else 4)) + (
-            8 if (curr_hist > 0 and curr_macd >= curr_sig) else (4 if curr_hist > 0 else -6)
-        )
+        mfi_pts = 8 if 45.0 <= curr_mfi <= 72.0 else (-8 if curr_mfi > 80.0 else (4 if curr_mfi < 25.0 else 0))
+        macd_pts = 8 if (curr_hist > 0 and curr_macd >= curr_sig) else (4 if curr_hist > 0 else (-6 if (curr_hist < 0 and curr_macd < curr_sig) else 0))
+        mom_pts = mfi_pts + obv_pts + macd_pts
         op_yoy_v = float(sec2_res.get("op_yoy_used") or 0.0)
         qoq_op_v = float(sec2_res.get("qoq_op_pct") or 0.0)
         op_growth_pts = 15 if (op_yoy_v >= 25.0 and qoq_op_v >= 0.0) else (5 if op_yoy_v > 0 else (-15 if qoq_op_v <= -15.0 else 0))
@@ -4706,7 +5900,7 @@ def compute_technical_snapshot(df_day, df_week, sec2_res):
             f"    - 주봉 MACD(12,26,9): MACD {curr_macd:,.1f} / Signal {curr_sig:,.1f} / Histogram {curr_hist:+,.1f} ({'양(+) 추세' if curr_hist >= 0 else '음(-) 조정'})"
         )
         print(
-            f"    - 주봉 MFI(14) & RSI(14): 주봉 MFI(14) = {curr_mfi:.1f} | 주봉 RSI(14) = {curr_rsi:.1f} | 최근 12주 주봉 MFI 최고점 = {max_12w_mfi:.1f}"
+            f"    - 주봉 MFI(14)/RSI(14)/OBV: 주봉 MFI(14) = {curr_mfi:.1f} | 주봉 RSI(14) = {curr_rsi:.1f} | OBV추세 = {w_obv_trend} | 최근 12주 MFI 최고 = {max_12w_mfi:.1f}"
         )
         print(
             f"    - 고점경보 판독:     1호(주봉 MFI 80 하향이탈): {'🚨경보' if mfi_peakout_warn else '정상'} | 2호(RSI≥70 & MFI<70 괴리): {'🚨경보' if divergence_warn else '정상'}"
@@ -4740,6 +5934,7 @@ def compute_technical_snapshot(df_day, df_week, sec2_res):
             "w_mfi14": round(curr_mfi, 1),
             "w_rsi14": round(curr_rsi, 1),
             "w_mfi14_12w_max": round(max_12w_mfi, 1),
+            "w_obv_trend": w_obv_trend,
             "w_swing_score": w_swing_score,
             "w_swing_grade": w_swing_grade,
             "w_swing_signal": w_swing_signal,
@@ -4784,6 +5979,7 @@ def compute_section4_master_sop_indicators(df_day, df_week, sec2_res, sec3_res, 
 
     sc_sell_active = bool(sec3_res.get("scurve_sell_triggered", False))
     op_slope_decel_active = bool(sec3_res.get("op_slope_decel_warn", False))
+    capex_decel_active = bool(sec3_res.get("capex_decel_warn", False))
     is_type_b_trap = bool(sec2_res.get("is_type_b", False))
     is_type_a2_trough = bool(sec2_res.get("is_type_a2_capex_trough", False))
     # [PATCH v5.2.1 #3] Block Track 2 breakout chasing during Type A-2 CapEx death-valley unless quarterly OP is surging
@@ -4806,6 +6002,7 @@ def compute_section4_master_sop_indicators(df_day, df_week, sec2_res, sec3_res, 
         and not sec3_res.get("is_peak_trap", False)
         and not sc_sell_active
         and not op_slope_decel_active
+        and not capex_decel_active
         and not is_type_b_trap
         and not a2_track2_blocked
         and (curr_p >= primary_t * 0.96)
@@ -5010,7 +6207,7 @@ def compute_section4_master_sop_indicators(df_day, df_week, sec2_res, sec3_res, 
     else:
         new_entry_verdict = f"🟢 신규 분할매수 가능 (Base {base_b:,}원 대비 저평가 · 오름차순 분할 집행)"
 
-    if is_type_b_trap or op_slope_decel_active or sc_sell_active or w_grade_now == "C":
+    if is_type_b_trap or op_slope_decel_active or capex_decel_active or sc_sell_active or w_grade_now == "C":
         holder_verdict = f"⚠️ 기보유자 비중 축소/방어 우선 (보호핀 {breakout_trail_pin:,}원·Kill-Switch 엄수)"
         negative_ev_hold_reason = ""
     elif ev_up_a < 0 and curr_p < bull_a:
@@ -5420,6 +6617,7 @@ def export_pipeline_ssot(
     step1_8_res=None,
     norm_fcf_eok=None,
     price_eq_eval=None,
+    step1_3_capex_res=None,
 ):
     """
     [NEW v4.3] Pipeline SSOT (Single Source of Truth) Exporter
@@ -5478,6 +6676,8 @@ def export_pipeline_ssot(
     )
 
     s13_resolved = step1_3_res or (sec3_res.get("step1_3_bm_slope") if isinstance(sec3_res, dict) else None) or {}
+    s13_capex = step1_3_capex_res or (sec3_res.get("step1_3_capex_cycle") if isinstance(sec3_res, dict) else None)
+    capex_on = bool(isinstance(s13_capex, dict) and s13_capex.get("semi_capex_enabled"))
     payload = {
         "version": "5.3",
         "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -5490,6 +6690,7 @@ def export_pipeline_ssot(
         "sotp": sotp_res,
         "step1_2_bottleneck": step1_2_res or {},
         "step1_3_bm_slope": s13_resolved,
+        **({"step1_3_capex_cycle": s13_capex} if capex_on else {}),
         "step1_8_k_return": step1_8_res or {},
         "regime": regime_res,
         "section8": sec8_res,
@@ -5694,6 +6895,63 @@ def export_pipeline_ssot(
 | **⑤ 확률가중 기대가치 (25/50/25 고정)** | **🛡️ `{sens.get('ev_weighted_b', 0):,}원` / 🚀 `{sens.get('ev_weighted_a', 0):,}원`** | - | **🛡️ `{sens.get('ev_upside_b_pct', 0.0):+.1f}%` / 🚀 `{sens.get('ev_upside_a_pct', 0.0):+.1f}%`** | 확증편향·이중가산 차단을 위해 25/50/25 고정 유지 |
 """
 
+    capex_block = ""
+    if capex_on:
+        cx = s13_capex
+        cx_b = float(cx.get("capex_cycle_base_mult", 1.0))
+        cx_u = float(cx.get("capex_cycle_bull_mult", 1.0))
+        cx_cb = float(cx.get("combined_op_capex_base_mult", s13_base_m))
+        cx_cu = float(cx.get("combined_op_capex_bull_mult", s13_bull_m))
+        cx_ev = str(cx.get("capex_evidence") or "미기재 (No-Source-No-Boost 적용)").replace("|", "/")
+        cx_tier = str(cx.get("tier_grade") or "N/A").replace("|", "/")
+        cx_lead = " · ".join(
+            x for x in (
+                cx.get("cycle2_peak_lead"),
+                cx.get("cycle2_idm_lag"),
+                cx.get("cycle2_dart_peak"),
+            ) if x
+        ).replace("|", "/") or "마스터보고서 미매칭"
+        cx_rot = str(cx.get("rotation_rejection_summary") or "6단계 순차 순환매 통계적 기각 · 거시 선반영 경고 참조").replace("|", "/")[:160]
+        cx_guard = str(cx.get("capex_guardrail_summary") or "정상").replace("|", "/")
+        cx_pre_list = cx.get("pre_lane_active") or []
+        cx_phys_list = cx.get("phys_lane_active") or []
+        cx_max_cert = str(cx.get("pre_lane_max_cert") or "NONE").upper()
+        if cx_pre_list:
+            _pre_items = ", ".join(
+                f"{str(p.get('fab', '')).replace('|', '/')} [{p.get('cert', '')}·{p.get('targetSt', '')} {p.get('s', '')}~{p.get('e', '')}]"
+                for p in cx_pre_list[:3]
+            )
+            if len(cx_pre_list) > 3:
+                _pre_items += f" 외 {len(cx_pre_list)-3}건"
+            cx_pre_summary = f"최고 확신도 **`{cx_max_cert}`** ({len(cx_pre_list)}건): {_pre_items}"
+        else:
+            cx_pre_summary = f"활성 없음 (`{cx_max_cert}`)"
+        if cx_phys_list:
+            _phys_items = ", ".join(
+                f"{str(p.get('fab', '')).replace('|', '/')} [{p.get('cert', '')}·{p.get('st', '')} {p.get('s', '')}~{p.get('e', '')}]"
+                for p in cx_phys_list[:3]
+            )
+            if len(cx_phys_list) > 3:
+                _phys_items += f" 외 {len(cx_phys_list)-3}건"
+            cx_phys_summary = f"진행 중 ({len(cx_phys_list)}건): {_phys_items}"
+        else:
+            cx_phys_summary = "진행 중 없음 (0건)"
+        cx_quad_lbl = str(cx.get("mismatch_quadrant_label") or "N/A").replace("|", "/")
+        cx_quad_guide = str(cx.get("mismatch_action_guide") or "").replace("|", "/")
+        cx_proxy_guide = str(cx.get("stage_proxy_guide") or "N/A").replace("|", "/")
+        capex_block = f"""
+
+### 📌 [코드 자동 생성 1-D-B] Step 1.3-B 반도체 팹건설 6단계 CAPEX 사이클 연동 진단표 (옵트인 전용 · 🚀대안 A 단독 반영 · v5.4.2)
+| Step 1.3-B 진단 항목 | 실측·파싱 결과 (`semi_capex_enabled=True`) | 코드 판정 및 🚀 대안 A 단독 반영 (`🛡️ 대안 B 100% 불변`) |
+| :--- | :--- | :--- |
+| **① 팹 공정 Stage & Tier 등급** | **`{str(cx.get('fab_stage') or 'N/A').replace('|', '/')}`** (`{cx.get('fab_stage_source', 'auto')}`) / Tier: **`{cx_tier}`** | 참조 마스터: `{str(cx.get('report_filename') or 'CLI 단독').replace('|', '/')}` |
+| **② CAPEX 국면 & DART/프록시 출처** | **`{cx.get('capex_cycle_phase', 'neutral')}`** ({cx.get('capex_cycle_phase_label', '')})<br>• 출처: `{cx_ev}` | 상태: `{cx.get('capex_source_status', 'neutral')}` |
+| **③ 섹션 8 상단 선반영(`preBars`) · 하단 물리 Gate(`bars`)** | • 상단 선반영(진행중/90일내): {cx_pre_summary}<br>• 하단 물리 Gate(진행중): {cx_phys_summary} | `pre_lane_max_cert={cx_max_cert}` (`pre_expand`는 `HI` 확정 관문 필수) |
+| **④ 2×2 믹스매칭 사분면 & Stage별 초선행 프록시** | **{cx_quad_lbl}**<br>• 프록시: {cx_proxy_guide} | {cx_quad_guide} |
+| **⑤ 2차 사이클 선행성 & 순차 기각** | {cx_lead}<br>• 기각·경고: {cx_rot} | 3차 OOS: {str(cx.get('cycle3_oos_summary') or 'N/A').replace('|', '/')} |
+| **⑥ 이중가산 방지·안티-피크아웃 가드** | {cx_guard} | {'🚨 **Track 2 돌파매수 즉시 차단 (감속/피크 경고)**' if cx.get('capex_decel_warn') else '🛡️ **대안 B·신규 SOP 매수가 100% 불변**'} |
+| **⑦ CAPEX 계수 & Step 1.3 통합 계수** | CAPEX 단독 Base `×{cx_b:.4f}` / Bull `×{cx_u:.4f}` | **Step 1.3+1.3-B 통합(🚀A단독): Base `×{cx_cb:.4f}` / Bull `×{cx_cu:.4f}`** |"""
+
     auto_md = f"""<!-- [AUTO-GENERATED BY backtest_valuation.py v5.3 — DO NOT EDIT NUMBERS MANUALLY] -->
 
 ### 📌 [코드 자동 생성 1] SOTP 장부 분해 & 4대 레짐 · 3기준점 실적 요약표
@@ -5729,13 +6987,13 @@ def export_pipeline_ssot(
 ### 📌 [코드 자동 생성 1-D] Step 1.3 비즈니스 구조 연계 영업이익 핵심인자 · 영업레버리지(DOL) · 선행 OP 기울기 진단표 (v5.3 · 🚀대안 A 단독 반영)
 | Step 1.3 진단 축 | DART 공시 · 신뢰 자료 실측 근거 | 코드 판정 및 🚀 대안 A 단독 반영 (`🛡️ 대안 B 미변경`) |
 | :--- | :--- | :--- |
-| **① BM 연계 영업이익 핵심인자 (Type {s13.get('sector_type', 'A')})** | {str(s13.get('bm_core_driver', 'N/A')).replace('|', '/')} | `{'제조·고정비 정밀 모드' if s13.get('is_mfg_precision_mode') else '비제조/소비재 공통 프레임'}` (모드: `{s13.get('input_mode', 'auto')}`) |
+| **① BM 연계 영업이익 핵심인자 (Type {s13.get('sector_type', 'A')})** | {str(s13.get('bm_core_driver', 'N/A')).replace('|', '/')} | `{s13.get('sector_mode_label') or ('제조·고정비 정밀 모드' if s13.get('is_mfg_precision_mode') else '비제조/소비재 공통 프레임')}` (모드: `{s13.get('input_mode', 'auto')}`) |
 | **② 비용구조 & 이론 vs 실측 DOL** | {s13_cost_cell} | {'⚠️ **이론 vs 실측 DOL 괴리(준변동비 점검)**' if s13.get('dol_divergence_warn') else ('🔥 **고정비 레버리지 고감도 구조 (DOL≥2.5x / 고정비≥25%)**' if s13.get('is_high_fixed_cost') else '🟢 **표준 비용구조**')} (`{s13.get('dol_source', 'N/A')}`) |
 | **③ 핵심인자 추세 & DART 2차 도함수** | {s13_trend_cell}<br>• DART 실측 가속도: {s13.get('dart_2nd_summary', 'N/A')} | 원시 기울기 **`{s13.get('raw_grade', 'neutral')}`** / 신뢰도 등급 **`{s13.get('slope_evidence', 'auto')}`** |
 | **④ 3중 한국형 안티-피크아웃 가드레일** | {str(s13.get('guardrail_summary', '🟢 정상 통과')).replace('|', '/')} | {'🚨 **Track 2 돌파매수 자동 차단 (감속/역성장 경보)**' if s13.get('op_slope_decel_warn') else '🛡️ **대안 B 순수 DART 닻 100% 보존 + 대안 A 가드레일 검증 완료**'} |
 | **④-B KR-DOL 연속 배율 (v5.2.3)** | {str(s13.get('dol_scale_note', '미적용')).replace('|', '/')} | DOL 크기 비례 기울기 증폭/감쇠 `×{float(s13.get('dol_scale', 1.0)):.2f}` (기준 DOL 2.5 · 범위 0.6~1.4) |
 | **④-C KR-컨센서스 이중가산 흡수 (v5.2.3)** | {str(s13.get('consensus_absorb_note', '미적용')).replace('|', '/')} | 흡수 전 Base `×{float(s13.get('op_slope_base_mult_pre_absorb', s13_base_m)):.4f}` ➔ 흡수 후 `×{s13_base_m:.4f}` (상방 한정 · 하방 100% 유지) |
-| **⑤ 최종 선행 OP 기울기 계수 (`op_slope_mult`)** | **{s13.get('final_label', '⚖️ 유지·중립')}** | **🚀 대안 A 단독 반영: Base `×{s13_base_m:.4f}` (`{(s13_base_m-1)*100:+.1f}%`) / Bull `×{s13_bull_m:.4f}` (`{(s13_bull_m-1)*100:+.1f}%`)** |
+| **⑤ 최종 선행 OP 기울기 계수 (`op_slope_mult`)** | **{s13.get('final_label', '⚖️ 유지·중립')}** | **🚀 대안 A 단독 반영: Base `×{s13_base_m:.4f}` (`{(s13_base_m-1)*100:+.1f}%`) / Bull `×{s13_bull_m:.4f}` (`{(s13_bull_m-1)*100:+.1f}%`)** |{capex_block}
 
 ### 📌 [코드 자동 생성 2] Phase 3 6열 시나리오 밸류에이션 표 (주 지표: {sec8_res['primary_metric']} · 적용 밴드: `{applied_win}`)
 | 시나리오 | 확률 (고정) | 핵심 드라이버 가정 (AI 해석 영역) | 적용 멀티플 · 산식 (코드 투명 공개) | 적정주가 (🛡️대안 B / 🚀대안 A) | 현재가 대비 등락률 (🛡️대안 B / 🚀대안 A) |
@@ -5813,6 +7071,11 @@ def run_valuation_backtest(
     asp_up=False,
     value_trap_override=None,
     lead_kpi_gate=None,
+    semi_capex=False,
+    fab_stage=None,
+    capex_cycle_phase=None,
+    capex_evidence=None,
+    capex_report_path=None,
 ):
     reset_warnings()
     print("\n======================================================================")
@@ -6007,7 +7270,7 @@ def run_valuation_backtest(
 
     # Auto-derive Mid-Cycle 5Y Normalized FCF for cyclical sectors (Type A/B) if not explicitly provided
     eff_mid_cycle_fcf = mid_cycle_fcf
-    if eff_mid_cycle_fcf is None and str(sector_type or "A").upper() in ("A", "B"):
+    if eff_mid_cycle_fcf is None and str(sector_type or "A").upper() in ("A", "B", "B2"):
         eff_mid_cycle_fcf = sec2_res.get("mid_cycle_fcf_est_eok")
 
     inline_rdcf = prev_rdcf
@@ -6049,6 +7312,20 @@ def run_valuation_backtest(
         "capa_expand": bool(capa_expand),
         "asp_up": bool(asp_up),
     }
+    semi_capex_enabled = bool(
+        semi_capex or (capex_cycle_phase is not None) or (capex_report_path is not None)
+    )
+    semi_capex_params = (
+        {
+            "semi_capex_enabled": True,
+            "fab_stage": fab_stage,
+            "capex_cycle_phase": capex_cycle_phase or "neutral",
+            "capex_evidence": capex_evidence,
+            "capex_report_path": capex_report_path,
+        }
+        if semi_capex_enabled
+        else None
+    )
     sec3_res = compute_section3_stock_nature_and_tp1(
         stock_code,
         resolved_corp_name,
@@ -6078,8 +7355,10 @@ def run_valuation_backtest(
         mid_cycle_g_ev_pct=mid_cycle_g_ev_pct,
         dart_ts=dart_ts,
         bm_slope_params=bm_slope_params,
+        semi_capex_params=semi_capex_params,
     )
     step1_3_res = sec3_res.get("step1_3_bm_slope")
+    step1_3_capex_res = sec3_res.get("step1_3_capex_cycle")
 
     # [v4.2 Step 3.5] Multi-Stage Risk Causal Chain Diagnosis
     risk_res = compute_risk_causal_chain_diagnosis(
@@ -6134,6 +7413,7 @@ def run_valuation_backtest(
             step1_8_res=step1_8_res,
             norm_fcf_eok=norm_fcf,
             price_eq_eval=price_eq_eval,
+            step1_3_capex_res=step1_3_capex_res,
         )
     else:
         canonical_tag = (
@@ -6160,7 +7440,7 @@ if __name__ == "__main__":
     parser.add_argument("--years", type=int, default=10, help="Backtest years (default: 10)")
     parser.add_argument("--rerating-date", type=str, default=None, help="Regime shift date (YYYY-MM-DD)")
     parser.add_argument("--corp-name", type=str, default=None, help="Optional corporation name in my-list (e.g. 하나머티리얼즈)")
-    parser.add_argument("--sector-type", type=str, default="A", help="Sector type: A (Continuous/Cyclical), B (Order/Equipment), C (Platform/Agency), D (Brand/Consumer)")
+    parser.add_argument("--sector-type", type=str, default="A", help="Sector type: A (Continuous/Material), B (Order/Equipment), B2 (Test Consumable), C (Platform/Agency), D (Brand/Consumer), E (Financial), F (Pharma/Bio)")
     parser.add_argument("--base-target", type=float, default=None, help="Optional Base scenario target price (KRW, Model B)")
     parser.add_argument("--bull-target", type=float, default=None, help="Optional Bull scenario target price (KRW, Model B)")
     parser.add_argument("--dart-exposure", type=float, default=None, help="DART verified standalone new-tech revenue exposure %% (e.g. 17.5)")
@@ -6211,6 +7491,11 @@ if __name__ == "__main__":
     parser.add_argument("--value-trap", action="store_true", help="User-confirmed Structural Value Trap (Type B): lock both Model B & Model A + SOP to conservative liquidation band")
     parser.add_argument("--no-value-trap", action="store_true", help="User-confirmed Non-Trap (Type A-2 / A): unlock both Model B & Model A + SOP to 5Y cycle normalized band")
     parser.add_argument("--lead-kpi-gate", type=str, default=None, help="Tier-1 leading KPI Kill-Switch & Buy-ladder fundamental gate (e.g. '수주잔고 ≥ 1,000억 & 변동비율 < 60%%')")
+    parser.add_argument("--semi-capex", action="store_true", help="[Opt-In Semiconductor Only] Enable 6-stage Fab CAPEX cycle module (default: OFF)")
+    parser.add_argument("--fab-stage", type=str, default=None, help="[Opt-In Semiconductor Only] Override Fab Stage (Stage0~Stage5; auto-parsed if omitted)")
+    parser.add_argument("--capex-cycle-phase", type=str, default=None, help="[Opt-In Semiconductor Only] CAPEX phase: expand | pre_expand | neutral | decel | peak_warn")
+    parser.add_argument("--capex-evidence", type=str, default=None, help="[Opt-In Semiconductor Only] Mandatory DART/Stage-proxy source for expand or pre_expand boost")
+    parser.add_argument("--capex-report-path", type=str, default=None, help="[Opt-In Semiconductor Only] Optional direct path override to Fab CAPEX master report (.html/.md)")
 
     args = parser.parse_args()
     sc_override = True if args.s_curve_phase2 else (False if args.no_s_curve else None)
@@ -6272,4 +7557,9 @@ if __name__ == "__main__":
         asp_up=args.asp_up,
         value_trap_override=vt_override,
         lead_kpi_gate=args.lead_kpi_gate,
+        semi_capex=args.semi_capex,
+        fab_stage=args.fab_stage,
+        capex_cycle_phase=args.capex_cycle_phase,
+        capex_evidence=args.capex_evidence,
+        capex_report_path=args.capex_report_path,
     )

@@ -18,8 +18,18 @@ if hasattr(sys.stdout, "reconfigure"):
 
 STOCK_RESEARCH_DIR = os.environ.get("KSA_STOCK_RESEARCH_ROOT", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Stock_Research"))
 DEFAULT_OUTPUT_LOCAL = os.path.join(STOCK_RESEARCH_DIR, "00_모바일_통합요약본.html")
-DEFAULT_OUTPUT_GDRIVE = r"G:\내 드라이브\01.현탁\01.재테크(G)\02. 보유\00_모바일_통합요약본.html"
+GDRIVE_ROOT = os.environ.get("ANTIGRAVITY_GDRIVE_ROOT", r"G:\내 드라이브\01.현탁\01.재테크(G)")
+DEFAULT_OUTPUT_GDRIVE = os.path.join(GDRIVE_ROOT, "02. 보유", "00_모바일_통합요약본.html")
 PORTFOLIO_STATUS_PATH = os.path.join(STOCK_RESEARCH_DIR, "portfolio_status.json")
+
+_KSA_DIR = os.path.dirname(os.path.abspath(__file__))
+if _KSA_DIR not in sys.path:
+    sys.path.insert(0, _KSA_DIR)
+try:
+    from update_portfolio import is_etf_folder_name as _is_etf_folder_name, sync_from_gdrive as _sync_from_gdrive
+except Exception:
+    _is_etf_folder_name = lambda name: False  # noqa: E731
+    _sync_from_gdrive = None
 
 
 def load_portfolio_status() -> dict:
@@ -149,10 +159,10 @@ def extract_company_summary(comp_dir: str, comp_name: str, portfolio_status: dic
     thesis_path = os.path.join(comp_dir, "Weekly_Trend", "thesis_log.md")
     ssot_path = os.path.join(comp_dir, "2_Translated_DB", "valuation_metrics.json")
 
-    # Determine status: default to holding if not specified
+    # Determine status: default to watchlist if not registered
     p_items = (portfolio_status or {}).get("items", {})
     comp_meta = p_items.get(comp_name, {})
-    comp_status = comp_meta.get("status", "holding")
+    comp_status = comp_meta.get("status", "watchlist")
 
     data = {
         "name": comp_name,
@@ -1373,10 +1383,17 @@ def main(output_local: str = DEFAULT_OUTPUT_LOCAL, holding_only: bool = True):
         return
 
     portfolio_status = load_portfolio_status()
+    if _sync_from_gdrive is not None:
+        try:
+            portfolio_status = _sync_from_gdrive(portfolio_status, save=True)
+        except Exception as e:
+            print(f"[경고] 구글 드라이브 포트폴리오 동기화 폴백: {e}")
     p_items = (portfolio_status or {}).get("items", {})
 
     for entry in sorted(os.listdir(STOCK_RESEARCH_DIR)):
-        if entry == "Global_Trend":
+        if entry == "Global_Trend" or entry.startswith(("00.", ".", "_")):
+            continue
+        if _is_etf_folder_name(entry):
             continue
         comp_dir = os.path.join(STOCK_RESEARCH_DIR, entry)
         if not os.path.isdir(comp_dir):
@@ -1386,11 +1403,11 @@ def main(output_local: str = DEFAULT_OUTPUT_LOCAL, holding_only: bool = True):
             continue
 
         comp_meta = p_items.get(entry, {})
-        comp_status = comp_meta.get("status", "holding")
+        comp_status = comp_meta.get("status", "watchlist")
 
         # 보유(holding) 한정 일괄 동기화 규칙 적용
         if holding_only and comp_status != "holding":
-            print(f"[제외] {entry}: 관심(watchlist) 종목 (보유 한정 동기화 정책 적용)")
+            print(f"[제외] {entry}: {comp_status} 종목 (보유 한정 동기화 정책 적용)")
             continue
 
         summary = extract_company_summary(comp_dir, entry, portfolio_status)

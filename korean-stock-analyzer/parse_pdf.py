@@ -146,6 +146,9 @@ def batch_verbatim_extract(
     for p in target_paths:
         if os.path.isdir(p):
             found = glob.glob(os.path.join(p, "**", "*.pdf"), recursive=True)
+            # Deep Research outputs (Tier B aggregations) must enter ONLY via `dr-ingest` claim-level verification,
+            # never as raw verbatim evidence.
+            found = [fp for fp in found if "deep_research" not in os.path.normpath(fp).lower().split(os.sep)]
             found.sort(key=lambda fp: (-_extract_filename_date(os.path.basename(fp)), os.path.basename(fp)))
             pdf_files.extend(found)
         elif os.path.isfile(p) and p.lower().endswith(".pdf"):

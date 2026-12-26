@@ -138,6 +138,9 @@
    - **① 물리적 천장 게이트**: 유형 A/B `가동률 ≥ 92%` & 무증설(`--capa-expand` 없음)·무ASP인상(`--asp-up` 없음) 시 상방 할증 차단(`×1.00`), 직전분기 QoQ $\le 0\%$ 동반 시 `decel`(`×0.94/×0.92`) 자동 강등.
    - **② 주가 선반영 과열 게이트**: `역DCF EV > +15%`, `PBR ≥ 3Y p90 × 0.95`, `주봉 MFI ≥ 80(또는 12주 최고 80 피크아웃)` 중 1개 해당 시 상방 할증 50% 축소, 2개 이상 시 전액 차단(`×1.00`). *(하방 둔화 할인은 비대칭으로 100% 유지!)*
    - **③ 신뢰도 등급 캡 (`--slope-evidence high/medium/low`) & `Track 2` 연동**: `medium` 상방 50% 캡, `low` 상방 0% 차단, DART 실측 괴리 경보(`QoQ ≤ -30%` 또는 `QoQ ≤ -15% & YoY가속도 ≤ -20%p`) 시 상방 50% 축소, `decel`/`contraction` 발동 시 `Section 4 Track 2` 돌파매수 즉시 차단.
+4. **`[Step 1.3-B]` 반도체 섹터 전용(명시적 옵트인) 팹건설 6단계 CAPEX 사이클 연동 (`v5.4.2` · 기본값 OFF)**:
+   - 비반도체·일반 종목은 기본 `OFF`(파싱 0회 · 브리핑/SSOT 오염 0건). 오직 `--semi-capex` 또는 `--capex-cycle-phase`/`--capex-report-path` 명시(또는 기존 `semi_capex_enabled: true` 반도체 종목; `--clear-capex-cycle`로 해제) 시에만 최신 팹건설 마스터보고서(`.html`/`.md`) 및 섹션 8 `ganttGroups`의 상단 선반영(`preBars`, 진행중/90일내 · `pre_lane_max_cert` `HI>MD>LO>NONE`)·하단 물리 Gate(`bars`, 진행중)를 파싱하여 2×2 믹스매칭 사분면(`Q1~Q4`) 및 Stage별 초선행 프록시 가이드와 함께 `[코드 자동 생성 1-D-B]`에 기록한다.
+   - **오직 `🚀 대안 A` 단독 반영 (`🛡️ 대안 B` 및 신규 SOP 매수가·안전핀 100% 불변)**: `expand`(+4%/+6%)는 DART 실측 출처 필수, `pre_expand`(+2%/+3%, 순수 선반영 초입)는 Stage 초선행 프록시 출처(`No-Source-No-Boost`) + 활성 `preBars` 최고 확신도 `HI` 관문 가드(`MD/LO` 단독 시 `×1.00` `cert_below_hi_blocked`) 2중 가드 필수. 두 상방 국면 모두 Step 1.3 중복 50% 흡수·통합 상한(`1.12x/1.15x`) + 3중 안티-피크아웃 적용, `decel`(-6%/-8%)/`peak_warn`(-10%/-12%)은 비대칭 하향 할인 및 `Section 4 Track 2` 돌파매수 즉시 차단. `semi_capex_enabled=True` 종목은 Phase 1~3 본문에 Stage 및 CAPEX 사이클 맥락을 반영해야 `validate_report.py`를 통과한다.
 
 ### 6. `[Section 2]` 가치함정 A/B 분리 판독 · `Core NOPAT ROE` 착시 차단 · 5년(60M) PBR 밴드 & `--no-value-trap` / `--value-trap` 확정 규율 (v5.2.2)
 1. **일회성 법인세수익·영업외손익 ROE 착시 원천 차단 (`roe_non_op_distortion`)**:
@@ -198,8 +201,8 @@
 ## 6. 핵심 리스크 요인 및 [Step 3.5] 리스크 3단계 인과 도미노 (Domino Chain)
 (1차 촉발 요인 ➔ 2차 영업·운전자본 전이 ➔ 3차 재무·자본 타격 임계치 표 + Mermaid v10.9.8 도미노 구조도)
 
-## 7. 4대 업종별 표준 실적 산출 공식 트리 (유형 A/B/C/D 분기)
-(업종 유형 판정 및 `Q × P × Mix - C` 표준 산출 트리 — Section 4 가동률·Step 1.3 핵심인자와 100% 일치)
+## 7. 6대 정식 업종(+B2) 표준 실적 산출 공식 트리 (유형 A/B/B2/C/D/E/F 분기)
+(업종 유형 판정 — 제조·소부장 A/B/B2, 플랫폼 C, 소비재 D, 금융 E[순영업수익-판관비-충당금 & PBR-ROE/NCR], 제약·바이오 F[품목매출-원가-경상R&D & 임상 Base Rate 분리] — Section 4 및 Step 1.3 핵심인자와 100% 일치)
 
 ## 8. [Step 2.0] 4대 레짐 변화 고정 체크 & 10년 밸류에이션 백테스트
 (4대 레짐 변화 체크 + `[Step 3.0]` 사이클 위치·고점 함정 가드레일 진단 + 10년 백테스트 1순위 지표 Phase 3 강제 상속)
@@ -211,6 +214,7 @@
   - `## 1. Global & Weekly Trend 비판적 수용 및 DART 팩트체크` (`No-Blind-Citation` + `[⚖️비판·리스크검증]` 교차 대조 + 수출주 ASP FX/믹스 분해)
   - `## 2. [Step 1.2] S-Curve 10% 변곡점 · 3축 구조적 병목 & [Step 1.3] BM 핵심인자 선행 OP 기울기 심층 검증`
   - `## 3. 핵심 투자 가설(Popperian Falsification) 3~5개 압축 및 상호 독립 2단 Kill-Switch 검증` (`thesis_log.md` 상단 활성 핵심 가설 3~5개 + 하단 아카이브 분리, SOP 매매 규칙 혼입 금지)
+  - `## 4. [블라인드 대조표] Pass 1 독립 판단 vs 기존 가설 차이 조정` (`prep --blind` 실행 시 필수: 유지/수정/폐기 + `[S]/[A]/[B]` 근거 ID 및 DR 반대 증거 인용)
 - **Phase 3 (`# 🎯 Phase 3: 가격 판독기 (DCF & 마스터 SOP) — [기업명] ([종목코드]) (v5.3)`)**:
   - `> **분석완료일**: YYYY-MM-DD | **DART 기준 분기**: YYYY.XQ | **단일 기준 주가 (Anchor Price)**: ...` (제목 직하단 고정)
   - `## 1. 역DCF 3축 정밀 판독 (보고 FCF · 오너 증설보정 FCF · Mid-Cycle 5Y 정상화 FCF × Equity/EV/Core EV)` (`### 📌 [코드 자동 생성 1-C]` 원형 삽입)

@@ -730,6 +730,7 @@ class Step18KReturnScorecardTests(unittest.TestCase):
                 captured.update(kw)
 
             with mock.patch.object(ko, "ensure_company_structure", return_value=comp), \
+                 mock.patch.object(ko, "ensure_fresh_mystock_excel", return_value={"refreshed": False, "reason": "mocked"}), \
                  mock.patch.object(ko, "run_valuation_backtest", side_effect=_fake_bt), \
                  mock.patch.object(ko, "append_extended_ssot_tables"), \
                  mock.patch.object(ko, "refresh_price_eq_in_ssot"), \
@@ -743,6 +744,173 @@ class Step18KReturnScorecardTests(unittest.TestCase):
             self.assertAlmostEqual(captured["mezzanine_pct"], 4.2)
             self.assertTrue(captured["listed_parent_sales"])
             self.assertEqual(captured["gov_note"], "상장 모회사 유통 비할인 + 계열사 보증 할인")
+
+
+class P1SwingAndAutoRefreshTests(unittest.TestCase):
+    def test_mfi_72_80_zero_points_and_realtime_obv_trend(self):
+        import pandas as pd
+        import numpy as np
+        import backtest_valuation as bv
+
+        dates_w = pd.date_range("2024-01-05", periods=110, freq="W-FRI")
+        prices_w = np.linspace(10000, 15000, 110)
+        # Rising volume on rising closes -> OBV > OBV_MA4 => UP (+5)
+        df_w = pd.DataFrame({
+            "date": dates_w, "open": prices_w * 0.99, "high": prices_w * 1.01,
+            "low": prices_w * 0.98, "close": prices_w, "vol": np.linspace(10000, 50000, 110),
+        })
+        df_d = pd.DataFrame({
+            "date": pd.date_range("2026-08-20", periods=40, freq="B"),
+            "open": np.full(40, 14900.0), "high": np.full(40, 15100.0),
+            "low": np.full(40, 14800.0), "close": np.full(40, 15000.0), "vol": np.full(40, 10000.0),
+        })
+        snap = bv.compute_technical_snapshot(df_d, df_w, {"op_yoy_used": 0.0, "qoq_op_pct": 0.0})
+        self.assertEqual(snap["w_obv_trend"], "UP")
+
+        # Verify MFI in (72, 80] scores 0 pts (not +4!) via a controlled test
+        # Construct 14 weeks with ~75% up-money flow -> MFI ~75
+        dates_m = pd.date_range("2024-01-05", periods=60, freq="W-FRI")
+        p_m = np.full(60, 10000.0)
+        v_m = np.full(60, 10000.0)
+        for i in range(46, 60):
+            if (i - 46) in (2, 7, 12):
+                p_m[i] = p_m[i - 1] - 100.0
+                v_m[i] = 10000.0
+            else:
+                p_m[i] = p_m[i - 1] + 100.0
+                v_m[i] = 10000.0
+        df_wm = pd.DataFrame({
+            "date": dates_m, "open": p_m, "high": p_m + 10.0, "low": p_m - 10.0, "close": p_m, "vol": v_m
+        })
+        snap_m = bv.compute_technical_snapshot(df_d, df_wm, {"op_yoy_used": 0.0, "qoq_op_pct": 0.0, "q_opm_score_kc": 0})
+        self.assertTrue(72.0 < snap_m["w_mfi14"] <= 80.0, snap_m["w_mfi14"])
+        # Expected score: 50 + ma(12+4+10=26) + vp(15 if 0..12) + mfi(0) + obv(5 if UP else -4) + macd(8) + opm(0)
+        obv_exp = 5 if snap_m["w_obv_trend"] == "UP" else (-4 if snap_m["w_obv_trend"] == "DOWN" else 0)
+        vp_exp = 15 if 0.0 <= snap_m["w_vp_dist_pct"] <= 12.0 else (10 if 12.0 < snap_m["w_vp_dist_pct"] <= 30.0 else (4 if snap_m["w_vp_dist_pct"] > 30.0 else (6 if snap_m["w_vp_dist_pct"] >= -6.0 else -8)))
+        ma_exp = 12 + (4 if snap_m["w_ma60"] >= snap_m["w_ma120"] else 0) + (10 if -3.0 <= snap_m["w_disp20_pct"] <= 12.0 and snap_m["w_close"] >= snap_m["w_ma60"] else (-12 if snap_m["w_disp20_pct"] > 28.0 else 0))
+        macd_exp = 8 if (snap_m["w_macd_hist"] > 0 and snap_m["w_macd"] >= snap_m["w_macd_sig"]) else (4 if snap_m["w_macd_hist"] > 0 else (-6 if (snap_m["w_macd_hist"] < 0 and snap_m["w_macd"] < snap_m["w_macd_sig"]) else 0))
+        expected_score = max(0, min(100, 50 + ma_exp + vp_exp + obv_exp + macd_exp))
+        self.assertEqual(snap_m["w_swing_score"], expected_score)
+
+    def test_kc_drift_d_equals_c_equivalence(self):
+        import ksa_orchestrator as ko
+
+        with tempfile.TemporaryDirectory() as td:
+            kc_dir = os.path.join(td, "kc", "02_semiconductor", "data")
+            os.makedirs(kc_dir)
+            with open(os.path.join(kc_dir, "latest_snapshot.json"), "w", encoding="utf-8") as f:
+                json.dump({
+                    "sector": "02_semiconductor",
+                    "display_name": "반도체",
+                    "updated_at": "2026-12-20",
+                    "stocks": [{"ticker": "083450", "name": "GST", "latest_q": "2026Q3", "swing_score": 28, "swing_grade": "D"}],
+                }, f, ensure_ascii=False)
+            drift = ko.check_korean_cycle_drift(
+                "083450", "GST",
+                {"data_quarter": "2026.3Q", "section4": {"w_swing_grade": "C", "w_swing_score": 30}},
+                kc_root=os.path.join(td, "kc"),
+            )
+            self.assertTrue(drift["found"])
+            self.assertFalse(drift["quarter_drift"])
+            self.assertFalse(drift["grade_drift"])
+            self.assertEqual(drift["warning_msg"], "")
+
+    def test_ensure_fresh_mystock_excel_standalone_and_filing_gate(self):
+        from datetime import date, datetime
+        import ksa_orchestrator as ko
+
+        self.assertEqual(ko.latest_statutory_filing_gate(date(2026, 12, 26)), date(2026, 11, 16))
+        self.assertEqual(ko.latest_statutory_filing_gate(date(2026, 5, 16)), date(2026, 5, 16))
+        self.assertEqual(ko.latest_statutory_filing_gate(date(2026, 5, 15)), date(2026, 4, 1))
+        self.assertEqual(ko.latest_statutory_filing_gate(date(2026, 3, 31)), date(2025, 11, 16))
+
+        with tempfile.TemporaryDirectory() as td:
+            # 1) Standalone fallback (no data_processor.py)
+            ml_dir = os.path.join(td, "my-list")
+            os.makedirs(ml_dir)
+            r_std = ko.ensure_fresh_mystock_excel("GST", "083450", my_list_root=ml_dir, today_dt=date(2026, 12, 26))
+            self.assertFalse(r_std["refreshed"])
+            self.assertEqual(r_std["reason"], "mystock_not_installed")
+
+            # 2) Up-to-date Data.xlsx skips compile
+            comp_dir = os.path.join(ml_dir, "GST")
+            os.makedirs(comp_dir)
+            xlsx = os.path.join(comp_dir, "Data.xlsx")
+            open(xlsx, "wb").close()
+            with open(os.path.join(td, "data_processor.py"), "w", encoding="utf-8") as f:
+                f.write("CALLED = 0\ndef compile_company_data(q, s, e):\n    return 'REFRESHED'\n")
+            fresh_ts = datetime(2026, 11, 20, 10, 0).timestamp()
+            os.utime(xlsx, (fresh_ts, fresh_ts))
+            r_ok = ko.ensure_fresh_mystock_excel("GST", "083450", my_list_root=ml_dir, today_dt=date(2026, 12, 26))
+            self.assertFalse(r_ok["refreshed"])
+            self.assertEqual(r_ok["reason"], "up_to_date")
+
+            # 3) Stale Data.xlsx triggers compile
+            stale_ts = datetime(2026, 11, 10, 10, 0).timestamp()
+            os.utime(xlsx, (stale_ts, stale_ts))
+            sys.modules.pop("data_processor", None)
+            r_ref = ko.ensure_fresh_mystock_excel("GST", "083450", my_list_root=ml_dir, today_dt=date(2026, 12, 26))
+            sys.modules.pop("data_processor", None)
+            self.assertTrue(r_ref["refreshed"])
+            self.assertEqual(r_ref["path"], "REFRESHED")
+
+    def test_reconstruct_from_cache_db_filing_dates_and_tax_rate(self):
+        import sqlite3
+        import pandas as pd
+        import backtest_valuation as bv
+
+        self.assertEqual(bv._get_kr_corp_tax_rate(100_000_000, 2025), 0.09)
+        self.assertEqual(bv._get_kr_corp_tax_rate(10_000_000_000, 2025), 0.19)
+        self.assertEqual(bv._get_kr_corp_tax_rate(100_000_000_000, 2025), 0.21)
+        self.assertEqual(bv._get_kr_corp_tax_rate(500_000_000_000, 2025), 0.24)
+        self.assertEqual(bv._get_kr_corp_tax_rate(100_000_000_000, 2022), 0.22)
+        self.assertEqual(bv._get_kr_corp_tax_rate(-5, 2025), 0.0)
+
+        with tempfile.TemporaryDirectory() as td:
+            db_p = os.path.join(td, "cache.db")
+            con = sqlite3.connect(db_p)
+            con.execute("CREATE TABLE api_cache (endpoint TEXT, params TEXT, response TEXT)")
+            fnltt = {
+                "status": "000",
+                "list": [
+                    {"sj_div": "BS", "account_id": "ifrs-full_Equity", "account_nm": "자본총계", "thstrm_amount": "100000000000"},
+                    {"sj_div": "IS", "account_id": "ifrs-full_Revenue", "account_nm": "매출액", "thstrm_amount": "50000000000"},
+                    {"sj_div": "IS", "account_id": "dart_OperatingIncomeLoss", "account_nm": "영업이익", "thstrm_amount": "10000000000"},
+                    {"sj_div": "IS", "account_id": "ifrs-full_ProfitLoss", "account_nm": "당기순이익", "thstrm_amount": "8000000000"},
+                    {"sj_div": "IS", "account_id": "ifrs-full_BasicEarningsLossPerShare", "account_nm": "기본주당순이익", "thstrm_amount": "800"},
+                ],
+            }
+            con.execute(
+                "INSERT INTO api_cache VALUES (?, ?, ?)",
+                ("/fnlttSinglAcntAll.json", json.dumps({"corp_code": "00112233", "bsns_year": "2024", "reprt_code": "11013", "fs_div": "CFS"}), json.dumps(fnltt)),
+            )
+            con.execute(
+                "INSERT INTO api_cache VALUES (?, ?, ?)",
+                ("/fnlttSinglAcntAll.json", json.dumps({"corp_code": "00112233", "bsns_year": "2024", "reprt_code": "11011", "fs_div": "CFS"}), json.dumps(fnltt)),
+            )
+            con.execute(
+                "INSERT INTO api_cache VALUES (?, ?, ?)",
+                ("/fnlttSinglAcntAll.json", json.dumps({"corp_code": "00112233", "bsns_year": "2025", "reprt_code": "11013", "fs_div": "CFS"}), json.dumps(fnltt)),
+            )
+            # Include a price point in 2025-04-10 (BEFORE 1Q statutory filing 2025-05-15) and 2025-06-01 (AFTER)
+            prices = [
+                {"date": "2025-04-10", "price": 10000},
+                {"date": "2025-06-01", "price": 12000},
+            ]
+            con.execute(
+                "INSERT INTO api_cache VALUES (?, ?, ?)",
+                ("fdr_prices", "999999_10y_weekly", json.dumps(prices)),
+            )
+            con.commit()
+            con.close()
+            res = bv._reconstruct_from_cache_db(db_p, "00112233", "999999", "테스트사")
+            self.assertIsNotNone(res)
+            s5 = res["sheet5"]
+            # On 2025-04-10, 2024 4Q (2025-03-31) MUST be active, NOT 2025 1Q (2025-05-15)
+            row_apr = s5[s5["date"] == "2025-04-10"].iloc[0]
+            self.assertEqual(str(pd.to_datetime(row_apr["rdate"]).date()), "2025-03-31")
+            row_jun = s5[s5["date"] == "2025-06-01"].iloc[0]
+            self.assertEqual(str(pd.to_datetime(row_jun["rdate"]).date()), "2025-05-15")
 
 
 class ScenarioDriverPreservationTests(unittest.TestCase):
@@ -1075,6 +1243,7 @@ class Step13BmOpSlopeTests(unittest.TestCase):
                 captured.update(kw)
 
             with mock.patch.object(ko, "ensure_company_structure", return_value=comp), \
+                 mock.patch.object(ko, "ensure_fresh_mystock_excel", return_value={"refreshed": False, "reason": "mocked"}), \
                  mock.patch.object(ko, "run_valuation_backtest", side_effect=_fake_bt), \
                  mock.patch.object(ko, "append_extended_ssot_tables"), \
                  mock.patch.object(ko, "refresh_price_eq_in_ssot"), \
@@ -1390,6 +1559,7 @@ class PatchV521CyclicalCapexAndIntegrityTests(unittest.TestCase):
                 captured.update(kw)
 
             with mock.patch.object(ko, "ensure_company_structure", return_value=comp), \
+                 mock.patch.object(ko, "ensure_fresh_mystock_excel", return_value={"refreshed": False, "reason": "mocked"}), \
                  mock.patch.object(ko, "run_valuation_backtest", side_effect=_fake_bt), \
                  mock.patch.object(ko, "append_extended_ssot_tables"), \
                  mock.patch.object(ko, "refresh_price_eq_in_ssot"), \
@@ -2301,6 +2471,962 @@ class SsotProvenanceAndSafeInheritanceTests(unittest.TestCase):
         self.assertIn("Provenance Audit v5.3.1", md)
         self.assertIn("12.5% / 11.0%", md)
         self.assertIn("185일 경과", md)
+
+
+class TestV54DeepResearchAndAntiBias(unittest.TestCase):
+    """v5.4 Zero-Cost Deep Research Prompt Builder, Official E/F Sectors, Claim Verification, and Anti-Bias Suite."""
+
+    def setUp(self):
+        import backtest_valuation as bv
+        import ksa_orchestrator as ko
+        from deep_research import anti_bias, ingest, prompt_builder
+
+        self.bv = bv
+        self.ko = ko
+        self.pb = prompt_builder
+        self.ing = ingest
+        self.ab = anti_bias
+
+    def _make_sample_dfs(self):
+        import numpy as np
+        import pandas as pd
+
+        dates_w = pd.date_range("2023-01-06", periods=160, freq="W-FRI")
+        df_w = pd.DataFrame(
+            {
+                "open": np.linspace(30000, 42000, 160),
+                "high": np.linspace(31000, 43500, 160),
+                "low": np.linspace(29000, 40500, 160),
+                "close": np.linspace(30000, 42000, 160),
+                "volume": np.full(160, 120000.0),
+            },
+            index=dates_w,
+        )
+        dates_d = pd.date_range("2026-06-01", periods=120, freq="B")
+        df_d = pd.DataFrame(
+            {
+                "open": np.linspace(38000, 42000, 120),
+                "high": np.linspace(39000, 43000, 120),
+                "low": np.linspace(37000, 41000, 120),
+                "close": np.linspace(38000, 42000, 120),
+                "volume": np.full(120, 25000.0),
+            },
+            index=dates_d,
+        )
+        return df_w, df_d
+
+    def test_official_sectors_e_financial_and_f_pharma_valuation_formulas(self):
+        df_w, df_d = self._make_sample_dfs()
+        bench_fin = {"bps": 70000.0, "eps": 7000.0, "pbr": 0.65, "per": 6.5}
+        sec2_low_roe = {
+            "curr_bps_used": 70000.0,
+            "curr_eps_used": 3500.0,
+            "curr_roe": 5.0,
+            "pbr_3y_p20": 0.50,
+            "pbr_3y_p65": 1.10,
+            "pbr_3y_p90": 1.35,
+            "per_3y_p20": 5.0,
+            "per_3y_p65": 8.0,
+            "per_3y_p90": 10.0,
+            "is_type_b": False,
+        }
+        sec8 = {"primary_metric": "PBR", "pbr_dir": 65.0, "per_dir": 65.0, "pbr_min": 0.45, "per_min": 4.5}
+
+        # Sector E (Financial): 70% PBR / 30% PER + low-ROE (<6%) & low-TSR (<20%) caps Base PBR p65 at 0.85x
+        res_fin = self.bv.compute_section3_stock_nature_and_tp1(
+            "016360",
+            "금융테스트증권",
+            {"bps": 70000.0, "eps": 3500.0},
+            df_w,
+            df_d,
+            sec2_low_roe,
+            45500.0,
+            sector_type="E",
+            sec8_res=sec8,
+            step1_8_res={"tsr_pct": 15.0, "payout_ratio_pct": 18.0, "kgov_mult": 1.0},
+        )
+        self.assertIn("[금융PBR-ROE]", res_fin["base_mult_label"])
+        self.assertIn("70%", res_fin["base_mult_label"])
+        self.assertIn("저ROE·저환원 PBR캡", res_fin["base_mult_label"])
+        self.assertEqual(res_fin["step1_3_bm_slope"]["sector_type"], "E")
+        self.assertFalse(res_fin["step1_3_bm_slope"]["is_mfg_precision_mode"])
+
+        # Sector F (Pharma/Bio): weights cash earnings PER (65%) > PBR (35%) and marks unverified pipeline as 0-won isolated call option
+        sec2_bio = dict(sec2_low_roe, curr_roe=12.0, curr_eps_used=4000.0)
+        res_bio = self.bv.compute_section3_stock_nature_and_tp1(
+            "234080",
+            "제약바이오테스트",
+            {"bps": 25000.0, "eps": 4000.0},
+            df_w,
+            df_d,
+            sec2_bio,
+            32000.0,
+            sector_type="F",
+            sec8_res={"primary_metric": "PER", "pbr_dir": 60.0, "per_dir": 68.0, "pbr_min": 0.9, "per_min": 7.0},
+        )
+        self.assertIn("[제약·바이오]", res_bio["base_mult_label"])
+        self.assertIn("65%", res_bio["base_mult_label"])
+        self.assertIn("임상 Base Rate", res_bio["sc_reason"])
+
+    def test_prompt_builder_7_archetypes_no_semi_bias_and_lint_gate(self):
+        sr = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", "Stock_Research")
+        sr = os.path.abspath(sr)
+        if os.path.isdir(os.path.join(sr, "LG생활건강")):
+            r_lg = self.pb.build_prompt("LG생활건강", os.path.join(sr, "LG생활건강"), "p1")
+            self.assertEqual(r_lg["modules"], ["D"])
+            self.assertEqual(r_lg["lint"]["errors"], [])
+            for semi_word in ("웨이퍼", "TSMC", "식각"):
+                self.assertNotIn(semi_word, r_lg["prompt"])
+            self.assertIn("### 부록 A. 주장 원장", r_lg["prompt"])
+            self.assertIn("Custom Gem을 선택하지 말고", r_lg["prompt"])
+
+        if os.path.isdir(os.path.join(sr, "삼성증권")):
+            r_sec = self.pb.build_prompt("삼성증권", os.path.join(sr, "삼성증권"), "p1")
+            self.assertIn("E", r_sec["modules"])
+            self.assertIn("NCR", r_sec["prompt"])
+            self.assertNotIn("웨이퍼", r_sec["prompt"])
+
+        if os.path.isdir(os.path.join(sr, "JW생명과학")):
+            r_jw = self.pb.build_prompt("JW생명과학", os.path.join(sr, "JW생명과학"), "p1")
+            self.assertIn("F", r_jw["modules"])
+            self.assertIn("ClinicalTrials.gov", r_jw["prompt"])
+
+        if os.path.isdir(os.path.join(sr, "티씨케이")):
+            r_tck_p2 = self.pb.build_prompt("티씨케이", os.path.join(sr, "티씨케이"), "p2")
+            self.assertEqual(r_tck_p2["lint"]["errors"], [])
+            # 0-byte PDF warning must be surfaced
+            self.assertTrue(any("0바이트" in w or "0B" in w for w in r_tck_p2["lint"]["warnings"]))
+
+        # Bias Lint MUST reject judgmental words & internal price injection in --focus, and stop when archetype is unresolved
+        with tempfile.TemporaryDirectory() as td:
+            r_unresolved = self.pb.build_prompt("미상신규기업", td, "p1")
+            self.assertTrue(any("아키타입 미정" in e for e in r_unresolved["lint"]["errors"]))
+
+            r_biased = self.pb.build_prompt(
+                "미상신규기업",
+                td,
+                "p1",
+                archetype="C",
+                focus="독점 플랫폼 수혜로 목표주가 85,000원 텐배거 달성 가능성",
+            )
+            errs = " ".join(r_biased["lint"]["errors"])
+            self.assertIn("판단어 주입", errs)
+            self.assertIn("내부 가격 유출", errs)
+            self.assertIn("매매 규칙 유출", errs)
+
+    def test_dr_ingest_claim_verification_and_ssot_penetration_gate(self):
+        from datetime import datetime
+
+        with tempfile.TemporaryDirectory() as td:
+            comp_dir = os.path.join(td, "테스트소재")
+            inbox = os.path.join(comp_dir, "1_Raw_Data", "deep_research")
+            os.makedirs(inbox, exist_ok=True)
+            os.makedirs(os.path.join(comp_dir, "2_Translated_DB"), exist_ok=True)
+
+            sample_dr = """# Deep Research 결과
+### 부록 A. 주장 원장
+| ID | 주장(한 문장) | 수치 | 단위 | 기준시점 | 원천 기관/문서명 | 발행일 | URL | 1차/2차 | 방향(+/−/중립) |
+|---|---|---|---|---|---|---|---|---|---|
+| C1 | 글로벌 시장(TAM 출하량 기준, 2026년 기준) 전방 침투율은 12.5%다 | 12.5 | % | 2026년 기준 | SEMI 공식 통계 | 2026-10-01 | https://www.semi.org/en/report-2026 | 1차 | + |
+| C2 | 전방 침투율이 14.0%라고 언급됨(분모 미명시 블로그) | 14.0 | % | 2026 | 네이버블로그 | 2026-11-01 | https://blog.naver.com/post/123 | 2차 | + |
+| C3 | 2026년 3분기 영업이익이 900억 원을 기록했다 | 900 | 억 | 2026.3Q | 언론기사 | 2026-11-20 | https://www.hankyung.com/article/1 | 2차 | + |
+| C4 | 회사 뉴스룸이 글로벌 시장 규모 전망치를 50% CAGR로 제시했다 | 50 | % | 2026 | 삼성 뉴스룸 | 2026-10-15 | https://news.samsung.com/kr/forecast | 1차 | + |
+
+### 부록 B. 반대 증거 목록
+- 중국 로컬 경쟁사의 이원화 Qual 통과 공시 확인 (SEMI, 2026-11-01, https://www.semi.org/en/risk-dual-vendor)
+"""
+            dr_file = os.path.join(inbox, "DR_P1_20261217.md")
+            with open(dr_file, "w", encoding="utf-8") as f:
+                f.write(sample_dr)
+
+            ssot = {
+                "corp_name": "테스트소재",
+                "data_quarter": "2026.3Q",
+                "section2": {
+                    "curr_rev_ttm_eok": 2000.0,
+                    "curr_op_ttm_eok": 400.0,
+                    "qoq_summary_str": "매출액 480억→520억 / 영업이익 95억→110억",
+                },
+            }
+            # Pre-populate URL cache so C1 spot-check confirms "12.5" in primary Tier-A source without network
+            work_dir = os.path.join(comp_dir, "2_Translated_DB", "deep_research")
+            os.makedirs(work_dir, exist_ok=True)
+            with open(os.path.join(work_dir, "url_fetch_cache.json"), "w", encoding="utf-8") as cf:
+                json.dump(
+                    {
+                        "https://www.semi.org/en/report-2026": {
+                            "at": datetime.now().isoformat(timespec="seconds"),
+                            "status": 200,
+                            "ok": True,
+                            "text": "SEMI 2026 market TAM shipment penetration reached 12.5% globally.",
+                        }
+                    },
+                    cf,
+                )
+
+            res = self.ing.ingest_company(comp_dir, "테스트소재", ssot, offline=False)
+            by_id = {c["id"].split("-")[-1]: c for c in res["claims"]}
+            self.assertEqual(by_id["C1"]["tier"], "A")
+            self.assertEqual(by_id["C1"]["verdict"], "Verified")
+            self.assertEqual(by_id["C2"]["tier"], "C")
+            self.assertEqual(by_id["C2"]["verdict"], "Unverified")
+            # C3 claims 2026.3Q OP = 900억 vs DART actual 110억 -> Contradicted!
+            self.assertEqual(by_id["C3"]["verdict"], "Contradicted")
+            # C4 self-issuer market forecast -> downgraded from A to B!
+            self.assertEqual(by_id["C4"]["tier"], "B")
+            self.assertTrue(by_id["C4"].get("conflict_downgraded"))
+
+            # Verify DR:<ID> gate inside verify_penetration_source_against_pdf
+            c1_full_id = by_id["C1"]["id"]
+            c2_full_id = by_id["C2"]["id"]
+            with unittest.mock.patch.object(self.bv, "STOCK_RESEARCH_ROOT", td):
+                ok1, st1, _, _ = self.bv.verify_penetration_source_against_pdf(
+                    f"DR:{c1_full_id}", 12.5, 0.0, corp_name="테스트소재"
+                )
+                self.assertTrue(ok1)
+                self.assertEqual(st1, "dr_verified")
+
+                # Number mismatch (claiming 17.0% using C1=12.5%) must be blocked!
+                ok_mis, st_mis, _, _ = self.bv.verify_penetration_source_against_pdf(
+                    f"DR:{c1_full_id}", 17.0, 0.0, corp_name="테스트소재"
+                )
+                self.assertFalse(ok_mis)
+                self.assertEqual(st_mis, "dr_mismatch_blocked")
+
+                # Unverified Tier-C claim C2 must be blocked!
+                ok2, st2, _, _ = self.bv.verify_penetration_source_against_pdf(
+                    f"DR:{c2_full_id}", 14.0, 0.0, corp_name="테스트소재"
+                )
+                self.assertFalse(ok2)
+                self.assertEqual(st2, "dr_unverified_blocked")
+
+            # Validator must fail if Phase1/Phase3 cites Unverified DR claim C2
+            rpt_dir = os.path.join(comp_dir, "3_Final_Reports")
+            os.makedirs(rpt_dir, exist_ok=True)
+            with open(os.path.join(rpt_dir, "Phase3_DCF.md"), "w", encoding="utf-8") as f3:
+                f3.write(f"# 🎯 Phase 3 (v5.3)\n> **분석완료일**: 2026-12-17\n레드팀 안전핀 근거 DR:{c2_full_id} 인용\n")
+            vres = vr.Result("dr_misuse")
+            vr.check_reports(comp_dir, {"version": "5.3"}, vres)
+            self.assertTrue(any(c2_full_id in e for e in vres.errors), vres.errors)
+
+    def test_blind_2pass_44kb_limit_ttl_expiry_and_prediction_dampening(self):
+        with tempfile.TemporaryDirectory() as td:
+            comp_dir = os.path.join(td, "블라인드기업")
+            os.makedirs(os.path.join(comp_dir, "2_Translated_DB"), exist_ok=True)
+            os.makedirs(os.path.join(comp_dir, "Weekly_Trend"), exist_ok=True)
+            os.makedirs(os.path.join(comp_dir, "3_Final_Reports"), exist_ok=True)
+
+            with open(os.path.join(comp_dir, "2_Translated_DB", "auto_tables.md"), "w", encoding="utf-8") as f:
+                f.write("### 📌 [코드 자동 생성 1]\n| 항목 | 값 |\n|---|---|\n| 주가 | 10,000원 |\n")
+            with open(os.path.join(comp_dir, "Weekly_Trend", "thesis_log.md"), "w", encoding="utf-8") as f:
+                f.write("## 🔥 활성 핵심 독립 가설\n| 가설 ID | 핵심 투자 가설 | 3기준점 | 근거 | 반증 Kill-Switch | 상태 |\n|---|---|---|---|---|---|\n| **H1** | 비밀과거가설문구_절대노출금지 | - | - | 영업이익 < 50억 | `[유지]` |\n")
+            # Write oversized 90KB verbatim_extracts.md to test 44KB single-read cap
+            with open(os.path.join(comp_dir, "2_Translated_DB", "verbatim_extracts.md"), "w", encoding="utf-8") as f:
+                f.write(("원문 발췌 테스트 문장입니다.\n" * 2600))
+
+            blind_p = self.ko.build_ai_prep_digest(comp_dir, "블라인드기업", blind=True)
+            self.assertTrue(blind_p.endswith("ai_prep_digest_blind.md"))
+            self.assertLessEqual(os.path.getsize(blind_p), 46_000)
+            blind_txt = open(blind_p, encoding="utf-8").read()
+            self.assertNotIn("비밀과거가설문구_절대노출금지", blind_txt)
+
+            compact_p = os.path.join(comp_dir, "2_Translated_DB", "ai_prep_digest_compact.md")
+            self.assertLessEqual(os.path.getsize(compact_p), 46_000)
+            mem_p = os.path.join(comp_dir, "2_Translated_DB", "ai_prep_digest_memory.md")
+            self.assertIn("비밀과거가설문구_절대노출금지", open(mem_p, encoding="utf-8").read())
+
+            # Unfilled blind_judgment.md must fail validate_report; filled without [블라인드 대조표] in Phase 2 must also fail!
+            with open(os.path.join(comp_dir, "3_Final_Reports", "Phase2_Story.md"), "w", encoding="utf-8") as p2f:
+                p2f.write("# 📖 Phase 2 (v5.4)\n> **분석완료일**: 2026-12-17\n## 1. 본문\n")
+            vr1 = vr.Result("blind_unfilled")
+            vr.check_reports(comp_dir, {"version": "5.4"}, vr1)
+            self.assertTrue(any("blind_judgment.md" in e for e in vr1.errors))
+
+            with open(os.path.join(comp_dir, "2_Translated_DB", "blind_judgment.md"), "w", encoding="utf-8") as bjf:
+                bjf.write("# Pass 1 완료\n1. 본업 동력: 수주 증가\n")
+            vr2 = vr.Result("blind_no_table")
+            vr.check_reports(comp_dir, {"version": "5.4"}, vr2)
+            self.assertTrue(any("블라인드 대조표" in e for e in vr2.errors))
+
+            with open(os.path.join(comp_dir, "3_Final_Reports", "Phase2_Story.md"), "a", encoding="utf-8") as p2f:
+                p2f.write("\n## 4. [블라인드 대조표] Pass 1 독립 판단 vs 기존 가설 차이 조정\n- H1 유지 [S]\n")
+            vr3 = vr.Result("blind_ok")
+            vr.check_reports(comp_dir, {"version": "5.4"}, vr3)
+            self.assertFalse(any("블라인드" in e for e in vr3.errors))
+
+            # Pre-registration scoring: 2 missed quarters (<50% hit rate) -> dampen_model_a = True -> steps down strong_accel to accel!
+            self.ab.register_or_score_predictions(
+                comp_dir, "블라인드기업", {}, explicit_quarter="2026.2Q", pred_rev_base=500.0, pred_op_base=100.0, pred_op_bear=85.0
+            )
+            self.ab.register_or_score_predictions(
+                comp_dir,
+                "블라인드기업",
+                {"data_quarter": "2026.2Q", "section2": {"qoq_summary_str": "매출액 400억→410억 / 영업이익 60억→40억"}},
+                auto_draft=False,
+            )
+            self.ab.register_or_score_predictions(
+                comp_dir, "블라인드기업", {}, explicit_quarter="2026.3Q", pred_rev_base=550.0, pred_op_base=110.0, pred_op_bear=90.0
+            )
+            scored_data = self.ab.register_or_score_predictions(
+                comp_dir,
+                "블라인드기업",
+                {"data_quarter": "2026.3Q", "section2": {"qoq_summary_str": "매출액 410억→420억 / 영업이익 40억→45억"}},
+                auto_draft=False,
+            )
+            self.assertTrue(scored_data["stats"]["dampen_model_a"])
+            self.assertEqual(scored_data["stats"]["hit_rate_pct"], 0.0)
+
+            with unittest.mock.patch.object(self.ko, "STOCK_RESEARCH_ROOT", td):
+                import types
+
+                args = types.SimpleNamespace(corp_name="블라인드기업", code="123456", op_slope="strong_accel")
+                resolved, prov = self.ko.resolve_prep_inheritance(args, {"stock_code": "123456"}, today_str="2026-12-17")
+                self.assertEqual(resolved["op_slope"], "accel")
+                self.assertTrue(any("사전예측 적중률 보정" in w for w in prov["stale_warnings"]))
+
+
+class SemiCapexCycleOptInTests(unittest.TestCase):
+    """
+    [v5.4.1 Regression Suite] Explicit Opt-In Semiconductor Fab 6-Stage CAPEX Cycle Module:
+      1) Non-semiconductor default OFF: 0 master-report parses, 100% identical outputs & zero SSOT/briefing pollution.
+      2) Opt-in `--semi-capex` + `expand`: No-Source-No-Boost (without evidence -> 0% boost), with evidence -> bounded boost
+         with Step 1.3 overlap absorption & combined cap (1.12/1.15), plus 3-layer Anti-Peak-Out overheating 50% cut / 0% block.
+      3) Opt-in `--semi-capex` + `decel` / `peak_warn`: Model A downward discount + Track 2 blocked + Model B 100% immutable.
+      4) Real HTML master report auto-parsing for GST (`Stage 2`, `Tier 1 코어`, 2nd-cycle lead-time, mega-fab gates,
+         6-stage rotation rejection, macro warnings) + `--clear-capex-cycle` complete reversion + validator 4-point checks.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        import backtest_valuation as bv
+        import ksa_orchestrator as ko
+        cls.bv = bv
+        cls.ko = ko
+
+    def _make_sample_frames(self, start_p=30000, end_p=42000):
+        import pandas as pd
+        import numpy as np
+        dates_w = pd.date_range("2024-01-05", periods=110, freq="W-FRI")
+        prices_w = np.linspace(start_p, end_p, 110)
+        df_w = pd.DataFrame({
+            "date": dates_w, "open": prices_w * 0.99, "high": prices_w * 1.02,
+            "low": prices_w * 0.98, "close": prices_w, "vol": np.full(110, 50000.0),
+        })
+        dates_d = pd.date_range("2026-06-01", periods=65, freq="B")
+        prices_d = np.linspace(end_p * 0.95, end_p, 65)
+        df_d = pd.DataFrame({
+            "date": dates_d, "open": prices_d * 0.99, "high": prices_d * 1.01,
+            "low": prices_d * 0.98, "close": prices_d, "vol": np.full(65, 10000.0),
+        })
+        return df_w, df_d
+
+    def _base_inputs(self):
+        bench = {"bps": 20000.0, "eps": 3000.0, "pbr": 2.0, "stock_name": "TESTSEMI"}
+        sec2 = {
+            "is_type_b": False, "curr_bps_used": 20000.0, "curr_eps_used": 3000.0,
+            "mid_cycle_eps": 2400.0, "mid_cycle_roe": 15.0, "curr_roe": 16.0,
+            "qoq_op_pct": 18.0, "op_yoy_used": 25.0,
+            "per_3y_p20": 7.0, "per_3y_mean": 11.0, "per_3y_p65": 13.0, "per_3y_p90": 17.0,
+            "pbr_3y_p20": 1.1, "pbr_3y_mean": 1.6, "pbr_3y_p65": 1.9, "pbr_3y_p90": 2.7,
+            "controlling_ratio_pct": 99.0, "qoq_summary_str": "QoQ +18%", "qoq_eps_detail": "OK",
+            "kill_switch_guide": "OP < 100억", "latest_quarter_label": "2026.3Q",
+        }
+        sec8 = {"primary_metric": "PBR", "pbr_min": 0.9, "per_min": 5.0, "pbr_dir": 65.0, "per_dir": 65.0}
+        tech_ok = {"w_swing_grade": "A", "w_swing_score": 76, "w_mfi14": 55.0, "w_mfi14_12w_max": 62.0}
+        return bench, sec2, sec8, tech_ok
+
+    def test_1_non_semiconductor_default_off_zero_parses_and_zero_pollution(self):
+        import types
+        df_w, df_d = self._make_sample_frames()
+        bench, sec2, sec8, tech_ok = self._base_inputs()
+        before_calls = self.bv.SEMI_CAPEX_PARSE_CALLS
+
+        # 1) Direct engine call without semi_capex_params
+        res_off = self.bv.compute_step1_3b_semi_capex_cycle("013030", "하이록코리아", semi_capex_enabled=False)
+        self.assertIsNone(res_off)
+        self.assertEqual(self.bv.SEMI_CAPEX_PARSE_CALLS, before_calls)
+
+        sec3 = self.bv.compute_section3_stock_nature_and_tp1(
+            "013030", "하이록코리아", bench, df_w, df_d, sec2, 35000,
+            tech_snap=tech_ok, ev_implied_g=5.0, sec8_res=sec8,
+        )
+        self.assertNotIn("step1_3_capex_cycle", sec3)
+        self.assertNotIn("capex_decel_warn", sec3)
+        self.assertEqual(self.bv.SEMI_CAPEX_PARSE_CALLS, before_calls)
+
+        # 2) Orchestrator inheritance, diff table, and digest must have ZERO CAPEX pollution
+        args = types.SimpleNamespace(corp_name="하이록코리아", code="013030")
+        resolved, prov = self.ko.resolve_prep_inheritance(args, {"stock_code": "013030"}, today_str="2026-12-23")
+        self.assertFalse(resolved["semi_capex_enabled"])
+        self.assertNotIn("capex_cycle_phase", prov["fields"])
+
+        diff_md = self.ko.format_ssot_comparison_table({}, {"section3": sec3, "section4": {}}, "하이록코리아")
+        self.assertNotIn("Step 1.3-B", diff_md)
+        self.assertNotIn("팹건설 CAPEX", diff_md)
+
+        with tempfile.TemporaryDirectory() as td:
+            comp = os.path.join(td, "하이록코리아")
+            for sf in ("2_Translated_DB", "3_Final_Reports", "Weekly_Trend"):
+                os.makedirs(os.path.join(comp, sf), exist_ok=True)
+            with open(os.path.join(comp, "2_Translated_DB", "valuation_metrics.json"), "w", encoding="utf-8") as f:
+                json.dump({"version": "5.3", "corp_name": "하이록코리아", "section2": {}}, f, ensure_ascii=False)
+            with open(os.path.join(comp, "2_Translated_DB", "auto_tables.md"), "w", encoding="utf-8") as f:
+                f.write("### 📌 [코드 자동 생성 1]\n| 항목 | 값 |\n|---|---|\n| 주가 | 35,000원 |\n")
+            digest_p = self.ko.build_ai_prep_digest(comp, "하이록코리아", blind=True)
+            for fn in ("ai_prep_digest.md", "ai_prep_digest_compact.md", "ai_prep_digest_blind.md"):
+                txt = open(os.path.join(comp, "2_Translated_DB", fn), encoding="utf-8").read()
+                self.assertNotIn("반도체 팹건설 6단계 CAPEX 사이클", txt)
+            self.assertTrue(os.path.exists(digest_p))
+        self.assertEqual(self.bv.SEMI_CAPEX_PARSE_CALLS, before_calls)
+
+    def test_2_semi_capex_expand_evidence_guard_overlap_cap_and_overheating_block(self):
+        # 2-A) expand WITHOUT --capex-evidence -> No-Source-No-Boost blocks boost to 1.00/1.00
+        s13_neutral = {"op_slope_base_mult": 1.00, "op_slope_bull_mult": 1.00, "op_slope_decel_warn": False, "ceiling_guard_triggered": False}
+        r_no_ev = self.bv.compute_step1_3b_semi_capex_cycle(
+            "083450", "GST", semi_capex_enabled=True, fab_stage="Stage 2",
+            capex_cycle_phase="expand", capex_evidence=None,
+            step1_3_res=s13_neutral, search_dirs=[],
+        )
+        self.assertEqual(r_no_ev["capex_source_status"], "unsourced_blocked")
+        self.assertAlmostEqual(r_no_ev["capex_cycle_base_mult"], 1.00)
+        self.assertAlmostEqual(r_no_ev["capex_cycle_bull_mult"], 1.00)
+
+        # 2-B) expand WITH valid DART evidence (neutral Step 1.3) -> +4% / +6%
+        ev_str = "DART 2026.3Q 분기보고서 별도 수주잔고 1,306억(+34.9% QoQ)"
+        r_with_ev = self.bv.compute_step1_3b_semi_capex_cycle(
+            "083450", "GST", semi_capex_enabled=True, fab_stage="Stage 2",
+            capex_cycle_phase="expand", capex_evidence=ev_str,
+            step1_3_res=s13_neutral, tech_snap={"w_mfi14": 55.0, "w_mfi14_12w_max": 60.0},
+            ev_implied_g=5.0, curr_pbr=2.0, pbr_p90=2.8, search_dirs=[],
+        )
+        self.assertEqual(r_with_ev["capex_source_status"], "cited_evidence")
+        self.assertAlmostEqual(r_with_ev["capex_cycle_base_mult"], 1.04)
+        self.assertAlmostEqual(r_with_ev["capex_cycle_bull_mult"], 1.06)
+        self.assertAlmostEqual(r_with_ev["combined_op_capex_base_mult"], 1.04)
+
+        # 2-C) Overlap with Step 1.3 strong_accel (1.12/1.15) -> combined strictly capped at 1.12/1.15 (zero double-count!)
+        s13_strong = {"op_slope_base_mult": 1.12, "op_slope_bull_mult": 1.15, "op_slope_decel_warn": False, "ceiling_guard_triggered": False}
+        r_cap = self.bv.compute_step1_3b_semi_capex_cycle(
+            "083450", "GST", semi_capex_enabled=True, fab_stage="Stage 2",
+            capex_cycle_phase="expand", capex_evidence=ev_str,
+            step1_3_res=s13_strong, tech_snap={"w_mfi14": 55.0, "w_mfi14_12w_max": 60.0},
+            ev_implied_g=5.0, curr_pbr=2.0, pbr_p90=2.8, search_dirs=[],
+        )
+        self.assertTrue(r_cap["capex_overlap_absorbed"])
+        self.assertLessEqual(r_cap["combined_op_capex_base_mult"], 1.12 + 1e-6)
+        self.assertLessEqual(r_cap["combined_op_capex_bull_mult"], 1.15 + 1e-6)
+
+        # 2-D) Overheating guard: 1 indicator (EV g > 15%) -> 50% cut; 2+ indicators (EV g + MFI >= 80) -> 0% blocked!
+        r_hot1 = self.bv.compute_step1_3b_semi_capex_cycle(
+            "083450", "GST", semi_capex_enabled=True, fab_stage="Stage 2",
+            capex_cycle_phase="expand", capex_evidence=ev_str,
+            step1_3_res=s13_neutral, tech_snap={"w_mfi14": 55.0, "w_mfi14_12w_max": 60.0},
+            ev_implied_g=22.0, curr_pbr=2.0, pbr_p90=2.8, search_dirs=[],
+        )
+        self.assertAlmostEqual(r_hot1["capex_cycle_base_mult"], 1.02)
+        self.assertAlmostEqual(r_hot1["capex_cycle_bull_mult"], 1.03)
+
+        r_hot2 = self.bv.compute_step1_3b_semi_capex_cycle(
+            "083450", "GST", semi_capex_enabled=True, fab_stage="Stage 2",
+            capex_cycle_phase="expand", capex_evidence=ev_str,
+            step1_3_res=s13_neutral, tech_snap={"w_mfi14": 82.0, "w_mfi14_12w_max": 85.0},
+            ev_implied_g=22.0, curr_pbr=2.7, pbr_p90=2.8, search_dirs=[],
+        )
+        self.assertAlmostEqual(r_hot2["capex_cycle_base_mult"], 1.00)
+        self.assertAlmostEqual(r_hot2["capex_cycle_bull_mult"], 1.00)
+
+    def test_3_semi_capex_decel_and_peak_warn_discount_model_a_block_track2_keep_model_b_immutable(self):
+        df_w, df_d = self._make_sample_frames(start_p=30000, end_p=41000)
+        bench, sec2, sec8, tech_ok = self._base_inputs()
+        # Price near Base (~38,500) with S-Curve Phase 2 so Track 2 would normally be True!
+        curr_p = 39500
+        s12_p2 = {"is_phase2": True, "theme_name": "HBM", "exposure_pct": 50.0, "penetration_pct": 0.0,
+                  "penetration_zone": "Zone D", "bottleneck_grade": "A", "bottleneck_lead_time_months": 18,
+                  "bottleneck_lead_reason": "Qual 18M", "capa_util_pct": 80.0, "curr_opm_pct": 18.0,
+                  "total_sc_bn_base_mult": 1.08, "total_sc_bn_bull_mult": 1.12, "peg_factor": 0.85,
+                  "scurve_sell_triggered": False}
+
+        sec3_base = self.bv.compute_section3_stock_nature_and_tp1(
+            "083450", "GST", bench, df_w, df_d, sec2, curr_p,
+            scurve_override=True, step1_2_res=s12_p2, tech_snap=tech_ok, ev_implied_g=5.0, sec8_res=sec8,
+            bm_slope_params={"op_slope": "accel", "slope_evidence": "high"},
+        )
+        s4_base = self.bv.compute_section4_master_sop_indicators(df_d, df_w, sec2, sec3_base, anchor_price=curr_p)
+
+        for ph in ("decel", "peak_warn"):
+            sec3_dn = self.bv.compute_section3_stock_nature_and_tp1(
+                "083450", "GST", bench, df_w, df_d, sec2, curr_p,
+                scurve_override=True, step1_2_res=s12_p2, tech_snap=tech_ok, ev_implied_g=5.0, sec8_res=sec8,
+                bm_slope_params={"op_slope": "accel", "slope_evidence": "high"},
+                semi_capex_params={"semi_capex_enabled": True, "fab_stage": "Stage 2", "capex_cycle_phase": ph, "search_dirs": []},
+            )
+            s4_dn = self.bv.compute_section4_master_sop_indicators(df_d, df_w, sec2, sec3_dn, anchor_price=curr_p)
+
+            # Model B MUST be 100% immutable (0 won diff!)
+            self.assertEqual(sec3_dn["base_auto"], sec3_base["base_auto"])
+            self.assertEqual(sec3_dn["bull_auto"], sec3_base["bull_auto"])
+            self.assertEqual(sec3_dn["bear_auto"], sec3_base["bear_auto"])
+            self.assertEqual(sec3_dn["tp1_price"], sec3_base["tp1_price"])
+
+            # Model A MUST be discounted strictly below baseline!
+            self.assertLess(sec3_dn["base_auto_a"], sec3_base["base_auto_a"])
+            self.assertLess(sec3_dn["bull_auto_a"], sec3_base["bull_auto_a"])
+            self.assertTrue(sec3_dn["capex_decel_warn"])
+
+            # Track 2 breakout buying MUST be blocked!
+            self.assertFalse(s4_dn["is_track2"])
+
+        # Also check non-Track-2 (undervalued) stock: Buy1~3 & Hard Stop 1 are 100% immutable under expand/decel!
+        low_p = 28000
+        df_w_lo, df_d_lo = self._make_sample_frames(start_p=25000, end_p=low_p)
+        sec3_lo_off = self.bv.compute_section3_stock_nature_and_tp1(
+            "083450", "GST", bench, df_w_lo, df_d_lo, sec2, low_p,
+            tech_snap=tech_ok, ev_implied_g=3.0, sec8_res=sec8,
+        )
+        s4_lo_off = self.bv.compute_section4_master_sop_indicators(df_d_lo, df_w_lo, sec2, sec3_lo_off, anchor_price=low_p)
+        for ph, ev in (("expand", "DART 3Q26 수주잔고 1,306억"), ("decel", None)):
+            sec3_lo_on = self.bv.compute_section3_stock_nature_and_tp1(
+                "083450", "GST", bench, df_w_lo, df_d_lo, sec2, low_p,
+                tech_snap=tech_ok, ev_implied_g=3.0, sec8_res=sec8,
+                semi_capex_params={"semi_capex_enabled": True, "fab_stage": "Stage 2", "capex_cycle_phase": ph, "capex_evidence": ev, "search_dirs": []},
+            )
+            s4_lo_on = self.bv.compute_section4_master_sop_indicators(df_d_lo, df_w_lo, sec2, sec3_lo_on, anchor_price=low_p)
+            self.assertEqual(sec3_lo_on["base_auto"], sec3_lo_off["base_auto"])
+            self.assertEqual(s4_lo_on["buy1"], s4_lo_off["buy1"])
+            self.assertEqual(s4_lo_on["buy2"], s4_lo_off["buy2"])
+            self.assertEqual(s4_lo_on["buy3"], s4_lo_off["buy3"])
+            self.assertEqual(s4_lo_on["init_stop_pin"], s4_lo_off["init_stop_pin"])
+
+        # Sanity: baseline was indeed Track 2 eligible (or non-decel)
+        self.assertFalse(sec3_base.get("capex_decel_warn", False))
+        self.assertIsNotNone(s4_base)
+
+    def test_4_real_html_master_report_gst_parsing_clear_switch_and_validator(self):
+        import types
+        html_p = next(
+            (
+                cand for cand in (
+                    r"E:\antigravity-work\buffett\참고자료\팹건설\_archive\반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html",
+                    r"E:\antigravity-work\buffett\참고자료\팹건설\반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html",
+                )
+                if os.path.isfile(cand)
+            ),
+            "",
+        )
+        if html_p:
+            parsed = self.bv.parse_semi_capex_master_report(html_p, corp_name="GST", stock_code="083450")
+            self.assertTrue(parsed["parsed"])
+            self.assertTrue(parsed["matched_stock"])
+            self.assertEqual(parsed["fab_stage"], "Stage 2")
+            self.assertIn("Tier 1", parsed["tier_grade"] or "")
+            self.assertIn("9.0개월", parsed["cycle2_peak_lead"] or "")
+            self.assertIn("+47.5W", parsed["cycle2_idm_lag"] or "")
+            self.assertGreaterEqual(len(parsed["mega_fab_gates"]), 4)
+            self.assertIn("기각", parsed["rotation_rejection_summary"])
+            self.assertGreaterEqual(len(parsed["macro_warnings"]), 4)
+            # Ensure we matched GST's own row, NOT 유니셈's row that mentions "GST 대비"!
+            self.assertNotIn("유니셈", parsed["tier_note"] or "")
+            self.assertIn("스크러버", parsed["tier_note"] or "")
+
+        # Test `--clear-capex-cycle` complete reversion
+        old_ssot_on = {
+            "stock_code": "083450",
+            "input_params": {
+                "code": "083450", "semi_capex_enabled": True, "fab_stage": "Stage 2",
+                "capex_cycle_phase": "expand", "capex_evidence": "DART 3Q26 수주잔고 1,306억",
+            },
+            "step1_3_capex_cycle": {
+                "semi_capex_enabled": True, "fab_stage": "Stage 2",
+                "capex_cycle_phase": "expand", "capex_evidence": "DART 3Q26 수주잔고 1,306억",
+            },
+        }
+        # Re-run WITHOUT --semi-capex on an already opted-in semi stock -> preserves opt-in!
+        args_keep = types.SimpleNamespace(corp_name="GST", code="083450")
+        res_keep, _ = self.ko.resolve_prep_inheritance(args_keep, old_ssot_on, today_str="2026-12-23")
+        self.assertTrue(res_keep["semi_capex_enabled"])
+        self.assertEqual(res_keep["capex_cycle_phase"], "expand")
+
+        # Re-run WITH --clear-capex-cycle -> completely reverts to OFF!
+        args_clr = types.SimpleNamespace(corp_name="GST", code="083450", clear_capex_cycle=True)
+        res_clr, _ = self.ko.resolve_prep_inheritance(args_clr, old_ssot_on, today_str="2026-12-23")
+        self.assertFalse(res_clr["semi_capex_enabled"])
+        self.assertIsNone(res_clr["fab_stage"])
+        self.assertIsNone(res_clr["capex_cycle_phase"])
+        self.assertIsNone(res_clr["capex_evidence"])
+
+        # Validator checks on semi_capex_enabled=True
+        base_d = _load(GOLDEN[0])
+        # (a) Unsourced expand boost must FAIL validate_report
+        d_bad_ev = json.loads(json.dumps(base_d))
+        d_bad_ev["step1_3_capex_cycle"] = {
+            "semi_capex_enabled": True, "model_b_immutable": True, "fab_stage": "Stage 2",
+            "capex_cycle_phase": "expand", "capex_evidence": None,
+            "capex_source_status": "unsourced_blocked",
+            "capex_cycle_base_mult": 1.04, "capex_cycle_bull_mult": 1.06,
+            "combined_op_capex_base_mult": 1.04, "combined_op_capex_bull_mult": 1.06,
+        }
+        r_ev = vr.Result("bad_ev")
+        vr.check_ssot(d_bad_ev, r_ev)
+        self.assertTrue(any("No-Source-No-Boost" in e for e in r_ev.errors), r_ev.errors)
+
+        # (b) decel with is_track2=True must FAIL validate_report
+        d_bad_t2 = json.loads(json.dumps(base_d))
+        d_bad_t2["section4"]["is_track2"] = True
+        d_bad_t2["step1_3_capex_cycle"] = {
+            "semi_capex_enabled": True, "model_b_immutable": True, "fab_stage": "Stage 2",
+            "capex_cycle_phase": "decel", "capex_decel_warn": True,
+            "capex_cycle_base_mult": 0.94, "capex_cycle_bull_mult": 0.92,
+            "combined_op_capex_base_mult": 0.94, "combined_op_capex_bull_mult": 0.92,
+        }
+        r_t2 = vr.Result("bad_t2")
+        vr.check_ssot(d_bad_t2, r_t2)
+        self.assertTrue(any("is_track2 must be False" in e for e in r_t2.errors), r_t2.errors)
+
+        # (c) Missing Stage / CAPEX in Phase 2 when semi_capex_enabled=True must FAIL check_reports
+        with tempfile.TemporaryDirectory() as td:
+            comp = os.path.join(td, "GST")
+            for sf in ("2_Translated_DB", "3_Final_Reports", "Weekly_Trend"):
+                os.makedirs(os.path.join(comp, sf), exist_ok=True)
+            with open(os.path.join(comp, "3_Final_Reports", "Phase2_Story.md"), "w", encoding="utf-8") as f:
+                f.write("# 📖 Phase 2 (v5.4)\n> **분석완료일**: 2026-12-23\n## 1. 일반 서사만 있음\n")
+            r_rep = vr.Result("missing_stage")
+            vr.check_reports(
+                comp,
+                {"version": "5.3", "step1_3_capex_cycle": {"semi_capex_enabled": True, "fab_stage": "Stage 2"}},
+                r_rep,
+            )
+            self.assertTrue(any("semi_capex_enabled=True" in e for e in r_rep.errors), r_rep.errors)
+
+    def test_5_dynamic_latest_master_report_discovery_by_version_date_and_mtime(self):
+        with tempfile.TemporaryDirectory() as td:
+            f_v3 = os.path.join(td, "반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html")
+            f_v4 = os.path.join(td, "반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.4).html")
+            with open(f_v3, "w", encoding="utf-8") as f:
+                f.write("<html>v3</html>")
+            with open(f_v4, "w", encoding="utf-8") as f:
+                f.write("<html>v4</html>")
+            # Same mtime -> ver.4 must beat ver.3
+            os.utime(f_v3, (1798000000, 1798000000))
+            os.utime(f_v4, (1798000000, 1798000000))
+            picked1 = self.bv.discover_semi_capex_master_report(search_dirs=[td])
+            self.assertEqual(os.path.basename(picked1), os.path.basename(f_v4))
+
+            # Newer explicit date (2027.01.15) must beat older ver.4 (2026-12-23)
+            f_new_date = os.path.join(td, "반도체_팹건설_6단계_CAPEX_순환매_마스터보고서_2027.01.15.html")
+            with open(f_new_date, "w", encoding="utf-8") as f:
+                f.write("<html>2027</html>")
+            os.utime(f_new_date, (1798000000, 1798000000))
+            picked2 = self.bv.discover_semi_capex_master_report(search_dirs=[td])
+            self.assertEqual(os.path.basename(picked2), os.path.basename(f_new_date))
+
+            # Even newer ver.5 with same 2027.01.15 date must beat non-versioned 2027.01.15
+            f_v5 = os.path.join(td, "반도체_팹건설_6단계_CAPEX_순환매_마스터보고서_2027.01.15(ver.5).html")
+            with open(f_v5, "w", encoding="utf-8") as f:
+                f.write("<html>v5</html>")
+            os.utime(f_v5, (1798000000, 1798000000))
+            picked3 = self.bv.discover_semi_capex_master_report(search_dirs=[td])
+            self.assertEqual(os.path.basename(picked3), os.path.basename(f_v5))
+
+        # Multi-directory scan (no early return on first dir) + .html preferred over .md
+        with tempfile.TemporaryDirectory() as d1, tempfile.TemporaryDirectory() as d2:
+            p1_v3 = os.path.join(d1, "반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html")
+            p2_v4_md = os.path.join(d2, "반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.4).md")
+            p2_v4_html = os.path.join(d2, "반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.4).html")
+            for p_item, body in ((p1_v3, "v3"), (p2_v4_md, "v4md"), (p2_v4_html, "v4html")):
+                with open(p_item, "w", encoding="utf-8") as f:
+                    f.write(body)
+                os.utime(p_item, (1798000000, 1798000000))
+            picked_multi = self.bv.discover_semi_capex_master_report(search_dirs=[d1, d2])
+            self.assertEqual(os.path.normpath(picked_multi), os.path.normpath(p2_v4_html))
+
+    def test_6_v542_gantt_dual_lane_parsing_and_fallbacks(self):
+        html_p = next(
+            (
+                cand for cand in (
+                    r"E:\antigravity-work\buffett\참고자료\팹건설\_archive\반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html",
+                    r"E:\antigravity-work\buffett\참고자료\팹건설\반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html",
+                )
+                if os.path.isfile(cand)
+            ),
+            "",
+        )
+        if html_p:
+            # GST (083450): 1 HI preBar (용인 Y1) + 2 physical bars (평택 P4, 청주 M15X)
+            gst = self.bv.parse_semi_capex_master_report(
+                html_p, corp_name="GST", stock_code="083450", today_str="2026-12-23"
+            )
+            self.assertTrue(gst["gantt_parsed"])
+            self.assertEqual(gst["gantt_ref_date"], "2026-12-23")
+            self.assertEqual(gst["pre_lane_max_cert"], "HI")
+            self.assertEqual(len(gst["pre_lane_active"]), 1)
+            self.assertIn("용인", gst["pre_lane_active"][0]["fab"])
+            self.assertEqual(gst["pre_lane_active"][0]["cert"], "HI")
+            self.assertEqual(gst["pre_lane_active"][0]["targetSt"], "S2")
+            self.assertEqual(len(gst["phys_lane_active"]), 2)
+
+            # 피에스케이홀딩스 (031980): 4 preBars (3 HI in-prog + 1 MD upcoming 90d), 4 physical bars
+            pskh = self.bv.parse_semi_capex_master_report(
+                html_p, corp_name="피에스케이홀딩스", stock_code="031980", today_str="2026-12-23"
+            )
+            self.assertTrue(pskh["gantt_parsed"])
+            self.assertEqual(pskh["pre_lane_max_cert"], "HI")
+            self.assertEqual(len(pskh["pre_lane_active"]), 4)
+            self.assertEqual(len(pskh["phys_lane_active"]), 4)
+
+            # 피에스케이 (319660): must NOT collide with 피에스케이홀딩스; only 평택 P5 (LO) upcoming 90d
+            psk = self.bv.parse_semi_capex_master_report(
+                html_p, corp_name="피에스케이", stock_code="319660", today_str="2026-12-23"
+            )
+            self.assertTrue(psk["gantt_parsed"])
+            self.assertEqual(psk["pre_lane_max_cert"], "LO")
+            self.assertEqual(len(psk["pre_lane_active"]), 1)
+            self.assertIn("P5", psk["pre_lane_active"][0]["fab"])
+            self.assertEqual(len(psk["phys_lane_active"]), 4)
+
+            # 티씨케이 (064760): 3 HI upcoming 90d preBars, 0 physical bars active
+            tck = self.bv.parse_semi_capex_master_report(
+                html_p, corp_name="티씨케이", stock_code="064760", today_str="2026-12-23"
+            )
+            self.assertTrue(tck["gantt_parsed"])
+            self.assertEqual(tck["pre_lane_max_cert"], "HI")
+            self.assertEqual(len(tck["pre_lane_active"]), 3)
+            self.assertEqual(len(tck["phys_lane_active"]), 0)
+
+            # 원익홀딩스 (030530): excluded segment `[Tier 3 제외]` must NOT match
+            wonik_h = self.bv.parse_semi_capex_master_report(
+                html_p, corp_name="원익홀딩스", stock_code="030530", today_str="2026-12-23"
+            )
+            self.assertEqual(wonik_h["pre_lane_active"], [])
+            self.assertEqual(wonik_h["pre_lane_max_cert"], "NONE")
+
+        # Fallback checks: .md file and HTML without ganttGroups
+        with tempfile.TemporaryDirectory() as td:
+            md_p = os.path.join(td, "master.md")
+            with open(md_p, "w", encoding="utf-8") as f:
+                f.write("# Master Report\n| Stage 2 | GST (083450) | 스크러버 | x | x | x | 2.2x | 19.6% |\n")
+            p_md = self.bv.parse_semi_capex_master_report(md_p, corp_name="GST", stock_code="083450")
+            self.assertFalse(p_md["gantt_parsed"])
+            self.assertEqual(p_md["pre_lane_active"], [])
+            self.assertEqual(p_md["phys_lane_active"], [])
+            self.assertEqual(p_md["pre_lane_max_cert"], "NONE")
+
+            no_gantt_p = os.path.join(td, "no_gantt.html")
+            with open(no_gantt_p, "w", encoding="utf-8") as f:
+                f.write("<html><body><p>no ganttGroups here</p></body></html>")
+            p_ng = self.bv.parse_semi_capex_master_report(no_gantt_p, corp_name="GST", stock_code="083450")
+            self.assertFalse(p_ng["gantt_parsed"])
+            self.assertEqual(p_ng["pre_lane_active"], [])
+            self.assertEqual(p_ng["phys_lane_active"], [])
+            self.assertEqual(p_ng["pre_lane_max_cert"], "NONE")
+
+    def test_7_v542_pre_expand_dual_guards_overheat_cap_and_model_b_immutable(self):
+        s13_neutral = {"op_slope_base_mult": 1.00, "op_slope_bull_mult": 1.00, "op_slope_decel_warn": False, "ceiling_guard_triggered": False}
+        s13_strong = {"op_slope_base_mult": 1.12, "op_slope_bull_mult": 1.15, "op_slope_decel_warn": False, "ceiling_guard_triggered": False}
+        ev_proxy = "DART 수시공시 단일판매 420억(2026.12.22) · 고객사 팹 클린룸 공정률 89%(HI)"
+
+        # (a) pre_expand WITHOUT evidence -> unsourced_blocked (1.00 / 1.00)
+        r_no_ev = self.bv.compute_step1_3b_semi_capex_cycle(
+            "064760", "티씨케이", semi_capex_enabled=True, fab_stage="Stage 5",
+            capex_cycle_phase="pre_expand", capex_evidence=None,
+            step1_3_res=s13_neutral, search_dirs=[], today_str="2026-12-23",
+        )
+        self.assertEqual(r_no_ev["capex_source_status"], "unsourced_blocked")
+        self.assertAlmostEqual(r_no_ev["capex_cycle_base_mult"], 1.00)
+        self.assertAlmostEqual(r_no_ev["capex_cycle_bull_mult"], 1.00)
+
+        # (b) pre_expand WITH valid evidence (unmatched + DART disclosure) -> +2% / +3%
+        r_ok = self.bv.compute_step1_3b_semi_capex_cycle(
+            "064760", "티씨케이", semi_capex_enabled=True, fab_stage="Stage 5",
+            capex_cycle_phase="pre_expand", capex_evidence=ev_proxy,
+            step1_3_res=s13_neutral, tech_snap={"w_mfi14": 55.0, "w_mfi14_12w_max": 60.0},
+            ev_implied_g=5.0, curr_pbr=2.0, pbr_p90=3.0, search_dirs=[], today_str="2026-12-23",
+        )
+        self.assertEqual(r_ok["capex_source_status"], "cited_evidence")
+        self.assertAlmostEqual(r_ok["capex_cycle_base_mult"], 1.02)
+        self.assertAlmostEqual(r_ok["capex_cycle_bull_mult"], 1.03)
+
+        # (c) pre_expand WITH valid evidence when active preBars have max_cert = MD (synthetic) -> cert_below_hi_blocked (1.00 / 1.00)
+        with tempfile.TemporaryDirectory() as td:
+            md_html = os.path.join(td, "capex_md.html")
+            with open(md_html, "w", encoding="utf-8") as f:
+                f.write("""<html><script>
+const ganttGroups = [{
+  id: "SEC", title: "Samsung",
+  rows: [{
+    fab: "테스트 Fab [계획]",
+    preBars: [{ s: "2026-12-01", e: "2027-02-28", targetSt: "S4", cert: "MD", label: "MD only", targetGate: "gate", stocks: "테스트반도체" }],
+    bars: []
+  }]
+}];
+</script></html>""")
+            r_md_blk = self.bv.compute_step1_3b_semi_capex_cycle(
+                "999999", "테스트반도체", semi_capex_enabled=True, fab_stage="Stage 4",
+                capex_cycle_phase="pre_expand", capex_evidence=ev_proxy,
+                capex_report_path=md_html, step1_3_res=s13_neutral,
+                tech_snap={"w_mfi14": 55.0, "w_mfi14_12w_max": 60.0},
+                ev_implied_g=5.0, curr_pbr=1.5, pbr_p90=2.8, today_str="2026-12-23",
+            )
+            self.assertEqual(r_md_blk["pre_lane_max_cert"], "MD")
+            self.assertEqual(r_md_blk["capex_source_status"], "cert_below_hi_blocked")
+            self.assertAlmostEqual(r_md_blk["capex_cycle_base_mult"], 1.00)
+            self.assertAlmostEqual(r_md_blk["capex_cycle_bull_mult"], 1.00)
+
+        # Real HTML: 피에스케이 (319660) on 2026-12-23 has only LO preBar -> cert_below_hi_blocked
+        html_p = next(
+            (
+                cand for cand in (
+                    r"E:\antigravity-work\buffett\참고자료\팹건설\_archive\반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html",
+                    r"E:\antigravity-work\buffett\참고자료\팹건설\반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html",
+                )
+                if os.path.isfile(cand)
+            ),
+            "",
+        )
+        if html_p:
+            r_lo_blk = self.bv.compute_step1_3b_semi_capex_cycle(
+                "319660", "피에스케이", semi_capex_enabled=True, fab_stage="Stage 3",
+                capex_cycle_phase="pre_expand", capex_evidence=ev_proxy,
+                capex_report_path=html_p, step1_3_res=s13_neutral,
+                tech_snap={"w_mfi14": 55.0, "w_mfi14_12w_max": 60.0},
+                ev_implied_g=5.0, curr_pbr=2.0, pbr_p90=3.5, today_str="2026-12-23",
+            )
+            self.assertEqual(r_lo_blk["pre_lane_max_cert"], "LO")
+            self.assertEqual(r_lo_blk["capex_source_status"], "cert_below_hi_blocked")
+            self.assertAlmostEqual(r_lo_blk["capex_cycle_base_mult"], 1.00)
+
+            # Real HTML: 티씨케이 (064760) on 2026-12-23 has HI upcoming preBars -> allowed (+2% / +3%)
+            r_hi_ok = self.bv.compute_step1_3b_semi_capex_cycle(
+                "064760", "티씨케이", semi_capex_enabled=True, fab_stage="Stage 5",
+                capex_cycle_phase="pre_expand", capex_evidence=ev_proxy,
+                capex_report_path=html_p, step1_3_res=s13_neutral,
+                tech_snap={"w_mfi14": 55.0, "w_mfi14_12w_max": 60.0},
+                ev_implied_g=5.0, curr_pbr=2.0, pbr_p90=3.5, today_str="2026-12-23",
+            )
+            self.assertEqual(r_hi_ok["pre_lane_max_cert"], "HI")
+            self.assertEqual(r_hi_ok["capex_source_status"], "cited_evidence")
+            self.assertAlmostEqual(r_hi_ok["capex_cycle_base_mult"], 1.02)
+            self.assertAlmostEqual(r_hi_ok["capex_cycle_bull_mult"], 1.03)
+
+        # (d) Overheating: 1 indicator -> 50% cut (1.01 / 1.015); 2+ indicators -> 0% blocked (1.00 / 1.00)
+        r_h1 = self.bv.compute_step1_3b_semi_capex_cycle(
+            "064760", "티씨케이", semi_capex_enabled=True, fab_stage="Stage 5",
+            capex_cycle_phase="pre_expand", capex_evidence=ev_proxy,
+            step1_3_res=s13_neutral, tech_snap={"w_mfi14": 55.0, "w_mfi14_12w_max": 60.0},
+            ev_implied_g=20.0, curr_pbr=2.0, pbr_p90=3.5, search_dirs=[], today_str="2026-12-23",
+        )
+        self.assertAlmostEqual(r_h1["capex_cycle_base_mult"], 1.01)
+        self.assertAlmostEqual(r_h1["capex_cycle_bull_mult"], 1.015)
+
+        r_h2 = self.bv.compute_step1_3b_semi_capex_cycle(
+            "064760", "티씨케이", semi_capex_enabled=True, fab_stage="Stage 5",
+            capex_cycle_phase="pre_expand", capex_evidence=ev_proxy,
+            step1_3_res=s13_neutral, tech_snap={"w_mfi14": 82.0, "w_mfi14_12w_max": 85.0},
+            ev_implied_g=20.0, curr_pbr=3.4, pbr_p90=3.5, search_dirs=[], today_str="2026-12-23",
+        )
+        self.assertAlmostEqual(r_h2["capex_cycle_base_mult"], 1.00)
+        self.assertAlmostEqual(r_h2["capex_cycle_bull_mult"], 1.00)
+
+        # (e) Overlap with Step 1.3 strong_accel (1.12/1.15) -> strictly capped at 1.12 / 1.15
+        r_cap = self.bv.compute_step1_3b_semi_capex_cycle(
+            "064760", "티씨케이", semi_capex_enabled=True, fab_stage="Stage 5",
+            capex_cycle_phase="pre_expand", capex_evidence=ev_proxy,
+            step1_3_res=s13_strong, tech_snap={"w_mfi14": 55.0, "w_mfi14_12w_max": 60.0},
+            ev_implied_g=5.0, curr_pbr=2.0, pbr_p90=3.5, search_dirs=[], today_str="2026-12-23",
+        )
+        self.assertTrue(r_cap["capex_overlap_absorbed"])
+        self.assertLessEqual(r_cap["combined_op_capex_base_mult"], 1.12 + 1e-6)
+        self.assertLessEqual(r_cap["combined_op_capex_bull_mult"], 1.15 + 1e-6)
+
+        # (f) Model B & non-Track-2 SOP Buy1~3 / Hard Stop 1 MUST be 100% immutable under pre_expand
+        low_p = 28000
+        df_w_lo, df_d_lo = self._make_sample_frames(start_p=25000, end_p=low_p)
+        bench, sec2, sec8, tech_ok = self._base_inputs()
+        sec3_off = self.bv.compute_section3_stock_nature_and_tp1(
+            "064760", "티씨케이", bench, df_w_lo, df_d_lo, sec2, low_p,
+            tech_snap=tech_ok, ev_implied_g=3.0, sec8_res=sec8,
+        )
+        s4_off = self.bv.compute_section4_master_sop_indicators(df_d_lo, df_w_lo, sec2, sec3_off, anchor_price=low_p)
+        sec3_pre = self.bv.compute_section3_stock_nature_and_tp1(
+            "064760", "티씨케이", bench, df_w_lo, df_d_lo, sec2, low_p,
+            tech_snap=tech_ok, ev_implied_g=3.0, sec8_res=sec8,
+            semi_capex_params={
+                "semi_capex_enabled": True, "fab_stage": "Stage 5",
+                "capex_cycle_phase": "pre_expand", "capex_evidence": ev_proxy,
+                "search_dirs": [], "today_str": "2026-12-23",
+            },
+        )
+        s4_pre = self.bv.compute_section4_master_sop_indicators(df_d_lo, df_w_lo, sec2, sec3_pre, anchor_price=low_p)
+        self.assertEqual(sec3_pre["base_auto"], sec3_off["base_auto"])
+        self.assertEqual(sec3_pre["bull_auto"], sec3_off["bull_auto"])
+        self.assertEqual(sec3_pre["bear_auto"], sec3_off["bear_auto"])
+        self.assertEqual(sec3_pre["tp1_price"], sec3_off["tp1_price"])
+        self.assertEqual(s4_pre["buy1"], s4_off["buy1"])
+        self.assertEqual(s4_pre["buy2"], s4_off["buy2"])
+        self.assertEqual(s4_pre["buy3"], s4_off["buy3"])
+        self.assertEqual(s4_pre["init_stop_pin"], s4_off["init_stop_pin"])
+        self.assertGreater(sec3_pre["base_auto_a"], sec3_off["base_auto_a"])
+
+    def test_8_v542_mismatch_quadrants_stage_proxy_and_validator_guards(self):
+        # 2x2 Quadrant checks
+        q1 = self.bv.classify_semi_capex_mismatch_quadrant(
+            "expand", True, "HI", True, sec2_res={"op_yoy_used": 25.0, "qoq_op_pct": 12.0}
+        )
+        self.assertEqual(q1[0], "Q1")
+        q2 = self.bv.classify_semi_capex_mismatch_quadrant(
+            "pre_expand", True, "HI", True, sec2_res={"op_yoy_used": 3.0, "qoq_op_pct": -2.0}
+        )
+        self.assertEqual(q2[0], "Q2")
+        q3 = self.bv.classify_semi_capex_mismatch_quadrant(
+            "peak_warn", False, "NONE", True, sec2_res={"op_yoy_used": 40.0, "qoq_op_pct": 15.0}
+        )
+        self.assertEqual(q3[0], "Q3")
+        q3_hi_warn = self.bv.classify_semi_capex_mismatch_quadrant(
+            "decel", False, "HI", True, sec2_res={"op_yoy_used": 30.0, "qoq_op_pct": 5.0}
+        )
+        self.assertEqual(q3_hi_warn[0], "Q3")
+        q4 = self.bv.classify_semi_capex_mismatch_quadrant(
+            "neutral", False, "NONE", True, sec2_res={"op_yoy_used": -10.0, "qoq_op_pct": -5.0}
+        )
+        self.assertEqual(q4[0], "Q4")
+
+        # Stage proxy guides
+        self.assertIn("계약부채", self.bv.get_semi_stage_proxy_guide("Stage 2"))
+        self.assertIn("재공품", self.bv.get_semi_stage_proxy_guide("Stage 3"))
+        self.assertIn("CoWoS", self.bv.get_semi_stage_proxy_guide("Stage 4"))
+        self.assertIn("수주잔고 강요 금지", self.bv.get_semi_stage_proxy_guide("Stage 5"))
+
+        # Validator checks for pre_expand
+        base_d = _load(GOLDEN[0])
+        # (a) Unsourced pre_expand boost MUST fail
+        d_uns = json.loads(json.dumps(base_d))
+        d_uns["step1_3_capex_cycle"] = {
+            "semi_capex_enabled": True, "model_b_immutable": True, "fab_stage": "Stage 5",
+            "capex_cycle_phase": "pre_expand", "capex_evidence": None,
+            "capex_source_status": "unsourced_blocked",
+            "pre_lane_active": [{"fab": "P4", "cert": "HI"}], "pre_lane_max_cert": "HI",
+            "capex_cycle_base_mult": 1.02, "capex_cycle_bull_mult": 1.03,
+            "combined_op_capex_base_mult": 1.02, "combined_op_capex_bull_mult": 1.03,
+            "mismatch_quadrant": "Q2",
+        }
+        r_uns = vr.Result("pre_unsourced")
+        vr.check_ssot(d_uns, r_uns)
+        self.assertTrue(any("No-Source-No-Boost" in e for e in r_uns.errors), r_uns.errors)
+
+        # (b) pre_expand boost with active preBars max_cert=MD or LO MUST fail
+        for bad_cert in ("MD", "LO"):
+            d_bc = json.loads(json.dumps(base_d))
+            d_bc["step1_3_capex_cycle"] = {
+                "semi_capex_enabled": True, "model_b_immutable": True, "fab_stage": "Stage 3",
+                "capex_cycle_phase": "pre_expand", "capex_evidence": "DART 수시공시 단일판매 300억",
+                "capex_source_status": "cited_evidence",
+                "pre_lane_active": [{"fab": "P5", "cert": bad_cert}], "pre_lane_max_cert": bad_cert,
+                "capex_cycle_base_mult": 1.02, "capex_cycle_bull_mult": 1.03,
+                "combined_op_capex_base_mult": 1.02, "combined_op_capex_bull_mult": 1.03,
+                "mismatch_quadrant": "Q4",
+            }
+            r_bc = vr.Result(f"pre_bad_{bad_cert}")
+            vr.check_ssot(d_bc, r_bc)
+            self.assertTrue(any("cert_below_hi_blocked" in e for e in r_bc.errors), r_bc.errors)
 
 
 if __name__ == "__main__":

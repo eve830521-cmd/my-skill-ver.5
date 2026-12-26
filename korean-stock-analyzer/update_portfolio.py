@@ -6,6 +6,7 @@ Portfolio Manager & Batch Update Pipeline for Korean Stock Analyzer (v5.0)
 """
 
 import os
+import re
 import sys
 import json
 import argparse
@@ -17,6 +18,131 @@ if hasattr(sys.stdout, "reconfigure"):
 SKILL_DIR = os.path.dirname(os.path.abspath(__file__))
 STOCK_RESEARCH_DIR = os.path.join(SKILL_DIR, "..", "Stock_Research")
 PORTFOLIO_STATUS_PATH = os.path.join(STOCK_RESEARCH_DIR, "portfolio_status.json")
+
+GDRIVE_ROOT = os.environ.get("ANTIGRAVITY_GDRIVE_ROOT", r"G:\내 드라이브\01.현탁\01.재테크(G)")
+GDRIVE_TIER_DIRS = {
+    "02. 보유": "holding",
+    "03.1군": "tier1",
+    "04.관심": "watchlist",
+}
+_GDRIVE_TIER_PRIORITY = {"holding": 3, "tier1": 2, "watchlist": 1}
+_ETF_BRAND_PREFIXES = (
+    "KODEX", "TIGER", "ACE", "RISE", "SOL", "KBSTAR", "ARIRANG", "HANARO",
+    "KOSEF", "PLUS", "TIMEFOLIO", "WOORI", "KINDEX", "TREX", "FOCUS",
+    "SMART", "POWER", "BNK", "HK", "UNICORN", "WON", "ETF", "ETN",
+)
+
+
+def _is_ignored_folder(name: str) -> bool:
+    s = str(name or "").strip()
+    return (not s) or s.startswith(("00.", ".", "_"))
+
+
+def is_etf_folder_name(name: str) -> bool:
+    """Detect domestic ETF/ETN folders regardless of whitespace."""
+    norm = re.sub(r"\s+", "", str(name or "")).upper()
+    if not norm:
+        return False
+    if any(norm.startswith(prefix) for prefix in _ETF_BRAND_PREFIXES):
+        return True
+    if "ETF" in norm or "ETN" in norm:
+        return True
+    return False
+
+
+def _infer_last_updated(comp_name: str) -> str:
+    p3_path = os.path.join(STOCK_RESEARCH_DIR, comp_name, "3_Final_Reports", "Phase3_DCF.md")
+    if os.path.exists(p3_path):
+        try:
+            return datetime.fromtimestamp(os.path.getmtime(p3_path)).strftime("%Y-%m-%d")
+        except Exception:
+            pass
+    return "-"
+
+
+def sync_from_gdrive(data: dict, gdrive_root: str = None, save: bool = True) -> dict:
+    """
+    Sync portfolio_status.json with Google Drive 3-tier folders (02. 보유 / 03.1군 / 04.관심).
+    - Ignores temp folders starting with '00.', '.', '_'
+    - Skips domestic ETF/ETN folders cleanly (tracks them in data['gdrive_sync']['skipped_etfs'])
+    - Falls back silently to local JSON if Google Drive is unreachable.
+    """
+    root = gdrive_root or os.environ.get("ANTIGRAVITY_GDRIVE_ROOT", GDRIVE_ROOT)
+    if not root or not os.path.isdir(root):
+        return data
+
+    existing_tier_dirs = [
+        (folder_name, status)
+        for folder_name, status in GDRIVE_TIER_DIRS.items()
+        if os.path.isdir(os.path.join(root, folder_name))
+    ]
+    if not existing_tier_dirs:
+        return data
+
+    now_iso = datetime.now().isoformat()
+    detected: dict[str, str] = {}
+    skipped_etfs: set[str] = set()
+
+    for folder_name, status in existing_tier_dirs:
+        tier_path = os.path.join(root, folder_name)
+        try:
+            entries = sorted(os.listdir(tier_path))
+        except Exception:
+            continue
+        for entry in entries:
+            if _is_ignored_folder(entry):
+                continue
+            full_p = os.path.join(tier_path, entry)
+            if not os.path.isdir(full_p):
+                continue
+            if is_etf_folder_name(entry):
+                skipped_etfs.add(entry)
+                continue
+            prev_assigned = detected.get(entry)
+            if prev_assigned is None or _GDRIVE_TIER_PRIORITY[status] > _GDRIVE_TIER_PRIORITY[prev_assigned]:
+                detected[entry] = status
+
+    items = data.setdefault("items", {})
+    changed = False
+
+    # Update or insert detected individual equities
+    for comp_name, new_status in sorted(detected.items()):
+        if comp_name not in items:
+            items[comp_name] = {
+                "status": new_status,
+                "status_changed_at": now_iso,
+                "last_updated": _infer_last_updated(comp_name),
+            }
+            changed = True
+        else:
+            meta = items[comp_name]
+            prev_status = meta.get("status")
+            if prev_status != new_status:
+                meta["status"] = new_status
+                meta["status_changed_at"] = now_iso
+                changed = True
+            if not meta.get("last_updated") or meta.get("last_updated") == "-":
+                inferred = _infer_last_updated(comp_name)
+                if inferred != "-":
+                    meta["last_updated"] = inferred
+                    changed = True
+
+    # Safely demote stale entries no longer in 02. 보유 / 03.1군 to watchlist
+    for comp_name, meta in items.items():
+        if comp_name not in detected and meta.get("status") in ("holding", "tier1"):
+            meta["status"] = "watchlist"
+            meta["status_changed_at"] = now_iso
+            changed = True
+
+    data["gdrive_sync"] = {
+        "synced_at": now_iso,
+        "root": root,
+        "skipped_etfs": sorted(skipped_etfs),
+    }
+
+    if save and (changed or not os.path.exists(PORTFOLIO_STATUS_PATH)):
+        save_portfolio_status(data)
+    return data
 
 
 def load_portfolio_status() -> dict:
@@ -39,7 +165,9 @@ def save_portfolio_status(data: dict):
 def print_status(data: dict):
     items = data.get("items", {})
     holdings = [k for k, v in items.items() if v.get("status") == "holding"]
+    tier1s = [k for k, v in items.items() if v.get("status") == "tier1"]
     watchlists = [k for k, v in items.items() if v.get("status") == "watchlist"]
+    skipped_etfs = (data.get("gdrive_sync") or {}).get("skipped_etfs") or []
 
     print("=" * 65)
     print(" 📊 Korean Stock Analyzer 포트폴리오 관리 현황")
@@ -53,17 +181,26 @@ def print_status(data: dict):
         upgraded_badge = " [🔥최근 관심➔보유 승격]" if is_upgraded else ""
         print(f"  • {name:<12} (최종갱신: {last_up}){upgraded_badge}")
 
+    print(f"\n🎯 1군 후보 종목 (총 {len(tier1s)}개) [구글 드라이브 03.1군]:")
+    for name in sorted(tier1s):
+        meta = items[name]
+        last_up = meta.get("last_updated", "-")
+        print(f"  • {name:<12} (최종갱신: {last_up})")
+
     print(f"\n👀 관심 종목 (총 {len(watchlists)}개) [업데이트 동결]:")
     for name in sorted(watchlists):
         meta = items[name]
         last_up = meta.get("last_updated", "-")
         print(f"  • {name:<12} (최종갱신: {last_up})")
+
+    if skipped_etfs:
+        print(f"\n⏭️  자동 스킵된 국내 ETF 폴더 (총 {len(skipped_etfs)}개): {', '.join(skipped_etfs)}")
     print("=" * 65)
 
 
 def set_status(data: dict, comp_name: str, new_status: str):
-    if new_status not in ("holding", "watchlist"):
-        print(f"[오류] 잘못된 상태 값입니다: '{new_status}'. 'holding' 또는 'watchlist'만 허용됩니다.")
+    if new_status not in ("holding", "tier1", "watchlist"):
+        print(f"[오류] 잘못된 상태 값입니다: '{new_status}'. 'holding', 'tier1', 'watchlist'만 허용됩니다.")
         return
 
     items = data.setdefault("items", {})
@@ -184,9 +321,12 @@ def main():
     parser.add_argument("--set-status", nargs=2, metavar=("COMP_NAME", "STATUS"), help="종목 분류 변경 (예: --set-status 매커스 holding)")
     parser.add_argument("--sync-text", type=str, help="모바일 요약본에서 복사한 분류 텍스트/JSON 동기화")
     parser.add_argument("--run", action="store_true", help="보유 종목 대상 파이프라인 업데이트 실행")
+    parser.add_argument("--no-gdrive", action="store_true", help="구글 드라이브 폴더 자동 동기화 생략")
 
     args = parser.parse_args()
     data = load_portfolio_status()
+    if not args.no_gdrive and not args.set_status and not args.sync_text:
+        data = sync_from_gdrive(data, save=True)
 
     if args.status:
         print_status(data)

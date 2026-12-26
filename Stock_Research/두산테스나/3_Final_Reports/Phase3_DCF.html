@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>두산테스나 Phase 3 — Stock Analyzer Report (v5.2)</title>
+    <title>두산테스나 Phase 3 — Stock Analyzer Report (v5.4)</title>
     <style>
     /* Korean Stock Analyzer - Premium PDF Report Stylesheet */
 
@@ -406,13 +406,13 @@ p > em {
     </script>
 </head>
 <body>
-    <h1>🎯 Phase 3: 가격 판독기 (DCF &amp; 마스터 SOP) — 두산테스나 (131970) (v5.2)</h1>
+    <h1>🎯 Phase 3: 가격 판독기 (DCF &amp; 마스터 SOP) — 두산테스나 (131970) (v5.4.2)</h1>
 <blockquote>
-<p><strong>분석완료일</strong>: 2026-11-20 | <strong>단일 기준 주가 (Anchor Price)</strong>: <strong><code>66,800원</code></strong> (유통주식수 <code>19,245,628주</code> / 총발행주식수 <code>19,327,238주</code>, 자기주식 <code>81,610주[0.42%]</code> 차감 완료, 지배주주 귀속률 <code>100.0%</code>)
-- <strong>핵심 밸류에이션 판정</strong>: ① 역DCF EV 기준 내재 요구성장률 <strong><code>+19.03%</code></strong>(오너 정규화 FCF <code>520.0억 원</code> 기준)로 상당한 미래 성장 기대감이 선반영되어 있으며, ② <code>[Step 1.3]</code> 고정비(<code>70.0%</code>, <code>DOL 7.06배</code>) 기반 원시 선행 OP 기울기(<code>accel</code>)가 <strong>3중 한국형 안티-피크아웃 가드레일(역DCF <code>+19.03% &gt; +15%</code> 선반영 과열 + 신뢰도 <code>Medium</code> 캡 + <code>유형 B</code> 구조적 가치함정 차단)</strong>에 의해 <strong><code>op_slope_mult = ×1.0000</code></strong>으로 통제되어 <strong><code>🛡️ 대안 B</code>와 <code>🚀 대안 A</code> 모두 <code>Base 30,490원(-54.4%) / Bull 58,650원(-12.2%) / Bear 16,410원(-75.4%)</code></strong>으로 확정됩니다. ③ 따라서 현재가(<code>66,800원</code>) 추격매수를 전면 금지하고 분기 실적 QoQ 연속 반등 확인 및 하방 안전마진 대기 전략(Master SOP)을 실행합니다.</p>
+<p><strong>분석완료일</strong>: 2026-12-23 | <strong>DART 기준 분기</strong>: 2026.3Q | <strong>단일 기준 주가 (Anchor Price)</strong>: <strong><code>63,200원</code></strong>
+- 유통주식수 <code>19,245,628주</code> · 순차입금 <code>+2,320.1억</code> · 주 지표 <strong>PBR</strong> (적용 밴드 <code>3Y(B함정) / 5Y(A정상화)</code>) · WACC <code>9.0%</code> / 영구성장률 <code>2.0%</code> · <code>Step 1.3-B</code> <strong><code>Stage 4 · ⚪ Q4(무촉매·침체기)</code></strong></p>
 </blockquote>
 <hr />
-<h2>1. 역DCF 정밀 판독 (Equity · EV · Core EV)</h2>
+<h2>1. 역DCF 3축 정밀 판독 (보고 FCF · 오너 증설보정 FCF · Mid-Cycle 5Y 정상화 FCF × Equity/EV/Core EV)</h2>
 <h3>📌 [코드 자동 생성 1-C] Phase 3 Section 1 역DCF 3단 요구성장률 요약표 (WACC <code>9.0%</code>, 영구성장률 <code>2.0%</code>)</h3>
 <table>
 <thead>
@@ -420,66 +420,112 @@ p > em {
 <th style="text-align: left;">평가 기준 (Valuation Basis)</th>
 <th style="text-align: center;">산출 가치 (억 원)</th>
 <th style="text-align: center;">보고 FCF (<code>-643.2억</code>) 내재 요구성장률</th>
-<th style="text-align: center;">오너 정규화 FCF (<code>520.0억</code>) 내재 요구성장률</th>
+<th style="text-align: center;">오너 FCF·증설보정 (<code>520.0억</code>)</th>
+<th style="text-align: center;">Mid-Cycle 5Y 정상화 FCF (<code>263.1억</code>)</th>
 <th style="text-align: left;">비고 및 해석 기준</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>① 유통시총 (Floating Equity)</strong></td>
-<td style="text-align: center;"><strong><code>12,856.1억</code></strong></td>
+<td style="text-align: center;"><strong><code>12,163.2억</code></strong></td>
 <td style="text-align: center;"><strong><code>N/A (적자/미산출)</code></strong></td>
-<td style="text-align: center;"><strong><code>+14.78%</code></strong></td>
+<td style="text-align: center;"><strong><code>+13.39%</code></strong></td>
+<td style="text-align: center;"><strong><code>+31.44%</code></strong></td>
 <td style="text-align: left;">자기주식(<code>81,610주</code>) 차감 실질 유통주식수(<code>19,245,628주</code>) 기준</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>② 실질 기업가치 (EV)</strong></td>
-<td style="text-align: center;"><strong><code>15,176.2억</code></strong></td>
+<td style="text-align: center;"><strong><code>14,483.3억</code></strong></td>
 <td style="text-align: center;"><strong><code>N/A (적자/미산출)</code></strong></td>
-<td style="text-align: center;"><strong><code>+19.03%</code></strong></td>
+<td style="text-align: center;"><strong><code>+17.82%</code></strong></td>
+<td style="text-align: center;"><strong><code>+36.42%</code></strong></td>
 <td style="text-align: left;">순차입금(<code>+2,320.1억</code>) 및 우선주 반영 실질 EV 기준</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>③ 본업 기업가치 (Core EV, SOTP)</strong></td>
-<td style="text-align: center;"><strong><code>14,920.5억</code></strong></td>
+<td style="text-align: center;"><strong><code>14,227.7억</code></strong></td>
+<td style="text-align: center;"><strong><code>N/A (적자/미산출)</code></strong></td>
 <td style="text-align: center;"><strong><code>N/A (적자/미산출)</code></strong></td>
 <td style="text-align: center;"><strong><code>N/A (적자/미산출)</code></strong></td>
 <td style="text-align: left;">🟢 비영업자산 20% 미만 (참고치)</td>
 </tr>
 </tbody>
 </table>
-<h3>1.1 보고 FCF(<code>-643.2억 원</code>) 적자의 원인 및 오너 정규화 FCF(<code>+520.0억 원</code>) 역DCF 해독</h3>
-<ol>
-<li><strong>보고 FCF 적자(<code>-643.2억 원</code>)의 회계적 본질</strong>:</li>
-<li>동사는 TTM 기준 영업활동현금흐름(OCF)과 상각전영업이익(EBITDA)이 견조한 흑자를 창출하고 있음에도, 평택 제2공장 건설 및 4Q26 LPU·2Q27 애플 CIS 대응을 위한 총 6,265억 원 규모의 선제적 비메모리 테스터 설비투자(CapEx)가 집중되면서 보고 FCF가 <strong><code>-643.2억 원</code></strong> 적자를 기록했습니다.</li>
-<li>증설기(<code>CapEx &gt; 감가상각비 × 1.8배</code>)에 일회성 확장 설비투자를 모두 차감한 보고 FCF로 역DCF를 돌리면 계산이 불가능(<code>N/A</code>)하므로, 세후영업이익(<code>NOPAT 278.0억 원</code>)에 비현금 감가상각비를 더하고 필수 유지보수성 CapEx만을 차감한 <strong>오너 정규화 FCF(<code>Normalized FCF = +520.0억 원</code>)</strong>를 병기하여 시장이 요구하는 실질 성장 허들을 측정했습니다.</li>
-<li><strong>유통시총(<code>+14.78%</code>) vs 실질 기업가치 EV(<code>+19.03%</code>) 요구성장률 괴리 진단</strong>:</li>
-<li>단일 기준 주가 <strong><code>66,800원</code></strong>(유통시총 <strong><code>12,856.1억 원</code></strong>)을 정당화하기 위해 시장이 요구하는 향후 5년간 오너 정규화 FCF 연평균 성장률(CAGR)은 <strong><code>+14.78%</code></strong>입니다.</li>
-<li>여기에 대규모 테스터 장비 발주로 급증한 <strong>순차입금(<code>+2,320.1억 원</code>)</strong>을 합산한 실질 기업가치(<strong><code>EV 15,176.2억 원</code></strong>) 기준 내재 요구성장률은 연평균 <strong><code>+19.03%</code></strong>로 치솟습니다 (비영업자산 안전가치 <code>255.6억 원</code>을 차감한 본업 기업가치 <code>Core EV</code>는 <strong><code>14,920.5억 원</code></strong>이며, 비영업자산 비중이 장부의 <code>8.1% &lt; 20%</code>이므로 SOTP 분리는 미발동합니다).</li>
-<li><strong>판독 결론</strong>: EV 기준 요구성장률 <strong><code>+19.03%</code></strong>는 한국형 안티-피크아웃 가드레일의 <strong>선반영 과열 임계치(<code>+15.0%</code>)를 <code>+4.03%p</code> 초과</strong>한 수치입니다. 즉, 현재 주가 <code>66,800원</code>은 동사가 향후 5년 내내 매년 19%씩 현금흐름을 복리로 성장시켜야만 본전이 되는 높은 기대감을 이미 가격에 반영하고 있으므로, 추가적인 멀티플 할증을 엄격히 제한해야 합니다.</li>
-</ol>
 <hr />
-<h2>2. 가치함정 이원화 판정(유형 A vs B) &amp; [Step 2.0] 4대 레짐 변화 종합 판독</h2>
-<h3>2.1 가치함정 이원화 판정: <strong><code>🚫 유형 B (구조적 수익성 훼손 · 턴어라운드 실적 입증 전 추격매수 금지)</code></strong></h3>
-<p>코드 백테스트 엔진은 기업의 이익 궤적과 자본수익률을 기준으로 종목을 <code>유형 A(일시적 눌림목/우량 성장)</code>와 <code>유형 B(구조적 가치함정/수익성 침체)</code>로 이원화 판정합니다. 두산테스나는 아래 3가지 실측 근거에 의해 <strong><code>유형 B</code></strong>로 판정되었습니다:
-1. <strong>과거 10년 중위 마진 대비 본업 수익성 급락 (<code>OPM 22.3% ➔ 10.9%</code>, <code>-11.3%p</code>)</strong>:
-   - 2016~2023년 호황기 당시 동사는 삼성전자 스마트폰 CIS 및 AP 독점 테스트를 통해 <code>20~25%</code>(10년 중위 <strong><code>22.3%</code></strong>)의 압도적인 영업이익률과 <code>15~20%</code>의 ROE를 기록했습니다.
-   - 그러나 2024~2025년 가동률 하락(<code>45.5%</code>)과 대규모 선행 CapEx에 따른 감가상각비 누적으로 인해 현재 TTM 영업이익은 <strong><code>356.4억 원</code></strong>, OPM은 <strong><code>10.9%</code></strong>, 공식 ROE는 <strong><code>7.55%</code></strong>, 본업 Core ROIC는 <strong><code>6.71%</code></strong>(WACC <code>9.0%</code> 하회)에 머물러 있습니다.
-2. <strong>2년 누적 EPS 감소 및 차입 비용에 따른 순이익 탄력 둔화</strong>:
-   - 2026년 2분기 영업이익이 <code>54.8억 ➔ 98.5억 원</code>(QoQ <code>+79.6%</code>)으로 강하게 반등했음에도 불구하고, 순차입금(<code>+2,320.1억 원</code>) 확대에 따른 이자비용과 법인세 영향으로 분기 지배주주 수정EPS는 <code>2026.1Q 439.0원 ➔ 2026.2Q 366.0원</code>으로 오히려 소폭 감소했습니다.
-3. <strong>[Step 2.0] 4대 레짐 변화와 시나리오 멀티플 직결</strong>:
-   - Phase 1 Section 8에서 검증한 4대 레짐 변화(① 6,265억 CapEx 감가상각 부담 가중, ② 메자닌 <code>0%</code> 청정화 vs 순차입금 <code>+2,320.1억</code> 급증, ③ 비영업자산 <code>8.1%</code> 본업 유지 및 계열사 펀드 400억 출자 약정, ④ OPM <code>-11.3%p</code> 마진 레짐 하락)를 종합할 때, 과거 고수익성 시기의 PBR 상단(<code>p90 4.66배</code>)을 적용하는 것은 심각한 밸류에이션 오류입니다.
-   - 따라서 현재 ROE(<code>7.55%</code>) 레짐에 부합하는 보수적 PBR 멀티플(<code>Base 1.30배 / Bull 2.50배 / Bear 0.70배</code>)만을 적용하며, <strong>유형 B 가드레일에 의거하여 모든 시나리오의 인위적 할증 배수를 <code>×1.0000</code>으로 동결</strong>합니다.</p>
+<h2>2. 가치함정 삼원화 판정(유형 A / A-2 / B · A/B 분리 판독 · Core NOPAT ROE) &amp; 사이클 위치(저점/중단/고점 부근) · [Step 2.0] 4대 레짐 판독</h2>
+<h3>2.1 Core NOPAT ROE — 일회성 법인세수익 착시 제거 (DART 3Q26 p.24, p.66)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">구분</th>
+<th style="text-align: right;">ROE</th>
+<th style="text-align: left;">실측 근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">표면 ROE (TTM)</td>
+<td style="text-align: right;"><code>11.28%</code></td>
+<td style="text-align: left;">3Q26 당기순이익 <code>220.2억</code>(기본EPS <code>1,144원</code>) 중 <strong>법인세수익 <code>211.8억</code></strong>(세액공제 등 일회성) 포함</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>본업 NOPAT ROE</strong></td>
+<td style="text-align: right;"><strong><code>5.17%</code></strong></td>
+<td style="text-align: left;">TTM 영업이익 <code>313.8억</code> → NOPAT <code>244.8억</code> ÷ 지배지분 <code>4,731.9억</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">괴리</td>
+<td style="text-align: right;"><code>-6.11%p</code></td>
+<td style="text-align: left;"><code>roe_non_op_distortion</code> 자동 발동 (<code>≥3.0%p</code> &amp; 표면 <code>≥8.5%</code> &amp; 본업 <code>&lt;8.5%</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 가치함정 삼원화 판정 — <code>⚖️ A/B 분리 판독 (dual_split_review)</code> 유지</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">판정 축</th>
+<th style="text-align: left;">🔄 유형 A-2 (선투자·사이클 저점) 논리</th>
+<th style="text-align: left;">🔴 유형 B (구조적 가치함정) 논리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">이익 급락 성격</td>
+<td style="text-align: left;">6,265억(LPU·북미 CIS·평택 2공장) 설비투자로 감가상각이 매출보다 선행하는 장치주 J-커브</td>
+<td style="text-align: left;">과거 중위 OPM <code>22.0%</code> → TTM <code>9.9%</code>(<code>-12.1%p</code>) · 3Q <code>1.4%</code>로 구조적 수익성 저하</td>
+</tr>
+<tr>
+<td style="text-align: left;">전방·단가 환경</td>
+<td style="text-align: left;">AI 추론 LPU(4Q26 이후)·CIS 램프업 시 DOL <code>7.78배</code> 급반등 여지</td>
+<td style="text-align: left;">삼성 단일고객 <code>95.3%</code> 속 레벨2 단가 <code>-20%</code> 인하·윈팩 이원화(<code>DR:DRP220261223-C27</code>) + 파운드리 수출 <code>-6.9%</code>(<code>C33</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">팹건설 사이클(<code>Stage 4</code>)</td>
+<td style="text-align: left;">Stage 4 테스트장비 수시 PO 및 HVM 전환 시 가동률 레버리지 기대</td>
+<td style="text-align: left;">마스터보고서(<code>ver.3</code>) 상단 선반영 <code>NONE</code> + <code>⚪ Q4(무촉매·침체기)</code> + 수주현황 미작성</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>⚖️ 사용자 확정 스위치 안내</strong>: 현재는 <code>⚖️ A/B 분리 판독</code>을 유지합니다 (<code>🛡️ 대안 B</code> = 3Y 가치함정 보수 닻 &amp; SOP 보류 vs <code>🚀 대안 A</code> = 5Y 정상화 + Step 1.3/1.3-B 통합 할인). 4Q26 실적에서 <strong>Wafer Test 가동률 ≥55% · OPM ≥8% · LPU 매출 QoQ 플러스 · GPM ≥15%</strong>가 확인되면 <code>prep --corp-name 두산테스나 --skip-pdf --no-value-trap</code>으로 비함정 정상화하고, 2개 분기 합 OP <code>&lt;92.4억</code> 시 <code>--value-trap</code>으로 하단 잠금 처리하십시오.</p>
+</blockquote>
+<h3>2.3 사이클 위치 (수준 분리) &amp; [Step 2.0] 4대 레짐 판독</h3>
+<ul>
+<li><strong>사이클 위치 (<code>🟢 저점 부근</code>)</strong>: 매출 5Y중위 <code>×0.99배</code>, 영업이익 5Y중위 <code>×0.53배</code>, 5Y PBR 백분위 <code>61%</code>. 이익 수준은 저점이나 주가 멀티플(<code>2.57x</code>)은 중위권 상단입니다.</li>
+<li><strong>[Step 2.0] 4대 레짐 변화</strong>: ① 설비 확장 전환(9M CapEx <code>3,036.3억</code>), ② 순차입금 상승(<code>+2,320.1억</code>), ③ 비영업자산 <code>7.7%</code>(유지), ④ OPM 레짐 <code>-12.1%p</code> 훼손 → 3개 레짐 변화로 3Y 밴드 단독 적용이 부적절하며 <code>3Y(B) / 5Y(A)</code> 분리 판독이 타당합니다.</li>
+</ul>
 <hr />
-<h2>3. 시나리오 밸류에이션 (🛡️대안 B | 🚀대안 A) &amp; [Step 1.3 선행 OP 기울기 🚀대안 A 단독 반영] &amp; 레드팀 역산 Capa 천장 검증</h2>
-<h3>📌 [코드 자동 생성 2] Phase 3 6열 시나리오 밸류에이션 표 (주 지표: PBR)</h3>
+<h2>3. 시나리오 밸류에이션 (🛡️대안 B | 🚀대안 A · 투명 산식) &amp; 핵심 가정 민감도 (<code>[2-E]</code>) &amp; 레드팀 역산 Capa 천장 검증</h2>
+<h3>📌 [코드 자동 생성 2] Phase 3 6열 시나리오 밸류에이션 표 (주 지표: PBR · 적용 밴드: <code>3Y(B함정) / 5Y(A정상화)</code>)</h3>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">시나리오</th>
 <th style="text-align: center;">확률 (고정)</th>
 <th style="text-align: left;">핵심 드라이버 가정 (AI 해석 영역)</th>
-<th style="text-align: left;">적용 멀티플 (코드 산출)</th>
+<th style="text-align: left;">적용 멀티플 · 산식 (코드 투명 공개)</th>
 <th style="text-align: left;">적정주가 (🛡️대안 B / 🚀대안 A)</th>
 <th style="text-align: left;">현재가 대비 등락률 (🛡️대안 B / 🚀대안 A)</th>
 </tr>
@@ -488,67 +534,103 @@ p > em {
 <tr>
 <td style="text-align: left;"><strong>Bull (호황 상단)</strong></td>
 <td style="text-align: center;"><strong>25%</strong></td>
-<td style="text-align: left;">① 삼성 파운드리 4nm/2nm 수율 안정화 및 테슬라 전장 SoC(침투율 18%)·4Q26 LPU·2Q27 애플 3단 적층 CIS(침투율 11%) 양산 물량 본격 유입 + Test Time 장기화로 시간당 실질 ASP 상승, Step 1.3 BM 핵심인자(고정비율 70.0%·변동비율 22.9%·이론 DOL 7.06배) 상방 레버리지 발현<br>② 6,265억 신규 테스터 증설 라인 조기 안착으로 Wafer Test 가동률이 현 57.9%에서 72~78% 상단으로 돌파하며 분기 내재 영업이익 160.2억 원(연간 640억+, OPM 15~17%) 이상 달성<br>③ 3년 중립 상단 PBR 2.50배(BPS 23,439원 기준) 복귀 리레이팅 (단, 역DCF EV +19.03% 선반영 과열 및 유형 B 가드레일로 대안 A 할증 ×1.0000 캡 적용, kgov ×1.00 유지)</td>
-<td style="text-align: left;">PBR 상위 90% (대안A ×1.0000)</td>
-<td style="text-align: left;">🛡️ <strong>58,650원</strong> / 🚀 <strong>58,650원</strong></td>
-<td style="text-align: left;">🛡️ <strong>-12.2%</strong> / 🚀 <strong>-12.2%</strong></td>
+<td style="text-align: left;">LPU(1,909억 장비) 4Q26 이후 본격 매출화 및 북미 CIS(2,053억)·차량 SoC 가동률이 현 <code>57.9%</code>에서 <code>70%</code>대로 상승하고, 레벨2 단가 인하(<code>-20%</code>, <code>DR:DRP220261223-C27</code>) 압박을 고부가 믹스 확대와 공헌이익률 <code>77.1%</code>(이론 DOL <code>7.78배</code>) 레버리지로 상쇄해 연간 내재 OP <strong><code>632.3억</code></strong> 달성. 단, Stage 4 <code>Q4 침체기</code>·거시 AI 스프레드(<code>166bp</code>) 경계로 Step 1.3+1.3-B 통합 계수 <code>×0.8832</code>(<code>🚀 A 단독</code>) 반영, 배당성향 <code>8.4%</code>·자사주 <code>0.42%</code>로 주주환원 촉매는 미약</td>
+<td style="text-align: left;">🛡️B: 3Y PBR 평균 2.48x(BPS 24,587원) [가치함정] / 🚀A: 5년 PBR상단 3.78x ×0.8832 [비함정 정상화]</td>
+<td style="text-align: left;">🛡️ <strong>61,040원</strong> / 🚀 <strong>82,010원</strong></td>
+<td style="text-align: left;">🛡️ <strong>-3.4%</strong> / 🚀 <strong>+29.8%</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Base (기본 적정)</strong></td>
 <td style="text-align: center;"><strong>50%</strong></td>
-<td style="text-align: left;">① 주력 모바일 AP/CIS 및 차량용 전장 SoC 테스트 물량의 완만한 회복세 유지, 적자 DP 사업부 영업중단 효과 안착 및 Step 1.3 BM 핵심인자(고정비 70.0%·변동비 22.9%·공헌이익률 77.1%) 현 수준 유지<br>② Wafer Test 가동률 현 57.9~60.0% 및 현 OPM 10.9% 내외 안착으로 분기 내재 영업이익 184.8억 원(TTM 영업이익 356.4억~450억 수준) 본업 체력 유지 (6,265억 증설 감가상각비 증가분과 매출 증가분 상쇄)<br>③ Step 1.3 선행 OP 기울기 중립 캡(op_slope_mult ×1.0000, 대안 A 단독 반영이나 유형 B·선반영 가드레일로 0% 할증), 병목 B등급(15개월), 거버넌스(kgov ×1.00, 메자닌 0%·내부거래 0억)를 반영한 현 ROE(7.55%) 정합 PBR 1.30배 적용</td>
-<td style="text-align: left;">PBR 상위 65% (대안A ×1.0000)</td>
-<td style="text-align: left;">🛡️ <strong>30,490원</strong> / 🚀 <strong>30,490원</strong></td>
-<td style="text-align: left;">🛡️ <strong>-54.4%</strong> / 🚀 <strong>-54.4%</strong></td>
+<td style="text-align: left;">주력 Wafer Test(93.2%) 가동률 <code>57.9%</code>·TTM OPM <code>9.9%</code> 수준으로 정상화(3Q26 OPM <code>1.4%</code>·PKG Test <code>22.3억</code> 급감 쇼크는 4Q 부분 완충, 연간 내재 OP <strong><code>496.9억</code></strong> 유지). 다만 CIP <code>2,232억</code> 대체 감가상각 스텝업과 파운드리 수출 <code>-6.9%</code>(<code>DR:DRP220261223-C33</code>)·스마트폰 <code>-20%</code>(<code>DR:DRP220261223-C29</code>)·단가 인하(<code>C27</code>)로 Step 1.3 <code>decel</code>(<code>×0.94</code>) 및 Step 1.3-B Stage 4 <code>decel</code>/<code>⚪ Q4</code>(<code>×0.97</code>) 중복 완화 통합 계수 <strong><code>×0.9118</code></strong>을 <code>🚀 대안 A</code>에만 단독 반영(S-Curve 침투율 할증 <code>0%</code> · <code>kgov ×1.00</code>)</td>
+<td style="text-align: left;">🛡️B: 3Y PBR 하위20% 1.30x(BPS 24,587원) [가치함정] / 🚀A: 5년 PBR중립 2.52x ×0.9118 [비함정 정상화]</td>
+<td style="text-align: left;">🛡️ <strong>31,940원</strong> / 🚀 <strong>56,390원</strong></td>
+<td style="text-align: left;">🛡️ <strong>-49.5%</strong> / 🚀 <strong>-10.8%</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Bear (하방 지지)</strong></td>
 <td style="text-align: center;"><strong>25%</strong></td>
-<td style="text-align: left;">① 전방 스마트폰 수요 둔화 및 북미 빅테크(애플 CIS·LPU·테슬라 SoC) 양산 스케줄 이연 + 삼성전자 파운드리 테스트 단가 인하(CR) 압박으로 Step 1.3 고정비(70.0%·DOL 7.06배)가 역(逆)레버리지로 작동<br>② 6,265억 신규 테스터 반입에 따른 감가상각비 급증 속 Wafer Test 가동률이 손익분기점(52.0%) 미만으로 재하락하고 OPM이 6~7% 이하로 축소되며 순차입금(+2,320.1억) 이자부담 가중<br>③ 정량 Kill-Switch(차기 분기 영업이익 &lt; 83.7억 원[직전분기 대비 -15% 하회] 또는 분기 지배주주 EPS &lt; 293원) 발동으로 투자 가설 즉시 [약화] 강등 및 역사적 청산가치 하방 지지선(PBR 0.70배, 할증 0% 고정) 디레이팅</td>
-<td style="text-align: left;">하방 지지선 (할증 0% 고정)</td>
-<td style="text-align: left;">🛡️ <strong>16,410원</strong> / 🚀 <strong>16,410원</strong></td>
-<td style="text-align: left;">🛡️ <strong>-75.4%</strong> / 🚀 <strong>-75.4%</strong></td>
+<td style="text-align: left;">파운드리·모바일 수요 부진과 단가 <code>-20%</code>·윈팩 이원화(<code>C27</code>) 심화로 Wafer Test 가동률이 <code>&lt;55%</code>로 재하락하고 GPM <code>&lt;15%</code>(3Q <code>12.0%</code> 지속)·OPM <code>&lt;8%</code>·4Q26 LPU 매출 미개시로 1순위 선행 KPI 및 2순위 실적 하한(2Q 합 OP <code>&lt;92.4억</code> 또는 단일 <code>&lt;8.7억</code> · EPS <code>&lt;915원</code>) Kill-Switch 발동. CIP <code>2,232억</code> 감가 스텝업 속 분기 적자 및 순차입금 <code>&gt;3,000억</code> 접근 시 청산 PBR <code>0.70x</code>로 하방 디레이팅</td>
+<td style="text-align: left;">🛡️B: 청산 PBR 0.70x(BPS 24,587원) [가치함정] (비함정 5Y 하방 1.01x=24,830원)</td>
+<td style="text-align: left;">🛡️ <strong>17,210원</strong> / 🚀 <strong>17,210원</strong></td>
+<td style="text-align: left;">🛡️ <strong>-72.8%</strong> / 🚀 <strong>-72.8%</strong></td>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>📌 <strong>[시나리오 기댓값 (Probability-Weighted Expected Value) 산출]</strong>:
-$$\text{기댓값 주가 } E[P] = (58,650\text{원} \times 0.25) + (30,490\text{원} \times 0.50) + (16,410\text{원} \times 0.25) = 14,662.5 + 15,245.0 + 4,102.5 = \mathbf{34,010\text{원}}$$
-- 확률가중 기댓값(<strong><code>34,010원</code></strong>)은 물론 <code>Bull 시나리오 상단 적정주가</code>(<strong><code>58,650원</code></strong>, 현재가 대비 <strong><code>-12.2%</code></strong>)조차 현재 주가(<strong><code>66,800원</code></strong>)를 하회합니다. 이는 원칙 6(<strong>밸류에이션 우위 게이트: <code>Base 적정주가(30,490원) ≤ 현재가(66,800원)</code></strong>)에 따라 현 주가에서의 신규 추격매수가 수리적으로 철저히 차단되어야 함을 입증합니다.</p>
-</blockquote>
-<h3>3.1 시나리오 4대 회계 무결성 원칙 검증 &amp; <code>🛡️ 대안 B</code> vs <code>🚀 대안 A</code> 수리적 도출 근거</h3>
-<ol>
-<li><strong>시나리오 4대 회계 무결성 점검</strong>:</li>
-<li><strong>① 신규 CapEx 감가상각비·고정비 차감</strong>: 6,265억 원 시설투자에 따른 연간 추가 감가상각비(5년 정액 상각 시 단계별 연 <code>400~800억 원</code> 추가 부담)를 고정비(<code>70.0%</code>)에 선반영하여 장밋빛 마진 추정을 차단했습니다.</li>
-<li><strong>② 이자비용 부호 일치 및 메자닌 점검</strong>: 순차입금 <code>+2,320.1억 원</code>에 대한 순이자비용 유출을 반영하여 영업이익 증가 대비 순이익(EPS) 탄력이 낮아지는 현상(2Q26 영업이익 <code>+79.6%</code> vs 수정EPS <code>439➔366원</code>)을 정합적으로 반영했으며, 미상환 CB/BW 잔액은 <code>0.0억 원</code>으로 유효이자 상각 이슈가 없습니다.</li>
-<li><strong>③ 일회성 손익 및 중단사업 분리</strong>: 2026년 7월 영업 중단된 적자 DP 사업부 손익을 분리하고 계속사업 기준 본업 NOPAT(<code>278.0억 원</code>)만 반영했습니다.</li>
-<li><strong>④ 지배구조·내부거래 할인(<code>kgov_mult</code>)</strong>: 특수관계인 사익편취 내부거래 <code>0.0억 원</code>, 메자닌 희석 <code>0.0%</code>로 <code>kgov_mult = ×1.0000</code>을 확정했습니다(단, 두산신기술투자조합2호 400억 출자 약정은 리스크 도미노에서 상시 감시).</li>
-<li><strong><code>🛡️ 대안 B (순수 DART 방어 닻)</code> vs <code>🚀 대안 A (Step 1.2 S-Curve + Step 1.3 선행 OP 기울기)</code> 일치 이유</strong>:</li>
-<li><strong><code>🛡️ 대안 B</code></strong>: 오직 DART 확정 장부가(<code>BPS 23,439원</code>)와 역사적 검증 PBR 밴드(<code>Base 1.30x = 30,490원</code>, <code>Bull 2.50x = 58,650원</code>)만을 사용한 순수 방어 기준점입니다.</li>
-<li><strong><code>🚀 대안 A</code></strong>: 원래 <code>[Step 1.2]</code> S-Curve 10% 변곡점·병목 B등급(15개월) 기초 가중치(<code>Base ×1.07 / Bull ×1.10</code>)와 <code>[Step 1.3]</code> 고정비 DOL <code>7.06배</code> 원시 선행 OP 기울기(<code>accel: Base ×1.06 / Bull ×1.08</code>)가 존재하나, <strong>① 역DCF EV 요구성장률 <code>+19.03% &gt; +15%</code> 선반영 과열 게이트, ② 신뢰도 <code>Medium</code> 캡, ③ <code>유형 B</code> 구조적 가치함정 차단 가드레일</strong>이 순차 작동하여 최종 <code>sc_bn_mult = ×1.0000</code>, <code>op_slope_mult = ×1.0000</code>으로 캡핑되었습니다. 결과적으로 대안 A와 대안 B는 단 1원의 오차 없이 <strong><code>Base 30,490원 / Bull 58,650원</code></strong>으로 일치합니다.</li>
-</ol>
-<h3>3.2 레드팀(Red-Team) 역산 내재 영업이익의 물리적 설비 Capa 천장 검증</h3>
-<p><code>[코드 자동 생성 1-B]</code>의 <code>⑤ 레드팀 역산 Capa 천장 검증</code> 항목을 통해 목표주가가 물리적으로 불가능한 이익을 가정하고 있는지 역산 검증합니다:
-- <strong><code>🚀 대안 A</code> 목표주가 달성 필요 분기 내재 영업이익</strong>:
-  - <strong>Base (<code>30,490원</code>) 내재 분기 영업이익</strong>: <strong><code>184.8억 원</code></strong> (연간 환산 약 <code>739.2억 원</code>)
-  - <strong>Bull (<code>58,650원</code>) 내재 분기 영업이익</strong>: <strong><code>160.2억 원</code></strong> (고멀티플 리레이팅 가정 시 최소 요구 분기 영업이익, 정상 OPM 16~18% 회복 기준 연간 <code>640~800억 원</code>)
-- <strong>물리적 설비 Capa 천장(Ceiling) 대조</strong>:
-  - 현재 두산테스나는 가동률 <strong><code>57.9%</code></strong> 상태에서 2026년 2분기 매출 <strong><code>809.3억 원</code></strong>, 분기 영업이익 <strong><code>98.5억 원</code></strong>을 달성했습니다.
-  - 기존 보유 설비만으로도 가동률이 <code>57.9% ➔ 85.0%</code>로 상승하면 분기 매출이 약 <code>1,188억 원</code>으로 증가하며, 추가 매출(<code>+378.7억 원</code>)에 공헌이익률(<code>77.1%</code>)을 곱한 추가 영업이익(<code>+292.0억 원</code>)이 더해져 <strong>기존 설비 풀가동 시 분기 최대 영업이익 천장은 약 <code>350~390억 원</code>(연간 <code>1,400~1,560억 원</code>)</strong>에 달합니다. 여기에 6,265억 원 신규 증설 Capa가 2026~2028년 순차 가세하면 물리적 Capa 천장은 연간 영업이익 <code>2,200억 원+</code> 이상으로 확장됩니다.
-  - <strong>레드팀 판정 결론 (<code>🟢 물리적 Capa 한계 내 달성 가능</code>)</strong>: Base/Bull 내재 분기 영업이익(<code>160.2~184.8억 원</code>)은 현재 설비 가동률이 <strong><code>65~68%</code></strong> 수준으로만 올라서도 충분히 달성 가능한 수치이므로 물리적 Capa 천장 위반(Over-Capacity Hallucination)은 전혀 없습니다. 문제는 물리적 Capa 한계가 아니라 <strong>전방 고객사 발주(PO) 회복 속도와 현재 주가(<code>66,800원</code>)의 선반영 부담</strong>입니다.</p>
+<p><strong>투명 산식 &amp; <code>Step 1.3-B</code> 단독 반영 해설</strong>
+- 🛡️ <strong>대안 B (100% 불변 순수 DART 방어 닻)</strong>: 가치함정 경보 상태이므로 3Y PBR <strong>p20 <code>1.30x</code> × BPS <code>24,587원</code> = <code>31,940원</code></strong>(Bull <code>2.48x</code> = <code>61,040원</code>, Bear <code>0.70x</code> = <code>17,210원</code>)에 고정하며, Step 1.2·1.3·1.3-B·1.8 어떤 계수도 반영하지 않습니다.
+- 🚀 <strong>대안 A (<code>Step 1.3-B</code> 단독 반영)</strong>: 5Y(60M) PBR 중립 <code>2.52x</code> × BPS <code>24,587원</code> × 통합 계수 <strong><code>×0.9118</code></strong>(Step 1.3 <code>decel ×0.9400</code> + Step 1.3-B <code>Stage 4 · Q4 · decel ×0.9700</code> 하방 중복 50% 완화 합성, 침투율 할증 <code>0%</code> · <code>kgov ×1.00</code>) = <strong><code>56,390원</code></strong> (Bull <code>3.78x × 0.8832</code> = <strong><code>82,010원</code></strong>). 확률가중 기대가치(25/50/25)는 <strong>🛡️ <code>35,530원</code> (<code>-43.8%</code>) / 🚀 <code>53,000원</code> (<code>-16.1%</code>)</strong>으로 모두 현재가(<code>63,200원</code>)를 하회합니다.</p>
+<h3>📌 [코드 자동 생성 2-E] 핵심 가정 민감도 &amp; 확률가중 기대가치 (25/50/25 고정) 요약표</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">민감도 비교 축 (큰 손잡이 ➔ 작은 손잡이)</th>
+<th style="text-align: center;">산출 적정주가 (원)</th>
+<th style="text-align: center;">현행 Base(<code>31,940원</code>) 대비</th>
+<th style="text-align: center;">현재가(<code>63,200원</code>) 대비</th>
+<th style="text-align: left;">해석 및 시사점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>① 보수 중립 (5Y 중위 PBR p50 + 3Y 평균 PER)</strong></td>
+<td style="text-align: center;"><strong><code>56,500원</code></strong></td>
+<td style="text-align: center;"><strong><code>+76.9%</code></strong></td>
+<td style="text-align: center;"><code>-10.6%</code></td>
+<td style="text-align: left;">멀티플 퍼센타일(<code>p65 → p50</code>) 변경 시 가장 큰 적정가 민감도</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>② 5년 풀사이클 밴드 전환 (5Y PBR p65 적용)</strong></td>
+<td style="text-align: center;"><strong><code>67,190원</code></strong></td>
+<td style="text-align: center;"><strong><code>+110.4%</code></strong></td>
+<td style="text-align: center;"><code>+6.3%</code></td>
+<td style="text-align: left;">3Y vs 5Y(60M) 밴드 잣대 차이 (Bull 5Y p90: <code>92,850원</code>, <code>+52.1%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>③ 현행 기준 닻 (🛡️ 대안 B · 적용 <code>3Y(B함정) / 5Y(A정상화)</code>)</strong></td>
+<td style="text-align: center;"><strong><code>31,940원</code></strong></td>
+<td style="text-align: center;"><code>0.0%</code></td>
+<td style="text-align: center;"><code>-49.5%</code></td>
+<td style="text-align: left;">순수 DART 역사적 밴드 닻 (PER <code>0%</code> / PBR <code>100%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>④ 선행 기울기·병목·환원 반영 (🚀 대안 A)</strong></td>
+<td style="text-align: center;"><strong><code>56,390원</code></strong></td>
+<td style="text-align: center;"><strong><code>+76.5%</code></strong></td>
+<td style="text-align: center;"><code>-10.8%</code></td>
+<td style="text-align: left;">Step 1.2/1.3/1.8 가중치(<code>×0.9118</code>) 단독 반영 효과</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>⑤ 확률가중 기대가치 (25/50/25 고정)</strong></td>
+<td style="text-align: center;"><strong>🛡️ <code>35,530원</code> / 🚀 <code>53,000원</code></strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>🛡️ <code>-43.8%</code> / 🚀 <code>-16.1%</code></strong></td>
+<td style="text-align: left;">확증편향·이중가산 차단을 위해 25/50/25 고정 유지</td>
+</tr>
+</tbody>
+</table>
+<h3>3.1 레드팀 역산 Capa 천장 검증 (Red-Team)</h3>
+<ul>
+<li>코드 산출 <code>🚀 대안 A</code> 연간 내재 영업이익은 Base <strong><code>496.9억</code></strong> / Bull <strong><code>632.3억</code></strong>(<code>implied_op_bull ≥ implied_op_base</code> 수리 일관성 충족)으로 코드 판정상 <strong>🟢 물리적 Capa 한계 내 달성 가능</strong>입니다.</li>
+<li><strong>현실성 교차 점검</strong>: 9M26 Wafer Test 생산능력이 <code>3,719.2억</code>(연환산 <code>4,959억</code>, 여기에 1,909억·2,053억 신규 장비 가세)이므로 물리적 Capa 자체는 충분합니다. 그러나 3Q26 고정비(<code>554.6억</code>, 연환산 <code>2,218억</code>)와 CIP <code>2,232억</code> 추가 감가상각을 감안하면 Base <code>496.9억</code>을 내기 위해서도 연간 매출 약 <code>3,500~3,700억</code>(현 TTM <code>3,166.5억</code> 대비 <code>+11~17%</code> 증액 + 단가 인하 방어)이 요구되어, 4Q26 가동률·매출 회복 확인이 필수입니다.</li>
+</ul>
 <hr />
-<h2>3.5 비관론자 반론(Pre-mortem) &amp; 리스크 도미노 · Kill-Switch 점검</h2>
-<p>투자 실패를 사전 예방하기 위해, 1년 뒤 두산테스나 주가가 현재가(<code>66,800원</code>)에서 하방 지지선(<code>16,410~30,490원</code>)으로 폭락했다고 가정하는 <strong>사전 부검(Pre-mortem)</strong> 시나리오와 즉각 대응 프로토콜을 수립합니다.</p>
-<ol>
-<li><strong>[Pre-mortem 반론 1 — "6,265억 원 증설이 축복이 아니라 감가상각의 저주가 되었다"]</strong>:</li>
-<li><strong>비관론자 논거</strong>: 테스터 장비는 반입되어 클린룸에 설치되는 순간부터 고객사 물량 유무와 상관없이 5년 정액 감가상각비가 매 분기 고정비(<code>70.0%</code>)로 꽂힌다. 만약 북미 고객사(애플)의 3단 적층 CIS 채택이 지연되거나 삼성 파운드리 선단공정 수주 물량이 기대치를 밑돌아 가동률이 <code>50%</code> 초반에 머문다면, <code>이론 DOL 7.06배</code>는 거꾸로 영업이익을 파괴하는 부메랑이 된다.</li>
-<li><strong>대응 Kill-Switch</strong>: 분기보고서상 <strong>Wafer Test 공식 가동률이 손익분기점인 <code>52.0%</code> 미만</strong>으로 떨어지거나, <strong>차기 분기 영업이익이 <code>83.7억 원</code>(2Q26 <code>98.5억 원</code> 대비 <code>-15%</code>)에 미달</strong>하는 즉시 모든 턴어라운드 가설을 <code>[약화/폐기]</code>로 강등하고 매수 대기를 전면 철회합니다.</li>
-<li><strong>[Pre-mortem 반론 2 — "영업이익은 늘어나는데 이자비용과 계열사 출자로 주주 몫(EPS·FCF)이 남지 않는다"]</strong>:</li>
-<li><strong>비관론자 논거</strong>: 순차입금이 <code>+798억 원</code>에서 <code>+2,320.1억 원</code>으로 1,522억 원이나 폭증했다. 실제로 2Q26 영업이익이 QoQ <code>+79.6%</code> 급증했음에도 금융비용 부담 등으로 지배주주 수정EPS는 <code>439원 ➔ 366원</code>으로 뒷걸음질쳤다. 게다가 현금이 부족해 차입을 늘리는 와중에 계열사 펀드(두산신기술투자조합2호)에 자기자본의 <code>9.15%</code>인 <code>400억 원</code>을 출자 약정한 것은 소액주주 입장에서 자본배분 왜곡이다.</li>
-<li><strong>대응 Kill-Switch</strong>: <strong>분기 지배주주 수정EPS가 <code>293원</code> 미만</strong>으로 하락하거나, 추가적인 비핵심 계열사 출자 또는 운영자금 조달을 위한 <strong>유상증자·메자닌(CB/BW) 발행 공시</strong>가 나오는 즉시 거버넌스 할인을 발동하고 비중을 축소합니다.</li>
-</ol>
+<h2>3.5 비관론자 반론(Pre-mortem) &amp; 리스크 도미노 · 2단 Kill-Switch(Base 정합 검증)</h2>
+<p><strong>Pre-mortem — "2027년 말 두산테스나 투자가 실패한다면 이유는?"</strong>
+1. <strong>거시-미시 불일치 (<code>⚪ Q4 침체기</code> 장기화)</strong>: 메모리 호황에도 한국 파운드리 수출(<code>-6.9%</code>)과 스마트폰(<code>-20%</code>) 부진이 길어지고, 빅테크 AI 채권 스프레드(<code>166bp</code>) 상승으로 LPU 고객사 물량 램프업이 지연되는 경우.
+2. <strong>단일고객 교섭력 붕괴</strong>: 삼성전자향 매출 <code>95.3%</code> 구조에서 레벨2 단가 <code>-20%</code> 인하 및 윈팩 이원화(<code>DR:DRP220261223-C27</code>)가 상위 라인으로 번져 GPM(<code>3Q 12.0%</code>)이 <code>15%</code>를 회복하지 못하는 경우.
+3. <strong>고정비 스텝업과 차입 압박</strong>: CIP <code>2,232억</code> 대체 후 분기 적자가 발생해 순차입금(<code>+2,320.1억</code>)이 <code>3,000억</code>을 넘기며 희석성 자금조달(CB/유증)이 촉발되는 경우.</p>
+<p><strong>2단 Kill-Switch 정합 검증 (v5.3 SSOT)</strong>
+- <strong>① 1순위 선행 KPI</strong>: <code>Wafer Test 분기 가동률 &gt;=55% &amp; 분기 OPM &gt;=8% 회복 &amp; 4Q26 LPU 신규매출(QoQ 플러스) + 레벨2 이원화/단가인하 방어(GPM &gt;=15%)</code> — 3Q26 현재 가동률 <code>58.3%</code>(단독 ✅)이나 <strong>OPM <code>1.4%</code>(❌) · GPM <code>12.0%</code>(❌)</strong>로 이미 경보 상태입니다.
+- <strong>② 2순위 실적 하한</strong>: <code>2개 분기 합 영업이익 &lt; 92.4억 (또는 단일 분기 &lt; 8.7억 · 지배주주 EPS &lt; 915원)</code> — 2Q+3Q 합은 <code>108.7억</code>으로 미발동이나 3Q OP가 <code>10.2억</code>에 불과해, <strong>4Q26 OP <code>&lt;82.2억</code> 시 3Q+4Q 합이 기준에 미달해 즉시 Kill-Switch가 발동</strong>합니다(단, 3Q EPS <code>1,144원</code>은 법인세수익 일회성 제외 기준 적용).</p>
 <hr />
-<h2>4. 마스터 SOP 실전 액션 플랜 (주봉 스윙 · 3분할 매수가 · 이중 안전핀) &amp; 인터랙티브 계산기</h2>
+<h2>4. 3단 마스터 의사결정 위계 · 마스터 SOP 실전 액션 플랜 (통일 주봉 스윙 · 관측 게이트 결합 3분할 매수가 · 이중 안전핀) &amp; 인터랙티브 계산기</h2>
+<h3>4.1 3단 마스터 의사결정 위계 및 팹건설 마스터보고서 연동 결론</h3>
+<ol>
+<li><strong>신규 진입 (가치 닻 + <code>Q4</code> 차단 지배)</strong>: <strong>🚫 신규 진입 전면 보류</strong>. 현재가(<code>63,200원</code>)가 🛡️대안 B(<code>31,940원</code>)·🚀대안 A(<code>56,390원</code>) Base 및 확률가중 기대가치(<code>🛡️ 35,530원 / 🚀 53,000원</code>)를 모두 상회하며, Step 1.3 <code>decel</code> + Step 1.3-B <code>Stage 4 · ⚪ Q4(무촉매·침체기)</code> · 주봉 C등급(<code>26점</code>)으로 <code>Track 2</code> 돌파매수까지 차단되어 있습니다.</li>
+<li><strong>기보유자 (상단 + 보호핀 + Kill-Switch 지배)</strong>: <strong>⚠️ 비중 축소 및 방어 우선</strong>. 확률가중 기대값이 모두 음수(<code>🛡️ -43.8% / 🚀 -16.1%</code>)이므로, 반등 시 2단계 보호핀(<code>67,434원</code>) 이탈 여부와 4Q26 Kill-Switch(3Q+4Q 합 OP <code>&lt;92.4억</code> 또는 GPM <code>&lt;15%</code> 지속)를 엄격히 준수해 리스크를 통제해야 합니다. <em>(기대값 음수에도 잔여 보유를 유지하는 유일한 조건부 사유: 4Q26 LPU 신규매출 개시 및 OPM <code>≥8%</code> 회복 여부가 차기 실적 공시에서 1개 분기 내 검증 가능하므로, 소액 잔여분에 한해 Kill-Switch 엄수 조건부로만 관찰 허용).</em></li>
+<li><strong>타이밍·비중 (주봉 스윙 전담)</strong>: 주봉 <code>26점 (C등급)</code> · 5/20/60주선 역배열 · MACD Hist <code>-2,709.7</code> 하락 추세로 추격 매수 금지 구간입니다.</li>
+</ol>
 <h3>📌 [코드 자동 생성 2-C] Argon 4.0 주봉 5·20·60·120주선 이격도 · 매물대(POC) · MFI/MACD · DART 실적 결합 중기 스윙 타점표</h3>
 <table>
 <thead>
@@ -562,27 +644,21 @@ $$\text{기댓값 주가 } E[P] = (58,650\text{원} \times 0.25) + (30,490\text{
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">• <strong>5주선</strong>: <code>79,100원</code> (<code>-15.6%</code>)<br>• <strong>20주선</strong>: <code>85,690원</code> (<code>-22.0%</code>)<br>• <strong>60주선</strong>: <code>84,252원</code> (<code>-20.7%</code>)<br>• <strong>120주선</strong>: <code>56,888원</code> (<code>+17.4%</code>)</td>
-<td style="text-align: left;">• <strong>POC 구간</strong>: <code>22,050~39,535원</code><br>• <strong>POC 중심가</strong>: <code>30,792원</code> (비중 <code>36.8%</code>)<br>• <strong>현재가 이격</strong>: <code>+116.9%</code><br>• <strong>판정</strong>: <strong><code>매물벽상단순항(+10점)</code></strong></td>
-<td style="text-align: left;">• <strong>주봉 MFI(14)</strong>: <strong><code>43.8</code></strong><br>• <strong>12주 최고 MFI</strong>: <code>61.6</code><br>• <strong>주봉 RSI(14)</strong>: <code>42.4</code></td>
-<td style="text-align: left;">• <strong>MACD</strong>: <code>-4,697.2</code><br>• <strong>Signal</strong>: <code>-1,556.3</code><br>• <strong>Hist</strong>: <strong><code>-3,140.8</code></strong></td>
-<td style="text-align: left;">• <strong>통합 점수</strong>: <strong><code>78점 (A등급)</code></strong><br>• <strong>최종 시그널</strong>: <strong>🟢 A급 중기 스윙 우위 (정배열·매물대 상단 안착)</strong></td>
+<td style="text-align: left;">• <strong>5주선</strong>: <code>66,020원</code> (<code>-4.3%</code>)<br>• <strong>20주선</strong>: <code>82,600원</code> (<code>-23.5%</code>)<br>• <strong>60주선</strong>: <code>85,754원</code> (<code>-26.3%</code>)<br>• <strong>120주선</strong>: <code>58,261원</code> (<code>+8.5%</code>)</td>
+<td style="text-align: left;">• <strong>POC 구간</strong>: <code>22,050~39,535원</code><br>• <strong>POC 중심가</strong>: <code>30,792원</code> (비중 <code>34.7%</code>)<br>• <strong>현재가 이격</strong>: <code>+105.2%</code><br>• <strong>판정</strong>: <strong><code>매물벽상단순항(+4점·이격과다완화)</code></strong></td>
+<td style="text-align: left;">• <strong>주봉 MFI(14)</strong>: <strong><code>39.6</code></strong><br>• <strong>12주 최고 MFI</strong>: <code>61.6</code><br>• <strong>주봉 RSI(14)</strong>: <code>42.4</code></td>
+<td style="text-align: left;">• <strong>MACD</strong>: <code>-8,320.9</code><br>• <strong>Signal</strong>: <code>-5,611.3</code><br>• <strong>Hist</strong>: <strong><code>-2,709.7</code></strong></td>
+<td style="text-align: left;">• <strong>통합 점수</strong>: <strong><code>26점 (C등급)</code></strong><br>• <strong>최종 시그널</strong>: <strong>🟠 C급 하락추세 경계 (&lt;45점: 매물벽 저항·역배열 — 지지선 대기 및 소량 정찰 제한)</strong></td>
 </tr>
 </tbody>
 </table>
-<h3>4.1 Argon 4.0 주봉 스윙 지표(<code>78점 A등급</code>)와 펀더멘털 가치함정(<code>유형 B</code>)의 교차 해독</h3>
-<ol>
-<li><strong>주봉 기술적 지표 및 104주 매물대(Volume Profile POC) 판독</strong>:</li>
-<li>지난 2년(104주)간 전체 거래량의 <strong><code>36.8%</code></strong>가 집중된 최대 매물대(POC) 구간은 <strong><code>22,050원 ~ 39,535원</code></strong>(POC 중심가 <strong><code>30,792원</code></strong>)이며, 놀랍게도 이는 동사의 펀더멘털 <strong><code>Base 적정주가 (30,490원)</code></strong>와 완벽하게 일치합니다.</li>
-<li>현재 주가(<code>66,800원</code>)는 120주 장기 이동평균선(<code>56,888원</code>, 이격도 <code>+17.4%</code>)과 104주 POC 중심가(<code>30,792원</code>, 이격도 <code>+116.9%</code>) 상단에 위치하고 있고 2분기 OPM 가속(<code>+5.04%p</code>) 점수가 반영되어 주봉 스윙 통합 점수는 <strong><code>78점 (A등급)</code></strong>으로 산출되었습니다.</li>
-<li><strong>단기 추세 경고</strong>: 그러나 주봉 5주선(<code>79,100원</code>, <code>-15.6%</code>), 20주선(<code>85,690원</code>, <code>-22.0%</code>), 60주선(<code>84,252원</code>, <code>-20.7%</code>)을 모두 하향 이탈한 단기 역배열 조정 국면이며, 주봉 MACD 히스토그램(<code>-3,140.8</code>)이 음(-)의 영역에서 하락 중이고 20일 단기 매물대 하단(<code>67,620원</code>) 역시 하회하고 있습니다.</li>
-<li><strong>왜 주봉 스윙 A등급(<code>78점</code>)임에도 현재가(<code>66,800원</code>) 매수가 전면 금지되는가? (원칙 6 절대 규율)</strong>:</li>
-<li>본 시스템의 원칙 6은 <strong><code>Base 적정주가(30,490원) ≤ 현재가(66,800원)</code></strong>이거나 <strong><code>유형 B (구조적 가치함정)</code></strong> 판정 종목에 대해 <strong>현재가 추격매수 및 Track 2 돌파매수를 원천 차단</strong>합니다.</li>
-<li>즉, 기술적으로 장기 매물대(<code>30,792원</code>) 위에 떠 있더라도 펀더멘털 적정가치(<code>Base 30,490원 / Bull 58,650원</code>) 대비 고평가된 상태이므로, 분기 영업이익과 수정EPS의 동반 QoQ 턴어라운드가 확정되기 전까지는 절대 현재가(<code>66,800원</code>)에서 매수하지 않고 아래 <strong><code>[코드 자동 생성 2-B]</code></strong>의 보수적 하방 안전마진 타점(<code>16,410원 ~ 26,830원</code>)에서만 대기합니다.</li>
-</ol>
-<h3>📌 [코드 자동 생성 2-B] Phase 3 Section 4 마스터 SOP 3분할 매수가 &amp; 2단계 안전핀 실행표 (단일 기준 주가 <code>66,800원</code>)</h3>
+<h3>📌 [코드 자동 생성 2-B] Phase 3 Section 4 마스터 SOP 3분할 매수가 &amp; 2단계 안전핀 실행표 (단일 기준 주가 <code>63,200원</code>)</h3>
 <blockquote>
-<p><strong>🚦 코드 전략 모드 판정</strong>: 🚫 [유형 B 구조적 가치함정 — 턴어라운드 확인 전 현재가(66,800원) 매수 금지 모드]: 2년 누적 EPS 급감 및 저ROE 가치함정 구간이므로 분기 영업이익·수정EPS QoQ 반등 공시 전까지 신규 진입을 보류하며, 불가피한 분할 대기선은 청산가치 하단(16,410~26,830원)으로만 제한합니다!</p>
+<p><strong>🚦 코드 전략 모드 판정</strong>: ⚖️ [가치함정 경보 A/B안 분리 판독 — 최종 확정 전 현재가(63,200원) 매수 보류 모드]: 표의 🛡️B안(가치함정 31,940원)과 🚀A안(비함정 사이클 정상화 56,390원)을 비교 검토한 뒤, 비함정 선투자·사이클 저점 확정 시 <code>--no-value-trap</code>으로 SOP 매수가를 정상화하고, 진짜 가치함정이면 <code>--value-trap</code>으로 잠금 처리하십시오! (확정 전 대기선: 17,210~28,110원)
+<strong>🏛️ 마스터 의사결정 위계 (v5.3 단일 기준)</strong>: 1순위 신규진입=가치 닻(Base/Track2) | 2순위 기보유=상단(TP1·Bull)+2단계 보호핀+Kill-Switch | 3순위 타이밍·비중=주봉스윙·3요소
+- <strong>신규 진입 판정</strong>: 🚫 신규 진입 보류 (가치함정/분리판독 확정 전)<br />
+- <strong>기보유자 판정</strong>: ⚠️ 기보유자 비중 축소/방어 우선 (보호핀 67,434원·Kill-Switch 엄수)
+- <strong>🛡️ 매수 사다리 펀더멘털 관측 게이트</strong>: 가격 도달 시점 관측 필수 조건: [Wafer Test 분기 가동률 &gt;=55% &amp; 분기 OPM &gt;=8% 회복 &amp; 4Q26 LPU 신규매출(QoQ 플러스) + 레벨2 이원화/단가인하 방어(GPM &gt;=15%)] 정상 유지 &amp; Kill-Switch 미발동 확인 시에만 체결 (펀더멘털 훼손 동반 급락 시 자동 매수 금지 · 재평가 대기)</p>
 </blockquote>
 <table>
 <thead>
@@ -590,8 +666,8 @@ $$\text{기댓값 주가 } E[P] = (58,650\text{원} \times 0.25) + (30,490\text{
 <th style="text-align: left;">실행 단계 (SOP Action Ladder)</th>
 <th style="text-align: center;">비중 / 구분</th>
 <th style="text-align: center;">코드 확정 가격 (원)</th>
-<th style="text-align: center;">현재가(<code>66,800원</code>) 대비</th>
-<th style="text-align: center;">완성 평단(<code>21,620원</code>) 대비</th>
+<th style="text-align: center;">현재가(<code>63,200원</code>) 대비</th>
+<th style="text-align: center;">완성 평단(<code>22,660원</code>) 대비</th>
 <th style="text-align: left;">실행 조건 및 기술적/밸류에이션 근거</th>
 </tr>
 </thead>
@@ -599,81 +675,72 @@ $$\text{기댓값 주가 } E[P] = (58,650\text{원} \times 0.25) + (30,490\text{
 <tr>
 <td style="text-align: left;"><strong>🚨 1단계 초입 고정 안전핀 (Hard Stop 1)</strong></td>
 <td style="text-align: center;"><strong>전량 손절선</strong></td>
-<td style="text-align: center;"><strong><code>15,590원</code></strong></td>
-<td style="text-align: center;"><code>-76.7%</code></td>
-<td style="text-align: center;"><code>-27.9%</code></td>
-<td style="text-align: left;"><code>1단계 안전핀(15,590원) &lt; 1차 매수가(16,410원)</code> 위계 100% 준수</td>
+<td style="text-align: center;"><strong><code>16,350원</code></strong></td>
+<td style="text-align: center;"><code>-74.1%</code></td>
+<td style="text-align: center;"><code>-27.8%</code></td>
+<td style="text-align: left;"><code>1단계 안전핀(16,350원) &lt; 1차 매수가(17,210원)</code> 위계 100% 준수</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>🟢 1차 매수 (가치/눌림목 선취매)</strong></td>
 <td style="text-align: center;"><strong>30%</strong></td>
-<td style="text-align: center;"><strong><code>16,410원</code></strong></td>
-<td style="text-align: center;"><code>-75.4%</code></td>
+<td style="text-align: center;"><strong><code>17,210원</code></strong></td>
+<td style="text-align: center;"><code>-72.8%</code></td>
 <td style="text-align: center;"><code>-24.1%</code></td>
-<td style="text-align: left;">하방 지지선(<code>16,410원</code>) 및 안전마진 확보 구간</td>
+<td style="text-align: left;">하방 지지선(<code>17,210원</code>) 및 안전마진 확보 구간 + <strong>[관측 게이트: Wafer Test 분기 가동률 &gt;=55% &amp; 분기 OPM &gt;=8% 회복 &amp; 4Q26 LPU 신규매출(QoQ 플러스) + 레벨2 이원화/단가인하 방어(GPM &gt;=15%) 정상 &amp; Kill-Switch 미발동 확인 시에만 체결]</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>🔵 2차 매수 (추세 확인 본대)</strong></td>
 <td style="text-align: center;"><strong>40%</strong></td>
-<td style="text-align: center;"><strong><code>21,620원</code></strong></td>
-<td style="text-align: center;"><code>-67.6%</code></td>
+<td style="text-align: center;"><strong><code>22,660원</code></strong></td>
+<td style="text-align: center;"><code>-64.1%</code></td>
 <td style="text-align: center;"><code>+0.0%</code></td>
-<td style="text-align: left;">🚫 [유형 B 가치함정] 분기 영업익·EPS QoQ 반등 공시 전 현재가 매수 보류 (청산가치 하단 대기)</td>
+<td style="text-align: left;">⚖️ [A/B 분리 판독 — 확정 전 보류] 스터디 후 비함정이면 <code>--no-value-trap</code>으로 SOP 정상화, 진짜 함정이면 <code>--value-trap</code> 잠금</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>🟣 3차 매수 (매물대 돌파/안착)</strong></td>
 <td style="text-align: center;"><strong>30%</strong></td>
-<td style="text-align: center;"><strong><code>26,830원</code></strong></td>
-<td style="text-align: center;"><code>-59.8%</code></td>
+<td style="text-align: center;"><strong><code>28,110원</code></strong></td>
+<td style="text-align: center;"><code>-55.5%</code></td>
 <td style="text-align: center;"><code>+24.1%</code></td>
-<td style="text-align: left;">🚫 [유형 B 가치함정] 실적 턴어라운드 및 20일 POC(<code>67,620~77,440원</code>) 회복 확인</td>
+<td style="text-align: left;">⚖️ [A/B 분리 판독 — 확정 전 보류] <code>--no-value-trap</code> 확정 또는 실적 턴어라운드·20일 POC(<code>69,520~74,260원</code>) 회복 확인</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>⭐ 3분할 완성 평균단가 (Avg Buy)</strong></td>
 <td style="text-align: center;"><strong>100%</strong></td>
-<td style="text-align: center;"><strong><code>21,620원</code></strong></td>
-<td style="text-align: center;"><code>-67.6%</code></td>
+<td style="text-align: center;"><strong><code>22,660원</code></strong></td>
+<td style="text-align: center;"><code>-64.1%</code></td>
 <td style="text-align: center;"><code>0.0%</code></td>
 <td style="text-align: left;"><strong>Gate 1 R:R <code>0.00:1</code> / Gate 2 실전 R:R <code>1.47:1</code></strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>🔒 2단계 본절 보호핀 (Trailing Stop 2)</strong></td>
 <td style="text-align: center;"><strong>익절 보호선</strong></td>
-<td style="text-align: center;"><strong><code>65,591원</code></strong></td>
-<td style="text-align: center;"><code>-1.8%</code></td>
-<td style="text-align: center;"><code>+203.4%</code></td>
-<td style="text-align: left;">매물대 상단(<code>77,440원</code>) 돌파 안착 성공 시 손절선 상향</td>
+<td style="text-align: center;"><strong><code>67,434원</code></strong></td>
+<td style="text-align: center;"><code>+6.7%</code></td>
+<td style="text-align: center;"><code>+197.6%</code></td>
+<td style="text-align: left;">매물대 상단(<code>74,260원</code>) 돌파 안착 성공 시 손절선 상향</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>🎯 1차 목표가 (TP1 매물저항)</strong></td>
 <td style="text-align: center;"><strong>분할 익절 1</strong></td>
-<td style="text-align: center;"><strong>🛡️ <code>58,650원</code> / 🚀 <code>58,650원</code></strong></td>
-<td style="text-align: center;"><code>🛡️ -12.2% / 🚀 -12.2%</code></td>
-<td style="text-align: center;"><code>🛡️ +171.3% / 🚀 +171.3%</code></td>
-<td style="text-align: left;">매물대 1차 저항 익절 (참고 Base 🛡️ 30,490원 / 🚀 30,490원)</td>
+<td style="text-align: center;"><strong>🛡️ <code>61,040원</code> / 🚀 <code>82,010원</code></strong></td>
+<td style="text-align: center;"><code>🛡️ -3.4% / 🚀 +29.8%</code></td>
+<td style="text-align: center;"><code>🛡️ +169.4% / 🚀 +261.9%</code></td>
+<td style="text-align: left;">매물대 1차 저항 익절 (참고 Base 🛡️ 31,940원 / 🚀 56,390원)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>🚀 2차 목표가 (Bull 상단)</strong></td>
 <td style="text-align: center;"><strong>최종 익절 2</strong></td>
-<td style="text-align: center;"><strong>🛡️ <code>58,650원</code> / 🚀 <code>58,650원</code></strong></td>
-<td style="text-align: center;"><code>🛡️ -12.2% / 🚀 -12.2%</code></td>
-<td style="text-align: center;"><code>🛡️ +171.3% / 🚀 +171.3%</code></td>
+<td style="text-align: center;"><strong>🛡️ <code>61,040원</code> / 🚀 <code>82,010원</code></strong></td>
+<td style="text-align: center;"><code>🛡️ -3.4% / 🚀 +29.8%</code></td>
+<td style="text-align: center;"><code>🛡️ +169.4% / 🚀 +261.9%</code></td>
 <td style="text-align: left;">주봉 MFI(14) 80 하향이탈 또는 RSI 과열 괴리 시 분할 차익실현</td>
 </tr>
 </tbody>
 </table>
-<h3>4.2 매수가 · 이중 안전핀 절대 부등식 검증 및 상황별 실전 대응 지침</h3>
-<ul>
-<li><strong>절대 부등식 무결성 100% 통과</strong>:
-  $$\text{1단계 안전핀 (<code>15,590원</code>)} &lt; \text{1차 매수가 (<code>16,410원</code>)} &lt; \text{2차 매수가 / 완성 평단 (<code>21,620원</code>)} &lt; \text{3차 매수가 (<code>26,830원</code>)} &lt; \text{Base 적정가 (<code>30,490원</code>)} &lt; \text{1·2차 목표가 Bull (<code>58,650원</code>)}$$</li>
-<li>또한 <code>max(Buy1~3) = 26,830원 &lt; 현재가(66,800원) × 0.95 (63,460원)</code> 조건을 완벽히 충족하여 유형 B 칼날받기를 원천 차단합니다.</li>
-<li><strong>신규 진입 대기자 및 기보유자 실전 액션 플랜</strong>:</li>
-<li><strong>신규 매수 대기자 (<code>관망 / 매수 보류</code>)</strong>: 현재가(<code>66,800원</code>)는 Bull 시나리오 상단(<code>58,650원</code>)보다도 높은 기대감 선반영 구간이며 Gate 1(현재가 기준) 손익비(R:R)가 <code>0.00:1</code>입니다. 절대 현 가격대에서 추격매수하지 마십시오. 향후 ① 주가가 역사적 POC 중심가 및 Base 적정가 부근(<code>22,050~30,490원</code> 이하)으로 충분히 조정받거나, ② 반대로 4Q26 LPU·2Q27 애플 CIS 가동률 급등으로 분기 영업이익이 <code>150~200억 원+</code>(OPM <code>18%+</code>, ROE <code>15%+</code>)을 연속 돌파하여 <code>유형 B</code>에서 <code>유형 A</code>로 공식 승격될 때 재진입을 검토합니다.</li>
-<li><strong>기보유자 (<code>트레일링 스탑 및 반등 시 비중 축소</code>)</strong>: 단기 20일 매물대 하단(<code>67,620원</code>) 및 2단계 본절 보호핀(<strong><code>65,591원</code></strong>)이 위협받고 있으며 주봉 20주선(<code>85,690원</code>) 아래에서 MACD 음(-)의 모멘텀이 지속되고 있습니다. 기술적 반등 시 <code>Bull 적정주가(58,650원)</code> 이상 구간에서는 비중을 축소하여 현금을 확보하고, 차기 분기 영업이익 <code>&lt; 83.7억 원</code> 또는 수정EPS <code>&lt; 293원</code> Kill-Switch 발동 시 잔여 물량을 과감히 정리하여 리스크를 방어하십시오.</li>
-</ul>
 <h3>📌 [코드 자동 생성 2-D] (참고용) 분석 시점 '주가 = (수급 + 실적) × 기대감' 3요소 종합 평가</h3>
 <blockquote>
-<p><strong>ℹ️ 참고용 독립 진단 (<code>Anchor 66,800원</code> 기준)</strong>: 아래 평가는 확정 TTM <code>Base</code> 매수 닻과 독립적으로 현재 시점의 3요소(실적·수급·기대감) 균형을 점검하는 참고 지표입니다. (종합 점수 <strong><code>53점</code></strong> — <strong>🧊 역배열·실적/수급 약화 대기형 (기대감 수축 경계)</strong>)</p>
+<p><strong>ℹ️ 참고용 독립 진단 (<code>Anchor 63,200원</code> 기준)</strong>: 아래 평가는 확정 TTM <code>Base</code> 매수 닻과 독립적으로 현재 시점의 3요소(실적·수급·기대감) 균형을 점검하는 참고 지표입니다. (종합 점수 <strong><code>29점</code></strong> — <strong>🧊 역배열·실적/수급 약화 대기형 (기대감 수축 경계)</strong>)</p>
 </blockquote>
 <table>
 <thead>
@@ -686,18 +753,18 @@ $$\text{기댓값 주가 } E[P] = (58,650\text{원} \times 0.25) + (30,490\text{
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>① 실적 ($E$: Earnings)</strong></td>
-<td style="text-align: center;"><strong><code>59점</code></strong> (<code>🟢 실적 양호/성장</code>)</td>
-<td style="text-align: left;">QoQ 영익 +79.6% · YoY +100.0% · 본업 ROIC 6.7% / ROE 7.6%</td>
+<td style="text-align: center;"><strong><code>0점</code></strong> (<code>🔴 실적 둔화/역성장</code>)</td>
+<td style="text-align: left;">QoQ 영익 -89.6% · YoY -80.7% · 본업 ROIC 5.6% / 본업 NOPAT ROE 5.2%(표면 11.3% 착시보정)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>② 수급 ($S/D$: Supply/Demand)</strong></td>
-<td style="text-align: center;"><strong><code>57점</code></strong> (<code>🟢 수급 양호/지지</code>)</td>
-<td style="text-align: left;">주봉 스윙 78점(A) · MFI 43.8(12주최고 61.6) · 매물대 매물벽상단순항(+10점) · 자사주 0.42% · KRX 20일 외인·기관 수급비중 -2.05%(-98.5억, 외인지분 7.41%[+0.24%p])</td>
+<td style="text-align: center;"><strong><code>49점</code></strong> (<code>🟡 수급 중립</code>)</td>
+<td style="text-align: left;">주봉 스윙 26점(C) · MFI 39.6(12주최고 61.6) · 매물대 매물벽상단순항(+4점·이격과다완화) · 자사주 0.42% · KRX 20일 외인·기관 수급비중 +2.17%(+77.5억, 외인지분 8.84%[+1.11%p])</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>③ 기대감 ($M$: Multiples)</strong></td>
-<td style="text-align: center;"><strong>확장여력 <code>38점</code></strong><br>(<code>🟡 상당한 기대감 선반영 (실적 입증 필수)</code>)</td>
-<td style="text-align: left;">역DCF EV 요구성장률 +19.03% · 3Y PBR 밴드 위치 46.2% (2.85x vs p20 1.30x~p90 4.66x) · S-Curve/병목 B등급</td>
+<td style="text-align: center;"><strong>확장여력 <code>46점</code></strong><br>(<code>🟡 상당한 기대감 선반영 (실적 입증 필수)</code>)</td>
+<td style="text-align: left;">역DCF EV 요구성장률 +17.82% · 3Y PBR 밴드 위치 37.8% (2.57x vs p20 1.30x~p90 4.66x) · S-Curve/병목 A등급</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>🧭 참고 종합 시사점</strong></td>
@@ -708,9 +775,9 @@ $$\text{기댓값 주가 } E[P] = (58,650\text{원} \times 0.25) + (30,490\text{
 </table>
 <hr />
 <h3>📌 [코드 자동 생성 3] HTML 계산기 직결 태그 (플레이스홀더 0건)</h3>
-<div id="dcf-calculator-root" data-price="66800" data-shares="19245628" data-total-shares="19327238" data-fcf="520.0" data-reported-fcf="-643.2" data-net-debt="2320.1" data-non-op-assets="255.6" data-bear="16410" data-base="30490" data-bull="58650" data-base-a="30490" data-bull-a="58650" data-tp1="58650" data-tp1-a="58650" data-buy1="16410" data-buy2="21620" data-buy3="26830" data-stop-pin="15590" data-poc-low="67620"></div>
+<div id="dcf-calculator-root" data-price="63200" data-shares="19245628" data-total-shares="19327238" data-fcf="520.0" data-reported-fcf="-643.2" data-net-debt="2320.1" data-non-op-assets="255.6" data-bear="17210" data-base="31940" data-bull="61040" data-base-a="56390" data-bull-a="82010" data-tp1="61040" data-tp1-a="82010" data-buy1="17210" data-buy2="22660" data-buy3="28110" data-stop-pin="16350" data-poc-low="69520"></div>
     <script>
-        const SSOT_DATA = {"version": "5.2", "generated_at": "2026-11-20 16:03:51", "stock_code": "131970", "corp_name": "두산테스나", "anchor_price": 66800, "primary_metric": "PBR", "bench": {"stock_name": "두산테스나", "close": 76800.0, "bps": 23439.0, "pbr": 2.85, "eps": 1771.0, "per": 37.72, "div_yield": 0.24, "dps": 160.0, "market_cap_str": "1조 2,911억", "investor_flow": {"days": 20, "foreign_net_shares": 170637, "organ_net_shares": -309777, "retail_net_shares": 137834, "smart_money_net_shares": -139140, "smart_money_vol_pct": -2.05, "smart_money_net_eok": -98.5, "foreign_5d_shares": -105995, "organ_5d_shares": 42552, "foreign_hold_ratio_pct": 7.41, "foreign_hold_chg_pctp": 0.24}}, "sotp": {"sotp_triggered": false, "book_eq_eok": 4510.98, "mcap_eok": 12856.08, "non_op_assets_eok": 365.2, "recognized_non_op_eok": 255.64, "non_op_haircut": 0.3, "non_op_ratio_book_pct": 8.1, "non_op_ratio_mcap_pct": 2.84, "non_op_max_ratio_pct": 8.1, "core_bps": 21541, "nopat_eok": 278.03, "core_roic_pct": 6.71, "core_profit_sustainable": false, "implied_core_op_ev_eok": 14920.54}, "step1_2_bottleneck": {"is_phase2": true, "is_early_ignition": false, "theme_name": "사용자/리포트 S-Curve Phase 2 지정 (--s-curve-phase2)", "exposure_pct": 90.0, "source_pdf": "Global_Trend 80p+ 심층 리포트 검증", "penetration_pct": 18.0, "second_penetration_pct": 11.0, "is_near_10pct_inflection": true, "penetration_zone": "Zone A (10% 언저리 골든 변곡점 초입)", "inflection_desc": "차량용 전장 SoC & AI NPU 후공정 웨이퍼 테스트 침투율 ~11~18% (🔥10% 언저리 변곡점)", "bottleneck_grade": "B", "bottleneck_factors": ["생산 Capa: 고가의 Advantest V93000 비메모리 테스터 장비 대규모 선제 확보", "특허/벤더 Lock-in: 삼성 파운드리·전장 SoC 메인 테스트 외주(OSAT) 파트너"], "bottleneck_lead_time_months": 15, "bottleneck_duration_label": "⏱️ 중기 구조적 병목 (15개월 / 1~2년 지속)", "bottleneck_lead_reason": "비메모리 테스터 장비 발주 리드타임 및 클린룸 셋업에 12~15개월 소요 (단, 대규모 CapEx 감가상각 부담 병존)", "capa_util_pct": 57.9, "curr_opm_pct": 10.92, "core_bottleneck_only_mode": false, "scurve_sell_triggered": false, "shortage_easing": false, "slope_decel": false, "policy_headwind": false, "sell_signal_summary": "🟢 해당 없음 (병목 유지 · 성장 기울기 건전 · 정책 역풍 미감지)", "pen_base_boost": 0.12, "pen_bull_boost": 0.16, "bn_base_bonus": -0.048, "bn_bull_bonus": -0.064, "total_sc_bn_base_mult": 1.072, "total_sc_bn_bull_mult": 1.096, "peg_factor": 0.7}, "step1_3_bm_slope": {"sector_type": "A", "is_mfg_precision_mode": true, "input_mode": "explicit_op_slope", "has_explicit_inputs": true, "bm_core_driver": "고고정비(감가상각+인건비 70.0%) 비메모리 Wafer/PKG 테스트 장치산업 — 4Q26 LPU·2Q27 애플 CIS 신규 장비(6,265억 증설) 가동률 램프업 및 고난도 Test Time(실질 ASP) 상승에 따른 영업레버리지(DOL)", "fixed_cost_ratio_pct": 70.0, "var_cost_ratio_pct": 22.9, "contribution_margin_pct": 77.1, "dol": 7.06, "dol_source": "DART 비용의 성격별 분류 정량 산출", "is_high_fixed_cost": true, "curr_opm_pct": 10.92, "capa_util_pct": 57.9, "util_trend": "up", "var_cost_trend": "flat", "capa_expand": true, "asp_up": true, "op_yoy_prev_pct": null, "op_yoy_curr_pct": null, "op_yoy_accel_pctp": null, "opm_d1_pctp": null, "opm_accel_pctp": null, "dart_2nd_summary": "DART 분기 시계열 부족 (단일 분기 추이 참조)", "raw_grade": "accel", "final_grade": "neutral", "final_label": "⚖️ 유지·중립 (선형/가드레일 캡)", "slope_evidence": "medium", "ceiling_guard_triggered": false, "priced_in_guard_triggered": true, "evidence_guard_triggered": true, "dart_divergence_warn": false, "guardrail_notes": ["⚠️[선반영 과열 경계] 역DCF EV +19.0%>+15% ➔ 이중 가산 방지를 위해 상방 기울기 할증 50% 축소(×1.0300)", "🛡️[신뢰도 Medium 캡] 단일 리포트/일부 미확인 ➔ 상방 할증 50% 캡(×1.0150)", "🚫[유형 B 가치함정 차단] 상방 기울기 할증 원천 차단(×1.00)"], "guardrail_summary": "⚠️[선반영 과열 경계] 역DCF EV +19.0%>+15% ➔ 이중 가산 방지를 위해 상방 기울기 할증 50% 축소(×1.0300) / 🛡️[신뢰도 Medium 캡] 단일 리포트/일부 미확인 ➔ 상방 할증 50% 캡(×1.0150) / 🚫[유형 B 가치함정 차단] 상방 기울기 할증 원천 차단(×1.00)", "op_slope_base_mult": 1.0, "op_slope_bull_mult": 1.0, "op_slope_decel_warn": false, "summary_reason": "[⚖️ 유지·중립 (선형/가드레일 캡) | 모드:explicit_op_slope | 신뢰도:medium] Base ×1.0000 / Bull ×1.0000 — ⚠️[선반영 과열 경계] 역DCF EV +19.0%>+15% ➔ 이중 가산 방지를 위해 상방 기울기 할증 50% 축소(×1.0300) / 🛡️[신뢰도 Medium 캡] 단일 리포트/일부 미확인 ➔ 상방 할증 50% 캡(×1.0150) / 🚫[유형 B 가치함정 차단] 상방 기울기 할증 원천 차단(×1.00)"}, "step1_8_k_return": {"payout_ratio_pct": 8.4, "tsr_pct": 8.4, "div_yield_pct": 0.24, "dps": 160.0, "treasury_shares": 81610, "treasury_ratio_pct": 0.42, "tax_incentive_status": "⚪ 배당소득 분리과세 미해당 (배당성향 8.4% < 25%)", "buyback_cliff_warn": false, "buyback_cliff_risk": false, "cliff_status": "🟢 정상 (현재 자기주식 81,610주 [0.42%] 보유 — 소각 전환 여부 모니터링)", "mezzanine_eok": 0.0, "mezzanine_pct": 0.0, "overhang_status": "🟢 청정 (미상환 CB/BW/EB 잠재 희석 0%)", "related_party_eok": 0.0, "is_listed_parent_sales": false, "tunneling_status": "🟢 양호 (유의미한 오너 개인회사 사익편취 내부거래 미감지 [0.0억 원])", "k_gov_note": "순차입금 급증기(+2,320억) 대규모 테스터 CapEx(6,265억) 집행 중 · 26.10.27 계열사 두산신기술투자조합2호 400억 출자약정(자본 9.15%) 자본배분 모니터링 필요", "gov_discount_pct": null, "kgov_mult": 1.0}, "regime": {"regime_changed": true, "ppe_chg_2y_pct": null, "debt_ratio_chg_2y_pctp": null, "opm_shift_pctp": -11.35, "flags": ["④ 사업구성레짐(OPM 과거중위 22.3% → 현재 10.9%, -11.3%p [본업 마진 훼손/경쟁 심화])"]}, "section8": {"primary_metric": "PBR", "pbr_min": 1.01, "pbr_max": 7.73, "pbr_r2": 0.43, "pbr_dir": 57.9, "per_min": 8.2, "per_max": 139.53, "per_r2": 0.14, "per_dir": 57.9, "official_pbr": 2.85, "official_per": 37.72, "official_div": 0.24}, "section2": {"is_type_b": true, "verdict": "🔴 [유형 B: 구조적 버블 붕괴 가치함정 (Structural Value Trap)]", "controlling_ratio_pct": 100.0, "qoq_eps_positive": false, "qoq_eps_detail": "[액분·무증 소급보정 지배주주 EPS] 2026.1Q 439.0원 → 2026.2Q 366.0원 (흑자 지속(소폭조정) 🟢)", "qoq_rev_pct": 5.3, "qoq_op_pct": 79.6, "qoq_summary_str": "[2026.1Q → 2026.2Q] 매출액 768.3억→809.3억(QoQ +5.3%) | 영업이익 54.8억→98.5억(QoQ +79.6%) | 수정EPS 439원→366원", "kill_switch_guide": "차기 분기 영업이익 < 83.7억 원(직전분기 대비 -15% 하회) 또는 분기 지배주주 EPS < 293원 기록 시 핵심 가설 즉시 [약화] 강등", "eps_2y_chg": -43.289767293592604, "bps_2y_chg": 4.753174873220817, "op_yoy_q": 100.0, "op_yoy_ttm": 414.0653593498301, "op_yoy_used": 100.0, "op_yoy_detail": "분기(2025.2Q→2026.2Q) +100.0% (-21.2억 → 98.5억) | TTM 영업이익 YoY: +414.1%", "curr_roe": 7.588003778809716, "mid_cycle_roe": 12.8562227345639, "mid_cycle_eps": 2831.0, "pbr_cycle_max": 7.726613695469545, "pbr_3y_max": 7.726613695469545, "pbr_3y_mean": 2.5023509940961963, "pbr_3y_p20": 1.3007361053076503, "pbr_3y_p65": 2.533541780226065, "pbr_3y_p90": 4.656698184892317, "per_3y_max": 182.9485730285702, "per_3y_mean": 40.700954864781316, "per_3y_p20": 13.95935974260106, "per_3y_p65": 20.498099788854567, "per_3y_p90": 90.35735291818007, "curr_eps_used": 1771.0, "curr_bps_used": 23439.0, "prev_swing_grade": "A", "prev_swing_score": 78}, "section3": {"is_low_vol_box": false, "nature_badge": "🚀 [성장·사이클 추세주 (52주 등락폭 >= 36%)]", "range_52w_pct": 316.39, "median_52w_range_pct": 131.48, "effective_52w_range": 131.48, "forward_bps": 23439.0, "forward_eps_suspended": false, "is_non_overheated_rampup": false, "is_peak_trap": false, "peak_trap_reason": "", "op_mult": 1.0, "op_slope_base_mult": 1.0, "op_slope_bull_mult": 1.0, "op_slope_grade": "neutral", "op_slope_decel_warn": false, "op_slope_reason": "[⚖️ 유지·중립 (선형/가드레일 캡) | 모드:explicit_op_slope | 신뢰도:medium] Base ×1.0000 / Bull ×1.0000 — ⚠️[선반영 과열 경계] 역DCF EV +19.0%>+15% ➔ 이중 가산 방지를 위해 상방 기울기 할증 50% 축소(×1.0300) / 🛡️[신뢰도 Medium 캡] 단일 리포트/일부 미확인 ➔ 상방 할증 50% 캡(×1.0150) / 🚫[유형 B 가치함정 차단] 상방 기울기 할증 원천 차단(×1.00)", "step1_3_bm_slope": {"sector_type": "A", "is_mfg_precision_mode": true, "input_mode": "explicit_op_slope", "has_explicit_inputs": true, "bm_core_driver": "고고정비(감가상각+인건비 70.0%) 비메모리 Wafer/PKG 테스트 장치산업 — 4Q26 LPU·2Q27 애플 CIS 신규 장비(6,265억 증설) 가동률 램프업 및 고난도 Test Time(실질 ASP) 상승에 따른 영업레버리지(DOL)", "fixed_cost_ratio_pct": 70.0, "var_cost_ratio_pct": 22.9, "contribution_margin_pct": 77.1, "dol": 7.06, "dol_source": "DART 비용의 성격별 분류 정량 산출", "is_high_fixed_cost": true, "curr_opm_pct": 10.92, "capa_util_pct": 57.9, "util_trend": "up", "var_cost_trend": "flat", "capa_expand": true, "asp_up": true, "op_yoy_prev_pct": null, "op_yoy_curr_pct": null, "op_yoy_accel_pctp": null, "opm_d1_pctp": null, "opm_accel_pctp": null, "dart_2nd_summary": "DART 분기 시계열 부족 (단일 분기 추이 참조)", "raw_grade": "accel", "final_grade": "neutral", "final_label": "⚖️ 유지·중립 (선형/가드레일 캡)", "slope_evidence": "medium", "ceiling_guard_triggered": false, "priced_in_guard_triggered": true, "evidence_guard_triggered": true, "dart_divergence_warn": false, "guardrail_notes": ["⚠️[선반영 과열 경계] 역DCF EV +19.0%>+15% ➔ 이중 가산 방지를 위해 상방 기울기 할증 50% 축소(×1.0300)", "🛡️[신뢰도 Medium 캡] 단일 리포트/일부 미확인 ➔ 상방 할증 50% 캡(×1.0150)", "🚫[유형 B 가치함정 차단] 상방 기울기 할증 원천 차단(×1.00)"], "guardrail_summary": "⚠️[선반영 과열 경계] 역DCF EV +19.0%>+15% ➔ 이중 가산 방지를 위해 상방 기울기 할증 50% 축소(×1.0300) / 🛡️[신뢰도 Medium 캡] 단일 리포트/일부 미확인 ➔ 상방 할증 50% 캡(×1.0150) / 🚫[유형 B 가치함정 차단] 상방 기울기 할증 원천 차단(×1.00)", "op_slope_base_mult": 1.0, "op_slope_bull_mult": 1.0, "op_slope_decel_warn": false, "summary_reason": "[⚖️ 유지·중립 (선형/가드레일 캡) | 모드:explicit_op_slope | 신뢰도:medium] Base ×1.0000 / Bull ×1.0000 — ⚠️[선반영 과열 경계] 역DCF EV +19.0%>+15% ➔ 이중 가산 방지를 위해 상방 기울기 할증 50% 축소(×1.0300) / 🛡️[신뢰도 Medium 캡] 단일 리포트/일부 미확인 ➔ 상방 할증 50% 캡(×1.0150) / 🚫[유형 B 가치함정 차단] 상방 기울기 할증 원천 차단(×1.00)"}, "sc_base_mult": 1.0, "sc_bull_mult": 1.0, "kgov_mult": 1.0, "peg_factor_used": 0.7, "base_mult_a": 1.0, "bull_mult_a": 1.0, "scurve_sell_triggered": false, "scurve_info": {"is_phase2": true, "is_early_ignition": false, "theme_name": "사용자/리포트 S-Curve Phase 2 지정 (--s-curve-phase2)", "exposure_pct": 90.0, "source_pdf": "Global_Trend 80p+ 심층 리포트 검증", "penetration_pct": 18.0, "second_penetration_pct": 11.0, "is_near_10pct_inflection": true, "inflection_desc": "차량용 전장 SoC & AI NPU 후공정 웨이퍼 테스트 침투율 ~11~18% (🔥10% 언저리 변곡점)", "bottleneck_grade": "B", "bottleneck_factors": ["생산 Capa: 고가의 Advantest V93000 비메모리 테스터 장비 대규모 선제 확보", "특허/벤더 Lock-in: 삼성 파운드리·전장 SoC 메인 테스트 외주(OSAT) 파트너"], "bottleneck_lead_time_months": 15, "bottleneck_lead_reason": "비메모리 테스터 장비 발주 리드타임 및 클린룸 셋업에 12~15개월 소요 (단, 대규모 CapEx 감가상각 부담 병존)"}, "tp1_price": 58650, "tp1_price_a": 58650, "tp1_upside": -12.2, "tp1_upside_a": -12.2, "tech_resist_1": 58650, "has_pre_base_resist": false, "bear_auto": 16410, "base_auto": 30490, "bull_auto": 58650, "base_auto_a": 30490, "bull_auto_a": 58650, "red_team_capa_verdict": "🟢 물리적 Capa 한계 내 달성 가능", "implied_op_base_a_eok": 184.8, "implied_op_bull_a_eok": 160.2}, "cyclical_guard": {"is_peak_trap": false, "peak_trap_reason": ""}, "risk_causal_chain": {"stage1_trigger": "전방 산업 수요 둔화 / 고객사 재고 조정 또는 경쟁사 단가 인하(ASP 하락)", "stage2_operational": "수주/출하(Q) 둔화 ➔ 고정비(감가상각·인건비) 디레버리지로 영업이익 급감(현재 QoQ +79.6%, YoY +100.0%) 및 재고/매출채권 회전일수 상승", "stage3_financial": "영업현금흐름(OCF) 축소 ➔ 순차입금(+2,320.1억) 이자부담 가중·CB 리픽싱/풋옵션 또는 배당 축소 ➔ 멀티플 하단(Bear) 회귀"}, "section4": {"d_close": 66800, "d_low20": 57800, "poc_low": 67620, "poc_high": 77440, "poc_pct": 36.9, "poc_trail_pin": 65591, "d_ma5": 70420, "d_ma20": 79065, "d_ma60": 89880, "vol_ma20": 336837, "vol_ratio": 0.77, "stoch_k": 43.6, "stoch_d": 37.9, "w_close": 66800, "w_ma5": 79100, "w_ma10": 92210, "w_ma20": 85690, "w_ma60": 84252, "w_ma120": 56888, "w_disp5_pct": -15.55, "w_disp20_pct": -22.04, "w_disp60_pct": -20.71, "w_disp120_pct": 17.42, "w_poc_low": 22050, "w_poc_high": 39535, "w_poc_price": 30792, "w_poc_pct": 36.8, "w_vp_dist_pct": 116.94, "w_vp_status": "매물벽상단순항(+10점)", "bb_upper": 119423, "bb_lower": 51957, "w_macd": -4697.2, "w_macd_sig": -1556.3, "w_macd_hist": -3140.8, "w_mfi14": 43.8, "w_rsi14": 42.4, "w_mfi14_12w_max": 61.6, "w_swing_score": 78, "w_swing_grade": "A", "w_swing_signal": "🟢 A급 중기 스윙 우위 (정배열·매물대 상단 안착)", "buy1": 16410, "buy2": 21620, "buy3": 26830, "avg_buy_price": 21620, "init_stop_pin": 15590, "breakout_trail_pin": 65591, "gate1_rr": 0.0, "exec_rr": 1.47, "is_overvalued": true, "is_track2": false, "is_value_trap_hold": true, "is_downtrend_hold": false, "sop_mode_desc": "🚫 [유형 B 구조적 가치함정 — 턴어라운드 확인 전 현재가(66,800원) 매수 금지 모드]: 2년 누적 EPS 급감 및 저ROE 가치함정 구간이므로 분기 영업이익·수정EPS QoQ 반등 공시 전까지 신규 진입을 보류하며, 불가피한 분할 대기선은 청산가치 하단(16,410~26,830원)으로만 제한합니다!"}, "reverse_dcf": {"status": "deficit", "price": 66800.0, "fcf_eok": -643.2, "norm_fcf_eok": 520.0, "distb_shares": 19245628, "total_shares": 19327238, "treasury_shares": 81610, "wacc": 0.09, "terminal_g": 0.02, "years": 5, "net_debt_eok": 2320.1, "pref_mcap_eok": 0.0, "market_cap_distb_eok": 12856.08, "market_cap_total_eok": 12910.59, "ev_distb_eok": 15176.18, "non_op_assets_eok": 365.2, "non_op_haircut": 0.3, "recognized_non_op_eok": 255.64, "non_op_ratio_mcap_pct": 2.84, "non_op_ratio_book_pct": 8.1, "sotp_triggered": false, "core_op_ev_eok": 14920.54, "implied_g_distb_pct": null, "implied_g_total_pct": null, "implied_g_ev_pct": null, "implied_g_core_ev_pct": null, "norm_g_distb_pct": 14.78, "norm_g_ev_pct": 19.03, "norm_g_core_ev_pct": null}, "price_equation_eval": {"anchor_price": 66800, "earnings_score": 59, "earnings_label": "🟢 실적 양호/성장", "earnings_detail": "QoQ 영익 +79.6% · YoY +100.0% · 본업 ROIC 6.7% / ROE 7.6%", "supply_demand_score": 57, "supply_demand_label": "🟢 수급 양호/지지", "supply_demand_detail": "주봉 스윙 78점(A) · MFI 43.8(12주최고 61.6) · 매물대 매물벽상단순항(+10점) · 자사주 0.42% · KRX 20일 외인·기관 수급비중 -2.05%(-98.5억, 외인지분 7.41%[+0.24%p])", "expectation_catalyst_score": 38, "expectation_priced_status": "🟡 상당한 기대감 선반영 (실적 입증 필수)", "expectation_detail": "역DCF EV 요구성장률 +19.03% · 3Y PBR 밴드 위치 46.2% (2.85x vs p20 1.30x~p90 4.66x) · S-Curve/병목 B등급", "implied_g_ref_pct": 19.03, "pbr_band_position_pct": 46.2, "krx_investor_flow": {"days": 20, "foreign_net_shares": 170637, "organ_net_shares": -309777, "retail_net_shares": 137834, "smart_money_net_shares": -139140, "smart_money_vol_pct": -2.05, "smart_money_net_eok": -98.5, "foreign_5d_shares": -105995, "organ_5d_shares": 42552, "foreign_hold_ratio_pct": 7.41, "foreign_hold_chg_pctp": 0.24}, "composite_score": 53, "regime_verdict": "🧊 역배열·실적/수급 약화 대기형 (기대감 수축 경계)", "reference_action_note": "현재 수급과 단기 실적이 동반 약세이므로, 추정치/미래 기대감에 기댄 성급한 매수를 지양하고 주봉 추세 회복(B등급↑) 및 분기 QoQ 반등 확인 후 접근 권장."}, "canonical_html_tag": "<div id=\"dcf-calculator-root\" data-price=\"66800\" data-shares=\"19245628\" data-total-shares=\"19327238\" data-fcf=\"520.0\" data-reported-fcf=\"-643.2\" data-net-debt=\"2320.1\" data-non-op-assets=\"255.6\" data-bear=\"16410\" data-base=\"30490\" data-bull=\"58650\" data-base-a=\"30490\" data-bull-a=\"58650\" data-tp1=\"58650\" data-tp1-a=\"58650\" data-buy1=\"16410\" data-buy2=\"21620\" data-buy3=\"26830\" data-stop-pin=\"15590\" data-poc-low=\"67620\"></div>", "data_quality": {"status": "ok", "warnings": []}, "input_params": {"code": "131970", "sector_type": "A", "rerating_date": null, "distb_shares": 19245628, "total_shares": 19327238, "fcf": -643.2, "norm_fcf": 520.0, "net_debt": 2320.1, "non_op_assets": 365.2, "dart_exposure": 90.0, "forward_eps": null, "forward_eps_g": null, "expected_dps": 160.0, "sc_override": true, "early_ignition": false, "tsr_pct": 8.4, "mezzanine_eok": 0.0, "mezzanine_pct": 0.0, "listed_parent_sales": false, "governance_discount": null, "gov_note": "순차입금 급증기(+2,320억) 대규모 테스터 CapEx(6,265억) 집행 중 · 26.10.27 계열사 두산신기술투자조합2호 400억 출자약정(자본 9.15%) 자본배분 모니터링 필요", "bm_core_driver": "고고정비(감가상각+인건비 70.0%) 비메모리 Wafer/PKG 테스트 장치산업 — 4Q26 LPU·2Q27 애플 CIS 신규 장비(6,265억 증설) 가동률 램프업 및 고난도 Test Time(실질 ASP) 상승에 따른 영업레버리지(DOL)", "fixed_cost_ratio": 70.0, "var_cost_ratio": 22.9, "util_trend": "up", "var_cost_trend": "flat", "op_slope": "accel", "slope_evidence": "medium", "capa_expand": true, "asp_up": true}};
+        const SSOT_DATA = {"version": "5.3", "generated_at": "2026-12-23 23:47:04", "stock_code": "131970", "corp_name": "두산테스나", "data_quarter": "2026.3Q", "anchor_price": 63200, "primary_metric": "PBR", "bench": {"stock_name": "두산테스나", "close": 64000.0, "bps": 24587.0, "pbr": 2.57, "eps": 2762.0, "per": 22.88, "div_yield": 0.25, "dps": 160.0, "market_cap_str": "1조 2,215억", "investor_flow": {"days": 20, "foreign_net_shares": 302902, "organ_net_shares": -206112, "retail_net_shares": -85348, "smart_money_net_shares": 96790, "smart_money_vol_pct": 2.17, "smart_money_net_eok": 77.5, "foreign_5d_shares": -20787, "organ_5d_shares": -63049, "foreign_hold_ratio_pct": 8.84, "foreign_hold_chg_pctp": 1.11}}, "sotp": {"sotp_triggered": false, "book_eq_eok": 4731.92, "mcap_eok": 12163.24, "non_op_assets_eok": 365.2, "recognized_non_op_eok": 255.64, "non_op_haircut": 0.3, "non_op_ratio_book_pct": 7.72, "non_op_ratio_mcap_pct": 3.0, "non_op_max_ratio_pct": 7.72, "core_bps": 22689, "nopat_eok": 244.78, "core_roic_pct": 5.61, "core_profit_sustainable": false, "implied_core_op_ev_eok": 14227.7}, "step1_2_bottleneck": {"is_phase2": true, "is_early_ignition": false, "theme_name": "사용자/리포트 S-Curve Phase 2 지정 (--s-curve-phase2)", "exposure_pct": 90.0, "source_pdf": null, "penetration_pct": 0.0, "second_penetration_pct": 0.0, "penetration_source": null, "penetration_source_status": "none", "penetration_verify_note": "", "is_near_10pct_inflection": false, "penetration_zone": "Zone D (검증 침투율 미적용 0.0% — 본업 구조적 병목·0원 격리 콜옵션 기준 평가)", "inflection_desc": "미검증 침투율 제거(v5.3.2) — 실측 출처(--penetration-source) 확인 전 비메모리 OSAT 가동률 사이클 기준 평가", "bottleneck_grade": "A", "bottleneck_factors": ["생산 Capa: 고가의 Advantest V93000 비메모리 테스터 장비 대규모 선제 확보", "특허/벤더 Lock-in: 삼성 파운드리·전장 SoC 메인 테스트 외주(OSAT) 파트너"], "bottleneck_lead_time_months": 15, "bottleneck_duration_label": "⏱️ 중기 구조적 병목 (15개월 / 1~2년 지속)", "bottleneck_lead_reason": "비메모리 테스터 장비 발주 리드타임 및 클린룸 셋업에 12~15개월 소요 (단, 대규모 CapEx 감가상각 부담 병존)", "bottleneck_source": "비메모리 테스터 장비 발주 리드타임 및 클린룸 셋업에 12~15개월 소요 (단, 대규모 CapEx 감가상각 부담 병존)", "capa_util_pct": 57.9, "curr_opm_pct": 9.91, "core_bottleneck_only_mode": false, "scurve_sell_triggered": false, "shortage_easing": false, "slope_decel": false, "policy_headwind": false, "sell_signal_summary": "🟢 해당 없음 (병목 유지 · 성장 기울기 건전 · 정책 역풍 미감지)", "pen_base_boost": 0.0, "pen_bull_boost": 0.0, "bn_base_bonus": 0.0, "bn_bull_bonus": 0.0, "total_sc_bn_base_mult": 1.0, "total_sc_bn_bull_mult": 1.0, "peg_factor": 0.8}, "step1_3_bm_slope": {"sector_type": "A", "sector_mode_label": "제조·고정비 정밀 모드 (연속공정·소재)", "is_mfg_precision_mode": true, "input_mode": "explicit_op_slope", "has_explicit_inputs": true, "bm_core_driver": "고고정비(9M 70.0%·3Q 75.5%) 비메모리 Wafer Test(93.2%)·삼성 단일고객 95.3% OSAT — 3Q26 OP 10.2억(QoQ -89.6%, 실증 하방 DOL 9.6배)·CIP 2,232억 감가상각 스텝업 및 레벨2 단가 20% 인하·윈팩 이원화 압력 vs 6,265억 선행 CapEx(LPU 4Q26·CIS 2Q27) 가동률 램프업의 양방향 DOL 레버리지", "fixed_cost_ratio_pct": 70.0, "var_cost_ratio_pct": 22.9, "prev_var_cost_ratio_pct": 25.2, "var_cost_delta_pctp": -2.3, "var_cost_trend_contradiction": false, "var_cost_contradiction_note": "", "contribution_margin_pct": 77.1, "dol": 7.78, "empirical_dol": 6.0, "dol_divergence_warn": false, "dol_divergence_note": "", "dol_source": "DART 비용의 성격별 분류 정량 산출", "is_high_fixed_cost": true, "dol_scale": 1.0, "dol_scale_note": "미적용 (가동률·변동비 추이 입력 모드 아님 또는 DOL 미산출 → ×1.00)", "curr_opm_pct": 9.91, "capa_util_pct": 57.9, "util_trend": "flat", "var_cost_trend": "down", "capa_expand": true, "asp_up": false, "op_yoy_prev_pct": -102.5, "op_yoy_curr_pct": 213.9, "op_yoy_accel_pctp": 316.4, "opm_d1_pctp": -1.01, "opm_accel_pctp": -4.56, "dart_2nd_summary": "OP YoY 기울기 -102.5%→+213.9% (Δ+316.4%p) / OPM 2차 가속도 -4.56%p (ΔOPM -1.01%p)", "raw_grade": "decel", "final_grade": "decel", "final_label": "📉 둔화·감속 (기울기 완만화 · Track 2 차단)", "slope_evidence": "high", "ceiling_guard_triggered": false, "priced_in_guard_triggered": false, "evidence_guard_triggered": false, "dart_divergence_warn": false, "guardrail_notes": [], "guardrail_summary": "🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult": 0.94, "op_slope_bull_mult": 0.92, "op_slope_decel_warn": true, "summary_reason": "[📉 둔화·감속 (기울기 완만화 · Track 2 차단) | 모드:explicit_op_slope | 신뢰도:high] Base ×0.9400 / Bull ×0.9200 — 🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult_pre_absorb": 0.94, "op_slope_bull_mult_pre_absorb": 0.92, "consensus_uplift_pct": null, "consensus_fwd_eps_weight": 0.0, "consensus_absorb_ratio": 0.0, "consensus_absorb_note": "미적용 (Forward EPS 미입력·주봉 C등급 정지·PBR 단독 앵커 또는 상방 할증 없음)"}, "step1_3_capex_cycle": {"semi_capex_enabled": true, "model_b_immutable": true, "fab_stage": "Stage 4", "fab_stage_source": "cli_explicit", "fab_stage_detail": null, "pure_play_role": null, "tier_grade": null, "tier_note": null, "cycle2_peak_lead": null, "cycle2_peak_date": null, "cycle2_idm_lag": null, "cycle2_dart_peak": null, "cycle3_oos_summary": null, "mega_fab_gates": [{"hub": "SK하이닉스 용인 Y1 · 청주 M15X / P&T7 · 인디애나", "status": "용인 Y1(31.2조 원) 공정률 89% (기반시설 95.5%·폐수처리장 99%)로 첫 클린룸 오픈 3개월 앞당김. 청주 M15X 장비 반입·준공 가속, P&T7 패키징(19조) 및 27.01 청주 낸드 팹 착공 예정. 인디애나 패키", "target_ramp": "용인 Y1 첫 클린룸 2027.02월(월 6만 장) · 양산 4Q27 / 인디애나 28.10 클린룸·2H29 양산", "implication": "최우선 확정 관문 12/22 SKH 1,714억 원 장비 발주 개시 . 전공정(증착·식각 브이엠)·신너(이엔에프)·클린룸 즉각 수혜."}, {"hub": "삼성전자 평택 P4·P5 · 미국 테일러 · 용인 국가산단", "status": "2026년 시설투자 84.4조 원(DS 76.8조) 확정. 12/22 삼성전자 1,909억 원 장비 발주 (에스티아이·씨앤지하이테크 1,390억 등). 평택 P5 FAB1 마감·FAB2 골조 병행(각 월 30만 장 추산). 12/16", "target_ramp": "테일러 1공장 2027년 2nm 양산 / 평택 P5 2028년 가동 / 용인 국가산단(27.04 토목) 2029~2031년", "implication": "12월 중대 진전 평택 P5·테일러 동시 확장으로 인프라·CMP(케이씨텍)·선단 소재 수혜 가시화. 단, 용인 국가산단은 중장기 영역."}, {"hub": "TSMC 2nm · CoWoS · 텍사스 신규 팹", "status": "2nm 양산 돌입(26년 월 9~10만 장 ➔ 27년 16~18만 장). CoWoS 캐파 26년 12.7만 장에서 공격 증설. 12/15 텍사스 브래조스 카운티 226억 달러(약 30.5조) 2nm 공장 부지 확정 .", "target_ramp": "CoWoS 2027년 최소 20만 장 · 28년 말 26만 장 / 텍사스 2nm 2031년 상업가동", "implication": "비중국 글로벌 최우선 병목 피에스케이홀딩스 (리플로우·디스컴)· ISC (AI 소켓)· 이수페타시스 등 TSMC·AI 가속기 밸류체인 직수혜."}, {"hub": "마이크론 아이다호 ID1 · 히로시마 · 뉴욕", "status": "아이다호 ID1 건설 진행, 일본 히로시마 HBM 팹(1.5조 엔·보조금 최대 5,000억 엔) 및 뉴욕 첨단 패키징(250억 달러) 추진.", "target_ramp": "아이다호 ID1 1H27 가동 / 히로시마 2028년 여름 출하 / 뉴욕 2028 시험·2031 양산", "implication": "중장기 확장 단기 한국 소부장 기여는 ID1 중심, 히로시마·뉴욕 본 발주는 2027년 하반기 이후 점진화."}], "rotation_rejection_summary": "6단계 순차 순환매 가설 통계적 기각] 3대 역사적 사이클 전 구간에서 Stage 1 ➔ 5 단조 순차성(Spearman)이 기각되었습니다 (1차 ρ=+0.077, p=0.716 · 2차 메인 ρ=-0.001, p=0.995 · 3차* ρ=-0.103, p=0.589 ). 3차 사이클은 소부장 30종 중 25종(83.3%)이 IDM 고점 이전 정점 을 통과하며 단일 거시 팩터(하락장 상관 0.730 )가 전 공정을 동시 지배했습니다.", "macro_warnings": ["1. AI CapEx 자금조달 & 신용시장: 4사 3Q26 CapEx USD 202B(+107.6% YoY), 연간 USD 720~750B. 연준 9·12월 금리 인상·미 10년물 5.36%(10월) 속 BofA AI 채권 스프레드 166bp(비-AI 85bp → 핵심 멀티플 결정 변수 2027.02 초 빅테크 4Q 실적(2027 CapEx 확정) 및 AI 스프레드 120~130bp대 하향 안정화 가 밸류 반등 1차 관문.", "2. 메모리 판가 2차 미분값 & HBM 이원화: 범용 DRAM 계약가 3Q +13~18% ➔ 4Q +0~5% 둔화 (TrendForce·GS 추정). 마이크론 Q1 비GAAP GM 하향(87.0➔86.25%) + 12/17 FY27 Q2 매출성장률 17%➔7% 둔 → 범용 피크아웃 vs HBM 장기호황 JP모건(12/12): 2027 범용 +38% 후 2028 -10%(HBM +133B가 일반 -61.4B 상쇄). 현재 주가는 2028 감익 시", "3. 글로벌 장비 Big-4 & SEMI WFE: SEMI 300mm WFE 2026년 USD 164B(+44% YoY) ➔ 2027년 +25% 전망(메모리 +60%➔+15%). AMAT Q4 FY26 +53%(Q1 FY27 USD 11.1B), ASM 2027 E → 상향 실적 vs 수주 변동성 2027년까지 실적은 견조하나 글로벌 장비주 멀티플이 수주 가시성에 극도로 민감. 국내도 매출보다 신규 PO 속도가 핵심.", "4. 실물 통관 & DART 계약부채(선수금): 11월 반도체 수출 629.8억 달러(+264.9%) , 12월 1~20일 393억 달러(+237.3%) 역대 최대. 반도체 제조장비 수입 +19.7% YoY (관세청 HS 8486.20: 9월 28.3억·10월 1 → 실물 강세 확인 개별 장비주는 분기보고서 주석의 계약부채(선수금)·수주잔고 QoQ 반등 이 매출보다 1~2분기 선행(주성 상반기 수주잔고 급감 사례 주의).", "5. 지정학·중국 수출통제 & CXMT: 2026년 12월 미국 의회, 한국·네덜란드 등 동맹국 대중 반도체 장비(DUV·첨단본딩 등) 수출통제 강화 법안 통과 . 중국 신규팹 국산 장비(NAURA·AMEC) 50% 의무화, 무역협회 집계 상반기 한국 대중 → Ver.2 최대 누락 리스크 중국 매출 의존 높은 레거시/전공정 장비주에 구조적 멀티플 할인 불가피. 삼성·SK 국내 선단 + TSMC·마이크론 비중국 노출주 선호 필수.", "6. 수급·포지셔닝 & 주주환원 촉매: 코스피 신용융자 약 25조 원 . 삼성·SKH 대차잔고 합산 31~35조 원(코스피의 31.1%) . SKH 공매도 보름 만에 69배 급증(82억➔5,670억) , 한미 1.15조 원(12/8) . 반면 삼성 202 → 수급 극단치 + 하방 촉매 SKH·한미는 숏커버링 탄력 크나 변동성 극심. 삼성은 2027년 1월 말 대규모 자사주 매입·소각 확정 공시 가 강력한 바닥 촉매."], "gantt_parsed": true, "gantt_ref_date": "2026-12-23", "pre_lane_active": [], "pre_lane_max_cert": "NONE", "phys_lane_active": [], "mismatch_quadrant": "Q4", "mismatch_quadrant_label": "⚪ Q4 (무촉매·침체기)", "mismatch_action_guide": "상단 선반영 OFF + DART 부진 ➔ 추격 금지 · 🛡️대안 B 안전마진 구간 대기", "stage_proxy_guide": "Stage 4: HBM4/1c 퀄 일정(HI) · 테스트장비 수시 PO · CoWoS/HBM 증설 가이던스", "report_path": "E:\\antigravity-work\\buffett\\참고자료\\팹건설\\반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html", "report_filename": "반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html", "report_parsed": true, "matched_stock": false, "capex_cycle_phase": "decel", "capex_cycle_phase_label": "📉 감속·지연기 (decel · Track 2 차단)", "capex_evidence": "DART 2026.3Q 분기보고서(26.11.13, 가동률 57.9%·OP 10.2억[-89.6% QoQ]·CIP 2,232억·수주현황 미작성/계약부채 없음·단일고객 95.3%) & DR:DRP220261223-C33(파운드리수출 -6.9%) · DR:DRP220261223-C29(스마트폰 -20%) · DR:DRP220261223-C27(단가 -20%·윈팩이원화)", "capex_evidence_valid": true, "capex_source_status": "asymmetric_decel", "capex_cycle_mult": 0.97, "capex_cycle_base_mult": 0.97, "capex_cycle_bull_mult": 0.96, "capex_overlap_absorbed": true, "combined_op_capex_base_mult": 0.9118, "combined_op_capex_bull_mult": 0.8832, "capex_decel_warn": true, "capex_guardrail_notes": ["📉[CAPEX 감속·지연 비대칭 할인] 🚀대안 A 하향(×0.94/×0.92) + Section 4 Track 2 돌파매수 즉시 차단 (🛡️대안 B 100% 불변)", "⚖️[하방 중복 할인 완화] Step 1.3 둔화(×0.9400)와 중복 50% 완화 ➔ 통합 ×0.9118/×0.8832"], "capex_guardrail_summary": "📉[CAPEX 감속·지연 비대칭 할인] 🚀대안 A 하향(×0.94/×0.92) + Section 4 Track 2 돌파매수 즉시 차단 (🛡️대안 B 100% 불변) / ⚖️[하방 중복 할인 완화] Step 1.3 둔화(×0.9400)와 중복 50% 완화 ➔ 통합 ×0.9118/×0.8832"}, "step1_8_k_return": {"payout_ratio_pct": 8.4, "tsr_pct": 8.4, "div_yield_pct": 0.25, "dps": 160.0, "treasury_shares": 81610, "treasury_ratio_pct": 0.42, "tax_incentive_status": "⚪ 배당소득 분리과세 미해당 (배당성향 8.4% < 25%)", "buyback_cliff_warn": false, "buyback_cliff_risk": false, "cliff_status": "🟢 정상 (현재 자기주식 81,610주 [0.42%] 보유 — 소각 전환 여부 모니터링)", "mezzanine_eok": 0.0, "mezzanine_pct": 0.0, "overhang_status": "🟢 청정 (미상환 CB/BW/EB 잠재 희석 0%)", "related_party_eok": 0.0, "is_listed_parent_sales": false, "tunneling_status": "🟢 양호 (유의미한 오너 개인회사 사익편취 내부거래 미감지 [0.0억 원])", "k_gov_note": "순차입금 +2,320억(9/30) 대규모 테스터 CapEx(TTM 2,265억) 집행 중 · 계열 두산신기술투자조합2호 400억 출자약정(Capital Call 분할납입, 11/13 최초 납입 예정) 자본배분 모니터링", "gov_discount_pct": null, "kgov_mult": 1.0}, "regime": {"regime_changed": true, "ppe_chg_2y_pct": null, "debt_ratio_chg_2y_pctp": null, "opm_shift_pctp": -12.09, "flags": ["④ 사업구성레짐(OPM 과거중위 22.0% → 현재 9.9%, -12.1%p [본업 마진 훼손/경쟁 심화])"]}, "section8": {"primary_metric": "PBR", "pbr_min": 1.01, "pbr_max": 7.73, "pbr_r2": 0.46, "pbr_dir": 56.4, "per_min": 8.2, "per_max": 139.53, "per_r2": 0.16, "per_dir": 56.4, "official_pbr": 2.57, "official_per": 22.88, "official_div": 0.25}, "section2": {"is_type_b": true, "is_type_b_raw": true, "is_dual_split": true, "is_type_a2_candidate": true, "is_type_a2_capex_trough": false, "value_trap_override": null, "value_trap_mode": "dual_split_review", "verdict": "⚖️ [가치함정 경보 — A/B안 완전 분리 판독 (선투자·고고정비 후보)]", "latest_quarter_label": "2026.3Q", "cycle_level_code": "trough", "cycle_level_label": "🟢 사이클 저점 부근 (5년 중위 하단)", "cycle_level_detail": "매출 5Y중위×0.99배 · OP 5Y중위×0.53배 · EPS 5Y중위×0.99배 · 5Y PBR 백분위 61%", "mid_cycle_rev_eok": 3190.7, "mid_cycle_op_eok": 591.1, "curr_rev_ttm_eok": 3166.5, "curr_op_ttm_eok": 313.8, "rev_vs_5y_med": 0.99, "op_vs_5y_med": 0.53, "eps_vs_5y_med": 0.99, "mid_cycle_fcf_est_eok": 391.9, "pbr_5y_pct_rank": 61.3, "controlling_ratio_pct": 100.0, "qoq_eps_positive": true, "qoq_eps_detail": "[액분·무증 소급보정 지배주주 EPS] 2026.2Q 366.0원 → 2026.3Q 1,144.0원 (QoQ 반등/흑자유지 ✅)", "qoq_rev_pct": -9.3, "qoq_op_pct": -89.6, "qoq_summary_str": "[2026.2Q → 2026.3Q] 매출액 809.3억→734.3억(QoQ -9.3%) | 영업이익 98.5억→10.2억(QoQ -89.6%) | OPM 12.2%→1.4%(Δ-10.8%p) | 수정EPS 366원→1,144원", "yoy_quarter_summary_str": "[2025.3Q → 2026.3Q] 매출 832.1억→734.3억(YoY -11.8%) | 영업이익 52.9억→10.2억(YoY -80.7%) | OPM 6.3%→1.4%(Δ-5.0%p)", "ttm_summary_str": "TTM 매출 YoY +5.1% | TTM 영업이익 YoY +283.4% | TTM OPM 9.9%(Δ+15.59%p)", "rev_yoy_q": -11.8, "rev_yoy_ttm": 5.1, "opm_q_now": 1.39, "opm_q_prev_yoy": 6.35, "opm_yoy_diff_pctp": -4.96, "opm_ttm_now": 9.91, "opm_yoy_ttm_diff_pctp": 15.59, "q_opm_latest": 1.39, "q_opm_d1": -10.78, "q_opm_accel": -15.82, "q_opm_score_kc": -20, "op_kill_floor_eok": 8.7, "op_2q_sum_kill_floor_eok": 92.4, "eps_kill_floor": 915.0, "kill_switch_tier1_kpi": "Wafer Test 분기 가동률 >=55% & 분기 OPM >=8% 회복 & 4Q26 LPU 신규매출(QoQ 플러스) + 레벨2 이원화/단가인하 방어(GPM >=15%)", "kill_switch_guide": "① [1순위 선행 KPI] Wafer Test 분기 가동률 >=55% & 분기 OPM >=8% 회복 & 4Q26 LPU 신규매출(QoQ 플러스) + 레벨2 이원화/단가인하 방어(GPM >=15%) 임계치 이탈 시 우선 경보 / ② [2순위 실적 하한] 2개 분기 합 영업이익 < 92.4억 (또는 단일 분기 < 8.7억 · 지배주주 EPS < 915원) 기록 시 핵심 가설 즉시 [약화] 강등", "eps_2y_chg": 9.996033320111067, "core_op_2y_chg": -40.15981184033309, "bps_2y_chg": 8.327799907721287, "op_yoy_q": -80.66013104541182, "op_yoy_ttm": 283.37862590190974, "op_yoy_used": -80.66013104541182, "op_yoy_detail": "분기(2025.3Q→2026.3Q) -80.7% (52.9억 → 10.2억) | TTM 영업이익 YoY: +283.4%", "curr_roe": 11.27975233263202, "core_nopat_roe": 5.17, "eff_roe_for_trap": 5.17, "core_eps_ttm": 1271.9, "roe_non_op_distortion": true, "roe_distortion_note": "⚠️ [일회성 영업외/법인세수익 ROE 착시 차단]: 표면 ROE 11.28% vs 본업 NOPAT ROE 5.17% (격차 +6.11%p) ➔ 가치함정·수익성 판정에 본업 NOPAT ROE(5.17%) 우선 적용", "mid_cycle_roe": 12.264415182683202, "mid_cycle_eps": 2795.5, "pbr_cycle_max": 7.726613695469545, "pbr_3y_max": 7.726613695469545, "pbr_3y_mean": 2.482520788067119, "pbr_3y_p20": 1.2988630473101876, "pbr_3y_p65": 2.5313149801555523, "pbr_3y_p90": 4.658827411141009, "pbr_5y_min": 1.014636416418096, "pbr_5y_max": 7.726613695469545, "pbr_5y_median": 2.29809104787653, "pbr_5y_mean": 2.537082194800277, "pbr_5y_p20": 1.590812587886386, "pbr_5y_p65": 2.732863010570587, "pbr_5y_p90": 3.776393307853225, "per_3y_max": 182.9485730285702, "per_3y_mean": 42.36862086334758, "per_3y_p20": 13.93613285451021, "per_3y_p65": 50.79914818752886, "per_3y_p90": 90.40461094794898, "curr_eps_used": 2762.0, "curr_bps_used": 24587.0, "prev_swing_grade": "C", "prev_swing_score": 26}, "section3": {"is_low_vol_box": false, "nature_badge": "🚀 [성장·사이클 추세주 (52주 등락폭 >= 36%)]", "valuation_regime_mode": "dual_split_review", "base_mult_label": "🛡️B: 3Y PBR 하위20% 1.30x(BPS 24,587원) [가치함정] / 🚀A: 5년 PBR중립 2.52x ×0.9118 [비함정 정상화]", "bull_mult_label": "🛡️B: 3Y PBR 평균 2.48x(BPS 24,587원) [가치함정] / 🚀A: 5년 PBR상단 3.78x ×0.8832 [비함정 정상화]", "bear_mult_label": "🛡️B: 청산 PBR 0.70x(BPS 24,587원) [가치함정] (비함정 5Y 하방 1.01x=24,830원)", "range_52w_pct": 254.89, "median_52w_range_pct": 135.97, "effective_52w_range": 135.97, "forward_bps": 24587.0, "forward_eps_suspended": false, "is_non_overheated_rampup": false, "is_peak_trap": false, "peak_trap_reason": "", "op_mult": 0.94, "op_slope_base_mult": 0.94, "op_slope_bull_mult": 0.92, "op_slope_grade": "decel", "op_slope_decel_warn": true, "op_slope_reason": "[📉 둔화·감속 (기울기 완만화 · Track 2 차단) | 모드:explicit_op_slope | 신뢰도:high] Base ×0.9400 / Bull ×0.9200 — 🟢 3중 안티-피크아웃 가드레일 정상 통과", "step1_3_bm_slope": {"sector_type": "A", "sector_mode_label": "제조·고정비 정밀 모드 (연속공정·소재)", "is_mfg_precision_mode": true, "input_mode": "explicit_op_slope", "has_explicit_inputs": true, "bm_core_driver": "고고정비(9M 70.0%·3Q 75.5%) 비메모리 Wafer Test(93.2%)·삼성 단일고객 95.3% OSAT — 3Q26 OP 10.2억(QoQ -89.6%, 실증 하방 DOL 9.6배)·CIP 2,232억 감가상각 스텝업 및 레벨2 단가 20% 인하·윈팩 이원화 압력 vs 6,265억 선행 CapEx(LPU 4Q26·CIS 2Q27) 가동률 램프업의 양방향 DOL 레버리지", "fixed_cost_ratio_pct": 70.0, "var_cost_ratio_pct": 22.9, "prev_var_cost_ratio_pct": 25.2, "var_cost_delta_pctp": -2.3, "var_cost_trend_contradiction": false, "var_cost_contradiction_note": "", "contribution_margin_pct": 77.1, "dol": 7.78, "empirical_dol": 6.0, "dol_divergence_warn": false, "dol_divergence_note": "", "dol_source": "DART 비용의 성격별 분류 정량 산출", "is_high_fixed_cost": true, "dol_scale": 1.0, "dol_scale_note": "미적용 (가동률·변동비 추이 입력 모드 아님 또는 DOL 미산출 → ×1.00)", "curr_opm_pct": 9.91, "capa_util_pct": 57.9, "util_trend": "flat", "var_cost_trend": "down", "capa_expand": true, "asp_up": false, "op_yoy_prev_pct": -102.5, "op_yoy_curr_pct": 213.9, "op_yoy_accel_pctp": 316.4, "opm_d1_pctp": -1.01, "opm_accel_pctp": -4.56, "dart_2nd_summary": "OP YoY 기울기 -102.5%→+213.9% (Δ+316.4%p) / OPM 2차 가속도 -4.56%p (ΔOPM -1.01%p)", "raw_grade": "decel", "final_grade": "decel", "final_label": "📉 둔화·감속 (기울기 완만화 · Track 2 차단)", "slope_evidence": "high", "ceiling_guard_triggered": false, "priced_in_guard_triggered": false, "evidence_guard_triggered": false, "dart_divergence_warn": false, "guardrail_notes": [], "guardrail_summary": "🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult": 0.94, "op_slope_bull_mult": 0.92, "op_slope_decel_warn": true, "summary_reason": "[📉 둔화·감속 (기울기 완만화 · Track 2 차단) | 모드:explicit_op_slope | 신뢰도:high] Base ×0.9400 / Bull ×0.9200 — 🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult_pre_absorb": 0.94, "op_slope_bull_mult_pre_absorb": 0.92, "consensus_uplift_pct": null, "consensus_fwd_eps_weight": 0.0, "consensus_absorb_ratio": 0.0, "consensus_absorb_note": "미적용 (Forward EPS 미입력·주봉 C등급 정지·PBR 단독 앵커 또는 상방 할증 없음)"}, "step1_3_capex_cycle": {"semi_capex_enabled": true, "model_b_immutable": true, "fab_stage": "Stage 4", "fab_stage_source": "cli_explicit", "fab_stage_detail": null, "pure_play_role": null, "tier_grade": null, "tier_note": null, "cycle2_peak_lead": null, "cycle2_peak_date": null, "cycle2_idm_lag": null, "cycle2_dart_peak": null, "cycle3_oos_summary": null, "mega_fab_gates": [{"hub": "SK하이닉스 용인 Y1 · 청주 M15X / P&T7 · 인디애나", "status": "용인 Y1(31.2조 원) 공정률 89% (기반시설 95.5%·폐수처리장 99%)로 첫 클린룸 오픈 3개월 앞당김. 청주 M15X 장비 반입·준공 가속, P&T7 패키징(19조) 및 27.01 청주 낸드 팹 착공 예정. 인디애나 패키", "target_ramp": "용인 Y1 첫 클린룸 2027.02월(월 6만 장) · 양산 4Q27 / 인디애나 28.10 클린룸·2H29 양산", "implication": "최우선 확정 관문 12/22 SKH 1,714억 원 장비 발주 개시 . 전공정(증착·식각 브이엠)·신너(이엔에프)·클린룸 즉각 수혜."}, {"hub": "삼성전자 평택 P4·P5 · 미국 테일러 · 용인 국가산단", "status": "2026년 시설투자 84.4조 원(DS 76.8조) 확정. 12/22 삼성전자 1,909억 원 장비 발주 (에스티아이·씨앤지하이테크 1,390억 등). 평택 P5 FAB1 마감·FAB2 골조 병행(각 월 30만 장 추산). 12/16", "target_ramp": "테일러 1공장 2027년 2nm 양산 / 평택 P5 2028년 가동 / 용인 국가산단(27.04 토목) 2029~2031년", "implication": "12월 중대 진전 평택 P5·테일러 동시 확장으로 인프라·CMP(케이씨텍)·선단 소재 수혜 가시화. 단, 용인 국가산단은 중장기 영역."}, {"hub": "TSMC 2nm · CoWoS · 텍사스 신규 팹", "status": "2nm 양산 돌입(26년 월 9~10만 장 ➔ 27년 16~18만 장). CoWoS 캐파 26년 12.7만 장에서 공격 증설. 12/15 텍사스 브래조스 카운티 226억 달러(약 30.5조) 2nm 공장 부지 확정 .", "target_ramp": "CoWoS 2027년 최소 20만 장 · 28년 말 26만 장 / 텍사스 2nm 2031년 상업가동", "implication": "비중국 글로벌 최우선 병목 피에스케이홀딩스 (리플로우·디스컴)· ISC (AI 소켓)· 이수페타시스 등 TSMC·AI 가속기 밸류체인 직수혜."}, {"hub": "마이크론 아이다호 ID1 · 히로시마 · 뉴욕", "status": "아이다호 ID1 건설 진행, 일본 히로시마 HBM 팹(1.5조 엔·보조금 최대 5,000억 엔) 및 뉴욕 첨단 패키징(250억 달러) 추진.", "target_ramp": "아이다호 ID1 1H27 가동 / 히로시마 2028년 여름 출하 / 뉴욕 2028 시험·2031 양산", "implication": "중장기 확장 단기 한국 소부장 기여는 ID1 중심, 히로시마·뉴욕 본 발주는 2027년 하반기 이후 점진화."}], "rotation_rejection_summary": "6단계 순차 순환매 가설 통계적 기각] 3대 역사적 사이클 전 구간에서 Stage 1 ➔ 5 단조 순차성(Spearman)이 기각되었습니다 (1차 ρ=+0.077, p=0.716 · 2차 메인 ρ=-0.001, p=0.995 · 3차* ρ=-0.103, p=0.589 ). 3차 사이클은 소부장 30종 중 25종(83.3%)이 IDM 고점 이전 정점 을 통과하며 단일 거시 팩터(하락장 상관 0.730 )가 전 공정을 동시 지배했습니다.", "macro_warnings": ["1. AI CapEx 자금조달 & 신용시장: 4사 3Q26 CapEx USD 202B(+107.6% YoY), 연간 USD 720~750B. 연준 9·12월 금리 인상·미 10년물 5.36%(10월) 속 BofA AI 채권 스프레드 166bp(비-AI 85bp → 핵심 멀티플 결정 변수 2027.02 초 빅테크 4Q 실적(2027 CapEx 확정) 및 AI 스프레드 120~130bp대 하향 안정화 가 밸류 반등 1차 관문.", "2. 메모리 판가 2차 미분값 & HBM 이원화: 범용 DRAM 계약가 3Q +13~18% ➔ 4Q +0~5% 둔화 (TrendForce·GS 추정). 마이크론 Q1 비GAAP GM 하향(87.0➔86.25%) + 12/17 FY27 Q2 매출성장률 17%➔7% 둔 → 범용 피크아웃 vs HBM 장기호황 JP모건(12/12): 2027 범용 +38% 후 2028 -10%(HBM +133B가 일반 -61.4B 상쇄). 현재 주가는 2028 감익 시", "3. 글로벌 장비 Big-4 & SEMI WFE: SEMI 300mm WFE 2026년 USD 164B(+44% YoY) ➔ 2027년 +25% 전망(메모리 +60%➔+15%). AMAT Q4 FY26 +53%(Q1 FY27 USD 11.1B), ASM 2027 E → 상향 실적 vs 수주 변동성 2027년까지 실적은 견조하나 글로벌 장비주 멀티플이 수주 가시성에 극도로 민감. 국내도 매출보다 신규 PO 속도가 핵심.", "4. 실물 통관 & DART 계약부채(선수금): 11월 반도체 수출 629.8억 달러(+264.9%) , 12월 1~20일 393억 달러(+237.3%) 역대 최대. 반도체 제조장비 수입 +19.7% YoY (관세청 HS 8486.20: 9월 28.3억·10월 1 → 실물 강세 확인 개별 장비주는 분기보고서 주석의 계약부채(선수금)·수주잔고 QoQ 반등 이 매출보다 1~2분기 선행(주성 상반기 수주잔고 급감 사례 주의).", "5. 지정학·중국 수출통제 & CXMT: 2026년 12월 미국 의회, 한국·네덜란드 등 동맹국 대중 반도체 장비(DUV·첨단본딩 등) 수출통제 강화 법안 통과 . 중국 신규팹 국산 장비(NAURA·AMEC) 50% 의무화, 무역협회 집계 상반기 한국 대중 → Ver.2 최대 누락 리스크 중국 매출 의존 높은 레거시/전공정 장비주에 구조적 멀티플 할인 불가피. 삼성·SK 국내 선단 + TSMC·마이크론 비중국 노출주 선호 필수.", "6. 수급·포지셔닝 & 주주환원 촉매: 코스피 신용융자 약 25조 원 . 삼성·SKH 대차잔고 합산 31~35조 원(코스피의 31.1%) . SKH 공매도 보름 만에 69배 급증(82억➔5,670억) , 한미 1.15조 원(12/8) . 반면 삼성 202 → 수급 극단치 + 하방 촉매 SKH·한미는 숏커버링 탄력 크나 변동성 극심. 삼성은 2027년 1월 말 대규모 자사주 매입·소각 확정 공시 가 강력한 바닥 촉매."], "gantt_parsed": true, "gantt_ref_date": "2026-12-23", "pre_lane_active": [], "pre_lane_max_cert": "NONE", "phys_lane_active": [], "mismatch_quadrant": "Q4", "mismatch_quadrant_label": "⚪ Q4 (무촉매·침체기)", "mismatch_action_guide": "상단 선반영 OFF + DART 부진 ➔ 추격 금지 · 🛡️대안 B 안전마진 구간 대기", "stage_proxy_guide": "Stage 4: HBM4/1c 퀄 일정(HI) · 테스트장비 수시 PO · CoWoS/HBM 증설 가이던스", "report_path": "E:\\antigravity-work\\buffett\\참고자료\\팹건설\\반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html", "report_filename": "반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html", "report_parsed": true, "matched_stock": false, "capex_cycle_phase": "decel", "capex_cycle_phase_label": "📉 감속·지연기 (decel · Track 2 차단)", "capex_evidence": "DART 2026.3Q 분기보고서(26.11.13, 가동률 57.9%·OP 10.2억[-89.6% QoQ]·CIP 2,232억·수주현황 미작성/계약부채 없음·단일고객 95.3%) & DR:DRP220261223-C33(파운드리수출 -6.9%) · DR:DRP220261223-C29(스마트폰 -20%) · DR:DRP220261223-C27(단가 -20%·윈팩이원화)", "capex_evidence_valid": true, "capex_source_status": "asymmetric_decel", "capex_cycle_mult": 0.97, "capex_cycle_base_mult": 0.97, "capex_cycle_bull_mult": 0.96, "capex_overlap_absorbed": true, "combined_op_capex_base_mult": 0.9118, "combined_op_capex_bull_mult": 0.8832, "capex_decel_warn": true, "capex_guardrail_notes": ["📉[CAPEX 감속·지연 비대칭 할인] 🚀대안 A 하향(×0.94/×0.92) + Section 4 Track 2 돌파매수 즉시 차단 (🛡️대안 B 100% 불변)", "⚖️[하방 중복 할인 완화] Step 1.3 둔화(×0.9400)와 중복 50% 완화 ➔ 통합 ×0.9118/×0.8832"], "capex_guardrail_summary": "📉[CAPEX 감속·지연 비대칭 할인] 🚀대안 A 하향(×0.94/×0.92) + Section 4 Track 2 돌파매수 즉시 차단 (🛡️대안 B 100% 불변) / ⚖️[하방 중복 할인 완화] Step 1.3 둔화(×0.9400)와 중복 50% 완화 ➔ 통합 ×0.9118/×0.8832"}, "capex_decel_warn": true, "sc_base_mult": 1.0, "sc_bull_mult": 1.0, "sc_reason": "[사용자/리포트 S-Curve Phase 2 지정 (--s-curve-phase2) | 침투율 Zone D (검증 침투율 미적용 0.0% — 본업 구조적 병목·0원 격리 콜옵션 기준 평가) | 병목 A등급(15개월)] ➔ 비메모리 테스터 장비 발주 리드타임 및 클린룸 셋업에 12~15개월 소요 (단, 대규모 CapEx 감가상각 부담 병존)", "kgov_mult": 1.0, "peg_factor_used": 0.8, "base_mult_a": 0.9118, "bull_mult_a": 0.8832, "scurve_sell_triggered": false, "scurve_info": {"is_phase2": true, "is_early_ignition": false, "theme_name": "사용자/리포트 S-Curve Phase 2 지정 (--s-curve-phase2)", "exposure_pct": 90.0, "source_pdf": null, "penetration_pct": 0.0, "second_penetration_pct": 0.0, "is_near_10pct_inflection": false, "inflection_desc": "미검증 침투율 제거(v5.3.2) — 실측 출처(--penetration-source) 확인 전 비메모리 OSAT 가동률 사이클 기준 평가", "bottleneck_grade": "B", "bottleneck_factors": ["생산 Capa: 고가의 Advantest V93000 비메모리 테스터 장비 대규모 선제 확보", "특허/벤더 Lock-in: 삼성 파운드리·전장 SoC 메인 테스트 외주(OSAT) 파트너"], "bottleneck_lead_time_months": 15, "bottleneck_lead_reason": "비메모리 테스터 장비 발주 리드타임 및 클린룸 셋업에 12~15개월 소요 (단, 대규모 CapEx 감가상각 부담 병존)"}, "tp1_price": 61040, "tp1_price_a": 82010, "tp1_upside": -3.42, "tp1_upside_a": 29.76, "tech_resist_1": 61040, "has_pre_base_resist": false, "bear_auto": 17210, "base_auto": 31940, "bull_auto": 61040, "base_auto_a": 56390, "bull_auto_a": 82010, "red_team_capa_verdict": "🟢 물리적 Capa 한계 내 달성 가능", "implied_op_base_a_eok": 496.9, "implied_op_bull_a_eok": 632.3, "applied_band_window": "3Y(B함정) / 5Y(A정상화)", "applied_w_per": 0.0, "applied_w_pbr": 1.0, "cycle_peak_level_blocked": false, "kill_switch_base_aligned": true, "kill_switch_base_note": "", "sensitivity": {"anchor_base_b": 31940, "p50_median_base": 56500, "p50_vs_base_pct": 76.9, "pbr_5y_p65_base": 67190, "pbr_5y_p65_vs_base_pct": 110.4, "pbr_5y_p90_bull": 92850, "pbr_5y_p90_vs_bull_pct": 52.1, "model_a_base": 56390, "model_a_vs_base_pct": 76.5, "ev_weighted_b": 35530, "ev_weighted_a": 53000, "ev_upside_b_pct": -43.8, "ev_upside_a_pct": -16.1, "applied_band_window": "3Y(B함정) / 5Y(A정상화)", "applied_w_per": 0.0, "applied_w_pbr": 1.0}}, "cyclical_guard": {"is_peak_trap": false, "peak_trap_reason": ""}, "risk_causal_chain": {"stage1_trigger": "전방 산업 수요 둔화 / 고객사 재고 조정 또는 경쟁사 단가 인하(ASP 하락)", "stage2_operational": "수주/출하(Q) 둔화 ➔ 고정비(감가상각·인건비) 디레버리지로 영업이익 급감(현재 QoQ -89.6%, YoY -80.7%) 및 재고/매출채권 회전일수 상승", "stage3_financial": "영업현금흐름(OCF) 축소 ➔ 순차입금(+2,320.1억) 이자부담 가중·CB 리픽싱/풋옵션 또는 배당 축소 ➔ 멀티플 하단(Bear) 회귀"}, "section4": {"d_close": 63200, "d_low20": 55300, "poc_low": 69520, "poc_high": 74260, "poc_pct": 38.2, "poc_trail_pin": 67434, "d_ma5": 67080, "d_ma20": 67470, "d_ma60": 83640, "vol_ma20": 222759, "vol_ratio": 0.56, "stoch_k": 34.6, "stoch_d": 36.7, "w_close": 63200, "w_ma5": 66020, "w_ma10": 72470, "w_ma20": 82600, "w_ma60": 85754, "w_ma120": 58261, "w_disp5_pct": -4.27, "w_disp20_pct": -23.49, "w_disp60_pct": -26.3, "w_disp120_pct": 8.48, "w_poc_low": 22050, "w_poc_high": 39535, "w_poc_price": 30792, "w_poc_pct": 34.7, "w_vp_dist_pct": 105.25, "w_vp_status": "매물벽상단순항(+4점·이격과다완화)", "bb_upper": 118104, "bb_lower": 47096, "w_macd": -8320.9, "w_macd_sig": -5611.3, "w_macd_hist": -2709.7, "w_mfi14": 39.6, "w_rsi14": 42.4, "w_mfi14_12w_max": 61.6, "w_swing_score": 26, "w_swing_grade": "C", "w_swing_signal": "🟠 C급 하락추세 경계 (<45점: 매물벽 저항·역배열 — 지지선 대기 및 소량 정찰 제한)", "opm_pts_used": -20, "opm_pts_kc": -20, "opm_pts_growth": -15, "opm_score_mode": "unified_opm_accel_kc", "buy1": 17210, "buy2": 22660, "buy3": 28110, "avg_buy_price": 22660, "init_stop_pin": 16350, "breakout_trail_pin": 67434, "gate1_rr": 0.0, "exec_rr": 1.47, "is_overvalued": true, "is_track2": false, "is_value_trap_hold": true, "is_downtrend_hold": false, "sop_mode_desc": "⚖️ [가치함정 경보 A/B안 분리 판독 — 최종 확정 전 현재가(63,200원) 매수 보류 모드]: 표의 🛡️B안(가치함정 31,940원)과 🚀A안(비함정 사이클 정상화 56,390원)을 비교 검토한 뒤, 비함정 선투자·사이클 저점 확정 시 `--no-value-trap`으로 SOP 매수가를 정상화하고, 진짜 가치함정이면 `--value-trap`으로 잠금 처리하십시오! (확정 전 대기선: 17,210~28,110원)", "entry_fundamental_gate": "가격 도달 시점 관측 필수 조건: [Wafer Test 분기 가동률 >=55% & 분기 OPM >=8% 회복 & 4Q26 LPU 신규매출(QoQ 플러스) + 레벨2 이원화/단가인하 방어(GPM >=15%)] 정상 유지 & Kill-Switch 미발동 확인 시에만 체결 (펀더멘털 훼손 동반 급락 시 자동 매수 금지 · 재평가 대기)", "master_decision_hierarchy": {"rule_summary": "1순위 신규진입=가치 닻(Base/Track2) | 2순위 기보유=상단(TP1·Bull)+2단계 보호핀+Kill-Switch | 3순위 타이밍·비중=주봉스윙·3요소", "ev_weighted_b": 35530, "ev_weighted_a": 53000, "ev_upside_b_pct": -43.8, "ev_upside_a_pct": -16.1, "new_entry_verdict": "🚫 신규 진입 보류 (가치함정/분리판독 확정 전)", "holder_verdict": "⚠️ 기보유자 비중 축소/방어 우선 (보호핀 67,434원·Kill-Switch 엄수)", "negative_ev_hold_reason": ""}}, "reverse_dcf": {"status": "deficit", "price": 63200.0, "fcf_eok": -643.2, "norm_fcf_eok": 520.0, "mid_cycle_fcf_eok": 263.1, "distb_shares": 19245628, "total_shares": 19327238, "treasury_shares": 81610, "wacc": 0.09, "terminal_g": 0.02, "years": 5, "net_debt_eok": 2320.1, "pref_mcap_eok": 0.0, "market_cap_distb_eok": 12163.24, "market_cap_total_eok": 12214.81, "ev_distb_eok": 14483.34, "non_op_assets_eok": 365.2, "non_op_haircut": 0.3, "recognized_non_op_eok": 255.64, "non_op_ratio_mcap_pct": 3.0, "non_op_ratio_book_pct": 7.72, "sotp_triggered": false, "core_op_ev_eok": 14227.7, "implied_g_distb_pct": null, "implied_g_total_pct": null, "implied_g_ev_pct": null, "implied_g_core_ev_pct": null, "norm_g_distb_pct": 13.39, "norm_g_ev_pct": 17.82, "norm_g_core_ev_pct": null, "mid_cycle_g_distb_pct": 31.44, "mid_cycle_g_ev_pct": 36.42, "mid_cycle_g_core_ev_pct": null}, "price_equation_eval": {"anchor_price": 63200, "earnings_score": 0, "earnings_label": "🔴 실적 둔화/역성장", "earnings_detail": "QoQ 영익 -89.6% · YoY -80.7% · 본업 ROIC 5.6% / 본업 NOPAT ROE 5.2%(표면 11.3% 착시보정)", "supply_demand_score": 49, "supply_demand_label": "🟡 수급 중립", "supply_demand_detail": "주봉 스윙 26점(C) · MFI 39.6(12주최고 61.6) · 매물대 매물벽상단순항(+4점·이격과다완화) · 자사주 0.42% · KRX 20일 외인·기관 수급비중 +2.17%(+77.5억, 외인지분 8.84%[+1.11%p])", "expectation_catalyst_score": 46, "expectation_priced_status": "🟡 상당한 기대감 선반영 (실적 입증 필수)", "expectation_detail": "역DCF EV 요구성장률 +17.82% · 3Y PBR 밴드 위치 37.8% (2.57x vs p20 1.30x~p90 4.66x) · S-Curve/병목 A등급", "implied_g_ref_pct": 17.82, "pbr_band_position_pct": 37.8, "krx_investor_flow": {"days": 20, "foreign_net_shares": 302902, "organ_net_shares": -206112, "retail_net_shares": -85348, "smart_money_net_shares": 96790, "smart_money_vol_pct": 2.17, "smart_money_net_eok": 77.5, "foreign_5d_shares": -20787, "organ_5d_shares": -63049, "foreign_hold_ratio_pct": 8.84, "foreign_hold_chg_pctp": 1.11}, "composite_score": 29, "regime_verdict": "🧊 역배열·실적/수급 약화 대기형 (기대감 수축 경계)", "reference_action_note": "현재 수급과 단기 실적이 동반 약세이므로, 추정치/미래 기대감에 기댄 성급한 매수를 지양하고 주봉 추세 회복(B등급↑) 및 분기 QoQ 반등 확인 후 접근 권장."}, "canonical_html_tag": "<div id=\"dcf-calculator-root\" data-price=\"63200\" data-shares=\"19245628\" data-total-shares=\"19327238\" data-fcf=\"520.0\" data-reported-fcf=\"-643.2\" data-net-debt=\"2320.1\" data-non-op-assets=\"255.6\" data-bear=\"17210\" data-base=\"31940\" data-bull=\"61040\" data-base-a=\"56390\" data-bull-a=\"82010\" data-tp1=\"61040\" data-tp1-a=\"82010\" data-buy1=\"17210\" data-buy2=\"22660\" data-buy3=\"28110\" data-stop-pin=\"16350\" data-poc-low=\"69520\"></div>", "data_quality": {"status": "ok", "warnings": []}, "cross_system_check": {"found": false, "sector": null, "kc_quarter": null, "my_quarter": "2026.3Q", "quarter_drift": false, "kc_grade": null, "kc_score": null, "my_grade": "C", "my_score": 26, "grade_drift": false, "kc_updated_at": null, "warning_msg": ""}, "ssot_provenance": {"schema_version": "5.3.1", "audited_at": "2026-12-23", "fresh_assumptions": false, "blocked_unsourced": [], "inherited_assumptions": [{"field": "sc_override", "value": true, "origin": "inherited_from_prev", "source": null, "set_at": "2026-11-28", "age_days": 25}], "stale_warnings": [], "missing_source_warnings": [], "fields": {"penetration_pct": {"value": null, "origin": "none", "source": null, "set_at": null, "age_days": null}, "sc_override": {"value": true, "origin": "inherited_from_prev", "source": null, "set_at": "2026-11-28", "age_days": 25}, "early_ignition": {"value": false, "origin": "none", "source": null, "set_at": null, "age_days": null}, "bottleneck_grade": {"value": "A(15M)", "origin": "verified_db", "source": "비메모리 테스터 장비 발주 리드타임 및 클린룸 셋업에 12~15개월 소요 (단, 대규모 CapEx 감가상각 부담 병존)", "set_at": "2026-11-28", "age_days": 0}, "forward_eps": {"value": null, "origin": "none", "source": null, "set_at": null, "age_days": null}, "op_slope": {"value": "decel", "origin": "cli_explicit", "source": null, "set_at": "2026-12-23", "age_days": 0}, "capa_expand": {"value": true, "origin": "cli_explicit", "source": null, "set_at": "2026-12-23", "age_days": 0}, "asp_up": {"value": false, "origin": "cleared", "source": null, "set_at": null, "age_days": null}, "capex_cycle_phase": {"value": "decel", "origin": "cli_explicit", "source": "DART 2026.3Q 분기보고서(26.11.13, 가동률 57.9%·OP 10.2억[-89.6% QoQ]·CIP 2,232억·수주현황 미작성/계약부채 없음·단일고객 95.3%) & DR:DRP220261223-C33(파운드리수출 -6.9%) · DR:DRP220261223-C29(스마트폰 -20%) · DR:DRP220261223-C27(단가 -20%·윈팩이원화)", "set_at": "2026-12-23", "age_days": 0}}}, "anti_bias_audit": {"ledger_summary": {"total_entries": 25, "active_entries": 24, "expired_count": 1, "expired_ids": ["DR:DRP220261223-C14"], "support_count": 0, "counter_count": 23, "asymmetry_ratio": 1.0, "p2_redteam_mandatory": false}, "prediction_stats": {"total_registered": 1, "scored": 0, "hits": 0, "hit_rate_pct": null, "dampen_model_a": false}, "untested_hypotheses": ["`H2` (9회 누적 `[유지]`): Kill-Switch 임계치 근접 시험 이력 없음 ➔ **`[무시험 생존(Untested) — 검증 완료 아님]`** 표시 권장"], "dr_delta_trigger": {"triggered": false, "recommended_kinds": [], "reasons": []}, "blind_independence": {"exists": false, "independence_warning": false, "message": ""}, "broken_zero_byte_pdfs": []}, "input_params": {"code": "131970", "sector_type": "A", "rerating_date": null, "distb_shares": 19245628, "total_shares": 19327238, "fcf": -643.2, "norm_fcf": 520.0, "mid_cycle_fcf": 263.1, "net_debt": 2320.1, "non_op_assets": 365.2, "dart_exposure": 90.0, "forward_eps": null, "forward_eps_g": null, "forward_eps_source": null, "expected_dps": 160.0, "penetration_pct": null, "second_penetration_pct": null, "penetration_source": null, "bottleneck_grade": "A", "bottleneck_months": 15, "bottleneck_source": "비메모리 테스터 장비 발주 리드타임 및 클린룸 셋업에 12~15개월 소요 (단, 대규모 CapEx 감가상각 부담 병존)", "capa_util_pct": 57.9, "sc_override": true, "early_ignition": false, "payout_ratio": 8.4, "tsr_pct": 8.4, "buyback_cliff": false, "mezzanine_eok": 0.0, "mezzanine_pct": 0.0, "related_party_eok": 0.0, "listed_parent_sales": false, "governance_discount": null, "gov_note": "순차입금 +2,320억(9/30) 대규모 테스터 CapEx(TTM 2,265억) 집행 중 · 계열 두산신기술투자조합2호 400억 출자약정(Capital Call 분할납입, 11/13 최초 납입 예정) 자본배분 모니터링", "bm_core_driver": "고고정비(9M 70.0%·3Q 75.5%) 비메모리 Wafer Test(93.2%)·삼성 단일고객 95.3% OSAT — 3Q26 OP 10.2억(QoQ -89.6%, 실증 하방 DOL 9.6배)·CIP 2,232억 감가상각 스텝업 및 레벨2 단가 20% 인하·윈팩 이원화 압력 vs 6,265억 선행 CapEx(LPU 4Q26·CIS 2Q27) 가동률 램프업의 양방향 DOL 레버리지", "fixed_cost_ratio": 70.0, "var_cost_ratio": 22.9, "prev_var_cost_ratio": 25.2, "util_trend": "flat", "var_cost_trend": "down", "op_slope": "decel", "slope_evidence": "high", "capa_expand": true, "asp_up": false, "value_trap_override": null, "lead_kpi_gate": "Wafer Test 분기 가동률 >=55% & 분기 OPM >=8% 회복 & 4Q26 LPU 신규매출(QoQ 플러스) + 레벨2 이원화/단가인하 방어(GPM >=15%)", "semi_capex_enabled": true, "fab_stage": "Stage 4", "capex_cycle_phase": "decel", "capex_evidence": "DART 2026.3Q 분기보고서(26.11.13, 가동률 57.9%·OP 10.2억[-89.6% QoQ]·CIP 2,232억·수주현황 미작성/계약부채 없음·단일고객 95.3%) & DR:DRP220261223-C33(파운드리수출 -6.9%) · DR:DRP220261223-C29(스마트폰 -20%) · DR:DRP220261223-C27(단가 -20%·윈팩이원화)", "capex_report_path": null}};
         // Replace mermaid code blocks with div class="mermaid" and run rendering safely
         document.addEventListener("DOMContentLoaded", function() {
             const blocks = document.querySelectorAll("code.language-mermaid");

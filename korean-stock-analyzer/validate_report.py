@@ -207,7 +207,7 @@ def check_ssot(d, res):
             f"(got {pen_b_boost}/{pen_u_boost})"
         )
     if pen_st is not None and (pen_b_boost > EPS or pen_u_boost > EPS):
-        if pen_st not in ("pdf_verified", "cited_source", "registry_verified"):
+        if pen_st not in ("pdf_verified", "cited_source", "registry_verified", "dr_verified"):
             res.err(
                 f"step1_2_bottleneck: S-Curve penetration boost ({pen_b_boost*100:.0f}%/{pen_u_boost*100:.0f}%) "
                 f"applied without verified source citation (status={pen_st}; VERIFIED_DB whitelist removed in v5.3.2)"
@@ -283,10 +283,87 @@ def check_ssot(d, res):
                 or "step1_3_bm_slope: theoretical DOL diverges significantly from empirical regression DOL"
             )
 
+    # --- [NEW v5.4.2] Explicit Opt-In Semiconductor Fab 6-Stage CAPEX Cycle Integrity Checks ---
+    # Strictly skipped when semi_capex_enabled is False/absent (zero impact on non-semiconductor stocks!)
+    cx = d.get("step1_3_capex_cycle")
+    if isinstance(cx, dict) and bool(cx.get("semi_capex_enabled")):
+        cx_phase = str(cx.get("capex_cycle_phase") or "neutral").lower()
+        cx_b = _num(cx.get("capex_cycle_base_mult"))
+        cx_u = _num(cx.get("capex_cycle_bull_mult"))
+        cx_cb = _num(cx.get("combined_op_capex_base_mult"))
+        cx_cu = _num(cx.get("combined_op_capex_bull_mult"))
+        # ① Model B immutability & multiplier bounds
+        if cx.get("model_b_immutable") is False:
+            res.err("step1_3_capex_cycle: model_b_immutable must be True (Model B cannot be modified by CAPEX cycle)")
+        if cx_b is not None and not (0.90 - EPS <= cx_b <= 1.04 + EPS):
+            res.err(f"step1_3_capex_cycle.capex_cycle_base_mult={cx_b} out of bounds [0.90, 1.04]")
+        if cx_u is not None and not (0.88 - EPS <= cx_u <= 1.06 + EPS):
+            res.err(f"step1_3_capex_cycle.capex_cycle_bull_mult={cx_u} out of bounds [0.88, 1.06]")
+        if cx_phase == "pre_expand":
+            if cx_b is not None and not (1.0 - EPS <= cx_b <= 1.02 + EPS):
+                res.err(f"step1_3_capex_cycle.capex_cycle_base_mult={cx_b} out of pre_expand bounds [1.00, 1.02]")
+            if cx_u is not None and not (1.0 - EPS <= cx_u <= 1.03 + EPS):
+                res.err(f"step1_3_capex_cycle.capex_cycle_bull_mult={cx_u} out of pre_expand bounds [1.00, 1.03]")
+        if cx_cb is not None and cx_cb > 1.12 + EPS:
+            res.err(f"step1_3_capex_cycle.combined_op_capex_base_mult={cx_cb} exceeds Step 1.3 combined ceiling 1.12")
+        if cx_cu is not None and cx_cu > 1.15 + EPS:
+            res.err(f"step1_3_capex_cycle.combined_op_capex_bull_mult={cx_cu} exceeds Step 1.3 combined ceiling 1.15")
+        # ② No-Source-No-Boost: expand / pre_expand without valid evidence MUST block upside boost (<= 1.00)
+        if cx_phase in ("expand", "pre_expand"):
+            try:
+                from backtest_valuation import is_valid_source_citation  # noqa: E402
+                ev_ok = is_valid_source_citation(cx.get("capex_evidence"))
+            except Exception:
+                ev_ok = bool(cx.get("capex_evidence") and len(str(cx.get("capex_evidence")).strip()) >= 4)
+            if (not ev_ok) or str(cx.get("capex_source_status") or "") == "unsourced_blocked":
+                if (cx_b is not None and cx_b > 1.0 + EPS) or (cx_u is not None and cx_u > 1.0 + EPS):
+                    res.err(
+                        f"step1_3_capex_cycle: {cx_phase} boost ({cx_b}/{cx_u}) applied without valid --capex-evidence "
+                        f"(No-Source-No-Boost violation)"
+                    )
+        # ②-B Cert < HI guard: pre_expand with active preBars lacking HI certainty MUST block upside boost (<= 1.00)
+        if cx_phase == "pre_expand":
+            pre_bars = cx.get("pre_lane_active") or []
+            max_cert = str(cx.get("pre_lane_max_cert") or "NONE").upper()
+            if str(cx.get("capex_source_status") or "") == "cert_below_hi_blocked" or (
+                len(pre_bars) > 0 and max_cert in ("MD", "LO")
+            ):
+                if (cx_b is not None and cx_b > 1.0 + EPS) or (cx_u is not None and cx_u > 1.0 + EPS):
+                    res.err(
+                        f"step1_3_capex_cycle: pre_expand boost ({cx_b}/{cx_u}) applied with pre_lane_max_cert='{max_cert}' "
+                        f"(< HI) (cert_below_hi_blocked violation)"
+                    )
+        # ②-C 2x2 mismatch quadrant enum sanity
+        mq = cx.get("mismatch_quadrant")
+        if mq is not None and str(mq) not in ("Q1", "Q2", "Q3", "Q4"):
+            res.err(f"step1_3_capex_cycle.mismatch_quadrant='{mq}' must be one of Q1, Q2, Q3, Q4")
+        # ③ Decel / Peak Warn MUST de-rate Model A (< 1.00) and block Track 2 breakout buying
+        if cx_phase in ("decel", "peak_warn") or bool(cx.get("capex_decel_warn")):
+            if bool(s4.get("is_track2")):
+                res.err(
+                    f"section4.is_track2 must be False when step1_3_capex_cycle phase='{cx_phase}' (decel/peak_warn)"
+                )
+            if cx_b is not None and cx_b >= 1.0 - EPS:
+                res.err(
+                    f"step1_3_capex_cycle: phase='{cx_phase}' must discount Model A (capex_cycle_base_mult={cx_b} >= 1.0)"
+                )
+
     # --- Cross-System SSOT Drift Check (v5.3: my-skill vs korean cycle) ---
     cs_chk = d.get("cross_system_check") or {}
     if cs_chk.get("quarter_drift") or cs_chk.get("grade_drift"):
         res.warn(cs_chk.get("warning_msg") or "cross_system_check drift detected vs korean cycle snapshot")
+
+    # --- [NEW v5.4] Anti-Bias & Evidence Ledger TTL / Blind Independence Audit ---
+    ab = d.get("anti_bias_audit") or {}
+    if isinstance(ab, dict) and ab:
+        lsum = ab.get("ledger_summary") or {}
+        if int(lsum.get("expired_count") or 0) > 0:
+            res.warn(f"evidence_ledger: {lsum['expired_count']} expired evidence item(s) require re-verification: {(lsum.get('expired_ids') or [])[:5]}")
+        if lsum.get("p2_redteam_mandatory"):
+            res.warn("evidence_ledger: counter-evidence ratio is 0 for 2 consecutive cycles — run P2 Red-Team Deep Research")
+        b_ind = ab.get("blind_independence") or {}
+        if b_ind.get("independence_warning"):
+            res.warn(b_ind.get("message") or "blind_judgment.md identical across 3 consecutive runs")
 
     # --- Section 2 Value Trap Mode Consistency (v5.2.2 Dual-Split / User Switches) ---
     s2 = d.get("section2") or {}
@@ -732,6 +809,60 @@ def check_reports(folder, d, res):
     else:
         res.warn("Weekly_Trend/thesis_log.md missing")
 
+    # --- [NEW v5.4] 0-Byte Broken PDF Check, Deep Research Unverified Claim Misuse Gate & Blind 2-Pass Reconciliation Gate ---
+    raw_dir = os.path.join(folder, "1_Raw_Data")
+    if os.path.isdir(raw_dir):
+        zero_pdfs = [fn for fn in sorted(os.listdir(raw_dir)) if fn.lower().endswith(".pdf") and os.path.getsize(os.path.join(raw_dir, fn)) == 0]
+        if zero_pdfs:
+            res.warn(f"1_Raw_Data contains 0-byte broken PDF file(s): {zero_pdfs}")
+
+    dr_json_p = os.path.join(folder, "2_Translated_DB", "deep_research", "dr_claims.json")
+    if os.path.exists(dr_json_p):
+        try:
+            dr_data = json.loads(_read(dr_json_p))
+            bad_dr_ids = {
+                str(c.get("id")): f"{c.get('verdict')}/{c.get('tier')}"
+                for c in (dr_data.get("claims") or [])
+                if c.get("verdict") == "Unverified" or str(c.get("tier") or "") in ("C", "X")
+            }
+            for rpt_nm in ("Phase1_Report.md", "Phase3_DCF.md"):
+                r_txt = texts.get(rpt_nm) or ""
+                for cid in set(re.findall(r"\bDR:([A-Za-z0-9_\-]+)", r_txt)):
+                    if cid in bad_dr_ids:
+                        res.err(
+                            f"{rpt_nm}: cites Unverified/low-tier Deep Research claim 'DR:{cid}' ({bad_dr_ids[cid]}) "
+                            f"— only Verified/Partial S·A·B claims may appear, and Unverified/C/X numbers are strictly banned"
+                        )
+        except Exception:
+            pass
+
+    bj_p = os.path.join(folder, "2_Translated_DB", "blind_judgment.md")
+    t2_txt = texts.get("Phase2_Story.md")
+    if os.path.exists(bj_p):
+        bj_txt = _read(bj_p)
+        if "[Pass 1 작성란]" in bj_txt:
+            res.err("2_Translated_DB/blind_judgment.md still contains unfilled '[Pass 1 작성란]' placeholder (complete Pass 1 before Pass 2)")
+        elif t2_txt and ("블라인드 대조표" not in t2_txt and "블라인드 판단" not in t2_txt):
+            res.err("Phase2_Story.md missing required '[블라인드 대조표]' section despite active Blind 2-Pass (`blind_judgment.md`)")
+
+    # --- [NEW v5.4.1] Opt-In Semiconductor CAPEX Cycle Report Reflection Check (ONLY when semi_capex_enabled=True) ---
+    cx_rpt = (d or {}).get("step1_3_capex_cycle") or {}
+    if isinstance(cx_rpt, dict) and bool(cx_rpt.get("semi_capex_enabled")):
+        stage_tok = str(cx_rpt.get("fab_stage") or "").strip()
+        for rpt_nm in ("Phase1_Report.md", "Phase2_Story.md", "Phase3_DCF.md"):
+            r_txt = texts.get(rpt_nm)
+            if not r_txt:
+                continue
+            has_stage = bool(re.search(r"Stage\s*[0-5]", r_txt, re.IGNORECASE)) or (
+                bool(stage_tok) and stage_tok in r_txt
+            )
+            has_capex = bool(re.search(r"CAPEX|팹\s*건설|순환매|Step\s*1\.3-B", r_txt, re.IGNORECASE))
+            if not has_stage or not has_capex:
+                res.err(
+                    f"{rpt_nm}: semi_capex_enabled=True requires Stage({stage_tok or 'Stage 0~5'}) and CAPEX cycle reflection "
+                    f"(stage_found={has_stage}, capex_found={has_capex})"
+                )
+
 
 def validate_company(folder):
     res = Result(os.path.basename(folder.rstrip("\\/")))
@@ -769,7 +900,7 @@ def diff_json(a_path, b_path, rel_tol=1e-9):
     a, b = _flatten(json.loads(_read(a_path))), _flatten(json.loads(_read(b_path)))
     diffs = []
     for k in sorted(set(a) | set(b)):
-        if k in ("generated_at", "data_quality.status", "ssot_provenance.audited_at") or k.startswith("data_quality."):
+        if k in ("generated_at", "data_quality.status", "ssot_provenance.audited_at") or k.startswith("data_quality.") or k.startswith("anti_bias_audit."):
             continue
         va, vb = a.get(k, "<absent>"), b.get(k, "<absent>")
         if isinstance(va, (int, float)) and isinstance(vb, (int, float)):

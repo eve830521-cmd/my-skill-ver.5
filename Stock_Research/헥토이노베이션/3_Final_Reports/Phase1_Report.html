@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>헥토이노베이션 Phase 1 — Stock Analyzer Report (v5.1)</title>
+    <title>헥토이노베이션 Phase 1 — Stock Analyzer Report (v5.3)</title>
     <style>
     /* Korean Stock Analyzer - Premium PDF Report Stylesheet */
 
@@ -406,111 +406,96 @@ p > em {
     </script>
 </head>
 <body>
-    <h1>🔍 Phase 1: 기업 해독기 — 헥토이노베이션 (214180) (v5.1)</h1>
+    <h1>🔍 Phase 1: 기업 해독기 — 헥토이노베이션 (214180) (v5.3)</h1>
 <blockquote>
-<p><strong>분석완료일</strong>: 2026-11-19
-- <strong>단일 기준 주가 (Single Price Anchor)</strong>: <strong><code>13,100원</code></strong> (SSOT 확정 종가, Phase 1~3 전 과정 100% 동일 고정)
-- <strong>주식수 · 지배주주 귀속률 · 최신 공시 스캔</strong>: 총발행주식수 <strong><code>12,863,433주</code></strong> / 자기주식 <strong><code>279,866주</code></strong>(<code>2.18%</code>, 2026.11.11 129,934주 소각 반영) / 실질 유통주식수 <strong><code>12,583,567주</code></strong> / 지배주주 순이익 귀속률 <strong><code>75.7%</code></strong> / 최신 공시: 제18기 3분기보고서(2026.11.16) 및 3개년 자사주 소각 완료(2026.11.11)</p>
+<p><strong>분석완료일</strong>: 2026-12-26 | <strong>DART 기준 분기</strong>: 2026.3Q <em>(블라인드 2-패스 v5.4 전면 리빌드)</em>
+- <strong>단일 기준 주가 (Single Price Anchor)</strong>: <strong><code>16,680원</code></strong> <em>(SSOT 확정 종가, Phase 1~3 전 과정 동일 고정)</em>
+- <strong>주식수 · 지배주주 귀속률 · 최신 공시 스캔</strong>: 총발행주식 <strong><code>12,863,433주</code></strong> · 자기주식 <strong><code>333,587주(2.59%)</code></strong> · 실질 유통주식 <strong><code>12,529,846주</code></strong> (유통시총 <strong><code>2,090.0억 원</code></strong>) | 지배주주 순이익 귀속률 <strong><code>75.5%</code></strong> | 최신 공시: 제18기 3분기보고서(<code>2026.11.16</code>), 자사주 소각(<code>11.11</code>, <code>129,934주</code>)·장내취득(<code>11.23</code>, <code>128,634주</code>), 배당기준일 <code>12/31</code>(<code>12.02</code>), 최대주주 담보 축소(<code>20261221000190</code>), 임원보상 자사주 처분(<code>20261224000164</code>, <code>15,000주</code>).
+- <strong>3기준점 실적 확정 (<code>2026.3Q</code>)</strong>: ① <strong>QoQ</strong>: 매출 <code>1,028.3억 → 1,088.3억(+5.8%)</code> · OP <code>128.8억 → 152.6억(+18.5%)</code> · OPM <code>12.5% → 14.0%(+1.5%p)</code> · 수정EPS <code>558원 → 794원</code> | ② <strong>YoY 단독</strong>: 매출 <code>+13.8%</code> · OP <code>+4.0%</code> · OPM <code>15.3% → 14.0%(-1.3%p)</code> | ③ <strong>TTM YoY</strong>: 매출 <code>+16.0%</code>(<code>4,228.2억</code>) · OP <code>-1.2%</code>(<code>530.6억</code>) · TTM OPM <code>12.6%(-2.18%p)</code>.
+- <strong>[글로벌 트렌드 매칭]</strong>: <code>N/A — 내수 구독·결제·헬스케어 복합 플랫폼 (디지털자산/스테이블코인 신사업은 단독 매출 미공시로 '0원 격리 콜옵션 · 할증 0%' 처리)</code></p>
 <p>💡 <strong>[핵심 용어 3줄 직관 해설]</strong>
-1. <strong>SOTP (Sum-of-the-Parts, 부분합 가치평가)</strong>: 본업(IT정보서비스·결제·헬스케어) 가치와 비영업자산(부동산 리츠 출자지분·투자조합·금융자산) 가치를 따로 계산해 합산하는 기법으로, 비영업자산 비중이 20%를 넘으면 필수 적용합니다.
-2. <strong>간편현금결제(펌뱅킹) 공통 프레임워크</strong>: 신용카드망이 아닌 은행 계좌이체망을 대형 e-커머스·간편결제 페이사·공공기관에 표준 API 형태로 공급하는 독과점 결제 인프라입니다.
-3. <strong>오너 정규화 FCF (Normalized FCF)</strong>: PG/결제 대행사는 가맹점 정산 예수금 변동으로 보고 현금흐름이 크게 출렁이므로, 이를 제거하고 실질 영업이익 기반으로 회사가 순수하게 벌어들이는 현금창출력을 보수적으로 추정한 지표입니다.</p>
+1. <strong>SOTP (부문별 가치 합산)</strong>: 본업 자산(구독·결제)과 비영업자산(투자지분·리츠 등)의 비중이 20%를 넘을 때, 단순 장부가 착시를 막기 위해 본업과 비영업자산을 분리해 안전할인(30%)을 적용하는 가치평가 방식입니다.
+2. <strong>이론 vs 실측 DOL (영업레버리지)</strong>: 매출이 1% 변할 때 영업이익이 몇 % 변하는지 보여주는 배율로, 고정비 비중이 높은 플랫폼은 매출 확장 시 이익이 가속되나 광고비·수수료 등 변동비율이 상승하면 실제 레버리지가 상쇄됩니다.
+3. <strong>0원 격리 콜옵션</strong>: DART에 단독 매출이 분리 공시되지 않았거나 30% 미만인 신사업(스테이블코인·웹3 지갑 등)은 R&amp;D 비용만 손익에 선반영하고 밸류에이션 멀티플 할증은 <code>0%</code>로 차단하는 보수 원칙입니다.</p>
 </blockquote>
 <hr />
 <h2>1. 비즈니스 모델(BM) 해부 및 밸류체인 구조</h2>
-<p>헥토이노베이션(구 민앤지, 2022년 6월 28일 사명 변경)은 <strong>① 지배회사 본업(IT 정보서비스·모바일 부가서비스·보안/인증 구독)</strong>을 중심으로 <strong>② 상장 종속기업 헥토파이낸셜(지분율 38.50%, 구 세틀뱅크 — 간편현금결제·가상계좌·펌뱅킹·PG)</strong>과 <strong>③ 비상장 종속기업 헥토헬스케어(연결 지분율 58.42%, 구 바이오일레븐 — 프리미엄 프로바이오틱스 '드시모네' 및 이너뷰티 '온리츄얼')</strong>라는 3대 현금창출 축을 보유한 사업지주형 IT 플랫폼 그룹입니다(<code>[헥토이노베이션]반기보고서(2026.08.14).pdf</code>, p.8, p.42).</p>
-<h3>1.1 글로벌 트렌드 3대 게이트 매칭</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">매칭 축</th>
-<th style="text-align: left;">산업 구조 변화</th>
-<th style="text-align: left;">헥토이노베이션 포지션 및 실질 수혜 검증</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>게이트 1: 핀테크 결제 인프라 고도화</strong></td>
-<td style="text-align: left;">대형 커머스·페이사·공공기관의 카드 수수료 절감 및 계좌 기반 즉시결제(Account-to-Account) 확대</td>
-<td style="text-align: left;">헥토파이낸셜이 국내 대형 e-커머스 및 간편결제사 간편현금결제 인프라를 과점하며 경쟁이 아닌 <strong>상생형 인프라 공급자</strong>로 자리매김(<code>[헥토이노베이션]분기보고서(2026.11.16).pdf</code>, p.23).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>게이트 2: 고함량 기능성 헬스케어 프리미엄화</strong></td>
-<td style="text-align: left;">저가 유산균 경쟁 심화 속 식약처 개별인정 원료·임상 기반 고부가 제품으로 수요 이동</td>
-<td style="text-align: left;">헥토헬스케어 '드시모네 4500'(보장균수 4,500억, SCI 논문 250편+)과 신규 이너뷰티 '온리츄얼'을 통해 2025년 매출 <strong>854억 원</strong>(전년 대비 +40% 이상) 역대 최고치 경신(<code>[헥토이노베이션]분기보고서(2026.11.16).pdf</code>, p.23).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>게이트 3: 스테이블코인·VASP 차세대 결제</strong></td>
-<td style="text-align: left;">글로벌 결제망의 디지털자산·스테이블코인 정산 논의 확산</td>
-<td style="text-align: left;">관계기업 <strong>헥토월렛원(지분율 47.15%)</strong>을 통해 지갑·VASP 인프라를 준비 중이나, 현재 P&amp;L 단독 매출 비중이 0%에 수렴하여 <strong>S-Curve 멀티플 할증 0%('0원 무상 콜옵션')</strong>로 엄격 분리 평가.</td>
-</tr>
-</tbody>
-</table>
-<h3>1.2 그룹 밸류체인 및 지배구조도 (Mermaid v10.9.8)</h3>
-<pre><code class="language-mermaid">flowchart TD
-    owner[&quot;최대주주 이경민 39.13% / 프리미어PEF 10.27%&quot;] --&gt; parent[&quot;헥토이노베이션 - IT정보서비스 및 모바일 보안 구독&quot;]
-    parent --&gt; fin[&quot;헥토파이낸셜 38.50% - 코스닥 상장&quot;]
-    parent --&gt; health[&quot;헥토헬스케어 58.42% - 비상장 종속&quot;]
-    parent --&gt; data_sub[&quot;헥토 100% / 헥토미디어 97.21% / 헥토데이터 92.88%&quot;]
-    parent --&gt; wallet[&quot;헥토월렛원 47.15% - 관계기업 및 0원 콜옵션&quot;]
-    parent --&gt; reits[&quot;펨코오피스제10호 리츠 등 비영업투자자산&quot;]
-    fin --&gt; fin_bm[&quot;간편현금결제 / 가상계좌 / 펌뱅킹 / PG / 헥토엔링크&quot;]
-    health --&gt; health_bm[&quot;드시모네 4500 / 구강 및 여성유산균 / 온리츄얼&quot;]
-    fin_bm --&gt; end_user[&quot;대형 e-커머스 / 페이사 / 공공기관 / 일반 소비자&quot;]
-    health_bm --&gt; end_user
-    parent --&gt; end_user
+<p>헥토이노베이션(구 민앤지)은 <strong>① 본사(별도) IT정보서비스·보안 구독 플랫폼</strong>, <strong>② 상장 종속기업 ㈜헥토파이낸셜(지분율 <code>38.50%</code>, 장부가 <code>445.8억 원</code>) 중심의 핀테크·전자결제(PG·간편현금결제·가상계좌·펌뱅킹) 인프라</strong>, <strong>③ 종속기업 ㈜헥토헬스케어(지분율 <code>55.85%</code>, 장부가 <code>631.2억 원</code>) 중심의 프리미엄 프로바이오틱스('드시모네')·이너뷰티('온리츄얼') 헬스케어 커머스</strong> 3대 축으로 구성된 복합 플랫폼 지주·사업회사다(<code>[헥토이노베이션]분기보고서(2026.11.16).pdf</code> p.84).</p>
+<ul>
+<li><strong>수익 창출 구조</strong>:</li>
+<li><strong>IT정보서비스(본사)</strong>: 통신 3사·금융권 본인인증 및 제휴 채널을 통해 유입되는 월정액 생활·금융·보안 부가서비스 구독료가 핵심 캐시카우다. 단, 최근 공격적인 신규 서비스·앱 마케팅 확대(9M26 별도 광고선전비 <code>313.2억 원</code>, 전년 동기 <code>205.8억 원</code> 대비 <code>+52.2%</code>, <code>분기보고서(2026.11.16).pdf</code> p.93)와 공정거래위원회 다크패턴 통합 가이드라인(<code>DR:P1202612261011-A48</code>, Verified S) 시행으로 구독 유지율과 고객획득비용(CAC) 통제가 핵심 과제로 부상했다.</li>
+<li><strong>핀테크(헥토파이낸셜)</strong>: 대형 플랫폼·이커머스·금융권 대상 간편현금결제·PG·가상계좌·펌뱅킹 결제망을 운영하며 거래액(TPV) 기반 수수료를 수취한다(<code>DR:P1202612261011-A30</code>, Verified B: 9M26 매출 <code>1,602억 원</code>, <code>+17.6% YoY</code>, OP <code>185억 원</code>, <code>+54.4% YoY</code>, OPM <code>11.5%</code>; 3Q26 단독 매출 <code>526억 원</code>, OP <code>48억 원</code>, OPM <code>9.1%</code>). 다만 2026년 하반기 PG 하위가맹점 <code>92.0%</code> 우대수수료율 적용(<code>DR:P2202612261024-C75</code>, Verified S) 및 <code>2026.12.17</code> 개정 전자금융거래법 시행(PG 정산자금 <code>60%→80%→100%</code> 외부관리 의무화, <code>DR:P2202612261024-C49</code>, Verified S)이라는 제도적 제약에 직면해 있다.</li>
+<li><strong>헬스케어(헥토헬스케어) 및 기타 계열</strong>: 프리미엄 유산균 '드시모네'·'온리츄얼' 온·오프라인 유통과 모바일상품권 계열사 ㈜헥토엔링크(2026년 7월 ㈜허니콘 흡수합병), 신규 종속기업 ㈜마핀(<code>100%</code>, 취득원가 <code>6.0억 원</code>) 및 관계기업 ㈜헥토월렛원(<code>25.14%</code>, <code>8.7억 원</code>)·㈜펨코오피스제10호 리츠(<code>16.67%</code>, <code>177.3억 원</code>) 등을 영위한다(<code>분기보고서(2026.11.16).pdf</code> p.84, p.97).</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph SG1[&quot;전방 채널 및 규제 환경&quot;]
+        CH1[&quot;통신 3사 · 금융권 제휴채널&quot;]
+        CH2[&quot;이커머스 · 대형 플랫폼 가맹점&quot;]
+        REG[&quot;규제 게이트: 공정위 다크패턴 / 전금법 외부관리 60% / PG 우대수수료 92%&quot;]
+    end
+
+    subgraph SG2[&quot;헥토이노베이션 3대 사업 축 (연결 TTM 매출 4,228억 · OP 531억)&quot;]
+        B1[&quot;본사: IT정보서비스 · 보안 구독 (별도 광고비 9M26 313억)&quot;]
+        B2[&quot;헥토파이낸셜 38.5%: 간편현금결제 · PG · 가상계좌 (9M26 OP 185억)&quot;]
+        B3[&quot;헥토헬스케어 55.9%: 드시모네 · 온리츄얼 커머스&quot;]
+        B4[&quot;신사업 콜옵션: 헥토월렛원 25.1% · 웹3/스테이블코인 (할증 0%)&quot;]
+    end
+
+    subgraph SG3[&quot;재무 · 자본배분 귀결&quot;]
+        FIN1[&quot;연결 TTM OPM 12.6% (과거중위 17.4% 대비 -4.9%p)&quot;]
+        FIN2[&quot;지배주주 귀속률 75.5% · 순현금 711.7억 · 비영업자산 854.4억&quot;]
+        FIN3[&quot;SOTP 분리평가 발동 · 주주환원 TSR 26.5% · 리츠 풋옵션 480억 감시&quot;]
+    end
+
+    CH1 --&gt;|&quot;월정액 구독 유입&quot;| B1
+    CH2 --&gt;|&quot;결제 TPV 수수료&quot;| B2
+    REG --&gt;|&quot;구독 해지 용이화 · PG 정산 규제&quot;| B1
+    REG --&gt;|&quot;수수료율·예수금 운용 제약&quot;| B2
+    B1 --&gt;|&quot;고수익 캐시카우&quot;| FIN1
+    B2 --&gt;|&quot;외형 성장 · 비지배 61.5%&quot;| FIN1
+    B3 --&gt;|&quot;브랜드 매출 · 마케팅비&quot;| FIN1
+    B4 -.-&gt;|&quot;R&amp;D 선반영 · 0원 격리&quot;| FIN2
+    FIN1 --&gt; FIN2
+    FIN2 --&gt; FIN3
 </code></pre>
-<h3>1.3 Argon 4단계 공정·인프라 엔지니어링 인과 사슬 (Engineering-to-Earnings Causal Chain)</h3>
-<p>결제망 및 보안·인증 인프라는 제조업의 설비 공정과 동일하게 높은 시스템 안정성과 금융당국·은행권 연동 규격이 진입장벽으로 작동합니다.
-1. <strong>[Step E1 — 시스템·인프라 메커니즘 정의]</strong>: 헥토파이낸셜은 <strong>금융VAN사 중 유일하게 은행 시스템을 직접 운영</strong>하며 국내 최초로 지자체 간 실시간 송수신이 가능한 G-banking 시스템을 국내 A은행과 개발·구축했습니다. 또한 펌뱅킹 연동 기능을 표준화한 <strong>공통 프레임워크(Common Framework)</strong>를 설계해 e-커머스 가맹점뿐 아니라 코레일·KT·조폐공사·제로페이 등 공공기관까지 단일 아키텍처에 수용합니다(<code>[헥토이노베이션]분기보고서(2026.11.16).pdf</code>, p.23).
-2. <strong>[Step E2 — 기술적 병목 및 인허가·품질(Qual) 장벽 도출]</strong>: 대규모 결제 시스템은 단 1초의 장애도 대형 커머스의 매출 중단으로 직결되므로, 시중은행 전산망 직접 운영 트랙레코드와 금융결제원·통신 3사 보안 인허가, 대형 플랫폼 결제망 검증을 거치는 데 후발주자 기준 최소 24개월 이상의 전환 비용(Switching Cost)이 발생합니다.
-3. <strong>[Step E3 — 거래량(Q) 연동 및 과금 시차 매핑]</strong>: 초기 공통 프레임워크 구축 완료 이후에는 신규 가맹점·페이사 온보딩 시 추가 CapEx 부담이 미미하며, 결제 거래 건수(Q)와 가맹점 거래액(GMV) 증가가 수수료 매출로 즉시 전이되는 고정비 레버리지 구조를 갖습니다.
-4. <strong>[Step E4 — DART 영업이익률(OPM) 레버리지 및 마진 믹스 연결]</strong>: 본사 구독형 IT서비스와 헥토파이낸셜 가상계좌·간편현금결제는 높은 공헌이익률을 제공하지만, 최근 저마진 PG·상품권 유통(헥토엔링크, 구 엠트웰브+허니콘 흡수합병) 및 헥토헬스케어 마케팅비·대손충당금 확대가 믹스에 섞이면서 연결 OPM이 과거 중위 <strong>17.5%</strong>에서 현재 <strong>12.8%(-4.7%p)</strong>로 하락한 레짐 변화가 확인됩니다.</p>
+<h3>⚙️ Argon 4단계 플랫폼·결제 인프라 인과 사슬</h3>
+<ol>
+<li><strong>[Step E1 — 인프라·서비스 메커니즘]</strong>: 통신사 과금·본인인증 API 연동 기반의 자동 과금 구독 플랫폼과, 은행 펌뱅킹·카드 VAN·PG 정산망을 통합 처리하는 실시간 전자지급결제 스위칭 구조로 작동한다.</li>
+<li><strong>[Step E2 — 라이선스·규제 병목]</strong>: 금융결제원·전자금융업 인허가 및 통신 3사 제휴 연동은 신규 진입장벽으로 작동하나, 동시에 2026년 시행된 개정 전금법(<code>DR:P2202612261024-C49</code>)·PG 우대수수료(<code>DR:P2202612261024-C75</code>)·다크패턴 규제(<code>DR:P1202612261011-A48</code>)가 기존 초과수익(Rent)을 잠식하는 양면성을 지닌다.</li>
+<li><strong>[Step E3 — 비용·정산 시차]</strong>: 광고선전비(CAC)와 외주·수수료비용은 분기 즉시 판관비로 선반영되는 반면, 구독 유지기간(LTV) 확장 및 간편현금결제 가맹점 정착은 2~4분기 시차를 두고 매출·마진에 귀결된다.</li>
+<li><strong>[Step E4 — DART 영업레버리지 귀결]</strong>: 외형(TTM 매출 <code>+16.0% YoY</code>)은 확대되었으나 수수료비용(<code>+19.0%</code>)과 광고선전비(<code>+40.4%</code>) 증가가 고정비 레버리지를 상쇄하면서 TTM 영업이익은 <code>-1.2% YoY</code>(<code>530.6억 원</code>)로 정체되었다(<code>DR:P2202612261024-C19</code>, <code>DR:P2202612261024-C23</code>).</li>
+</ol>
 <hr />
 <h2>2. 주요 제품별 매출 구성 및 [Step 1.2] S-Curve 10% 변곡점 · 3축 구조적 병목 · 리드타임 진단</h2>
-<h3>2.1 사업부문별 구조 및 신기술 매출 익스포저 산출표</h3>
+<h3>2.1 S-Curve 신기술 테마 매출 익스포저 산출표 (0원 격리 원칙 적용)</h3>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">사업부문 (주력 법인)</th>
-<th style="text-align: left;">핵심 제품 / 서비스</th>
-<th style="text-align: left;">매출·수익 성격</th>
-<th style="text-align: center;">신기술(스테이블코인/VASP) 단독 매출 비중</th>
-<th style="text-align: left;">밸류에이션 처리 원칙</th>
+<th style="text-align: left;">신기술·신사업 테마</th>
+<th style="text-align: center;">DART 단독 매출 공시 여부</th>
+<th style="text-align: center;">DART 실측 매출 비중</th>
+<th style="text-align: left;">밸류에이션 처리 원칙 (v5.3)</th>
+<th style="text-align: left;">비고 및 근거</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>IT 정보서비스 (헥토이노베이션 본사)</strong></td>
-<td style="text-align: left;">통신 3사 제휴 보안·인증·생활구독 부가서비스</td>
-<td style="text-align: left;">초고마진 월정액 구독(Cash Cow)</td>
-<td style="text-align: center;"><code>0.0%</code></td>
-<td style="text-align: left;">본업 핵심 가치 반영</td>
+<td style="text-align: left;"><strong>스테이블코인 / 웹3 지갑 (헥토월렛원 등)</strong></td>
+<td style="text-align: center;"><strong>미공시 (단독 구분 없음)</strong></td>
+<td style="text-align: center;"><strong><code>0.0%</code></strong></td>
+<td style="text-align: left;"><strong>0원 격리 콜옵션 (R&amp;D 선반영 · 할증 0%)</strong></td>
+<td style="text-align: left;">관계기업 헥토월렛원 지분 <code>25.14%</code>(본사 장부가 <code>8.7억 원</code>, 2028년 개별 OP 연동 풋/콜옵션, <code>분기보고서(2026.11.16).pdf</code> p.84, p.97). 단독 매출 <code>&lt;30%</code>로 S-Curve 멀티플 할증 <code>0%</code> 강제 차단.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>핀테크·결제 (헥토파이낸셜 등)</strong></td>
-<td style="text-align: left;">간편현금결제, 가상계좌, 펌뱅킹, PG, 모바일상품권(헥토엔링크)</td>
-<td style="text-align: left;">거래량 연동 수수료 (B2B 인프라)</td>
-<td style="text-align: center;"><code>0.0%</code> (미공시)</td>
-<td style="text-align: left;">본업 핵심 가치 반영 (상장 자회사 지배귀속률 75.7% 차감)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>헬스케어 (헥토헬스케어 등)</strong></td>
-<td style="text-align: left;">드시모네 4500, 구강/여성유산균, 이너뷰티 '온리츄얼'</td>
-<td style="text-align: left;">2025년 매출 854억 원(+40%+), 브랜드 B2C</td>
-<td style="text-align: center;"><code>0.0%</code></td>
-<td style="text-align: left;">본업 성장 동력 반영</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>신사업 (헥토월렛원 등)</strong></td>
-<td style="text-align: left;">VASP·디지털자산 지갑·스테이블코인 정산 인프라</td>
-<td style="text-align: left;">관계기업(지분 47.15%), 초기 투자 단계</td>
-<td style="text-align: center;"><strong><code>0.0%</code> (30% 미달·단독 미공시)</strong></td>
-<td style="text-align: left;"><strong>🚨 Zone D '0원 무상 콜옵션' (할증 0% 강제 차단)</strong></td>
+<td style="text-align: left;"><strong>주력 본업 (IT정보서비스 · 핀테크 · 헬스케어)</strong></td>
+<td style="text-align: center;"><strong>연결 주력 사업</strong></td>
+<td style="text-align: center;"><strong><code>100.0%</code></strong></td>
+<td style="text-align: left;"><strong>본업 SOTP 정상 평가 (병목 B등급)</strong></td>
+<td style="text-align: left;">연결 TTM 매출 <code>4,228.2억 원</code>(YoY <code>+16.0%</code>, <code>DR:P2202612261024-C19</code>), 헥토파이낸셜 9M26 연결 매출 <code>1,602억 원</code>(<code>DR:P1202612261011-A30</code>).</td>
 </tr>
 </tbody>
 </table>
-<h3>📌 [코드 자동 생성 1-B] Step 1.2 S-Curve 10% 변곡점 · 3축 구조적 병목(Capa·기술·특허) · 리드타임 &amp; Step 1.8 K-주주환원 진단표 (v5.0)</h3>
+<h3>📌 [코드 자동 생성 1-B] Step 1.2 S-Curve 10% 변곡점 · 3축 구조적 병목(Capa·기술·특허) · 리드타임 &amp; Step 1.8 K-주주환원 진단표 (v5.3)</h3>
 <table>
 <thead>
 <tr>
@@ -522,7 +507,7 @@ p > em {
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>① 전방 시장 침투율 (10% 변곡점 여부)</strong></td>
-<td style="text-align: left;">1차 침투율 <strong><code>0.0%</code></strong> (<code>Zone D [무상 콜옵션/비해당 — 단독매출 30% 미달·미공시로 침투율(0.0%/0.0%) 할증 0% 차단]</code>)</td>
+<td style="text-align: left;">1차 침투율 <strong><code>0.0%</code></strong> (<code>Zone D [0원 격리 콜옵션(R&amp;D 선반영)/비해당 — 단독매출 30% 미달·미공시로 침투율(0.0%/0.0%) 할증 0% 차단]</code>)</td>
 <td style="text-align: left;">📌 <strong>확산/성숙 구간 진행</strong> (3축 통합 Base <code>×1.00</code> / Bull <code>×1.00</code>)</td>
 </tr>
 <tr>
@@ -532,8 +517,8 @@ p > em {
 </tr>
 <tr>
 <td style="text-align: left;"><strong>②-B 기술격차 해자 (OPM/수율/단가결정력)</strong></td>
-<td style="text-align: left;">현 OPM <strong><code>12.8%</code></strong> — N/A</td>
-<td style="text-align: left;">고마진 가격전가력(Pricing Power) 점검</td>
+<td style="text-align: left;">현 OPM <strong><code>12.6%</code></strong> — N/A</td>
+<td style="text-align: left;">고마진 가격전가력(Pricing Power · FX 중립 점검)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>②-C 원천특허 · 글로벌 벤더 퀄(Qual) 락인</strong></td>
@@ -543,7 +528,7 @@ p > em {
 <tr>
 <td style="text-align: left;"><strong>③ 병목 해소 예상 소요기간 (Lead Time)</strong></td>
 <td style="text-align: left;"><strong><code>B등급</code></strong> (해소 리드타임 <strong><code>9개월</code></strong>)</td>
-<td style="text-align: left;">금융결제원·통신사 보안 인허가 및 대형 플랫폼 결제망 연동에 24개월+ 진입장벽 (PEG 계수 <code>0.80</code>)</td>
+<td style="text-align: left;">금융결제원·통신사 보안 인허가 및 대형 플랫폼 결제망 연동에 24개월+ 진입장벽 · 근거: <code>3Q26 분기보고서 및 DR:P2202612261024-C75(PG 하위가맹점 92.0% 우대수수료율)·DR:P1202612261011-A48(다크패턴 규제)·DR:P2202612261024-C49(전금법 PG외부관리 60%→100%)</code> (PEG 계수 <code>0.80</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>③-B S-Curve 3대 매도·디레이팅 시그널</strong></td>
@@ -552,35 +537,36 @@ p > em {
 </tr>
 <tr>
 <td style="text-align: left;"><strong>④-A K-주주환원 (배당 · TSR · 분리과세)</strong></td>
-<td style="text-align: left;">DPS <strong><code>500원</code></strong> (배당수익률 <strong><code>3.82%</code></strong> / 성향 <code>20.6%</code> / TSR <code>30.3%</code>)</td>
+<td style="text-align: left;">DPS <strong><code>500원</code></strong> (배당수익률 <strong><code>2.98%</code></strong> / 성향 <code>20.6%</code> / TSR <code>26.5%</code>)</td>
 <td style="text-align: left;">⚪ 배당소득 분리과세 미해당 (배당성향 20.6% &lt; 25%)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>④-B 자사주 · 환원절벽 · 메자닌(CB/BW)</strong></td>
-<td style="text-align: left;">자사주 <strong><code>279,866주</code></strong> (<code>2.18%</code>) / 미상환 메자닌 <strong><code>0.0억</code></strong> (희석 <code>0.0%</code>)</td>
-<td style="text-align: left;">🟢 정상 (현재 자기주식 279,866주 [2.18%] 보유 — 소각 전환 여부 모니터링) / 🟢 청정 (미상환 CB/BW/EB 잠재 희석 0%)</td>
+<td style="text-align: left;">자사주 <strong><code>333,587주</code></strong> (<code>2.59%</code>) / 미상환 메자닌 <strong><code>0.0억</code></strong> (희석 <code>0.0%</code>)</td>
+<td style="text-align: left;">🟢 정상 (현재 자기주식 333,587주 [2.59%] 보유 — 소각 전환 여부 모니터링) / 🟢 청정 (미상환 CB/BW/EB 잠재 희석 0%)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>④-C 지배구조 · 내부거래 · 거버넌스 (Step 1.8)</strong></td>
 <td style="text-align: left;">특수관계인 거래 <strong><code>19.8억</code></strong></td>
-<td style="text-align: left;">🟢 양호 (유의미한 오너 개인회사 사익편취 내부거래 미감지 [19.8억 원]) — 최대주주 이경민 39.13%(담보 2.67%), 상장 자회사 헥토파이낸셜(38.50%) 중복상장(지배귀속률 75.5% 반영) 및 3개년 자사주 소각 계획(2026.11.11 129,934주 소각) 완수 후 FY27~ 신규 환원정책 갱신 모니터링 (<code>kgov_mult = ×1.0000</code>)</td>
+<td style="text-align: left;">🟢 양호 (유의미한 오너 개인회사 사익편취 내부거래 미감지 [19.8억 원]) — 최대주주 이경민 39.52%(특수관계인 포함 39.77%, 2026.12.21 DART 20261221000190·담보 1.46%/187,300주 축소), 2대주주 프리미어PEF 10.27%, 상장 자회사 헥토파이낸셜(38.50%) 중복상장(지배귀속률 75.5% 반영), 2026.11.11 129,934주 소각·11.23 128,634주 매입개시·12.24 임원보상 15,000주 처분 후 자사주 333,587주(2.59%, DART 20261224000164) (<code>kgov_mult = ×1.0000</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>⑤ 레드팀 역산 Capa 천장 검증 (Red-Team)</strong></td>
-<td style="text-align: left;">대안 A 내재 영업이익: Base <strong><code>370.1억</code></strong> / Bull <strong><code>336.5억</code></strong></td>
+<td style="text-align: left;">대안 A 연간 내재 영업이익: Base <strong><code>386.6억</code></strong> / Bull <strong><code>406.1억</code></strong></td>
 <td style="text-align: left;">🟢 물리적 Capa 한계 내 달성 가능</td>
 </tr>
 </tbody>
 </table>
-<h3>2.2 Step 1.2 4대 질문 및 3대 매도·디레이팅 시그널 해독</h3>
+<h3>🔍 Step 1.2 4대 핵심 질문 및 매도·디레이팅 시그널 해독</h3>
 <ol>
-<li><strong>전방 시장 S-Curve 10% 변곡점 통과 여부</strong>: 시장이 테마로 반응하는 스테이블코인·가상자산 결제 영역은 DART 재무제표상 단독 매출이 미공시(비중 <code>0.0%</code>) 상태이므로, 원칙 4 및 원칙 15에 따라 <strong>Zone D('0원 무상 콜옵션')</strong>로 분류하여 S-Curve 할증을 <code>×1.00</code>(0%)으로 강제 차단합니다.</li>
-<li><strong>3축 구조적 병목 및 리드타임 판독</strong>: 소프트웨어·결제 인프라 특성상 물리적 공장 가동률 병목은 존재하지 않으나(가동률 <code>0.0%</code> 표시), 은행권 직접 시스템 운영·통신 3사 제휴 구독망·식약처 개별인정 원료(드시모네)가 방어적 진입장벽을 형성합니다. 다만 코드 기준 병목 해소 리드타임은 <strong>B등급(9개월, PEG 계수 0.80)</strong>으로 보수적 평가되어 과도한 성장 프리미엄 부여를 차단합니다.</li>
-<li><strong>3대 매도·디레이팅 시그널 진단</strong>: ① 쇼티지 해소(해당 없음), ② 침투율 ≥25% + YoY 급락/QoQ -15% 이하 3중 교차검증(2026.2Q 영업이익 QoQ <code>-11.5%</code>로 <code>-15%</code> 임계치 미도달), ③ 확정된 정책·보조금 축소 역풍(미감지)으로 현재 <strong>매도·디레이팅 시그널은 미발동(<code>🟢 정상 평가</code>)</strong> 상태입니다. 다만 차기 분기 영업이익이 <code>109.5억 원</code> 미만(QoQ -15% 초과 하락)으로 떨어질 경우 즉각 경보가 발동됩니다.</li>
+<li><strong>10% 변곡점 진입 여부</strong>: <strong>비해당(<code>Zone D</code>, 할증 <code>0%</code>)</strong>. 스테이블코인·웹3 지갑은 DART 단독 매출이 미공시되어 있어 <code>No-Source-No-Boost</code> 원칙상 멀티플 할증을 전액 차단하고 <strong>0원 격리 콜옵션</strong>으로 분리한다.</li>
+<li><strong>3축 구조적 병목 실체</strong>: 통신 3사·금융권 연동 및 펌뱅킹 결제망은 기존 라이선스 해자이나, ① PG 하위가맹점 <code>92.0%</code> 우대수수료율 적용(<code>DR:P2202612261024-C75</code>), ② 공정위 다크패턴 13개 유형 통합 가이드라인·1클릭 해지 권고(<code>DR:P1202612261011-A48</code>), ③ 개정 전금법 PG 정산자금 외부관리 <code>60%→100%</code> 의무화(<code>DR:P2202612261024-C49</code>)가 가격결정력과 초과수익 방어력을 제약하므로 병목 등급을 <strong><code>B등급(해소 리드타임 9개월)</code></strong>으로 보수 하향 적용했다(<code>sc_bn_mult = ×1.00</code>).</li>
+<li><strong>3대 매도·디레이팅 시그널</strong>: 현재 SSOT 코드상 S-Curve 할증 자체가 <code>0%</code>이고 3Q26 단독 OP가 QoQ <code>+18.5%</code> 반등해 기계적 매도 시그널은 미발동 상태이나, <strong>향후 4Q26~1Q27 공시에서 전금법 60% 외부관리 및 다크패턴 가이드라인 적용으로 본사 별도 구독 매출 역성장 또는 PG 수수료 마진 급락이 확정될 경우 즉시 <code>--policy-headwind</code> 디레이팅 발동 대상</strong>으로 감시한다.</li>
+<li><strong>레드팀 Capa 천장 검증</strong>: 대안 A 연간 내재 영업이익은 Base <strong><code>386.6억 원</code></strong>, Bull <strong><code>406.1억 원</code></strong>으로 현행 TTM 영업이익(<code>530.6억 원</code>)을 크게 하회하므로 물리적·운영적 달성 가능성은 100% 통과한다.</li>
 </ol>
 <hr />
 <h2>3. 재무 건전성 및 [Step 1.5] 장부가(Book Value) 해부 &amp; SOTP 20% 분리 게이트</h2>
-<h3>📌 [코드 자동 생성 1] SOTP 장부 분해 &amp; 4대 레짐 체크 요약표</h3>
+<h3>📌 [코드 자동 생성 1] SOTP 장부 분해 &amp; 4대 레짐 · 3기준점 실적 요약표</h3>
 <table>
 <thead>
 <tr>
@@ -591,28 +577,38 @@ p > em {
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>단일 기준 주가 (Anchor Price)</strong></td>
-<td style="text-align: left;"><strong><code>13,100원</code></strong></td>
-<td style="text-align: left;">전 Phase 1~3 100% 동일 고정</td>
+<td style="text-align: left;"><strong>단일 기준 주가 / DART 기준 분기</strong></td>
+<td style="text-align: left;"><strong><code>16,680원</code></strong> (DART 확정: <strong><code>2026.3Q</code></strong>)</td>
+<td style="text-align: left;">전 Phase 1~3 및 타 시스템 교차 대조 기준</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>지배주주 순이익 귀속률</strong></td>
-<td style="text-align: left;"><strong><code>75.7%</code></strong></td>
+<td style="text-align: left;"><strong><code>75.5%</code></strong></td>
 <td style="text-align: left;">비지배지분 차감 완료</td>
 </tr>
 <tr>
+<td style="text-align: left;"><strong>Section 2 가치함정 · 적용 밴드 판정</strong></td>
+<td style="text-align: left;"><strong>[적용: 3Y]</strong> 3Y PBR p20 <code>0.77x</code>~p65 <code>0.93x</code>~p90 <code>1.04x</code></td>
+<td style="text-align: left;">[참고 5Y] 5Y(60M) PBR p20 <code>0.82x</code>~중위 <code>0.95x</code>~p90 <code>1.25x</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Section 2 사이클 위치 (수준 분리)</strong></td>
+<td style="text-align: left;">매출 5Y중위×1.43배 · OP 5Y중위×1.27배 · EPS 5Y중위×1.00배 · 5Y PBR 백분위 28%</td>
+<td style="text-align: left;"><strong>🟡 사이클 중간 궤도 (5년 중위권)</strong> (기울기와 독립 표시)</td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong>Step 1.5 비영업자산 비중 (SOTP 20% 룰)</strong></td>
-<td style="text-align: left;">장부 대비 <strong><code>37.4%</code></strong> / 시총 대비 <strong><code>51.8%</code></strong></td>
-<td style="text-align: left;">🚨 <strong>SOTP 분리 평가 발동</strong> (본업BPS 11,345원)</td>
+<td style="text-align: left;">장부 대비 <strong><code>36.0%</code></strong> / 시총 대비 <strong><code>40.9%</code></strong></td>
+<td style="text-align: left;">🚨 <strong>SOTP 분리 평가 발동</strong> (본업BPS 12,112원)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Step 1.5 본업 이익 유지력 (Core ROIC)</strong></td>
-<td style="text-align: left;">TTM 영업이익 <strong><code>524.7억</code></strong> (NOPAT <strong><code>409.3억</code></strong>)</td>
+<td style="text-align: left;">TTM 영업이익 <strong><code>530.6억</code></strong> (NOPAT <strong><code>413.8억</code></strong>)</td>
 <td style="text-align: left;">✅ <strong>본업 이익 유지 견고</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Step 2.0 4대 레짐 변화 체크</strong></td>
-<td style="text-align: left;">③ 비영업자산레짐(비영업자산 비중 51.8% ≥ 20% — 명목 PBR 저평가 착시 주의) / ④ 사업구성레짐(OPM 과거중위 17.5% → 현재 12.8%, -4.7%p [본업 마진 훼손/경쟁 심화])</td>
+<td style="text-align: left;">③ 비영업자산레짐(비영업자산 비중 40.9% ≥ 20% — 명목 PBR 저평가 착시 주의) / ④ 사업구성레짐(OPM 과거중위 17.4% → 현재 12.5%, -4.9%p [본업 마진 훼손/경쟁 심화])</td>
 <td style="text-align: left;">🔄 <strong>레짐 변화 반영 필수</strong></td>
 </tr>
 <tr>
@@ -621,188 +617,310 @@ p > em {
 <td style="text-align: left;">🟢 <strong>정상 멀티플 적용</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>직전 분기 대비 (QoQ) 실적 추이</strong></td>
-<td style="text-align: left;">[2026.1Q → 2026.2Q] 매출액 1,123.2억→1,028.3억(QoQ -8.4%)</td>
-<td style="text-align: left;">영업이익 145.6억→128.8억(QoQ -11.5%)</td>
+<td style="text-align: left;"><strong>3기준점 실적 ① 직전 분기 대비 (QoQ)</strong></td>
+<td style="text-align: left;">[2026.2Q → 2026.3Q] 매출액 1,028.3억→1,088.3억(QoQ +5.8%)</td>
+<td style="text-align: left;">영업이익 128.8억→152.6억(QoQ +18.5%)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>가설 반증 임계치 (Kill-Switch)</strong></td>
-<td style="text-align: left;"><strong>차기 분기 영업이익 &lt; 109.5억 원(직전분기 대비 -15% 하회) 또는 분기 지배주주 EPS &lt; 446원 기록 시 핵심 가설 즉시 [약화] 강등</strong></td>
-<td style="text-align: left;">미달 시 가설 즉시 [약화] 강등</td>
+<td style="text-align: left;"><strong>3기준점 실적 ② 전년 동기 대비 (YoY 단독)</strong></td>
+<td style="text-align: left;">[2025.3Q → 2026.3Q] 매출 956.3억→1,088.3억(YoY +13.8%)</td>
+<td style="text-align: left;">영업이익 146.8억→152.6억(YoY +4.0%)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3기준점 실적 ③ 최근 4분기 누적 (TTM YoY)</strong></td>
+<td style="text-align: left;">TTM 매출 YoY +16.0%</td>
+<td style="text-align: left;">TTM 영업이익 YoY -1.2%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>가설 반증 임계치 (2단 Kill-Switch)</strong></td>
+<td style="text-align: left;"><strong>① [1순위 선행 KPI] IT정보서비스(별도)·간편현금결제 매출 YoY +10% 이상 · 광고선전비율 &lt;= 14.0% · 분기 대손상각비 &lt;= 30억 · 연결 OPM &gt;= 12.0% 유지 (전금법 PG외부관리 60%·공정위 다크패턴 이행 영향 점검) 임계치 이탈 시 우선 경보 / ② [2순위 실적 하한] 2개 분기 합 영업이익 &lt; 239.2억 (또는 단일 분기 &lt; 129.7억 · 지배주주 EPS &lt; 635원) 기록 시 핵심 가설 즉시 [약화] 강등 [※ Base 연내재 OP 분기평균(96.7억) 대비 단일분기 하한(129.7억) 초과 ➔ Base 정합 단일분기 하한(82.2억) 또는 2분기 합(239.2억) 우선 적용]</strong></td>
+<td style="text-align: left;">1순위 선행 KPI 우선 · 2순위 실적 하한 미달 시 <code>[약화]</code></td>
 </tr>
 </tbody>
 </table>
-<h3>3.1 재무상태표 핵심 항목 및 순현금·비영업자산 SOTP 분해</h3>
+<h3>🔍 Step 1.5 장부가(Book Value) 해부 및 재무 건전성 핵심 점검</h3>
 <ul>
-<li><strong>유통시가총액 vs 실질 기업가치(EV)</strong>: 단일 기준 주가 <code>13,100원</code> × 실질 유통주식수 <code>12,583,567주</code> 기준 유통시총은 <strong><code>1,648.5억 원</code></strong>입니다. 여기서 순차입금 <strong><code>-711.7억 원</code></strong>(즉, 순현금 <strong><code>711.7억 원</code></strong>)을 반영한 실질 기업가치(EV)는 <strong><code>936.8억 원</code></strong>에 불과합니다.</li>
-<li><strong>Step 1.5 SOTP 20% 분리 게이트 발동</strong>: 연결 재무상태표 내 투자부동산·관계기업 출자지분(펨코오피스제10호위탁관리부동산투자회사, 헥토콘 1·2호 투자조합, 단순투자 12개사 등 — 2025년 말 타법인출자 총 장부가액 <code>1,584.6억 원</code> 중 경영참여 <code>1,248.4억 원</code>·단순투자 <code>336.2억 원</code>, <code>[헥토이노베이션]사업보고서(2026.03.19).pdf</code>, p.284) 및 장기금융자산 등 비영업자산 합계가 장부가 대비 <strong><code>37.4%</code></strong>, 시총 대비 <strong><code>51.8%</code></strong>에 달합니다.</li>
-<li>이에 따라 단순 연결 PBR 적용을 금지하고, 비영업자산 안전가치(<strong><code>598.1억 원</code></strong>, 할인율 적용 후)를 별도 분리하여 <strong>본업 기업가치(Core EV) <code>338.7억 원</code></strong>과 <strong>본업 BPS <code>11,345원</code></strong>을 산출해 Phase 3 목표주가 산식에 직결합니다.</li>
-<li><strong>본업 이익 유지력(Core ROIC) 판정</strong>: TTM 연결 영업이익 <strong><code>524.7억 원</code></strong>, 지배귀속률(<code>75.7%</code>) 및 법인세 반영 <strong>NOPAT <code>409.3억 원</code></strong>으로, 시총의 절반 이상이 순현금과 비영업자산으로 채워진 상태에서도 본업 현금창출력이 매우 견고합니다(<code>✅ 본업 이익 유지 견고</code>).</li>
+<li><strong>SOTP 20% 분리 게이트 발동</strong>: 연결 지배주주지분 <strong><code>2,372.0억 원</code></strong>(BPS <strong><code>18,931원</code></strong>) 중 관계기업 투자주식(펨코오피스제10호 리츠 본사 <code>177.3억 원</code>, 헥토월렛원 <code>8.7억 원</code>, 투자조합 등)·비영업 금융투자자산 합계가 <strong><code>854.4억 원</code></strong>으로 장부가 대비 <strong><code>36.0%</code></strong>, 유통시총(<code>2,090.0억 원</code>) 대비 <strong><code>40.9%</code></strong>에 달한다(<code>valuation_metrics.json</code>). 이에 30% 안전할인을 적용한 비영업자산 인정가치 <strong><code>598.1억 원</code></strong>과 <strong>본업 BPS <code>12,112원</code></strong>을 분리해 Phase 3 적정주가 산식에 직결한다.</li>
+<li><strong>순현금 및 결제대행 예수금 착시 경계</strong>: SSOT 기준 실질 순차입금은 <strong><code>-711.7억 원</code>(순현금 <code>711.7억 원</code>)</strong>으로 재무 버퍼가 탄탄하나, 종속기업 헥토파이낸셜의 연결 현금성자산 중 상당 부분은 <strong>가맹점 정산용 예수금</strong>이다. 특히 <code>2026.12.17</code> 시행된 개정 전자금융거래법(<code>DR:P2202612261024-C49</code>)이 PG 정산자금의 <code>60%→80%→100%</code> 외부관리와 안전자산 운용을 법제화함에 따라, 정산예수금을 그룹 가용현금으로 착각하는 오류를 원천 배제해야 한다.</li>
+<li><strong>운전자본·대손충당금·환불충당부채·이자비용 점검</strong>:</li>
+<li>제18기 3분기말 연결 매출채권은 <code>413.2억 원</code>(전기말 <code>373.9억 원</code>), 계약부채는 <code>52.5억 원</code>(전기말 <code>28.6억 원</code>, 이 중 환불충당부채 <code>45.3억 원</code>으로 전기말 <code>22.7억 원</code> 대비 2배 증가)이다(<code>분기보고서(2026.11.16).pdf</code> p.59).</li>
+<li>연결 대손충당금 기말 잔액은 제16기 <code>93.6억 원</code> → 제17기 <code>213.5억 원</code> → 제18기 3분기 <strong><code>279.7억 원</code></strong>으로 누적 추세다(p.109). 3Q26 3개월 단독 대손상각비는 <code>11.8억 원</code>(전년 동기 <code>30.3억 원</code> 대비 <code>-61.1%</code>)으로 진정되었으나, 기말 충당금 누적을 감안해 분기 대손상각비 <code>30억 원</code> 상한을 선행 KPI로 고정 감시한다.</li>
+<li>9M26 금융비용 내 이자비용은 <code>52.5억 원</code>(전년 동기 <code>16.8억 원</code> 대비 급증) 및 사채상환손실 <code>9.3억 원</code>이 반영되었고 예상연간유효법인세율도 <code>20.35% → 25.18%</code>로 상향되어(p.61) 영업이익 대비 순이익 전환율이 둔화되었다.</li>
+<li><strong>본업 Core ROIC 판정</strong>: 지배주주 귀속 NOPAT <strong><code>413.8억 원</code></strong> 기준 본업 <strong>Core ROIC는 <code>27.3%</code></strong>(Core NOPAT ROE <code>10.73%</code>, 표면 ROE <code>7.12%</code>)로 본업 현금창출력 자체는 여전히 견고하다.</li>
 </ul>
-<h3>3.2 부외 우발채무 및 풋/콜옵션 정밀 점검 (DART 주석 팩트)</h3>
-<ol>
-<li><strong>펨코오피스제10호 리츠 1종종류주주 풋옵션 및 연대책임</strong>: 연결회사(헥토이노베이션·헥토파이낸셜·헥토헬스케어·헥토)는 리츠 지분 53%를 보유한 1종종류주주(하나은행 신탁업자)와 출자 납입 후 5년 경과 시점부터 2년간 연 8% 현금수익률(Cash-on-Cash Return) 기준의 풋옵션 약정을 체결했습니다. 보통주주 연대책임 이행한도는 <strong>총 <code>480억 원</code></strong>(헥토이노베이션 <code>100억 원</code>, 헥토파이낸셜 <code>75억 원</code>, 헥토헬스케어 및 헥토 <code>305억 원</code>)이며, 연결회사 보유 리츠 지분 <code>700,000주</code>(본사 <code>250,000주</code>)에 우리은행 근질권이 설정되어 있습니다(<code>[헥토이노베이션]분기보고서(2026.11.16).pdf</code>, p.64, p.96~97).</li>
-<li><strong>헥토월렛원 지분 풋/콜옵션</strong>: 헥토월렛원의 2028년 개별 영업이익이 <code>25억 원</code> 초과 시 특정 주주가 주당 <code>20,000원</code>에 매도할 풋옵션, 반대로 <code>5억 원</code> 미만 시 회사가 주당 <code>5,000원</code>에 매수할 콜옵션이 체결되어 있습니다(<code>[헥토이노베이션]분기보고서(2026.11.16).pdf</code>, p.64, p.97). 실적 연동형 비대칭 구조로 본사 자본 리스크를 통제한 설계입니다.</li>
-<li><strong>기타 우발채무 및 출자약정</strong>: 당분기말 계류 중인 소송사건은 존재하지 않으며(p.96), 잔여 투자조합 출자약정액은 <code>5.56억 원</code>(메디치-IBKC 1.56억 + 헥토콘 2호 4.0억), 별도 리스부채는 <code>13.56억 원</code>으로 재무 건전성에 미치는 부담은 극히 경미합니다.</li>
-</ol>
 <hr />
-<h2>4. 원가 구조, 영업 레버리지 및 가동률/수주잔고 실측</h2>
-<h3>4.1 분기 실적(QoQ) 및 TTM 수익성 구조 해부</h3>
+<h2>4. 원가 구조, 영업 레버리지 및 [Step 1.3] BM 연계 영업이익 핵심인자 · 이론 vs 실측 DOL · 선행 OP 기울기 진단</h2>
+<h3>📌 [코드 자동 생성 1-D] Step 1.3 비즈니스 구조 연계 영업이익 핵심인자 · 영업레버리지(DOL) · 선행 OP 기울기 진단표 (v5.3 · 🚀대안 A 단독 반영)</h3>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">구분</th>
-<th style="text-align: center;">2026.1Q (확정)</th>
-<th style="text-align: center;">2026.2Q (확정)</th>
-<th style="text-align: center;">직전 분기 대비 (QoQ)</th>
-<th style="text-align: left;">TTM / 비고</th>
+<th style="text-align: left;">Step 1.3 진단 축</th>
+<th style="text-align: left;">DART 공시 · 신뢰 자료 실측 근거</th>
+<th style="text-align: left;">코드 판정 및 🚀 대안 A 단독 반영 (<code>🛡️ 대안 B 미변경</code>)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>연결 매출액</strong></td>
-<td style="text-align: center;"><code>1,123.2억 원</code></td>
-<td style="text-align: center;"><code>1,028.3억 원</code></td>
-<td style="text-align: center;"><strong><code>-8.4%</code></strong></td>
-<td style="text-align: left;">결제·커머스 계절성 및 믹스 조정</td>
+<td style="text-align: left;"><strong>① BM 연계 영업이익 핵심인자 (Type C)</strong></td>
+<td style="text-align: left;">IT정보서비스 고수익 구독·핀테크(간편현금결제/PG) 고정비 레버리지(9M26 고정비 28.4%·변동비 58.5% vs 전기 56.8%·이론DOL 3.15x) vs 광고선전비(9M26 13.5%)·대손상각비(3Q 11.8억)·다크패턴/전금법(DR:P1202612261011-A48·DR:P2202612261024-C49) 규제 비용 통제</td>
+<td style="text-align: left;"><code>비제조 플랫폼·에이전시 프레임</code> (모드: <code>explicit_op_slope</code>)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>연결 영업이익</strong></td>
-<td style="text-align: center;"><code>145.6억 원</code></td>
-<td style="text-align: center;"><code>128.8억 원</code></td>
-<td style="text-align: center;"><strong><code>-11.5%</code></strong></td>
-<td style="text-align: left;"><strong>TTM <code>524.7억 원</code> (OPM <code>12.8%</code>)</strong></td>
+<td style="text-align: left;"><strong>② 비용구조 &amp; 이론 vs 실측 DOL</strong></td>
+<td style="text-align: left;">고정비율 <strong><code>28.4%</code></strong> / 변동비율 <strong><code>58.5%</code></strong> (전기 <code>56.8%</code> 대비 <code>+1.7%p</code>) / 공헌이익률 <code>41.5%</code> ➔ 이론 DOL <strong><code>3.31배</code></strong> / DART 실측 회귀 DOL <strong><code>2.38배</code></strong></td>
+<td style="text-align: left;">🔥 <strong>고정비 레버리지 고감도 구조 (DOL≥2.5x / 고정비≥25%)</strong> (<code>DART 비용의 성격별 분류 정량 산출</code>)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>지배주주 수정EPS</strong></td>
-<td style="text-align: center;"><code>502.0원</code></td>
-<td style="text-align: center;"><code>558.0원</code></td>
-<td style="text-align: center;"><strong><code>+11.2%</code></strong></td>
-<td style="text-align: left;">액분·무증 소급보정, 반등·흑자 유지 ✅</td>
+<td style="text-align: left;"><strong>③ 핵심인자 추세 &amp; DART 2차 도함수</strong></td>
+<td style="text-align: left;">가동률/볼륨 <strong>미입력</strong> (<code>0.0%</code>) · 변동비율 <strong>🔴상승(원가압박)</strong> (전기 <code>56.8%</code> 대비 <code>+1.7%p</code>) · 신규증설 <code>없음</code> · ASP인상 <code>없음</code><br>• DART 실측 가속도: OP YoY 기울기 -0.9%→-1.2% (Δ-0.3%p) / OPM 2차 가속도 +0.23%p (ΔOPM -0.26%p)</td>
+<td style="text-align: left;">원시 기울기 <strong><code>neutral</code></strong> / 신뢰도 등급 <strong><code>high</code></strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>영업이익률 (OPM)</strong></td>
-<td style="text-align: center;"><code>13.0%</code></td>
-<td style="text-align: center;"><code>12.5%</code></td>
-<td style="text-align: center;"><code>-0.5%p</code></td>
-<td style="text-align: left;">과거 중위 <code>17.5%</code> 대비 <code>-4.7%p</code> 하락 레짐</td>
+<td style="text-align: left;"><strong>④ 3중 한국형 안티-피크아웃 가드레일</strong></td>
+<td style="text-align: left;">🟢 3중 안티-피크아웃 가드레일 정상 통과</td>
+<td style="text-align: left;">🛡️ <strong>대안 B 순수 DART 닻 100% 보존 + 대안 A 가드레일 검증 완료</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>④-B KR-DOL 연속 배율 (v5.2.3)</strong></td>
+<td style="text-align: left;">미적용 (가동률·변동비 추이 입력 모드 아님 또는 DOL 미산출 → ×1.00)</td>
+<td style="text-align: left;">DOL 크기 비례 기울기 증폭/감쇠 <code>×1.00</code> (기준 DOL 2.5 · 범위 0.6~1.4)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>④-C KR-컨센서스 이중가산 흡수 (v5.2.3)</strong></td>
+<td style="text-align: left;">미적용 (Forward EPS 미입력·주봉 C등급 정지·PBR 단독 앵커 또는 상방 할증 없음)</td>
+<td style="text-align: left;">흡수 전 Base <code>×1.0000</code> ➔ 흡수 후 <code>×1.0000</code> (상방 한정 · 하방 100% 유지)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>⑤ 최종 선행 OP 기울기 계수 (<code>op_slope_mult</code>)</strong></td>
+<td style="text-align: left;"><strong>⚖️ 유지·중립 (선형/가드레일 캡)</strong></td>
+<td style="text-align: left;"><strong>🚀 대안 A 단독 반영: Base <code>×1.0000</code> (<code>+0.0%</code>) / Bull <code>×1.0000</code> (<code>+0.0%</code>)</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>🔍 DART <code>비용의 성격별 분류</code> 해부: 이론 DOL(3.31배) vs 실측 회귀 DOL(2.38배) 괴리 감사</h3>
+<p>제18기 3분기보고서 주석 27(연결 영업비용, p.59) 실측 내역은 <strong>매출은 성장하나 변동성 비용이 더 빠르게 늘어나 영업레버리지가 희석되는 구조</strong>를 명확히 보여준다:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">비용 항목 (연결, 단위: 억 원)</th>
+<th style="text-align: center;">9M25 누적</th>
+<th style="text-align: center;">9M26 누적</th>
+<th style="text-align: center;">YoY 증감률</th>
+<th style="text-align: center;">3Q25 단독</th>
+<th style="text-align: center;">3Q26 단독</th>
+<th style="text-align: left;">성격 분류 및 레버리지 진단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>수수료비용</strong></td>
+<td style="text-align: center;"><code>932.7</code></td>
+<td style="text-align: center;"><strong><code>1,109.8</code></strong></td>
+<td style="text-align: center;"><code>+19.0%</code></td>
+<td style="text-align: center;"><code>307.0</code></td>
+<td style="text-align: center;"><code>376.8</code></td>
+<td style="text-align: left;"><strong>변동비 핵심</strong> (PG/결제·제휴 수수료 확대)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>광고선전비</strong></td>
+<td style="text-align: center;"><code>311.9</code></td>
+<td style="text-align: center;"><strong><code>437.9</code></strong></td>
+<td style="text-align: center;"><strong><code>+40.4%</code></strong></td>
+<td style="text-align: center;"><code>108.2</code></td>
+<td style="text-align: center;"><code>131.9</code></td>
+<td style="text-align: left;"><strong>준변동 CAC 급증</strong> (별도 <code>205.8→313.2억</code>, <code>+52.2%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>종업원급여 + 복리후생비</strong></td>
+<td style="text-align: center;"><code>486.4</code></td>
+<td style="text-align: center;"><strong><code>574.4</code></strong></td>
+<td style="text-align: center;"><code>+18.1%</code></td>
+<td style="text-align: center;"><code>164.3</code></td>
+<td style="text-align: center;"><code>195.7</code></td>
+<td style="text-align: left;"><strong>고정비 핵심</strong> (개발·운영 인력 확대)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>상품매출원가 + 원재료사용액</strong></td>
+<td style="text-align: center;"><code>144.0</code></td>
+<td style="text-align: center;"><strong><code>187.9</code></strong></td>
+<td style="text-align: center;"><code>+30.5%</code></td>
+<td style="text-align: center;"><code>55.3</code></td>
+<td style="text-align: center;"><code>68.6</code></td>
+<td style="text-align: left;"><strong>변동비</strong> (헬스케어·커머스 외형 비례)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>감가상각비 및 무형자산상각비</strong></td>
+<td style="text-align: center;"><code>127.1</code></td>
+<td style="text-align: center;"><strong><code>133.6</code></strong></td>
+<td style="text-align: center;"><code>+5.1%</code></td>
+<td style="text-align: center;"><code>43.7</code></td>
+<td style="text-align: center;"><code>43.4</code></td>
+<td style="text-align: left;"><strong>고정비</strong> (인프라 상각 안정)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>제휴사도급비</strong></td>
+<td style="text-align: center;"><code>112.9</code></td>
+<td style="text-align: center;"><strong><code>111.8</code></strong></td>
+<td style="text-align: center;"><code>-1.0%</code></td>
+<td style="text-align: center;"><code>34.3</code></td>
+<td style="text-align: center;"><code>40.9</code></td>
+<td style="text-align: left;"><strong>변동/준고정비</strong> (통신·제휴 유지비)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>대손상각비</strong></td>
+<td style="text-align: center;"><code>70.7</code></td>
+<td style="text-align: center;"><strong><code>46.6</code></strong></td>
+<td style="text-align: center;"><code>-34.1%</code></td>
+<td style="text-align: center;"><code>30.3</code></td>
+<td style="text-align: center;"><code>11.8</code></td>
+<td style="text-align: left;"><strong>신용비용</strong> (3Q 단독 진정, 충당금 잔액 <code>279.7억</code> 누적)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>경상연구개발비</strong></td>
+<td style="text-align: center;"><code>40.0</code></td>
+<td style="text-align: center;"><strong><code>44.8</code></strong></td>
+<td style="text-align: center;"><code>+12.1%</code></td>
+<td style="text-align: center;"><code>13.4</code></td>
+<td style="text-align: center;"><code>13.9</code></td>
+<td style="text-align: left;"><strong>고정비</strong> (플랫폼·신사업 R&amp;D 선반영)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>영업비용 합계</strong></td>
+<td style="text-align: center;"><code>2,371.5</code></td>
+<td style="text-align: center;"><strong><code>2,812.7</code></strong></td>
+<td style="text-align: center;"><strong><code>+18.6%</code></strong></td>
+<td style="text-align: center;"><code>809.5</code></td>
+<td style="text-align: center;"><code>935.7</code></td>
+<td style="text-align: left;"><strong>변동비율 <code>56.8% → 58.5%</code> (<code>+1.7%p</code> 상승 압박)</strong></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><strong>영업 레버리지와 마진 훼손 원인</strong>: 본사 IT 부가서비스와 헥토파이낸셜 간편현금결제는 고정비 레버리지가 큰 고마진 구조이나, ① PG·모바일상품권 유통 확대, ② 헥토헬스케어 외형 성장(2025년 854억 원, +40%+)에 따른 마케팅·판매수수료 지출, ③ <strong>매출채권 대손충당금 누적</strong>이 겹치며 연결 OPM이 과거 중위 <code>17.5%</code>에서 <code>12.8%</code>로 낮아졌습니다.</li>
+<li><strong>이론 DOL(<code>3.31배</code>) vs 실측 회귀 DOL(<code>2.38배</code>) 괴리 원인</strong>: 고정비율 <code>28.4%</code>, 공헌이익률 <code>41.5%</code>에서 도출되는 이론 DOL은 <code>3.31배</code>에 달하는 고감도 레버리지 구조다. 그러나 실제로는 ① 저마진 PG·커머스 믹스 확대에 따른 수수료·상품원가 증가와 ② 본사·헬스케어 중심의 공격적 광고선전비(<code>+40.4% YoY</code>, 9M26 매출 대비 <code>13.5%</code>) 투입으로 <strong>변동비율이 전기 <code>56.8%</code>에서 <code>58.5%</code>로 <code>+1.7%p</code> 상승 압박</strong>을 받았고, 그 결과 실측 회귀 DOL은 <code>2.38배</code>로 낮아졌다.</li>
+<li><strong>선행 OP 기울기 <code>neutral (×1.0000)</code> 판정</strong>: 3Q26 단독 OPM은 <code>14.0%</code>(QoQ <code>+1.5%p</code>)로 반등하고 3Q 단독 광고선전비율(<code>12.1%</code>)과 대손상각비(<code>11.8억 원</code>)도 진정되었으나, TTM 영업이익이 여전히 YoY <code>-1.2%</code>(<code>DR:P2202612261024-C23</code>)이고 변동비율 상승 압박과 4Q26~1Q27 규제 이행 변수가 잔존하므로 선행 OP 기울기 가중치는 보수적으로 <strong><code>neutral (×1.0000)</code></strong>에 고정한다. (3중 안티-피크아웃 가드레일 정상 통과 · KR-DOL 연속 배율 및 컨센서스 이중가산 흡수 해당 없음).</li>
 </ul>
-<h3>4.2 가동률·수주잔고 구조 및 매출채권 대손·재고자산 실측 (2026.3Q 공시)</h3>
+<h3>💱 수출 비중 및 ASP 환율(FX)·믹스 분해 점검 (v5.3 규율)</h3>
 <ul>
-<li><strong>가동률 및 수주잔고 미공시 구조</strong>: 지배회사 및 핵심 핀테크 자회사는 <strong>비제조 소프트웨어·플랫폼·결제 인프라 업종</strong>으로 물리적 생산설비 가동률이나 장기 제조 수주잔고가 존재하지 않습니다(Section 7 유형 C+D 복합 구조와 100% 일치). 헬스케어 부문(드시모네 등) 역시 전문 위탁제조·유통 중심입니다.</li>
-<li><strong>🚨 [비판·리스크 핵심 실측] 매출채권 대손충당금의 가파른 누적</strong>:</li>
-<li>제18기 3분기(2026.09.30) 연결 매출채권 총액은 <code>430.6억 원</code>(6개월 이하 <code>95.86%</code>, 1년 초과 <code>3.57%</code>)이나, <strong>대손충당금 기말 잔액이 제16기 <code>93.6억 원</code> ➔ 제17기 <code>213.5억 원</code> ➔ 제18기 3분기 <code>279.7억 원</code></strong>으로 2년 새 약 3배 급증했습니다.</li>
-<li>당분기 누적 대손상각비 계상액만 <strong><code>49.8억 원</code></strong>(제17기 <code>118.9억 원</code>, 제16기 <code>67.5억 원</code>)에 달합니다(<code>[헥토이노베이션]분기보고서(2026.11.16).pdf</code>, p.109). PG·결제 정산 가맹점 리스크 및 일부 종속기업(예: 빅쏠 대여금 4.7억 원 100% 대손충당금 설정, p.98) 채권 부실화 여부가 마진 회복의 핵심 관건입니다.</li>
-<li><strong>재고자산 건전성 (헬스케어 중심)</strong>: 제18기 3분기 연결 재고자산 합계는 <strong><code>172.2억 원</code></strong>(헥토헬스케어 <code>129.7억 원</code>, 헥토파이낸셜 상품 <code>42.5억 원</code>)으로 총자산 대비 <strong><code>2.0%</code></strong>(전기 1.7%) 수준이며, 재고자산회전율은 <strong><code>2.3회</code></strong>(제16기 0.3회 ➔ 제17기 2.1회 ➔ 제18기 3Q 2.3회)로 지속 개선되고 있습니다(<code>[헥토이노베이션]분기보고서(2026.11.16).pdf</code>, p.109~110).</li>
+<li><strong>수출 비중 <code>&lt; 30%</code> 판정 (내수 원화 기반 플랫폼)</strong>: 헥토이노베이션의 주력 수익원(본사 IT정보서비스 구독, 헥토파이낸셜 국내 PG·간편현금결제·가상계좌, 헥토헬스케어 국내 건기식 유통)은 내수 원화 결제 비중이 압도적이며, DART 9M26 연결 금융비용 내 외화환산손실은 <strong><code>0.69억 원</code></strong>, 외환차손은 <strong><code>1.59억 원</code></strong>에 불과하다(<code>분기보고서(2026.11.16).pdf</code> p.61).</li>
+<li><strong>FX-중립 ASP 점검 원칙</strong>: 수출 비중 <code>30%</code> 미만으로 원/달러 환율 변동에 따른 원화 ASP 착시 위험은 낮다. 따라서 동사의 수익성 변동은 환율이 아니라 <strong>① 상품 믹스(고마진 IT구독·간편현금결제 vs 저마진 일반 PG·커머스)와 ② 국내 규제에 따른 수수료율·마케팅비(CAC) 변화</strong>로 분해해야 한다. 향후 헥토파이낸셜 크로스보더 정산이나 헥토헬스케어 해외 수출 비중이 <code>30%</code>를 돌파할 경우 즉시 FX-중립 달러/외화 기준 단가·수수료율 분해 게이트로 전환한다.</li>
 </ul>
 <hr />
 <h2>5. 자본 배분(CapEx, R&amp;D) 및 [Step 1.8] K-마켓 특수성 · 주주환원 입체 스코어카드</h2>
-<h3>5.1 자본 배분 전략 (M&amp;A · 투자 · R&amp;D)</h3>
 <ul>
-<li>헥토이노베이션은 대규모 유형자산 설비투자(CapEx) 대신 <strong>소프트웨어 인프라 고도화, 계열사 재편(2026년 7월 엠트웰브의 '헥토엔링크' 사명 변경 및 허니콘 흡수합병), 지분 투자(2026년 3Q 마핀 종속기업 편입, 노바웰스 관계기업 편입)</strong>에 잉여현금을 배분해 왔습니다(<code>[헥토이노베이션]분기보고서(2026.11.16).pdf</code>, p.97~98; <code>[헥토이노베이션]반기보고서(2026.08.14).pdf</code>, p.185).</li>
-<li>다만 비영업 투자자산(부동산 리츠·투자조합·단순투자) 비중이 시총의 <code>51.8%</code>까지 비대해진 점은 자본효율성(ROE/ROIC) 관점에서 시장의 멀티플 할인 사유로 작용합니다.</li>
+<li><strong>설비투자·R&amp;D 및 자본배분 평가</strong>: 비제조 플랫폼 구조상 대규모 유형자산 증설 부담은 낮고(9M26 연결 감가상각비 <code>83.2억 원</code> + 무형자산상각비 <code>51.0억 원</code>, 경상R&amp;D <code>44.8억 원</code>, p.59·p.61), 잉여현금흐름이 풍부하다. 다만 자본배분이 본업 강화뿐 아니라 <strong>비영업성 부동산 리츠(펨코오피스제10호, 본사 장부가 <code>177.3억 원</code>, 그룹 연대책임 <code>480억 원</code>), 벤처투자조합(헥토콘 1·2호 등), 초기 웹3 지분(헥토월렛원)</strong>으로 분산되어 비영업자산 비중이 장부 <code>36.0%</code> / 시총 <code>40.9%</code>까지 확대된 점은 자본효율성 측면의 할인 요인이다.</li>
+<li><strong>[Step 1.8] K-마켓 5대 특수성 고정 점검 (<code>[코드 자동 생성 1-B]</code> ④-A/B/C 직결)</strong>:</li>
+<li><strong><code>④-A</code> 고배당 분리과세 및 총주주환원율(TSR)</strong>: 연간 DPS <strong><code>500원</code></strong>(시가배당률 <strong><code>2.98%</code></strong>, <code>2026.12.02</code> FY26 결산 배당기준일 <code>12/31</code> 공시), 연결 지배순이익 기준 <strong>배당성향 <code>20.6%</code></strong>, 자사주 소각 포함 <strong>TSR <code>26.5%</code></strong>. 배당성향이 조세특례제한법 분리과세 기준(<code>25%</code>)에 미달(<code>20.6% &lt; 25%</code>)해 현재는 분리과세 미해당이나, 향후 배당성향 <code>25%</code> 상향 또는 자사주 소각 합산 환원율 입법 시 정책 촉매로 전환될 여지가 있다.</li>
+<li><strong><code>④-B</code> 자사주 환원절벽 및 메자닌 오버행</strong>: <code>2026.11.11</code> 3개년 계획에 따른 자사주 <code>129,934주</code> 소각 직후 <code>11.23</code> 신규 <code>128,634주</code> 장내취득을 결정해 환원절벽 리스크를 방어했다. <code>12.24</code> 임원 성과보상 <code>15,000주</code> 처분(DART <code>20261224000164</code>) 후 현재 자사주 <strong><code>333,587주(2.59%)</code></strong>를 보유 중이며, <strong>미상환 전환사채(CB)·BW·EB는 <code>0억 원</code>(잠재 희석 <code>0.0%</code>)</strong>으로 청정하다. 단, 본사 RSU 2~4차 잔여 <code>181,440주</code>(시총 <code>5,000억 원</code> 조건)와 자회사 헥토파이낸셜 RSU 5차 <code>125,200주</code>(시총 <code>1.5조 원</code> 조건)는 자기주식 교부 방식으로 설계되어 있어(<code>분기보고서(2026.11.16).pdf</code> p.56) 향후 신규 취득 자사주의 <strong>소각 vs 임직원 보상 교부 비율</strong>을 지속 추적해야 한다.</li>
+<li><strong><code>④-C</code> 지배구조 · 내부거래 · 중복상장</strong>: 최대주주 이경민 지분율 <strong><code>39.52%</code></strong>(특수관계인 포함 <code>39.77%</code>, <code>2026.12.21</code> DART <code>20261221000190</code>, 담보 주식 <code>187,300주 / 1.46%</code>로 축소), 2대주주 프리미어PEF <code>10.27%</code>. 특수관계인 거래 중 유의미한 오너 개인회사 사익편취 내부거래는 미감지(<code>19.8억 원</code>, <code>kgov_mult = ×1.0000</code>). 다만 <strong>상장 자회사 헥토파이낸셜(<code>38.50%</code>)의 중복상장 구조</strong>는 지배주주 순이익 귀속률(<code>75.5%</code>) 및 역사적 PBR 할인(3Y p65 <code>0.93x</code>)에 이미 구조적으로 반영되어 있다.</li>
 </ul>
-<h3>5.2 [Step 1.8] K-마켓 특수성 · 주주환원 3단 입체 스코어카드 (<code>④-A / B / C</code>)</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">점검 축</th>
-<th style="text-align: left;">핵심 팩트 및 실측 수치 (DART &amp; SSOT)</th>
-<th style="text-align: left;">판정 및 밸류에이션 영향</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>④-A 고배당 · 분리과세 · TSR</strong></td>
-<td style="text-align: left;">주당배당금(DPS) <strong><code>500원</code></strong> / 배당수익률 <strong><code>3.82%</code></strong> / 배당성향 <strong><code>20.6%</code></strong> / 총주주환원율(TSR) <strong><code>30.3%</code></strong></td>
-<td style="text-align: left;">⚪ 배당소득 분리과세 요건 미해당(성향 <code>20.6% &lt; 25%</code>). 다만 자사주 소각 포함 TSR <code>30.3%</code>는 코스닥 평균 상회.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>④-B 자사주 · 환원절벽 · 메자닌</strong></td>
-<td style="text-align: left;">잔여 자사주 <strong><code>279,866주</code></strong>(<code>2.18%</code>, 2026.11.11 129,934주 소각 완료) / 미상환 CB·BW·EB <strong><code>0.0억 원</code></strong>(희석 <code>0.0%</code>) / 임직원 RSU 부여(본사 미행사 <code>181,440주</code> — 3년 내 연속 5영업일 평균 시총 <strong><code>5,000억 원</code></strong> 달성 조건; 헥토파이낸셜 5차 <code>125,200주</code> — 시총 <strong><code>1.5조 원</code></strong> 달성 조건, <code>[헥토이노베이션]분기보고서(2026.11.16).pdf</code>, p.56)</td>
-<td style="text-align: left;">🟢 메자닌 희석 리스크 <strong>0% 청정</strong>. RSU 역시 시총 3배 이상(현 1,648억 ➔ 5,000억) 폭등 시에만 지급되는 주주친화적 성과연동 구조. 단, 3개년 자사주 소각 계획 완수 이후 <strong>FY27~ 신규 주주환원 정책 공백(환원절벽)</strong> 여부 모니터링 필수.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>④-C 지배구조 · 내부거래 · 중복상장</strong></td>
-<td style="text-align: left;">최대주주 이경민 <strong><code>39.13%</code></strong>(특수관계인 포함 <code>39.38%</code>, 담보 <code>2.67%</code>), 2대주주 프리미어성장전략M&amp;A 사모투자합자회사 <strong><code>10.27%</code></strong>(<code>1,334,786주</code>, p.118). 특수관계인 내부거래 <strong><code>19.8억 원</code></strong>(오너 개인회사 터널링 미감지). 상장 자회사 헥토파이낸셜(<code>38.50%</code>) 중복상장.</td>
-<td style="text-align: left;">🟢 오너 사익편취 내부거래 청정(<code>kgov_mult = ×1.0000</code>). 중복상장 영향은 지배귀속률(<code>75.7%</code>) 및 SOTP 비영업자산 할인으로 선반영 완료. <strong>주의</strong>: 2대주주 사모펀드(프리미어PEF <code>10.27%</code>)의 향후 엑시트(블록딜) 잠재 오버행 점검 필요.</td>
-</tr>
-</tbody>
-</table>
 <hr />
 <h2>6. 핵심 리스크 요인 및 [Step 3.5] 리스크 3단계 인과 도미노 (Domino Chain)</h2>
-<h3>6.1 리스크 3단계 인과 도미노 매트릭스</h3>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">리스크 시나리오</th>
+<th style="text-align: left;">리스크 도미노 축</th>
 <th style="text-align: left;">1차 촉발 요인 (Trigger)</th>
-<th style="text-align: left;">2차 영업·운전자본 전이 (Transmission)</th>
-<th style="text-align: left;">3차 재무·자본 타격 및 정량 임계치 (Impact)</th>
+<th style="text-align: left;">2차 영업·운전자본 전이 (Operational)</th>
+<th style="text-align: left;">3차 재무·자본 타격 (Financial &amp; Valuation)</th>
+<th style="text-align: left;">감시 임계치 (Threshold)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>도미노 1: PG 가맹점 부실 및 대손 폭증</strong></td>
-<td style="text-align: left;">경기 둔화로 e-커머스·중소 가맹점 도산·정산 사고 재발</td>
-<td style="text-align: left;">매출채권 연체 확대 및 분기 대손상각비 급증(이미 대손충당금 <code>279.7억 원</code> 누적)</td>
-<td style="text-align: left;">분기 영업이익 <strong><code>&lt; 109.5억 원</code></strong>(QoQ -15% 하회) 추락 및 OPM <code>10%</code> 붕괴 ➔ Kill-Switch 즉시 발동</td>
+<td style="text-align: left;"><strong>① 규제·마진 역레버리지 도미노</strong></td>
+<td style="text-align: left;">공정위 다크패턴 13개 유형 가이드라인·1클릭 해지(<code>DR:P1202612261011-A48</code>) + PG 하위가맹점 <code>92.0%</code> 우대수수료(<code>DR:P2202612261024-C75</code>) + 개정 전금법 PG 정산자금 <code>60%→100%</code> 외부관리(<code>DR:P2202612261024-C49</code>)</td>
+<td style="text-align: left;">본사 고수익 구독 이탈 및 방어용 광고선전비 재급증 + 헥토파이낸셜 수수료율·운용수익 축소 ➔ 이론 DOL <code>3.31배</code> 역레버리지 작동</td>
+<td style="text-align: left;">연결 OPM <code>12.0%</code> 하회 고착화 ➔ TTM OP 역성장 확대 ➔ 3Y PBR 하단(<code>0.77x</code>) 및 Bear(<code>9,940원</code>) 디레이팅</td>
+<td style="text-align: left;">광고선전비율 <code>&gt; 14.0%</code>, 연결 OPM <code>&lt; 12.0%</code> 2개 분기 연속</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>도미노 2: OPM 구조적 하락(마진 훼손)</strong></td>
-<td style="text-align: left;">헬스케어 마케팅 출혈 경쟁 및 저마진 PG·상품권 믹스 과대</td>
-<td style="text-align: left;">본사 구독 이탈 + 자회사 판관비율 상승으로 영업 레버리지 역전</td>
-<td style="text-align: left;">연결 OPM 과거 중위(<code>17.5%</code>) 대비 격차 심화(<code>12.8% → &lt; 10%</code>) ➔ 유형 B(가치함정) 전락 및 PBR 하단(<code>9,340원</code>) 고착</td>
+<td style="text-align: left;"><strong>② 신용·정산 미수금 도미노</strong></td>
+<td style="text-align: left;">PG·결제 가맹점 부실화 또는 통신·결제 사고 재발</td>
+<td style="text-align: left;">결제대행채권·매출채권(<code>413.2억</code>) 연체 증가 ➔ 대손상각비 재급증 및 환불충당부채(<code>45.3억</code>) 확대</td>
+<td style="text-align: left;">기말 대손충당금(<code>279.7억</code>) 추가 적립에 따른 분기 OP 훼손 및 영업현금흐름 급감</td>
+<td style="text-align: left;">분기 대손상각비 <code>&gt; 30억 원</code> 재돌파</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>도미노 3: 리츠 풋옵션 및 PEF 오버행</strong></td>
-<td style="text-align: left;">상업용 부동산 침체로 펨코오피스제10호 리츠 1종종류주주 풋옵션 행사 + 프리미어PEF(<code>10.27%</code>) 엑시트</td>
-<td style="text-align: left;">그룹 연대책임 최대 <strong><code>480억 원</code></strong>(본사 <code>100억 원</code>) 현금 유출 및 비영업자산 비중 재상승</td>
-<td style="text-align: left;">순현금(<code>711.7억 원</code>) 대폭 소진 + FY27 주주환원 축소(환원절벽) ➔ 1단계 손절선(<code>8,870원</code>) 이탈 위험</td>
+<td style="text-align: left;"><strong>③ 비영업자산·리츠 우발채무 도미노</strong></td>
+<td style="text-align: left;">상업용 오피스 가치 하락·공실 확대 및 펨코오피스제10호 리츠 1종종류주주(지분 53%) 연 8% 풋옵션 행사</td>
+<td style="text-align: left;">보통주주 4개사 연대책임 현실화(그룹 합산 한도 <code>480억 원</code>, 본사 <code>100억 원</code>, 리츠 지분 근질권 설정, <code>분기보고서</code> p.64·p.97)</td>
+<td style="text-align: left;">비영업자산 손상차손 인식 및 연결 순현금(<code>711.7억 원</code>) 대규모 유출 ➔ SOTP 안전마진 붕괴</td>
+<td style="text-align: left;">리츠 풋옵션 행사 통지 또는 연결 순현금 <code>&lt; 350억 원</code> 축소</td>
 </tr>
 </tbody>
 </table>
-<h3>6.2 리스크 3단계 인과 도미노 구조도 (Mermaid v10.9.8)</h3>
-<pre><code class="language-mermaid">flowchart LR
-    trig1[&quot;1차 촉발 - PG 가맹점 부실 및 헬스케어 경쟁 심화&quot;] --&gt; trans1[&quot;2차 전이 - 대손상각비 증가 및 OPM 12.8% 하방 압박&quot;]
-    trig2[&quot;1차 촉발 - 리츠 풋옵션 480억 및 PEF 10.27% 오버행&quot;] --&gt; trans2[&quot;2차 전이 - 순현금 유출 및 FY27 주주환원 공백 우려&quot;]
-    trans1 --&gt; imp1[&quot;3차 타격 - 분기 영업이익 109.5억 미만 Kill-Switch 발동&quot;]
-    trans2 --&gt; imp2[&quot;3차 타격 - 자본효율성 훼손 및 멀티플 영구 할인 고착&quot;]
-    imp1 --&gt; final_risk[&quot;최종 결과 - 유형 B 가치함정 전락 및 Bear 9,340원 이탈&quot;]
-    imp2 --&gt; final_risk
+<pre><code class="language-mermaid">flowchart TD
+    T1[&quot;1차 촉발 A: 다크패턴 1클릭 해지 · 전금법 외부관리 60% · PG 우대수수료 92%&quot;]
+    T2[&quot;1차 촉발 B: 가맹점 부실 · 대손상각비 재급증 / 리츠 풋옵션 480억 우발채무&quot;]
+    O1[&quot;2차 영업 전이: 구독 이탈 · 광고선전비율 14% 초과 · 변동비율 상승 역레버리지&quot;]
+    O2[&quot;2차 운전자본 전이: 대손충당금 279.7억 추가 적립 · 환불충당부채 45.3억 확대&quot;]
+    F1[&quot;3차 재무 타격: 연결 OPM 12% 붕괴 · 2Q 합 OP 239.2억 하회 · 순현금 버퍼 훼손&quot;]
+    V1[&quot;밸류에이션 귀결: SOTP 안전마진 훼손 및 Bear 지지선 9,940원 디레이팅&quot;]
+
+    T1 --&gt;|&quot;마진 압박&quot;| O1
+    T2 --&gt;|&quot;신용·유동성 충격&quot;| O2
+    O1 --&gt;|&quot;DOL 3.31x 역작용&quot;| F1
+    O2 --&gt;|&quot;현금흐름 유출&quot;| F1
+    F1 --&gt;|&quot;Kill-Switch 발동&quot;| V1
 </code></pre>
 <hr />
-<h2>7. 4대 업종별 표준 실적 산출 공식 트리 (유형 A/B/C/D 분기)</h2>
-<p>Section 4에서 확인된 바와 같이 헥토이노베이션은 제조 설비 가동률에 종속되지 않는 <strong>유형 C(플랫폼·IT 구독·결제 인프라) + 유형 D(브랜드 소비재·헬스케어) 복합 업종</strong>입니다. 이에 따라 비제조 표준 실적 산출 트리를 적용합니다.</p>
-<p>$$\text{연결 영업이익} = \underbrace{(\text{구독자 수 } Q_{\text{IT}} \times \text{월정액 ARPU } P_{\text{IT}} - C_{\text{제휴수수료}})}<em>{\text{유형 C: 본사 IT정보서비스}} + \underbrace{(\text{결제 거래액 } GMV \times \text{Take Rate} - C</em>{\text{정산/대손}})}<em>{\text{유형 C: 헥토파이낸셜}} + \underbrace{(\text{드시모네·온리츄얼 판매량 } Q</em>{\text{HC}} \times \text{ASP} - C_{\text{원가/마케팅}})}_{\text{유형 D: 헥토헬스케어}}$$</p>
+<h2>7. 6대 정식 업종(+B2) 표준 실적 산출 공식 트리 (유형 C 판정)</h2>
+<p><code>SKILL.md</code> v5.3/v5.4 6대 정식 업종(+B2) 분류 체계(<code>A</code> 연속공정·소재 / <code>B</code> 수주장비 · <code>B2</code> 테스트소모성 / <code>C</code> 플랫폼·에이전시 / <code>D</code> 브랜드 소비재 / <code>E</code> 금융 / <code>F</code> 제약·바이오) 중 헥토이노베이션은 연결 매출·이익의 핵심이 <strong>무형 IT 구독 플랫폼(본사) + 전자결제 스위칭 플랫폼(헥토파이낸셜)</strong>으로 구성되므로 <strong>유형 C (플랫폼·에이전시 프레임)</strong>로 판정한다(종속기업 헥토헬스케어의 유형 D 브랜드 소비재 특성은 원재료·상품원가 및 광고선전비 항목으로 통합 반영).</p>
 <ul>
-<li><strong>실적 민감도 핵심 레버</strong>:</li>
-<li><strong>본사(유형 C)</strong>: 통신 3사 제휴 구독자 유지율(Retention)이 현금흐름의 하방을 지지.</li>
-<li><strong>헥토파이낸셜(유형 C)</strong>: 간편현금결제/가상계좌 거래액(GMV) 성장과 <strong>대손상각비(<code>C_대손</code>) 통제</strong>가 수익성의 핵심.</li>
-<li><strong>헥토헬스케어(유형 D)</strong>: 드시모네·온리츄얼의 높은 매출 성장률(+40%+)이 마케팅비 투하 대비 영업이익 레버리지로 전환되는 변곡점 확인 필요.</li>
+<li><strong>유형 C 표준 실적 산출 공식 트리 (Section 4 · Step 1.3 핵심인자 100% 일치)</strong>:
+  $$\text{연결 매출액} = \underbrace{(\text{유료 구독자 수} \times \text{월정액 ARPU})}<em>{\text{본사 IT정보서비스}} + \underbrace{(\text{결제 거래액 TPV} \times \text{순 Take-Rate})}</em>{\text{헥토파이낸셜 PG·간편현금결제}} + \underbrace{(\text{건기식 판매량 } Q \times \text{판가 } P)}<em>{\text{헥토헬스케어 커머스}}$$
+  $$\text{연결 영업이익} = \text{연결 매출액} - \underbrace{(\text{지급수수료} + \text{제휴도급비} + \text{상품·원재료원가})}</em>{\text{변동비율 } 58.5\%} - \underbrace{(\text{광고선전비 CAC } 13.5\% + \text{대손상각비})}<em>{\text{마케팅·신용 변동/준변동비}} - \underbrace{(\text{종업원급여·복리후생} + \text{감가·무형상각} + \text{경상R\&amp;D})}</em>{\text{고정비율 } 28.4\%}$$</li>
+<li><strong>핵심 검증 포인트</strong>: 유형 C 플랫폼은 공장 가동률(Capa)이 아니라 <strong>① 고마진 트래픽·구독 유지율(다크패턴 규제 내성)</strong>, <strong>② 간편현금결제 등 고Take-Rate 믹스 비중</strong>, <strong>③ CAC(광고선전비율 <code>≤14.0%</code>)·대손상각비(<code>≤30억/분기</code>) 통제력</strong>이 영업이익 기울기를 결정한다.</li>
 </ul>
 <hr />
 <h2>8. [Step 2.0] 4대 레짐 변화 고정 체크 &amp; 10년 밸류에이션 백테스트</h2>
-<h3>8.1 [Step 2.0] 4대 레짐 변화 고정 게이트</h3>
-<p>과거 10년 멀티플 밴드를 단순 적용하기 전 4대 구조적 레짐 변화를 점검한 결과, <strong>2개 핵심 레짐 변화(<code>③ 비영업자산</code>, <code>④ 사업구성</code>)가 공식 감지</strong>되어 단순 저평가 착시를 배제한 보정 밸류에이션이 필수입니다.
-1. <strong>① 설비 레짐 (CapEx·감가상각)</strong>: 비제조 소프트웨어/결제 구조로 대규모 유형자산 증설 사이클 미해당(안정).
-2. <strong>② 자본구조 레짐 (순부채·희석)</strong>: 순현금 <strong><code>711.7억 원</code></strong>, 미상환 CB/BW <strong><code>0원</code></strong>, 3개년 자사주 소각 이행으로 재무 레짐은 오히려 개선.
-3. <strong>③ 비영업자산 레짐 (🚨 변화 감지)</strong>: 비영업자산 비중이 시총 대비 <strong><code>51.8%</code></strong>(장부 대비 <code>37.4%</code>)로 20% 기준을 크게 상회 ➔ 단순 연결 PBR을 과거 밴드와 비교할 경우 <strong>명목 저평가 착시</strong>가 발생하므로 <strong>SOTP 분리 평가(본업 BPS <code>11,345원</code> + 비영업 안전가치 <code>598.1억 원</code>) 강제 적용</strong>.
-4. <strong>④ 사업구성 레짐 (🚨 변화 감지)</strong>: 연결 OPM이 과거 중위 <strong><code>17.5%</code></strong>에서 현재 <strong><code>12.8%</code></strong>로 <strong><code>-4.7%p</code> 하락</strong> ➔ 고마진 본사 구독 비중이 희석되고 PG·헬스케어·대손비용이 확대된 믹스 변화를 인정하여, 과거 전성기 고멀티플 적용을 배제하고 보수적 PBR 밴드를 적용.</p>
-<h3>8.2 [Step 3.0] 사이클 고점 함정 가드레일 &amp; 10년 밸류에이션 백테스트 상속</h3>
+<h3>8.1 [Step 2.0] 4대 레짐 변화 고정 체크리스트</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">레짐 점검 축</th>
+<th style="text-align: left;">과거 대비 변화 실측</th>
+<th style="text-align: center;">판정</th>
+<th style="text-align: left;">밸류에이션 반영 방향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>① 설비 레짐 (CapEx·상각)</strong></td>
+<td style="text-align: left;">9M26 상각비 <code>133.6억</code>(+5.1% YoY), 경자산 플랫폼 구조 유지</td>
+<td style="text-align: center;">🟢 정상</td>
+<td style="text-align: left;">대규모 증설 감가상각 부담 없음</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>② 자본구조 레짐 (순부채·희석)</strong></td>
+<td style="text-align: left;">순현금 <code>711.7억</code>, 미상환 메자닌 <code>0억</code>, 자사주 소각 지속</td>
+<td style="text-align: center;">🟢 정상</td>
+<td style="text-align: left;">재무적 희석 리스크 부재</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>③ 비영업자산 레짐 (20% 룰)</strong></td>
+<td style="text-align: left;"><strong>비영업자산 비중 장부 <code>36.0%</code> / 시총 <code>40.9%</code> (<code>≥ 20%</code>)</strong></td>
+<td style="text-align: center;">🚨 <strong>레짐 변화</strong></td>
+<td style="text-align: left;"><strong>단순 명목 PBR 저평가 착시 차단 ➔ SOTP 분리평가(30% 할인) 강제 적용</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>④ 사업구성 레짐 (OPM 변화)</strong></td>
+<td style="text-align: left;"><strong>과거 중위 OPM <code>17.4%</code> → 현재 TTM OPM <code>12.5%</code> (<code>-4.9%p</code>)</strong></td>
+<td style="text-align: center;">🚨 <strong>레짐 변화</strong></td>
+<td style="text-align: left;"><strong>과거 5Y/10Y 고점 멀티플(PBR <code>7.76x</code> 등) 회귀 기대 금지 ➔ 최근 <code>3Y</code> SOTP 밴드 적용</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>8.2 [Step 3.0] 사이클 위치 &amp; 10년 밸류에이션 백테스트 1순위 지표 상속</h3>
 <ul>
-<li><strong>Step 3.0 사이클 고점 함정 판정</strong>: 현재 이익은 경기민감 호황 피크 이익 과열 구간에 해당하지 않음(<code>🟢 정상 멀티플 적용</code>).</li>
-<li><strong>10년 밸류에이션 백테스트 1순위 지표 확정 및 Phase 3 강제 상속</strong>:</li>
-<li>헥토이노베이션은 자회사 지분·투자부동산·현금성 자산 등 자산가치 비중이 크고 PG 정산자금 변동 및 지배귀속률(<code>75.7%</code>) 영향으로 순이익 변동성이 존재하는 사업지주 구조입니다.</li>
-<li>코드 백테스트 결과, 허위 상관을 제거한 최우선 밸류에이션 지표로 <strong><code>PBR</code> (SOTP 본업 BPS <code>11,345원</code> + 비영업자산 안전가치 <code>598.1억 원</code> 결합 기준)</strong>이 최종 선정되었으며, 이 지표는 <strong>Phase 3 시나리오 밸류에이션(<code>Bear 9,340원 / Base 14,980원 / Bull 16,300원</code>)의 주 멀티플로 100% 강제 상속</strong>됩니다.</li>
+<li><strong>사이클 위치 (수준 분리)</strong>: 현재 매출은 5년 중위 대비 <code>1.43배</code>, OP는 <code>1.27배</code>, 지배 EPS는 <code>1.00배</code>, 5년 PBR 백분위는 <code>28%</code>로 <strong>🟡 사이클 중간 궤도(피크 이익 과열 미해당)</strong>에 위치한다.</li>
+<li><strong>10년 백테스트 결과 (<code>valuation_metrics.json</code> Section 8)</strong>:</li>
+<li><strong>PBR (1순위 채택 주 지표)</strong>: 10년 범위 <code>0.66x ~ 7.76x</code>, 설명력 $R^2 = 0.35$, 방향성 적중률 <strong><code>61.5%</code></strong>, 현재 <code>0.88x</code> (3Y 밴드 p20 <code>0.77x</code> ~ p65 <code>0.93x</code> ~ p90 <code>1.04x</code>; 참고 5Y 밴드 p20 <code>0.82x</code> ~ 중위 <code>0.95x</code> ~ p90 <code>1.25x</code>).</li>
+<li><strong>PER (보조 지표)</strong>: 10년 범위 <code>4.71x ~ 25.17x</code>, 설명력 $R^2 = 0.36$, 방향성 적중률 <code>33.3%</code>, 현재 <code>7.91x</code> (3Y 밴드 p20 <code>5.64x</code> ~ p65 <code>6.93x</code> ~ p90 <code>7.82x</code>).</li>
+<li><strong>Phase 3 상속 규율</strong>: 방향성 적중률(<code>61.5% &gt; 33.3%</code>)이 압도적으로 우월한 <strong>PBR을 1순위 주 지표(<code>70%</code> 가중치, PER <code>30%</code> 보조)</strong>로 상속하되, Step 1.5·Step 2.0 레짐 변화를 반영한 <strong>3Y SOTP 분리평가 밴드</strong>를 Phase 3 적정주가 닻으로 고정 적용한다.</li>
 </ul>
     <script>
-        const SSOT_DATA = {"version": "5.0", "generated_at": "2026-11-19 21:46:10", "stock_code": "214180", "corp_name": "헥토이노베이션", "anchor_price": 13100, "primary_metric": "PBR", "bench": {"stock_name": "헥토이노베이션", "close": 13390.0, "bps": 18135.0, "pbr": 0.72, "eps": 1982.0, "per": 6.61, "div_yield": 3.82, "dps": 500.0, "market_cap_str": "1,702억", "investor_flow": {"days": 20, "foreign_net_shares": 55995, "organ_net_shares": 11058, "retail_net_shares": -72213, "smart_money_net_shares": 67053, "smart_money_vol_pct": 6.39, "smart_money_net_eok": 8.8, "foreign_5d_shares": 3234, "organ_5d_shares": 4227, "foreign_hold_ratio_pct": 15.7, "foreign_hold_chg_pctp": 0.42}}, "sotp": {"sotp_triggered": true, "book_eq_eok": 2282.03, "mcap_eok": 1648.45, "non_op_assets_eok": 854.4, "recognized_non_op_eok": 598.08, "non_op_haircut": 0.3, "non_op_ratio_book_pct": 37.44, "non_op_ratio_mcap_pct": 51.83, "non_op_max_ratio_pct": 51.83, "core_bps": 11345, "nopat_eok": 409.27, "core_roic_pct": 28.67, "core_profit_sustainable": true, "implied_core_op_ev_eok": 338.67}, "step1_2_bottleneck": {"is_phase2": false, "is_early_ignition": false, "theme_name": "S-Curve 할증 미적용 (--no-s-curve)", "exposure_pct": 0.0, "source_pdf": null, "penetration_pct": 0.0, "second_penetration_pct": 0.0, "is_near_10pct_inflection": false, "penetration_zone": "Zone D [무상 콜옵션/비해당 — 단독매출 30% 미달·미공시로 침투율(0.0%/0.0%) 할증 0% 차단]", "inflection_desc": "IT 본인인증·금융결제(헥토파이낸셜) 캐시카우 + 글로벌 헬스케어(드시모네) B2B 확장 초입(~10~12%)", "bottleneck_grade": "B", "bottleneck_factors": ["특허/벤더 Lock-in: 통신 3사·금융권 본인인증 및 펌뱅킹 결제망 독과점 라이선스 장벽"], "bottleneck_lead_time_months": 9, "bottleneck_duration_label": "⚡ 단기 일시적 병목 (9개월 / 1년 미만 해소 주의)", "bottleneck_lead_reason": "금융결제원·통신사 보안 인허가 및 대형 플랫폼 결제망 연동에 24개월+ 진입장벽", "capa_util_pct": 0.0, "curr_opm_pct": 12.81, "core_bottleneck_only_mode": false, "scurve_sell_triggered": false, "shortage_easing": false, "slope_decel": false, "policy_headwind": false, "sell_signal_summary": "🟢 해당 없음 (병목 유지 · 성장 기울기 건전 · 정책 역풍 미감지)", "pen_base_boost": 0.0, "pen_bull_boost": 0.0, "bn_base_bonus": 0.0, "bn_bull_bonus": 0.0, "total_sc_bn_base_mult": 1.0, "total_sc_bn_bull_mult": 1.0, "peg_factor": 0.8}, "step1_8_k_return": {"payout_ratio_pct": 20.6, "tsr_pct": 30.3, "div_yield_pct": 3.82, "dps": 500.0, "treasury_shares": 279866, "treasury_ratio_pct": 2.18, "tax_incentive_status": "⚪ 배당소득 분리과세 미해당 (배당성향 20.6% < 25%)", "buyback_cliff_warn": false, "buyback_cliff_risk": false, "cliff_status": "🟢 정상 (현재 자기주식 279,866주 [2.18%] 보유 — 소각 전환 여부 모니터링)", "mezzanine_eok": 0.0, "mezzanine_pct": 0.0, "overhang_status": "🟢 청정 (미상환 CB/BW/EB 잠재 희석 0%)", "related_party_eok": 19.8, "is_listed_parent_sales": false, "tunneling_status": "🟢 양호 (유의미한 오너 개인회사 사익편취 내부거래 미감지 [19.8억 원])", "k_gov_note": "최대주주 이경민 39.13%(담보 2.67%), 상장 자회사 헥토파이낸셜(38.50%) 중복상장(지배귀속률 75.5% 반영) 및 3개년 자사주 소각 계획(2026.11.11 129,934주 소각) 완수 후 FY27~ 신규 환원정책 갱신 모니터링", "gov_discount_pct": null, "kgov_mult": 1.0}, "regime": {"regime_changed": true, "ppe_chg_2y_pct": null, "debt_ratio_chg_2y_pctp": null, "opm_shift_pctp": -4.72, "flags": ["③ 비영업자산레짐(비영업자산 비중 51.8% ≥ 20% — 명목 PBR 저평가 착시 주의)", "④ 사업구성레짐(OPM 과거중위 17.5% → 현재 12.8%, -4.7%p [본업 마진 훼손/경쟁 심화])"]}, "section8": {"primary_metric": "PBR", "pbr_min": 0.66, "pbr_max": 7.8, "pbr_r2": 0.34, "pbr_dir": 60.5, "per_min": 4.71, "per_max": 25.17, "per_r2": 0.35, "per_dir": 31.6, "official_pbr": 0.72, "official_per": 6.61, "official_div": 3.82}, "section2": {"is_type_b": false, "verdict": "🟢 [유형 A: 일시적 사이클 저점 / 정상 영업 궤도 (Cyclical Trough / Normal)]", "controlling_ratio_pct": 75.65, "qoq_eps_positive": true, "qoq_eps_detail": "[액분·무증 소급보정 지배주주 EPS] 2026.1Q 502.0원 → 2026.2Q 558.0원 (QoQ 반등/흑자유지 ✅)", "qoq_rev_pct": -8.4, "qoq_op_pct": -11.5, "qoq_summary_str": "[2026.1Q → 2026.2Q] 매출액 1,123.2억→1,028.3억(QoQ -8.4%) | 영업이익 145.6억→128.8억(QoQ -11.5%) | 수정EPS 502원→558원", "kill_switch_guide": "차기 분기 영업이익 < 109.5억 원(직전분기 대비 -15% 하회) 또는 분기 지배주주 EPS < 446원 기록 시 핵심 가설 즉시 [약화] 강등", "eps_2y_chg": -3.6121565912091307, "bps_2y_chg": 20.84173584551993, "op_yoy_q": -4.03446429815691, "op_yoy_ttm": -0.8837866624973924, "op_yoy_used": -4.03446429815691, "op_yoy_detail": "분기(2025.2Q→2026.2Q) -4.0% (134.2억 → 128.8억) | TTM 영업이익 YoY: -0.9%", "curr_roe": 6.959877035411837, "mid_cycle_roe": 8.577670317113338, "mid_cycle_eps": 2202.0, "pbr_cycle_max": 7.800989326558855, "pbr_3y_max": 1.4021194039977547, "pbr_3y_mean": 0.9084318488903977, "pbr_3y_p20": 0.7807397748383806, "pbr_3y_p65": 0.946904155768349, "pbr_3y_p90": 1.048940181258125, "per_3y_max": 9.799396684931663, "per_3y_mean": 6.528987343605989, "per_3y_p20": 5.646361282378879, "per_3y_p65": 6.955880509687272, "per_3y_p90": 7.815786518829297, "curr_eps_used": 1982.0, "curr_bps_used": 18135.0, "prev_swing_grade": "B", "prev_swing_score": 52}, "section3": {"is_low_vol_box": false, "nature_badge": "🚀 [성장·사이클 추세주 (52주 등락폭 >= 36%)]", "range_52w_pct": 104.66, "median_52w_range_pct": 55.6, "effective_52w_range": 55.6, "forward_bps": 18135.0, "forward_eps_suspended": false, "is_non_overheated_rampup": false, "is_peak_trap": false, "peak_trap_reason": "", "op_mult": 1.0, "sc_base_mult": 1.0, "sc_bull_mult": 1.0, "kgov_mult": 1.0, "peg_factor_used": 0.8, "base_mult_a": 1.0, "bull_mult_a": 1.0, "scurve_sell_triggered": false, "scurve_info": {"is_phase2": false, "is_early_ignition": false, "theme_name": "S-Curve 할증 미적용 (--no-s-curve)", "exposure_pct": 0.0, "source_pdf": null, "penetration_pct": 12.0, "second_penetration_pct": 10.0, "is_near_10pct_inflection": true, "inflection_desc": "IT 본인인증·금융결제(헥토파이낸셜) 캐시카우 + 글로벌 헬스케어(드시모네) B2B 확장 초입(~10~12%)", "bottleneck_grade": "A", "bottleneck_factors": ["특허/벤더 Lock-in: 통신 3사·금융권 본인인증 및 펌뱅킹 결제망 독과점 라이선스 장벽"], "bottleneck_lead_time_months": 24, "bottleneck_lead_reason": "금융결제원·통신사 보안 인허가 및 대형 플랫폼 결제망 연동에 24개월+ 진입장벽"}, "tp1_price": 16080, "tp1_price_a": 16080, "tp1_upside": 22.75, "tp1_upside_a": 22.75, "tech_resist_1": 16080, "has_pre_base_resist": false, "bear_auto": 9340, "base_auto": 14980, "bull_auto": 16300, "base_auto_a": 14980, "bull_auto_a": 16300, "red_team_capa_verdict": "🟢 물리적 Capa 한계 내 달성 가능", "implied_op_base_a_eok": 370.1, "implied_op_bull_a_eok": 336.5}, "cyclical_guard": {"is_peak_trap": false, "peak_trap_reason": ""}, "risk_causal_chain": {"stage1_trigger": "전방 산업 수요 둔화 / 고객사 재고 조정 또는 경쟁사 단가 인하(ASP 하락)", "stage2_operational": "수주/출하(Q) 둔화 ➔ 고정비(감가상각·인건비) 디레버리지로 영업이익 급감(현재 QoQ -11.5%, YoY -4.0%) 및 재고/매출채권 회전일수 상승", "stage3_financial": "영업현금흐름(OCF) 둔화 ➔ 순현금(711.7억) 버퍼 소진 및 S-Curve/성장 멀티플 프리미엄 박탈 ➔ PBR/배당 하단 지지선 테스트"}, "section4": {"d_close": 13100, "d_low20": 11470, "poc_low": 13006, "poc_high": 13518, "poc_pct": 41.2, "poc_trail_pin": 12616, "d_ma5": 13332, "d_ma20": 12868, "d_ma60": 13656, "vol_ma20": 52431, "vol_ratio": 0.67, "stoch_k": 72.7, "stoch_d": 76.2, "w_close": 13100, "w_ma5": 12764, "w_ma10": 13300, "w_ma20": 13786, "w_ma60": 16427, "w_ma120": 14878, "w_disp5_pct": 2.63, "w_disp20_pct": -4.97, "w_disp60_pct": -20.25, "w_disp120_pct": -11.95, "w_poc_low": 14148, "w_poc_high": 15592, "w_poc_price": 14870, "w_poc_pct": 29.5, "w_vp_dist_pct": -11.9, "w_vp_status": "매물벽하단저항(-8점)", "bb_upper": 15372, "bb_lower": 12199, "w_macd": -926.6, "w_macd_sig": -948.3, "w_macd_hist": 21.7, "w_mfi14": 49.5, "w_rsi14": 41.9, "w_mfi14_12w_max": 61.7, "w_swing_score": 52, "w_swing_grade": "B", "w_swing_signal": "🔵 B-급 완충 눌림목 구간 (45~54점 히스테리시스: 45점 하회 전 눌림목 분할 대응 유지)", "buy1": 9340, "buy2": 12870, "buy3": 13520, "avg_buy_price": 12006, "init_stop_pin": 8870, "breakout_trail_pin": 12616, "gate1_rr": 0.5, "exec_rr": 0.95, "is_overvalued": false, "is_track2": false, "is_value_trap_hold": false, "is_downtrend_hold": false, "sop_mode_desc": "🚀 [Track 1: 오름차순 정렬 완료 (Buy1 < Buy2 < Buy3 < 목표가)]: 낮은 추세선(12,870원)을 2차 본대로, 높은 추세선/매물대(13,520원)를 3차 확인사살로 배치하여 가격 역전 및 역손익비 원천 차단!"}, "reverse_dcf": {"status": "success", "price": 13100.0, "fcf_eok": 971.7, "norm_fcf_eok": 327.5, "distb_shares": 12583567, "total_shares": 12863433, "treasury_shares": 279866, "wacc": 0.09, "terminal_g": 0.02, "years": 5, "net_debt_eok": -711.7, "pref_mcap_eok": 0.0, "market_cap_distb_eok": 1648.45, "market_cap_total_eok": 1685.11, "ev_distb_eok": 936.75, "non_op_assets_eok": 854.4, "non_op_haircut": 0.3, "recognized_non_op_eok": 598.08, "non_op_ratio_mcap_pct": 51.83, "non_op_ratio_book_pct": 37.44, "sotp_triggered": true, "core_op_ev_eok": 338.67, "implied_g_distb_pct": -42.16, "implied_g_total_pct": -41.74, "implied_g_ev_pct": -53.0, "implied_g_core_ev_pct": -72.68, "norm_g_distb_pct": -20.95, "norm_g_ev_pct": -32.12, "norm_g_core_ev_pct": -51.64}, "price_equation_eval": {"anchor_price": 13100, "earnings_score": 46, "earnings_label": "🟡 실적 중립/혼조", "earnings_detail": "QoQ 영익 -11.5% · YoY -4.0% · 본업 ROIC 28.7% / ROE 7.0%", "supply_demand_score": 69, "supply_demand_label": "🟢 수급 양호/지지", "supply_demand_detail": "주봉 스윙 52점(B) · MFI 49.5(12주최고 61.7) · 매물대 매물벽하단저항(-8점) · 자사주 2.18% · KRX 20일 외인·기관 수급비중 +6.39%(+8.8억, 외인지분 15.70%[+0.42%p])", "expectation_catalyst_score": 66, "expectation_priced_status": "❄️ 기대감 미반영/역성장 가정 (거품 0%)", "expectation_detail": "역DCF EV 요구성장률 -53.00% · 3Y PBR 밴드 위치 0.0% (0.72x vs p20 0.78x~p90 1.05x) · S-Curve/병목 B등급", "implied_g_ref_pct": -53.0, "pbr_band_position_pct": 0.0, "krx_investor_flow": {"days": 20, "foreign_net_shares": 55995, "organ_net_shares": 11058, "retail_net_shares": -72213, "smart_money_net_shares": 67053, "smart_money_vol_pct": 6.39, "smart_money_net_eok": 8.8, "foreign_5d_shares": 3234, "organ_5d_shares": 4227, "foreign_hold_ratio_pct": 15.7, "foreign_hold_chg_pctp": 0.42}, "composite_score": 59, "regime_verdict": "🔥 기대감 선행·추세 균형형 (실적 확인 병행 보유)", "reference_action_note": "실적·수급·기대감이 균형을 이루는 구간. 신규 진입은 SOP 분할 가격 엄수, 기보유자는 차기 분기 Kill-Switch 및 주봉 MFI 80 이탈 여부를 모니터링하며 대응."}, "canonical_html_tag": "<div id=\"dcf-calculator-root\" data-price=\"13100\" data-shares=\"12583567\" data-total-shares=\"12863433\" data-fcf=\"971.7\" data-reported-fcf=\"971.7\" data-net-debt=\"-711.7\" data-non-op-assets=\"598.1\" data-bear=\"9340\" data-base=\"14980\" data-bull=\"16300\" data-base-a=\"14980\" data-bull-a=\"16300\" data-tp1=\"16080\" data-tp1-a=\"16080\" data-buy1=\"9340\" data-buy2=\"12870\" data-buy3=\"13520\" data-stop-pin=\"8870\" data-poc-low=\"13006\"></div>", "data_quality": {"status": "ok", "warnings": []}, "input_params": {"code": "214180", "sector_type": "C", "rerating_date": null, "distb_shares": 12583567, "total_shares": 12863433, "fcf": 971.7, "norm_fcf": 327.5, "net_debt": -711.7, "non_op_assets": 854.4, "dart_exposure": 0.0, "forward_eps": null, "forward_eps_g": null, "expected_dps": 500.0, "sc_override": false, "early_ignition": false, "tsr_pct": 30.3, "mezzanine_eok": 0.0, "mezzanine_pct": 0.0, "listed_parent_sales": false, "governance_discount": null, "gov_note": "최대주주 이경민 39.13%(담보 2.67%), 상장 자회사 헥토파이낸셜(38.50%) 중복상장(지배귀속률 75.5% 반영) 및 3개년 자사주 소각 계획(2026.11.11 129,934주 소각) 완수 후 FY27~ 신규 환원정책 갱신 모니터링"}};
+        const SSOT_DATA = {"version": "5.3", "generated_at": "2026-12-26 10:45:36", "stock_code": "214180", "corp_name": "헥토이노베이션", "data_quarter": "2026.3Q", "anchor_price": 16680, "primary_metric": "PBR", "bench": {"stock_name": "헥토이노베이션", "close": 16760.0, "bps": 18931.0, "pbr": 0.88, "eps": 2110.0, "per": 7.91, "div_yield": 2.98, "dps": 500.0, "market_cap_str": "2,146억", "investor_flow": {"days": 20, "foreign_net_shares": 167604, "organ_net_shares": -9245, "retail_net_shares": -185727, "smart_money_net_shares": 158359, "smart_money_vol_pct": 6.37, "smart_money_net_eok": 25.3, "foreign_5d_shares": 45243, "organ_5d_shares": 269, "foreign_hold_ratio_pct": 16.98, "foreign_hold_chg_pctp": 1.03}}, "sotp": {"sotp_triggered": true, "book_eq_eok": 2372.03, "mcap_eok": 2089.98, "non_op_assets_eok": 854.4, "recognized_non_op_eok": 598.08, "non_op_haircut": 0.3, "non_op_ratio_book_pct": 36.02, "non_op_ratio_mcap_pct": 40.88, "non_op_max_ratio_pct": 40.88, "core_bps": 12112, "nopat_eok": 413.84, "core_roic_pct": 27.27, "core_profit_sustainable": true, "implied_core_op_ev_eok": 780.2}, "step1_2_bottleneck": {"is_phase2": false, "is_early_ignition": false, "theme_name": "S-Curve 할증 미적용 (--no-s-curve)", "exposure_pct": 0.0, "source_pdf": null, "penetration_pct": 0.0, "second_penetration_pct": 0.0, "penetration_source": null, "penetration_source_status": "none", "penetration_verify_note": "", "is_near_10pct_inflection": false, "penetration_zone": "Zone D [0원 격리 콜옵션(R&D 선반영)/비해당 — 단독매출 30% 미달·미공시로 침투율(0.0%/0.0%) 할증 0% 차단]", "inflection_desc": "미검증 침투율 제거(v5.3.2) — 실측 출처(--penetration-source) 확인 전 본인인증·결제망 라이선스 해자 기준 평가", "bottleneck_grade": "B", "bottleneck_factors": ["특허/벤더 Lock-in: 통신 3사·금융권 본인인증 및 펌뱅킹 결제망 독과점 라이선스 장벽"], "bottleneck_lead_time_months": 9, "bottleneck_duration_label": "⚡ 단기 일시적 병목 (9개월 / 1년 미만 해소 주의)", "bottleneck_lead_reason": "금융결제원·통신사 보안 인허가 및 대형 플랫폼 결제망 연동에 24개월+ 진입장벽", "bottleneck_source": "3Q26 분기보고서 및 DR:P2202612261024-C75(PG 하위가맹점 92.0% 우대수수료율)·DR:P1202612261011-A48(다크패턴 규제)·DR:P2202612261024-C49(전금법 PG외부관리 60%→100%)", "capa_util_pct": 0.0, "curr_opm_pct": 12.55, "core_bottleneck_only_mode": false, "scurve_sell_triggered": false, "shortage_easing": false, "slope_decel": false, "policy_headwind": false, "sell_signal_summary": "🟢 해당 없음 (병목 유지 · 성장 기울기 건전 · 정책 역풍 미감지)", "pen_base_boost": 0.0, "pen_bull_boost": 0.0, "bn_base_bonus": 0.0, "bn_bull_bonus": 0.0, "total_sc_bn_base_mult": 1.0, "total_sc_bn_bull_mult": 1.0, "peg_factor": 0.8}, "step1_3_bm_slope": {"sector_type": "C", "sector_mode_label": "비제조 플랫폼·에이전시 프레임", "is_mfg_precision_mode": false, "input_mode": "explicit_op_slope", "has_explicit_inputs": true, "bm_core_driver": "IT정보서비스 고수익 구독·핀테크(간편현금결제/PG) 고정비 레버리지(9M26 고정비 28.4%·변동비 58.5% vs 전기 56.8%·이론DOL 3.15x) vs 광고선전비(9M26 13.5%)·대손상각비(3Q 11.8억)·다크패턴/전금법(DR:P1202612261011-A48·DR:P2202612261024-C49) 규제 비용 통제", "fixed_cost_ratio_pct": 28.4, "var_cost_ratio_pct": 58.5, "prev_var_cost_ratio_pct": 56.8, "var_cost_delta_pctp": 1.7, "var_cost_trend_contradiction": false, "var_cost_contradiction_note": "", "contribution_margin_pct": 41.5, "dol": 3.31, "empirical_dol": 2.38, "dol_divergence_warn": false, "dol_divergence_note": "", "dol_source": "DART 비용의 성격별 분류 정량 산출", "is_high_fixed_cost": true, "dol_scale": 1.0, "dol_scale_note": "미적용 (가동률·변동비 추이 입력 모드 아님 또는 DOL 미산출 → ×1.00)", "curr_opm_pct": 12.55, "capa_util_pct": 0.0, "util_trend": null, "var_cost_trend": "up", "capa_expand": false, "asp_up": false, "op_yoy_prev_pct": -0.9, "op_yoy_curr_pct": -1.2, "op_yoy_accel_pctp": -0.3, "opm_d1_pctp": -0.26, "opm_accel_pctp": 0.23, "dart_2nd_summary": "OP YoY 기울기 -0.9%→-1.2% (Δ-0.3%p) / OPM 2차 가속도 +0.23%p (ΔOPM -0.26%p)", "raw_grade": "neutral", "final_grade": "neutral", "final_label": "⚖️ 유지·중립 (선형/가드레일 캡)", "slope_evidence": "high", "ceiling_guard_triggered": false, "priced_in_guard_triggered": false, "evidence_guard_triggered": false, "dart_divergence_warn": false, "guardrail_notes": [], "guardrail_summary": "🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult": 1.0, "op_slope_bull_mult": 1.0, "op_slope_decel_warn": false, "summary_reason": "[⚖️ 유지·중립 (선형/가드레일 캡) | 모드:explicit_op_slope | 신뢰도:high] Base ×1.0000 / Bull ×1.0000 — 🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult_pre_absorb": 1.0, "op_slope_bull_mult_pre_absorb": 1.0, "consensus_uplift_pct": null, "consensus_fwd_eps_weight": 0.0, "consensus_absorb_ratio": 0.0, "consensus_absorb_note": "미적용 (Forward EPS 미입력·주봉 C등급 정지·PBR 단독 앵커 또는 상방 할증 없음)"}, "step1_8_k_return": {"payout_ratio_pct": 20.6, "tsr_pct": 26.5, "div_yield_pct": 2.98, "dps": 500.0, "treasury_shares": 333587, "treasury_ratio_pct": 2.59, "tax_incentive_status": "⚪ 배당소득 분리과세 미해당 (배당성향 20.6% < 25%)", "buyback_cliff_warn": false, "buyback_cliff_risk": false, "cliff_status": "🟢 정상 (현재 자기주식 333,587주 [2.59%] 보유 — 소각 전환 여부 모니터링)", "mezzanine_eok": 0.0, "mezzanine_pct": 0.0, "overhang_status": "🟢 청정 (미상환 CB/BW/EB 잠재 희석 0%)", "related_party_eok": 19.8, "is_listed_parent_sales": false, "tunneling_status": "🟢 양호 (유의미한 오너 개인회사 사익편취 내부거래 미감지 [19.8억 원])", "k_gov_note": "최대주주 이경민 39.52%(특수관계인 포함 39.77%, 2026.12.21 DART 20261221000190·담보 1.46%/187,300주 축소), 2대주주 프리미어PEF 10.27%, 상장 자회사 헥토파이낸셜(38.50%) 중복상장(지배귀속률 75.5% 반영), 2026.11.11 129,934주 소각·11.23 128,634주 매입개시·12.24 임원보상 15,000주 처분 후 자사주 333,587주(2.59%, DART 20261224000164)", "gov_discount_pct": null, "kgov_mult": 1.0}, "regime": {"regime_changed": true, "ppe_chg_2y_pct": null, "debt_ratio_chg_2y_pctp": null, "opm_shift_pctp": -4.89, "flags": ["③ 비영업자산레짐(비영업자산 비중 40.9% ≥ 20% — 명목 PBR 저평가 착시 주의)", "④ 사업구성레짐(OPM 과거중위 17.4% → 현재 12.5%, -4.9%p [본업 마진 훼손/경쟁 심화])"]}, "section8": {"primary_metric": "PBR", "pbr_min": 0.66, "pbr_max": 7.76, "pbr_r2": 0.35, "pbr_dir": 61.5, "per_min": 4.71, "per_max": 25.17, "per_r2": 0.36, "per_dir": 33.3, "official_pbr": 0.88, "official_per": 7.91, "official_div": 2.98}, "section2": {"is_type_b": false, "is_type_b_raw": false, "is_dual_split": false, "is_type_a2_candidate": false, "is_type_a2_capex_trough": false, "value_trap_override": null, "value_trap_mode": "normal_type_a", "verdict": "🟢 [유형 A (비함정 정상) | 🟡 사이클 중간 궤도]", "latest_quarter_label": "2026.3Q", "cycle_level_code": "mid", "cycle_level_label": "🟡 사이클 중간 궤도 (5년 중위권)", "cycle_level_detail": "매출 5Y중위×1.43배 · OP 5Y중위×1.27배 · EPS 5Y중위×1.00배 · 5Y PBR 백분위 28%", "mid_cycle_rev_eok": 2957.1, "mid_cycle_op_eok": 417.2, "curr_rev_ttm_eok": 4228.2, "curr_op_ttm_eok": 530.6, "rev_vs_5y_med": 1.43, "op_vs_5y_med": 1.27, "eps_vs_5y_med": 1.0, "mid_cycle_fcf_est_eok": 208.9, "pbr_5y_pct_rank": 28.0, "controlling_ratio_pct": 75.52, "qoq_eps_positive": true, "qoq_eps_detail": "[액분·무증 소급보정 지배주주 EPS] 2026.2Q 558.0원 → 2026.3Q 794.0원 (QoQ 반등/흑자유지 ✅)", "qoq_rev_pct": 5.8, "qoq_op_pct": 18.5, "qoq_summary_str": "[2026.2Q → 2026.3Q] 매출액 1,028.3억→1,088.3억(QoQ +5.8%) | 영업이익 128.8억→152.6억(QoQ +18.5%) | OPM 12.5%→14.0%(Δ+1.5%p) | 수정EPS 558원→794원", "yoy_quarter_summary_str": "[2025.3Q → 2026.3Q] 매출 956.3억→1,088.3억(YoY +13.8%) | 영업이익 146.8억→152.6억(YoY +4.0%) | OPM 15.3%→14.0%(Δ-1.3%p)", "ttm_summary_str": "TTM 매출 YoY +16.0% | TTM 영업이익 YoY -1.2% | TTM OPM 12.6%(Δ-2.18%p)", "rev_yoy_q": 13.8, "rev_yoy_ttm": 16.0, "opm_q_now": 14.02, "opm_q_prev_yoy": 15.35, "opm_yoy_diff_pctp": -1.33, "opm_ttm_now": 12.55, "opm_yoy_ttm_diff_pctp": -2.18, "q_opm_latest": 14.02, "q_opm_d1": 1.5, "q_opm_accel": 1.94, "q_opm_score_kc": 5, "op_kill_floor_eok": 129.7, "op_2q_sum_kill_floor_eok": 239.2, "eps_kill_floor": 635.0, "kill_switch_tier1_kpi": "IT정보서비스(별도)·간편현금결제 매출 YoY +10% 이상 · 광고선전비율 <= 14.0% · 분기 대손상각비 <= 30억 · 연결 OPM >= 12.0% 유지 (전금법 PG외부관리 60%·공정위 다크패턴 이행 영향 점검)", "kill_switch_guide": "① [1순위 선행 KPI] IT정보서비스(별도)·간편현금결제 매출 YoY +10% 이상 · 광고선전비율 <= 14.0% · 분기 대손상각비 <= 30억 · 연결 OPM >= 12.0% 유지 (전금법 PG외부관리 60%·공정위 다크패턴 이행 영향 점검) 임계치 이탈 시 우선 경보 / ② [2순위 실적 하한] 2개 분기 합 영업이익 < 239.2억 (또는 단일 분기 < 129.7억 · 지배주주 EPS < 635원) 기록 시 핵심 가설 즉시 [약화] 강등 [※ Base 연내재 OP 분기평균(96.7억) 대비 단일분기 하한(129.7억) 초과 ➔ Base 정합 단일분기 하한(82.2억) 또는 2분기 합(239.2억) 우선 적용]", "eps_2y_chg": -13.723196881091617, "core_op_2y_chg": 25.59207798664851, "bps_2y_chg": 19.354758567856596, "op_yoy_q": 3.988263049885494, "op_yoy_ttm": -1.1930906846386213, "op_yoy_used": 3.988263049885494, "op_yoy_detail": "분기(2025.3Q→2026.3Q) +4.0% (146.8억 → 152.6억) | TTM 영업이익 YoY: -1.2%", "curr_roe": 7.117783030345401, "core_nopat_roe": 10.73, "eff_roe_for_trap": 7.117783030345401, "core_eps_ttm": 2483.6, "roe_non_op_distortion": false, "roe_distortion_note": "", "mid_cycle_roe": 8.572102654712985, "mid_cycle_eps": 2214.5, "pbr_cycle_max": 7.762306125363558, "pbr_3y_max": 1.3951666362481543, "pbr_3y_mean": 0.8984390760802701, "pbr_3y_p20": 0.7733562336947187, "pbr_3y_p65": 0.932956902214821, "pbr_3y_p90": 1.0440882476607036, "pbr_5y_min": 0.6595200306087184, "pbr_5y_max": 1.5539103693794882, "pbr_5y_median": 0.9470599985876597, "pbr_5y_mean": 0.9720497971755678, "pbr_5y_p20": 0.8246743810356938, "pbr_5y_p65": 0.989197148179337, "pbr_5y_p90": 1.2477099998967234, "per_3y_max": 9.799396684931663, "per_3y_mean": 6.499075381400402, "per_3y_p20": 5.635124742513449, "per_3y_p65": 6.931524179445124, "per_3y_p90": 7.817999760360562, "curr_eps_used": 2110.0, "curr_bps_used": 18931.0, "prev_swing_grade": "S", "prev_swing_score": 81, "op_kill_floor_base_aligned_eok": 82.2}, "section3": {"is_low_vol_box": false, "nature_badge": "🚀 [성장·사이클 추세주 (52주 등락폭 >= 36%)]", "valuation_regime_mode": "type_a_normal", "base_mult_label": "[SOTP] 3Y PBR p65 0.93x(BPS 18,931원,70%)+PER p65 6.9x(TTMEPS 2,110원,30%) (대안A ×1.0000)", "bull_mult_label": "[SOTP] 3Y PBR p90 1.04x(BPS 18,931원,70%)+PER p90 7.8x(TTMEPS 2,110원,30%) (대안A ×1.0000)", "bear_mult_label": "min(PER 4.71x=9,940원, PBR 0.66x=12,490원) ➔ PER 채택 (할증 0%)", "range_52w_pct": 104.66, "median_52w_range_pct": 55.6, "effective_52w_range": 55.6, "forward_bps": 18931.0, "forward_eps_suspended": false, "is_non_overheated_rampup": false, "is_peak_trap": false, "peak_trap_reason": "", "op_mult": 1.0, "op_slope_base_mult": 1.0, "op_slope_bull_mult": 1.0, "op_slope_grade": "neutral", "op_slope_decel_warn": false, "op_slope_reason": "[⚖️ 유지·중립 (선형/가드레일 캡) | 모드:explicit_op_slope | 신뢰도:high] Base ×1.0000 / Bull ×1.0000 — 🟢 3중 안티-피크아웃 가드레일 정상 통과", "step1_3_bm_slope": {"sector_type": "C", "sector_mode_label": "비제조 플랫폼·에이전시 프레임", "is_mfg_precision_mode": false, "input_mode": "explicit_op_slope", "has_explicit_inputs": true, "bm_core_driver": "IT정보서비스 고수익 구독·핀테크(간편현금결제/PG) 고정비 레버리지(9M26 고정비 28.4%·변동비 58.5% vs 전기 56.8%·이론DOL 3.15x) vs 광고선전비(9M26 13.5%)·대손상각비(3Q 11.8억)·다크패턴/전금법(DR:P1202612261011-A48·DR:P2202612261024-C49) 규제 비용 통제", "fixed_cost_ratio_pct": 28.4, "var_cost_ratio_pct": 58.5, "prev_var_cost_ratio_pct": 56.8, "var_cost_delta_pctp": 1.7, "var_cost_trend_contradiction": false, "var_cost_contradiction_note": "", "contribution_margin_pct": 41.5, "dol": 3.31, "empirical_dol": 2.38, "dol_divergence_warn": false, "dol_divergence_note": "", "dol_source": "DART 비용의 성격별 분류 정량 산출", "is_high_fixed_cost": true, "dol_scale": 1.0, "dol_scale_note": "미적용 (가동률·변동비 추이 입력 모드 아님 또는 DOL 미산출 → ×1.00)", "curr_opm_pct": 12.55, "capa_util_pct": 0.0, "util_trend": null, "var_cost_trend": "up", "capa_expand": false, "asp_up": false, "op_yoy_prev_pct": -0.9, "op_yoy_curr_pct": -1.2, "op_yoy_accel_pctp": -0.3, "opm_d1_pctp": -0.26, "opm_accel_pctp": 0.23, "dart_2nd_summary": "OP YoY 기울기 -0.9%→-1.2% (Δ-0.3%p) / OPM 2차 가속도 +0.23%p (ΔOPM -0.26%p)", "raw_grade": "neutral", "final_grade": "neutral", "final_label": "⚖️ 유지·중립 (선형/가드레일 캡)", "slope_evidence": "high", "ceiling_guard_triggered": false, "priced_in_guard_triggered": false, "evidence_guard_triggered": false, "dart_divergence_warn": false, "guardrail_notes": [], "guardrail_summary": "🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult": 1.0, "op_slope_bull_mult": 1.0, "op_slope_decel_warn": false, "summary_reason": "[⚖️ 유지·중립 (선형/가드레일 캡) | 모드:explicit_op_slope | 신뢰도:high] Base ×1.0000 / Bull ×1.0000 — 🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult_pre_absorb": 1.0, "op_slope_bull_mult_pre_absorb": 1.0, "consensus_uplift_pct": null, "consensus_fwd_eps_weight": 0.0, "consensus_absorb_ratio": 0.0, "consensus_absorb_note": "미적용 (Forward EPS 미입력·주봉 C등급 정지·PBR 단독 앵커 또는 상방 할증 없음)"}, "sc_base_mult": 1.0, "sc_bull_mult": 1.0, "sc_reason": "[S-Curve 할증 미적용 (--no-s-curve) | 침투율 Zone D [0원 격리 콜옵션(R&D 선반영)/비해당 — 단독매출 30% 미달·미공시로 침투율(0.0%/0.0%) 할증 0% 차단] | 병목 B등급(9개월)] ➔ 금융결제원·통신사 보안 인허가 및 대형 플랫폼 결제망 연동에 24개월+ 진입장벽", "kgov_mult": 1.0, "peg_factor_used": 0.8, "base_mult_a": 1.0, "bull_mult_a": 1.0, "scurve_sell_triggered": false, "scurve_info": {"is_phase2": false, "is_early_ignition": false, "theme_name": "S-Curve 할증 미적용 (--no-s-curve)", "exposure_pct": 0.0, "source_pdf": null, "penetration_pct": 0.0, "second_penetration_pct": 0.0, "is_near_10pct_inflection": false, "inflection_desc": "미검증 침투율 제거(v5.3.2) — 실측 출처(--penetration-source) 확인 전 본인인증·결제망 라이선스 해자 기준 평가", "bottleneck_grade": "A", "bottleneck_factors": ["특허/벤더 Lock-in: 통신 3사·금융권 본인인증 및 펌뱅킹 결제망 독과점 라이선스 장벽"], "bottleneck_lead_time_months": 24, "bottleneck_lead_reason": "금융결제원·통신사 보안 인허가 및 대형 플랫폼 결제망 연동에 24개월+ 진입장벽"}, "tp1_price": 17140, "tp1_price_a": 17140, "tp1_upside": 2.76, "tp1_upside_a": 2.76, "tech_resist_1": 17140, "has_pre_base_resist": false, "bear_auto": 9940, "base_auto": 15640, "bull_auto": 17140, "base_auto_a": 15640, "bull_auto_a": 17140, "red_team_capa_verdict": "🟢 물리적 Capa 한계 내 달성 가능", "implied_op_base_a_eok": 386.6, "implied_op_bull_a_eok": 406.1, "applied_band_window": "3Y", "applied_w_per": 0.3, "applied_w_pbr": 0.7, "cycle_peak_level_blocked": false, "kill_switch_base_aligned": false, "kill_switch_base_note": "Base 연내재 OP 분기평균(96.7억) 대비 단일분기 하한(129.7억) 초과 ➔ Base 정합 단일분기 하한(82.2억) 또는 2분기 합(239.2억) 우선 적용", "sensitivity": {"anchor_base_b": 15640, "p50_median_base": 15480, "p50_vs_base_pct": -1.0, "pbr_5y_p65_base": 16120, "pbr_5y_p65_vs_base_pct": 3.1, "pbr_5y_p90_bull": 18870, "pbr_5y_p90_vs_bull_pct": 10.1, "model_a_base": 15640, "model_a_vs_base_pct": 0.0, "ev_weighted_b": 14590, "ev_weighted_a": 14590, "ev_upside_b_pct": -12.5, "ev_upside_a_pct": -12.5, "applied_band_window": "3Y", "applied_w_per": 0.3, "applied_w_pbr": 0.7}}, "cyclical_guard": {"is_peak_trap": false, "peak_trap_reason": ""}, "risk_causal_chain": {"stage1_trigger": "전방 산업 수요 둔화 / 고객사 재고 조정 또는 경쟁사 단가 인하(ASP 하락)", "stage2_operational": "수주/출하(Q) 둔화 ➔ 고정비(감가상각·인건비) 디레버리지로 영업이익 급감(현재 QoQ +18.5%, YoY +4.0%) 및 재고/매출채권 회전일수 상승", "stage3_financial": "영업현금흐름(OCF) 둔화 ➔ 순현금(711.7억) 버퍼 소진 및 S-Curve/성장 멀티플 프리미엄 박탈 ➔ PBR/배당 하단 지지선 테스트"}, "section4": {"d_close": 16680, "d_low20": 13710, "poc_low": 15806, "poc_high": 16854, "poc_pct": 30.8, "poc_trail_pin": 15332, "d_ma5": 16832, "d_ma20": 16443, "d_ma60": 14277, "vol_ma20": 124246, "vol_ratio": 0.35, "stoch_k": 41.7, "stoch_d": 52.4, "w_close": 16680, "w_ma5": 16064, "w_ma10": 14379, "w_ma20": 14316, "w_ma60": 16389, "w_ma120": 14998, "w_disp5_pct": 3.83, "w_disp20_pct": 16.51, "w_disp60_pct": 1.77, "w_disp120_pct": 11.22, "w_poc_low": 14148, "w_poc_high": 15592, "w_poc_price": 14870, "w_poc_pct": 29.2, "w_vp_dist_pct": 12.17, "w_vp_status": "매물벽상단순항(+10점)", "bb_upper": 17129, "bb_lower": 11503, "w_macd": 93.2, "w_macd_sig": -472.4, "w_macd_hist": 565.6, "w_mfi14": 72.7, "w_rsi14": 59.2, "w_mfi14_12w_max": 73.7, "w_swing_score": 81, "w_swing_grade": "S", "w_swing_signal": "🎯 S급 중기 스윙 타점 (DART 이익가속 + 주봉 POC 상단 순항)", "opm_pts_used": 5, "opm_pts_kc": 5, "opm_pts_growth": 5, "opm_score_mode": "unified_opm_accel_kc", "buy1": 12510, "buy2": 13290, "buy3": 14080, "avg_buy_price": 13293, "init_stop_pin": 11880, "breakout_trail_pin": 15332, "gate1_rr": 0.0, "exec_rr": 1.66, "is_overvalued": true, "is_track2": false, "is_value_trap_hold": false, "is_downtrend_hold": false, "sop_mode_desc": "⏳ [고평가 추격매수 차단 → 눌림목 대기 모드]: 현재가(16,680원) ≥ Base 적정가(15,640원) 부근이므로 현재가 추격 매수를 금지하고 Base 대비 -10~-20% 안전마진 구간(12,510~14,080원)에서만 오름차순(1차<2차<3차) 분할 진입!", "entry_fundamental_gate": "가격 도달 시점 관측 필수 조건: [IT정보서비스(별도)·간편현금결제 매출 YoY +10% 이상 · 광고선전비율 <= 14.0% · 분기 대손상각비 <= 30억 · 연결 OPM >= 12.0% 유지 (전금법 PG외부관리 60%·공정위 다크패턴 이행 영향 점검)] 정상 유지 & Kill-Switch 미발동 확인 시에만 체결 (펀더멘털 훼손 동반 급락 시 자동 매수 금지 · 재평가 대기)", "master_decision_hierarchy": {"rule_summary": "1순위 신규진입=가치 닻(Base/Track2) | 2순위 기보유=상단(TP1·Bull)+2단계 보호핀+Kill-Switch | 3순위 타이밍·비중=주봉스윙·3요소", "ev_weighted_b": 14590, "ev_weighted_a": 14590, "ev_upside_b_pct": -12.5, "ev_upside_a_pct": -12.5, "new_entry_verdict": "⏳ 신규 추격매수 금지 ➔ 안전마진 눌림목(12,510~14,080원) + 펀더멘털 유효성 확인 후 진입", "holder_verdict": "🛡️ 기보유자 조건부 추세 보유 (2단계 보호핀 15,332원 준수 · TP1 17,140원 분할 익절)", "negative_ev_hold_reason": "확률가중 기대값(🛡️ -12.5% / 🚀 -12.5%)이 음수이므로 신규 매수는 엄금하되, ① Kill-Switch 미발동(실적 추세 유효) · ② 주봉 S등급(81점) 추세 유지 · ③ 2단계 본절 보호핀(15,332원) 이탈 시 즉시 수익 확정 조건으로 기보유 물량만 TP1/Bull 상단까지 추세 보유."}}, "reverse_dcf": {"status": "success", "price": 16680.0, "fcf_eok": 971.7, "norm_fcf_eok": 327.5, "mid_cycle_fcf_eok": 208.9, "distb_shares": 12529846, "total_shares": 12863433, "treasury_shares": 333587, "wacc": 0.09, "terminal_g": 0.02, "years": 5, "net_debt_eok": -711.7, "pref_mcap_eok": 0.0, "market_cap_distb_eok": 2089.98, "market_cap_total_eok": 2145.62, "ev_distb_eok": 1378.28, "non_op_assets_eok": 854.4, "non_op_haircut": 0.3, "recognized_non_op_eok": 598.08, "non_op_ratio_mcap_pct": 40.88, "non_op_ratio_book_pct": 36.02, "sotp_triggered": true, "core_op_ev_eok": 780.2, "implied_g_distb_pct": -37.62, "implied_g_total_pct": -37.11, "implied_g_ev_pct": -45.58, "implied_g_core_ev_pct": -56.55, "norm_g_distb_pct": -16.08, "norm_g_ev_pct": -24.54, "norm_g_core_ev_pct": -35.65, "mid_cycle_g_distb_pct": -6.49, "mid_cycle_g_ev_pct": -15.39, "mid_cycle_g_core_ev_pct": -26.91}, "price_equation_eval": {"anchor_price": 16680, "earnings_score": 73, "earnings_label": "🟢 실적 양호/성장", "earnings_detail": "QoQ 영익 +18.5% · YoY +4.0% · 본업 ROIC 27.3% / ROE 7.1%", "supply_demand_score": 93, "supply_demand_label": "🎯 수급 최우수(스마트머니 유입)", "supply_demand_detail": "주봉 스윙 81점(S) · MFI 72.7(12주최고 73.7) · 매물대 매물벽상단순항(+10점) · 자사주 2.59% · KRX 20일 외인·기관 수급비중 +6.37%(+25.3억, 외인지분 16.98%[+1.03%p])", "expectation_catalyst_score": 66, "expectation_priced_status": "❄️ 기대감 미반영/역성장 가정 (거품 0%)", "expectation_detail": "역DCF EV 요구성장률 -45.58% · 3Y PBR 밴드 위치 39.8% (0.88x vs p20 0.77x~p90 1.04x) · S-Curve/병목 B등급", "implied_g_ref_pct": -45.58, "pbr_band_position_pct": 39.8, "krx_investor_flow": {"days": 20, "foreign_net_shares": 167604, "organ_net_shares": -9245, "retail_net_shares": -185727, "smart_money_net_shares": 158359, "smart_money_vol_pct": 6.37, "smart_money_net_eok": 25.3, "foreign_5d_shares": 45243, "organ_5d_shares": 269, "foreign_hold_ratio_pct": 16.98, "foreign_hold_chg_pctp": 1.03}, "composite_score": 78, "regime_verdict": "💎 실적·수급 우위형 (FCF 거품 0% · 기보유자 추세 보유 / 신규는 눌림목)", "reference_action_note": "과거 PBR 밴드 기반 TTM Base 대비 현재가가 높아 신규 진입은 SOP 눌림목을 대기하되, 실적·수급·FCF 기준 거품이 없으므로 기보유자는 2단계 본절 보호핀을 쥐고 TP1/Bull 상단까지 추세 보유 유리."}, "canonical_html_tag": "<div id=\"dcf-calculator-root\" data-price=\"16680\" data-shares=\"12529846\" data-total-shares=\"12863433\" data-fcf=\"971.7\" data-reported-fcf=\"971.7\" data-net-debt=\"-711.7\" data-non-op-assets=\"598.1\" data-bear=\"9940\" data-base=\"15640\" data-bull=\"17140\" data-base-a=\"15640\" data-bull-a=\"17140\" data-tp1=\"17140\" data-tp1-a=\"17140\" data-buy1=\"12510\" data-buy2=\"13290\" data-buy3=\"14080\" data-stop-pin=\"11880\" data-poc-low=\"15806\"></div>", "data_quality": {"status": "ok", "warnings": []}, "cross_system_check": {"found": false, "sector": null, "kc_quarter": null, "my_quarter": "2026.3Q", "quarter_drift": false, "kc_grade": null, "kc_score": null, "my_grade": "S", "my_score": 81, "grade_drift": false, "kc_updated_at": null, "warning_msg": ""}, "ssot_provenance": {"schema_version": "5.3.1", "audited_at": "2026-12-26", "fresh_assumptions": false, "blocked_unsourced": [], "inherited_assumptions": [], "stale_warnings": [], "missing_source_warnings": [], "fields": {"penetration_pct": {"value": null, "origin": "none", "source": null, "set_at": null, "age_days": null}, "sc_override": {"value": false, "origin": "cli_explicit", "source": null, "set_at": null, "age_days": null}, "early_ignition": {"value": false, "origin": "none", "source": null, "set_at": null, "age_days": null}, "bottleneck_grade": {"value": "B(9M)", "origin": "cli_explicit", "source": "3Q26 분기보고서 및 DR:P2202612261024-C75(PG 하위가맹점 92.0% 우대수수료율)·DR:P1202612261011-A48(다크패턴 규제)·DR:P2202612261024-C49(전금법 PG외부관리 60%→100%)", "set_at": "2026-12-26", "age_days": 0}, "forward_eps": {"value": null, "origin": "none", "source": null, "set_at": null, "age_days": null}, "op_slope": {"value": "neutral", "origin": "cli_explicit", "source": null, "set_at": "2026-12-26", "age_days": 0}, "capa_expand": {"value": false, "origin": "none", "source": null, "set_at": null, "age_days": null}, "asp_up": {"value": false, "origin": "none", "source": null, "set_at": null, "age_days": null}}}, "anti_bias_audit": {"ledger_summary": {"total_entries": 35, "active_entries": 34, "expired_count": 1, "expired_ids": ["DR:P2202612261024-C79"], "support_count": 2, "counter_count": 30, "asymmetry_ratio": 15.0, "p2_redteam_mandatory": false}, "prediction_stats": {"total_registered": 1, "scored": 0, "hits": 0, "hit_rate_pct": null, "dampen_model_a": false}, "untested_hypotheses": [], "dr_delta_trigger": {"triggered": false, "recommended_kinds": [], "reasons": []}, "blind_independence": {"exists": false, "independence_warning": false, "message": ""}, "broken_zero_byte_pdfs": []}, "input_params": {"code": "214180", "sector_type": "C", "rerating_date": null, "distb_shares": 12529846, "total_shares": 12863433, "fcf": 971.7, "norm_fcf": 327.5, "mid_cycle_fcf": 208.9, "net_debt": -711.7, "non_op_assets": 854.4, "dart_exposure": 0.0, "forward_eps": null, "forward_eps_g": null, "forward_eps_source": null, "expected_dps": 500.0, "penetration_pct": null, "second_penetration_pct": null, "penetration_source": null, "bottleneck_grade": "B", "bottleneck_months": 9, "bottleneck_source": "3Q26 분기보고서 및 DR:P2202612261024-C75(PG 하위가맹점 92.0% 우대수수료율)·DR:P1202612261011-A48(다크패턴 규제)·DR:P2202612261024-C49(전금법 PG외부관리 60%→100%)", "capa_util_pct": 0.0, "sc_override": false, "early_ignition": false, "payout_ratio": 20.6, "tsr_pct": 26.5, "buyback_cliff": false, "mezzanine_eok": 0.0, "mezzanine_pct": 0.0, "related_party_eok": 19.8, "listed_parent_sales": false, "governance_discount": null, "gov_note": "최대주주 이경민 39.52%(특수관계인 포함 39.77%, 2026.12.21 DART 20261221000190·담보 1.46%/187,300주 축소), 2대주주 프리미어PEF 10.27%, 상장 자회사 헥토파이낸셜(38.50%) 중복상장(지배귀속률 75.5% 반영), 2026.11.11 129,934주 소각·11.23 128,634주 매입개시·12.24 임원보상 15,000주 처분 후 자사주 333,587주(2.59%, DART 20261224000164)", "bm_core_driver": "IT정보서비스 고수익 구독·핀테크(간편현금결제/PG) 고정비 레버리지(9M26 고정비 28.4%·변동비 58.5% vs 전기 56.8%·이론DOL 3.15x) vs 광고선전비(9M26 13.5%)·대손상각비(3Q 11.8억)·다크패턴/전금법(DR:P1202612261011-A48·DR:P2202612261024-C49) 규제 비용 통제", "fixed_cost_ratio": 28.4, "var_cost_ratio": 58.5, "prev_var_cost_ratio": 56.8, "util_trend": null, "var_cost_trend": "up", "op_slope": "neutral", "slope_evidence": "high", "capa_expand": false, "asp_up": false, "value_trap_override": null, "lead_kpi_gate": "IT정보서비스(별도)·간편현금결제 매출 YoY +10% 이상 · 광고선전비율 <= 14.0% · 분기 대손상각비 <= 30억 · 연결 OPM >= 12.0% 유지 (전금법 PG외부관리 60%·공정위 다크패턴 이행 영향 점검)"}};
         // Replace mermaid code blocks with div class="mermaid" and run rendering safely
         document.addEventListener("DOMContentLoaded", function() {
             const blocks = document.querySelectorAll("code.language-mermaid");

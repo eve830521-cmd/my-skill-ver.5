@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>my-skill × 버핏(Buffett) 실전 단계별 명령어 &amp; 모델 매칭표 (v5.4 · 26.12.21)</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    <style>
+        :root {
+            --bg-color: #0b0f17;
+            --surface-color: #121824;
+            --surface-hover: #1a2233;
+            --border-color: #232d40;
+            --text-primary: #e6edf3;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-blue: #3b82f6;
+            --accent-carbon: #fbbf24;
+            --accent-neon: #38bdf8;
+            --accent-green: #10b981;
+            --accent-purple: #8b5cf6;
+            --accent-rose: #f43f5e;
+            --accent-orange: #f97316;
+            --table-header-bg: #182234;
+            --table-row-even: #121824;
+            --table-row-odd: #0e131d;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.65;
+            font-size: 14px;
+            padding: 28px 18px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1340px;
+            margin: 0 auto;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 34px 36px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        code {
+            font-family: 'Consolas', monospace;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid #23304a;
+            padding: 1px 6px;
+            border-radius: 5px;
+            color: #7dd3fc;
+            font-size: 12.2px;
+        }
+
+        /* 헤더 */
+        .doc-header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+        }
+
+        .badge-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 11px;
+            border-radius: 20px;
+            font-size: 11.8px;
+            font-weight: 600;
+        }
+
+        .badge-system { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.35); }
+        .badge-buffett { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+        .badge-priority { background: rgba(244, 63, 94, 0.14); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.38); }
+        .badge-carbon { background: rgba(245, 158, 11, 0.17); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.45); }
+
+        h1 {
+            font-size: 25px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: -0.4px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 13.8px;
+        }
+
+        /* 4대 시스템 역할 & 5대 모델 초압축 카드 */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1.35fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .panel-card {
+            background: linear-gradient(135deg, rgba(16, 24, 42, 0.92) 0%, rgba(11, 15, 25, 0.96) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 13px;
+            padding: 18px 20px;
+        }
+
+        .panel-title {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: #f8fafc;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .mini-list {
+            list-style: none;
+            font-size: 12.8px;
+            color: #cbd5e1;
+        }
+
+        .mini-list li {
+            padding: 5px 0;
+            border-bottom: 1px dashed rgba(35, 45, 64, 0.75);
+        }
+
+        .mini-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+        .single-entry-banner {
+            margin-top: 10px;
+            padding: 10px 13px;
+            border-radius: 9px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            font-size: 12.4px;
+            color: #d1fae5;
+            line-height: 1.55;
+        }
+
+        .pool-pill {
+            display: inline-block;
+            font-size: 10.8px;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+            margin-left: 4px;
+        }
+        .pool-gemini { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+        .pool-partner { background: rgba(244, 63, 94, 0.15); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
+
+        /* 시나리오 툴바 & 필터 */
+        .toolbar {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+            background: #0e1420;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .toolbar-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .scenario-btn {
+            background: #172032;
+            color: var(--text-secondary);
+            border: 1px solid #29364f;
+            border-radius: 9px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            font-family: inherit;
+        }
+
+        .scenario-btn:hover { color: #ffffff; background: #22304a; }
+        .scenario-btn.active { background: var(--accent-blue); color: #ffffff; border-color: var(--accent-blue); box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35); }
+        .scenario-btn.s-buffett.active { background: #059669; border-color: #10b981; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.32); }
+
+        .model-filter-btn {
+            background: #131b29;
+            color: var(--text-muted);
+            border: 1px solid #222d42;
+            border-radius: 7px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .model-filter-btn:hover { color: #e2e8f0; border-color: #3b4b6b; }
+        .model-filter-btn.active { background: #1e293b; color: #f8fafc; border-color: var(--accent-neon); }
+
+        .search-box {
+            position: relative;
+            min-width: 240px;
+            flex-grow: 1;
+            max-width: 340px;
+        }
+
+        .search-input {
+            width: 100%;
+            background: #090d15;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 7px 12px 7px 32px;
+            color: #ffffff;
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+        }
+        .search-input:focus { border-color: var(--accent-neon); }
+
+        .search-icon {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        /* 시나리오 섹션 블록 */
+        .workflow-block {
+            margin-bottom: 26px;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            background: #0e131e;
+        }
+
+        .workflow-head {
+            padding: 15px 20px;
+            background: linear-gradient(90deg, #162033 0%, #111827 100%);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .workflow-head.wh-new { border-left: 5px solid #38bdf8; }
+        .workflow-head.wh-update { border-left: 5px solid #fbbf24; }
+        .workflow-head.wh-semi { border-left: 5px solid #f97316; }
+        .workflow-head.wh-semi-upd { border-left: 5px solid #ef4444; }
+        .workflow-head.wh-global { border-left: 5px solid #8b5cf6; }
+        .workflow-head.wh-buffett { border-left: 5px solid #10b981; }
+        .workflow-head.wh-maint { border-left: 5px solid #64748b; }
+        .scenario-btn.s-semi.active { background: #ea580c; border-color: #f97316; box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35); }
+        .scenario-btn.s-semi-upd.active { background: #dc2626; border-color: #ef4444; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35); }
+
+        .workflow-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .workflow-title {
+            font-size: 16.5px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .workflow-flow {
+            font-size: 12px;
+            font-weight: 700;
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .workflow-rule {
+            font-size: 12.7px;
+            color: #cbd5e1;
+            background: rgba(9, 13, 21, 0.65);
+            border: 1px dashed #2b3852;
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-top: 2px;
+        }
+
+        /* 테이블 */
+        .table-responsive { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.2px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: #cbd5e1;
+            font-weight: 700;
+            padding: 11px 13px;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+            font-size: 12.5px;
+        }
+
+        td {
+            padding: 13px 13px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) td { background-color: var(--table-row-even); }
+        tr:nth-child(odd) td { background-color: var(--table-row-odd); }
+        tr:hover td { background-color: var(--surface-hover); }
+
+        .col-step { width: 145px; font-weight: 700; }
+        .col-cmd { min-width: 360px; }
+        .col-model { width: 180px; white-space: nowrap; }
+        .col-guide { min-width: 255px; color: #cbd5e1; font-size: 12.6px; }
+
+        .step-num {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: #1e293b;
+            color: #93c5fd;
+            border: 1px solid #334155;
+            margin-bottom: 4px;
+        }
+
+        .step-opt {
+            background: rgba(245, 158, 11, 0.14);
+            color: #fcd34d;
+            border-color: rgba(251, 191, 36, 0.35);
+        }
+
+        .step-name { display: block; color: #f8fafc; font-size: 13.3px; }
+
+        .chat-pill {
+            display: inline-block;
+            font-size: 10.8px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            margin-top: 5px;
+            white-space: nowrap;
+        }
+        .chat-new { background: rgba(249, 115, 22, 0.16); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.42); }
+        .chat-same { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.42); }
+        .chat-manual { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+
+        .cmd-block {
+            background: #080c13;
+            border: 1px solid #1e283b;
+            border-radius: 8px;
+            padding: 9px 11px;
+            position: relative;
+            margin-bottom: 6px;
+        }
+        .cmd-block:last-child { margin-bottom: 0; }
+
+        .cmd-text {
+            font-family: 'Consolas', monospace;
+            color: #38bdf8;
+            font-size: 12.2px;
+            word-break: break-word;
+            padding-right: 54px;
+            display: block;
+            line-height: 1.52;
+        }
+
+        .copy-btn {
+            position: absolute;
+            right: 7px;
+            top: 7px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #94a3b8;
+            border-radius: 5px;
+            padding: 3px 8px;
+            font-size: 11px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .copy-btn:hover { color: #ffffff; background: #334155; }
+        .copy-btn.copied { background: #10b981; color: #ffffff; border-color: #10b981; }
+
+        .model-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11.8px;
+            font-weight: 700;
+        }
+        .pill-carbon { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.48); }
+        .pill-neon { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.42); }
+        .pill-hydro { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+        .pill-orch { background: rgba(139, 92, 246, 0.15); color: #c084fc; border: 1px solid rgba(139, 92, 246, 0.4); }
+        .pill-redteam { background: rgba(244, 63, 94, 0.15); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.42); }
+        .pill-manual { background: rgba(100, 116, 139, 0.2); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.4); }
+
+        .model-tier {
+            font-size: 11.2px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            display: block;
+            white-space: normal;
+            line-height: 1.45;
+        }
+
+        .hl-carbon { color: #fcd34d; font-weight: 700; }
+        .hl-neon { color: #38bdf8; font-weight: 600; }
+        .hl-good { color: #34d399; font-weight: 600; }
+        .hl-warn { color: #fb923c; font-weight: 700; }
+
+        /* 하단 핵심 규칙 (새 창 기준 + 상황별 탄력 전략) */
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .rule-box {
+            background: #0d131f;
+            border: 1px solid var(--border-color);
+            border-radius: 13px;
+            padding: 18px 20px;
+        }
+
+        .rule-box h3 {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: #fdba74;
+            margin-bottom: 10px;
+        }
+
+        .compact-table th { padding: 8px 10px; font-size: 12px; }
+        .compact-table td { padding: 8px 10px; font-size: 12.2px; }
+
+        .footer {
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .footer a { color: var(--accent-neon); text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
+
+        #toast {
+            position: fixed;
+            bottom: 26px;
+            right: 26px;
+            background: #10b981;
+            color: white;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 12.8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            transform: translateY(16px);
+            transition: all 0.25s ease;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        #toast.show { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 980px) {
+            .summary-grid, .bottom-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 720px) {
+            .container { padding: 20px 14px; }
+            h1 { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 헤더 -->
+    <header class="doc-header">
+        <div class="badge-row">
+            <span class="badge badge-system">📁 my-skill v5.4.2 (SSOT 리서치 공장 · 반도체 옵트인 CAPEX · pre_expand 2×2 믹스매칭)</span>
+            <span class="badge badge-buffett">🏛️ 버핏(Buffett) v1.3 (단일 DR 반입 · 블라인드 심판 · 자산관리)</span>
+            <span class="badge badge-priority">🥇 1순위: 중립·비판적 투자판단 퀄리티 · 🥈 2순위: 통합 풀 토큰 절약</span>
+            <span class="badge badge-carbon">📅 2026-12-24 v5.4.2 개편판 (P1~P4 분리 · 구버전 자동아카이브)</span>
+        </div>
+        <h1>🧭 my-skill × 「버핏」 실전 시나리오별 명령어 &amp; 모델 매칭표 (v5.4.2)</h1>
+        <p class="subtitle">
+            <strong>6대 실전 상황(① 일반 신규기업 초기 작성 · ② 일반 기존기업 정기공시 · ③ 반도체 CAPEX 전용 신규 초기 작성 · ④ 반도체 CAPEX 전용 기존 정기공시 · ⑤ Global Trend · ⑥ 버핏 검증·운용)</strong>을 완전 분리하여,
+            비반도체 기업은 팹건설 문서를 0회 파싱하고, 반도체 전용 워크플로우에서만 <code>E:\antigravity-work\buffett\참고자료\팹건설</code> 최신 파일을 <strong>비판적으로 교차검증해 <code>🚀 대안 A</code>에만 반영</strong>하는 실행 매뉴얼입니다.
+        </p>
+    </header>
+
+    <!-- 4대 시스템 역할 & 5대 모델 요약 -->
+    <section class="summary-grid">
+        <div class="panel-card">
+            <div class="panel-title">🏛️ 4개 시스템 역할 분담 &amp; Deep Research 단일 반입 원칙</div>
+            <ul class="mini-list">
+                <li><strong><code>my-skill</code> (심층 공장):</strong> DART 1차 공시 재무·밸류에이션·블라인드 <code>Phase 1~3</code>·<code>dr_claims.json</code> 생산 SSOT</li>
+                <li><strong><code>my-stock</code> (밴드 레이더):</strong> 12/36/60M 적합도 1위 멀티플 역사적 가격 밴드 제공</li>
+                <li><strong><code>korean cycle</code> (업황 레이더):</strong> 섹터 위상·OPM 가속도·반도체 CAPEX 순환매 스냅샷 제공</li>
+                <li><strong><code>buffett</code> (최종 지휘본부):</strong> 위 3개 + 실시간 KRX 주가 + <code>Step 3</code> S·A 반증을 통합해 <strong>매매 심판 · 권고밴드 · 포트폴리오 · 원격요약</strong> 수행</li>
+            </ul>
+            <div class="single-entry-banner">
+                <strong>✅ Deep Research P1~P4 분리 실행 &amp; 단일 반입 규칙 (중복·할루시네이션 0% · 토큰 90% 절감):</strong><br>
+                • <strong>P1~P4 역할 분리:</strong> <code>P1</code>(기초·해자) · <code>P2</code>(레드팀 가설반증) · <code>P3</code>(직전 DR 이후 델타 변화) · <code>P4</code>(매수·보유 핵심 불확실성)는 <strong>각각 별도 새 채팅(임시채팅·개인맥락 OFF)</strong>에서 실행하고 따로 반입합니다.<br>
+                • <strong>개별 기업 DR 단일 반입:</strong> 버핏 대시보드(탭4)에서 <strong>기업명 + 종류(P1~P4) 선택 + 구버전 자동아카이브(<code>_archive/</code>)</strong> 체크 후 반입 ➔ <code>my-skill/.../deep_research/DR_&lt;KIND&gt;_YYYYMMDD.md</code> 저장 + <code>dr-ingest</code>(최신 날짜 우선 정렬) 자동 완료!<br>
+                • <strong>산업·섹터 공통 자료:</strong> 기업명 비우고 반입 ➔ <code>buffett/참고자료/</code> 단일 보관. (<strong>20/80 원칙:</strong> 신규 코어 매수 직전 또는 비중 10%+ 핵심주 흔들림 시만 실행)
+            </div>
+        </div>
+
+        <div class="panel-card">
+            <div class="panel-title">🤖 5대 모델 실전 투입 기준 (통합 풀 방어 황금 공식)</div>
+            <ul class="mini-list">
+                <li><span class="hl-carbon">💎 4 Carbon (High)</span> <span class="pool-pill pool-gemini">Gemini 통합 풀 · ~55 tps</span><br>
+                    <strong>핵심 승부처 전용:</strong> 코어주(비중 15%+) 최초·사업보고서·변곡점 <code>prep --blind</code> / <code>Phase 1~3</code>, 고난도 영문 공정 스펙 해독</li>
+                <li><span class="hl-neon">👑 4 Neon (High)</span> <span class="pool-pill pool-gemini">Gemini 통합 풀 · ~110 tps · -25%</span><br>
+                    <strong>일상 주력 에이스:</strong> 일반 분기 <code>Phase 1~3</code>, 격주 <code>Global_Trend report.md</code>, <code>Track B</code> 다종목 점검, <strong>버핏 종목 심판 메인</strong> <span style="color:#fb923c;">(※ 멀티턴 <code>prep</code>에 XHigh 금지)</span></li>
+                <li><span class="hl-good">⚡ 4 Hydrogen (High / Low~Med)</span> <span class="pool-pill pool-gemini">Gemini 통합 풀 · 단가 37.5%</span><br>
+                    <strong>전처리·장부 전담:</strong> <code>init</code>, <code>dr-prompt</code>/<code>dr-ingest</code>, 일반 분기 <code>prep --blind</code>, <code>4-B</code> 리셋, <code>predict</code>, <code>extract_global_trend.py</code>, 버핏 포트폴리오·구글시트·배당·단순 타점 패치</li>
+                <li><strong style="color:#c084fc;">🎼 Orchestrator (Carbon)</strong> <span class="pool-pill pool-gemini">자동 분업 · Carbon 대비 -24%</span><br>
+                    <strong>대공사·원샷 위임:</strong> 파이썬 코드·<code>SKILL.md</code>·테스트 동시 수정 및 바쁜 날 원샷 위임</li>
+                <li><strong style="color:#fda4af;">⚔️ Claude Opus 5.5 (High)</strong> <span class="pool-pill pool-partner">독립 파트너 풀 · Gemini 소모 0%</span><br>
+                    <strong>이종 공매도 레드팀:</strong> 비중 15~30% 코어주 매수 직전 최종 교차 감사 전용</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 툴바 (시나리오 탭 + 모델 필터 + 검색) -->
+    <div class="toolbar">
+        <div class="toolbar-row">
+            <div class="filter-group" id="scenarioFilters">
+                <button class="scenario-btn active" onclick="setScenario(this, 'all')">📋 전체 보기</button>
+                <button class="scenario-btn" onclick="setScenario(this, 's1')">1️⃣ 신규기업 초기 작성</button>
+                <button class="scenario-btn" onclick="setScenario(this, 's2')">2️⃣ 기존기업 정기공시</button>
+                <button class="scenario-btn s-semi" onclick="setScenario(this, 's3_semi_new')">3️⃣ 🏭 반도체 CAPEX · 신규 초기 작성</button>
+                <button class="scenario-btn s-semi-upd" onclick="setScenario(this, 's4_semi_upd')">4️⃣ 🏭 반도체 CAPEX · 기존 정기공시</button>
+                <button class="scenario-btn" onclick="setScenario(this, 's3')">5️⃣ Global Trend (2주)</button>
+                <button class="scenario-btn s-buffett" onclick="setScenario(this, 's4')">6️⃣ 버핏 검증 · 심판 · 운용</button>
+                <button class="scenario-btn" onclick="setScenario(this, 's5')">🔧 수시 · 유지보수</button>
+            </div>
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" class="search-input" placeholder="명령어, dr-ingest, 버핏, 사업보고서, Carbon 검색..." onkeyup="applyFilters()">
+            </div>
+        </div>
+        <div class="toolbar-row">
+            <div class="filter-group" id="modelFilters">
+                <button class="model-filter-btn active" onclick="setModel(this, 'all')">모델 전체</button>
+                <button class="model-filter-btn" onclick="setModel(this, 'carbon')">💎 4 Carbon</button>
+                <button class="model-filter-btn" onclick="setModel(this, 'neon')">👑 4 Neon</button>
+                <button class="model-filter-btn" onclick="setModel(this, 'hydro')">⚡ 4 Hydrogen</button>
+                <button class="model-filter-btn" onclick="setModel(this, 'redteam')">⚔️ Opus 5.5</button>
+                <button class="model-filter-btn" onclick="setModel(this, 'orch')">🎼 Orchestrator</button>
+                <button class="model-filter-btn" onclick="setModel(this, 'manual')">🖐️ 수동/웹앱</button>
+            </div>
+            <span style="font-size:12px; color:var(--text-muted);">💡 각 명령어 우측 <code>📋 복사</code> 클릭 시 클립보드 즉시 복사</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 시나리오 1: 신규기업 초기 작성 -->
+    <!-- ===================================================================== -->
+    <section class="workflow-block" data-scenario="s1">
+        <div class="workflow-head wh-new">
+            <div class="workflow-title-row">
+                <div class="workflow-title">1️⃣ 신규기업 초기 작성 워크플로우 (일반 · 비반도체 전용 · Base 구축)</div>
+                <span class="workflow-flow">1-1 init ➔ 1-2 PDF·my-stock 수동 ➔ [선택] 1-3 DR(P1/P2) ➔ 1-4 prep --blind ➔ 1-5 Phase 1~3 ➔ [선택] 1-6 predict·역추적</span>
+            </div>
+            <div class="workflow-rule">
+                <strong>📁 PDF 초기 배치 기준:</strong> <code>Stock_Research/[기업명]/1_Raw_Data/</code>에 <strong>최신 사업보고서 1부 + 당해 연도 분기·반기보고서 PDF 전부</strong>를 배치하고 <code>my-stock</code>을 1회 갱신합니다.
+                <strong>Deep Research(1-3)</strong>는 신규 대량 매수 후보(1군·코어)에만 선택 실행하며, <strong>버핏 단일 창구</strong>로 반입하면 <code>my-skill</code> 저장과 <code>dr-ingest</code>가 자동 완료되어 <code>1-5 Phase 1~3</code>에 바로 반영됩니다.
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="col-step">단계 &amp; 대화창</th>
+                        <th class="col-cmd">대표 명령어 (클릭 복사)</th>
+                        <th class="col-model">최적 모델</th>
+                        <th class="col-guide">핵심 포인트 &amp; 주의사항</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num">1-1 단계</span>
+                            <span class="step-name">기업 폴더 초기화</span>
+                            <span class="chat-pill chat-new">🆕 새 대화창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[기업명(종목코드)] 기업 폴더 생성해줘 (ksa_orchestrator.py init 실행)</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">Low / Medium</span>
+                        </td>
+                        <td class="col-guide">
+                            4대 폴더·6열 가설 로그·초기 백테스트 세팅(0-토큰 파이썬). <code>Carbon/Neon</code> 사용 금지(단가 낭비).
+                        </td>
+                    </tr>
+                    <tr data-model="manual">
+                        <td class="col-step">
+                            <span class="step-num">1-2 단계</span>
+                            <span class="step-name">PDF 배치 · my-stock</span>
+                            <span class="chat-pill chat-manual">🖐️ 수동 준비</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[수동 작업] 1_Raw_Data/에 최신 사업보고서 + 당해 연도 분기·반기보고서 PDF 배치 ➔ my-stock 해당 종목 1회 갱신</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-manual">🖐️ 수동 작업</div>
+                            <span class="model-tier">토큰 소모 0</span>
+                        </td>
+                        <td class="col-guide">
+                            DART 원문 PDF와 <code>my-stock</code> 36/60M 밴드가 준비되어야 <code>dr-prompt</code> 사실 슬롯과 <code>prep</code>이 정확히 작동합니다.
+                        </td>
+                    </tr>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num step-opt">1-3 단계 (선택·코어)</span>
+                            <span class="step-name">0원 Deep Research<br>P1~P4 분리 ➔ 단일 반입</span>
+                            <span class="chat-pill chat-new">🆕 앱 P1~P4 별도채팅</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[P1 기초·해자 해부] python korean-stock-analyzer/ksa_orchestrator.py dr-prompt --corp-name [기업명] --kind p1 --refresh-facts 실행해서 최신 공시 사실 슬롯으로 무앵커링 P1 블라인드 기초조사 프롬프트를 생성하고 코드블록으로 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(244, 63, 94, 0.42);">
+                                <span class="cmd-text" style="color: #fda4af;">[P2 레드팀·가설 반증] python korean-stock-analyzer/ksa_orchestrator.py dr-prompt --corp-name [기업명] --kind p2 --refresh-facts 실행해서 최신 공시 사실 슬롯으로 무앵커링 P2 반증 프롬프트를 생성하고 코드블록으로 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(251, 191, 36, 0.38);">
+                                <span class="cmd-text" style="color: #fcd34d;">[P3 분기 델타 점검] python korean-stock-analyzer/ksa_orchestrator.py dr-prompt --corp-name [기업명] --kind p3 --refresh-facts 실행해서 직전 조사 이후 변화분만 추적하는 무앵커링 P3 델타 프롬프트를 생성하고 코드블록으로 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(139, 92, 246, 0.42);">
+                                <span class="cmd-text" style="color: #c4b5fd;">[P4 의사결정 불확실성] python korean-stock-analyzer/ksa_orchestrator.py dr-prompt --corp-name [기업명] --kind p4 --refresh-facts 실행해서 매수·보유 판단을 바꿀 핵심 불확실성 3대 검증 P4 프롬프트를 생성하고 코드블록으로 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(16, 185, 129, 0.42);">
+                                <span class="cmd-text" style="color: #6ee7b7;">[단일 반입 · 권장] 일반 Gemini 앱(임시채팅·Deep Research ON·P1~P4 각각 별도 새 채팅) 실행 결과를 버핏 대시보드(http://127.0.0.1:8050) 탭4에서 기업명=[기업명] · 리서치 종류=[P1/P2/P3/P4] 선택 후 각각 붙여넣기 ➔ my-skill 자동 저장 + 구버전 _archive/ 이동 + dr-ingest 자동 완료!</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">Low / Medium<br><span class="hl-good">(실행은 Gemini 웹앱 0원)</span></span>
+                        </td>
+                        <td class="col-guide">
+                            <strong>관심종목 생략 · 코어 진입 후보만 실행!</strong><br>
+                            • 신규 초기 작성은 보통 <strong>P1(기초)</strong> + <strong>P2(반증)</strong>를 <strong>서로 다른 새 채팅</strong>에서 실행(P3는 후속 추적, P4는 매수 직전 불확실성용).<br>
+                            • 버핏 대시보드 탭2에서도 <code>☑️ 최신공시 재추출</code> 체크 후 P1~P4 원클릭 생성 가능.<br>
+                            • 탭4 반입 시 <code>P1/P2/P3/P4</code>를 명시 선택하면 오분류 0% + 동일 종류 구버전 자동 <code>_archive/</code> 정리!
+                        </td>
+                    </tr>
+                    <tr data-model="carbon">
+                        <td class="col-step">
+                            <span class="step-num">1-4 단계</span>
+                            <span class="step-name">최초 SSOT 확정<br>(prep --blind)</span>
+                            <span class="chat-pill chat-new">🆕 새 대화창</span>
+                            <span class="chat-pill chat-same">🔗 4-B 같은 창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[기업명(종목코드)] 1_Raw_Data 최신 공시 PDF·DART 공시·dr_claims_verified.md 대조해서 업종(--sector-type A/B/B2/C/D/E/F) 및 전체 SSOT 파라미터(유통주식수·FCF·오너FCF·시클리컬 시 --mid-cycle-fcf·순차입금·비영업자산·가동률·배당/TSR·메자닌·내부거래·병목/침투율 및 필수출처 --penetration-source "[문서 p.XX 또는 DR:&lt;ID&gt;]"·--lead-kpi-gate) 및 Step 1.3 BM 핵심인자(고정비율·당기/전기 변동비율 --prev-var-cost-ratio·선행 OP 기울기) 반영해 `prep --blind --include-raw-pdfs` 실행해줘. 보고서 작성은 멈추고 [신규 SSOT 요약표]만 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(56, 189, 248, 0.35);">
+                                <span class="cmd-text" style="color: #7dd3fc;">[10초 검수 후 선택 · 같은 창] [기업명] A/B 분리 판독 검토 결과 일시적 선투자·사이클 저점이므로 `--no-value-trap`(구조적 함정은 `--value-trap`)으로 `prep --blind --skip-pdf` 재실행하고 비교표만 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-carbon">💎 4 Carbon</div>
+                            <span class="model-tier">코어·복잡SOTP·최초: <strong>Carbon High</strong><br>단순 구조 신규: <strong>Neon High</strong></span>
+                        </td>
+                        <td class="col-guide">
+                            <strong>최초 분석은 적정주가 숫자 정확도(GIGO 방지)가 핵심!</strong> 주석·비영업자산·SOTP·변동비율 첫 세팅에 <code>Carbon High</code> 투입 후 <strong>10초 육안 검수</strong>로 SSOT를 잠급니다.
+                        </td>
+                    </tr>
+                    <tr data-model="carbon">
+                        <td class="col-step">
+                            <span class="step-num">1-5 단계</span>
+                            <span class="step-name">블라인드 2-패스<br>Phase 1~3 작성</span>
+                            <span class="chat-pill chat-new">🆕 반드시 새 창</span>
+                            <span class="chat-pill chat-same">🔗 P1~3 같은 창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[기업명] 블라인드 2-패스(v5.4)로 Track A 최초 작성해줘: ① 먼저 `2_Translated_DB/ai_prep_digest_blind.md`(≤44KB) 단 1개만 읽고 `2_Translated_DB/blind_judgment.md`(7줄 독립 판단)를 먼저 저장한 뒤, ② `2_Translated_DB/ai_prep_digest_memory.md`를 읽어 SKILL.md v5.3/v5.4 표준 양식(6대 업종 A~F·이론/실측 DOL·수출≥30% FX 분해·3축 역DCF·[2-E] 민감도 표·활성 가설 3~5개 2단 Kill-Switch·Phase 2 `## 4. [블라인드 대조표]` &amp; `dr_claims_verified.md` 반대증거 1건+ 인용[Unverified/C/X 정량 금지]·3단 위계 SOP·0원 격리 콜옵션) 100% 준수해 Phase 1~3 작성하고 `build --patch-ssot` [PASS]까지 완료해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-carbon">💎 4 Carbon</div>
+                            <span class="model-tier">코어 최초: <strong>Carbon High</strong><br>일반 최초: <strong>Neon High</strong></span>
+                        </td>
+                        <td class="col-guide">
+                            <code>1-3</code>에서 반입한 DR의 <code>dr_digest_section.md</code>가 <code>ai_prep_digest</code>에 자동 실립니다. <span class="hl-warn">Phase마다 창을 쪼개지 말고 단일 새 창 완결!</span> (95% 캐시 히트)
+                        </td>
+                    </tr>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num step-opt">1-6 단계 (선택)</span>
+                            <span class="step-name">사전예측 등록 &amp;<br>과거 역추적</span>
+                            <span class="chat-pill chat-same">🔗 1-5 후 또는 새 창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">python korean-stock-analyzer/ksa_orchestrator.py predict --corp-name [기업명] --quarter [2026.4Q] --rev-base [매출억] --op-base [OP억] --op-bear [하한억] 실행해서 차기 분기 사전예측 등록해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block">
+                                <span class="cmd-text">[기업명] 주가=(수급+실적)*기대감 관점으로 과거 데이터 분석해서 company_timeline.md 심층 부록과 thesis_log.md에 반영해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">predict: Low/Med<br>역추적: High</span>
+                        </td>
+                        <td class="col-guide">
+                            <code>predict</code>는 실적 발표 전 예측치를 잠가 과신 편향을 자동 감쇠합니다. 과거 역추적은 신규 코어주 최초 분석 시 1회만 수행.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 시나리오 2: 기존기업 분기/반기/사업보고서 신규 공시 -->
+    <!-- ===================================================================== -->
+    <section class="workflow-block" data-scenario="s2">
+        <div class="workflow-head wh-update">
+            <div class="workflow-title-row">
+                <div class="workflow-title">2️⃣ 기존기업 분기 / 반기 / 사업보고서 신규 공시 업데이트 (일반 · 비반도체 전용)</div>
+                <span class="workflow-flow">2-1 PDF 수동정리·my-stock ➔ [선택] 2-2 DR 갱신 ➔ 2-3 prep --blind (+10초 검수) ➔ 2-4 Phase 1~3 리빌드 ➔ 2-5 predict 채점·재등록</span>
+            </div>
+            <div class="workflow-rule">
+                <strong>🗂️ <code>1_Raw_Data/</code> 공시 PDF 수동 보존·삭제 규칙 (필수 준수):</strong><br>
+                • <span class="hl-warn">신규 사업보고서 공시 시 (3월):</span> 지난 연도 <strong>구 사업보고서 및 구 분기·반기보고서 PDF를 수동 삭제</strong>하고 신규 사업보고서로 교체합니다.<br>
+                • <span class="hl-good">신규 분기·반기보고서 공시 시 (5·8·11월):</span> <strong>다음 연도 신규 사업보고서가 공시되기 전까지 기존 사업보고서 + 당해 분기·반기보고서 PDF를 모두 보존</strong>한 채 신규 PDF만 추가합니다. (누적·분기 비교 및 원문 교차검증 무결성 유지)
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="col-step">단계 &amp; 대화창</th>
+                        <th class="col-cmd">대표 명령어 (클릭 복사)</th>
+                        <th class="col-model">최적 모델</th>
+                        <th class="col-guide">핵심 포인트 &amp; 주의사항</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-model="manual">
+                        <td class="col-step">
+                            <span class="step-num">2-1 단계</span>
+                            <span class="step-name">공시 PDF 정리 &amp;<br>my-stock 갱신</span>
+                            <span class="chat-pill chat-manual">🖐️ 수동 준비</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[수동] ① 신규 사업보고서면 지난 사업·분기·반기 PDF 삭제 후 교체 / 신규 분기·반기면 기존 보고서 보존한 채 신규 PDF 추가 ➔ ② my-stock 1회 갱신</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-manual">🖐️ 수동 작업</div>
+                            <span class="model-tier">토큰 소모 0</span>
+                        </td>
+                        <td class="col-guide">
+                            당해 분기·반기 PDF를 사업보고서 공시 전까지 보존해 두면 <code>verbatim_extracts.md</code>가 분기별 수주잔고·단가·변동비 추이를 빠짐없이 추출합니다.
+                        </td>
+                    </tr>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num step-opt">2-2 단계 (선택·핵심주)</span>
+                            <span class="step-name">Deep Research<br>P1~P4 분리 ➔ 단일 반입</span>
+                            <span class="chat-pill chat-new">🆕 앱 P1~P4 별도채팅</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[P1 기초·사업보고서 전면재검토] python korean-stock-analyzer/ksa_orchestrator.py dr-prompt --corp-name [기업명] --kind p1 --refresh-facts 실행해서 최신 공시 사실 슬롯으로 무앵커링 P1 기초조사 프롬프트를 생성하고 코드블록으로 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(244, 63, 94, 0.42);">
+                                <span class="cmd-text" style="color: #fda4af;">[P2 레드팀·가설 반증 (분기 핵심)] python korean-stock-analyzer/ksa_orchestrator.py dr-prompt --corp-name [기업명] --kind p2 --refresh-facts 실행해서 최신 공시 사실 슬롯으로 무앵커링 P2 반증 프롬프트를 생성하고 코드블록으로 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(251, 191, 36, 0.38);">
+                                <span class="cmd-text" style="color: #fcd34d;">[P3 분기 델타 (직전 이후 변화분)] python korean-stock-analyzer/ksa_orchestrator.py dr-prompt --corp-name [기업명] --kind p3 --refresh-facts 실행해서 직전 DR 이후 변화분만 추적하는 무앵커링 P3 델타 프롬프트를 생성하고 코드블록으로 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(139, 92, 246, 0.42);">
+                                <span class="cmd-text" style="color: #c4b5fd;">[P4 의사결정 핵심 불확실성] python korean-stock-analyzer/ksa_orchestrator.py dr-prompt --corp-name [기업명] --kind p4 --refresh-facts 실행해서 매수·보유·관망 판단을 바꿀 핵심 불확실성 3대 검증 P4 프롬프트를 생성하고 코드블록으로 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(16, 185, 129, 0.42);">
+                                <span class="cmd-text" style="color: #6ee7b7;">[단일 반입] Gemini 앱(임시채팅·Deep Research ON) 결과를 버핏 대시보드(탭4)에서 기업명=[기업명] · 리서치 종류=[P1/P2/P3/P4] 선택 후 붙여넣기 ➔ my-skill 단일 저장 + 구버전 _archive/ 자동 이동 + dr-ingest 검증 완료!</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">Low / Medium<br><span class="hl-good">(실행은 Gemini 웹앱 0원)</span></span>
+                        </td>
+                        <td class="col-guide">
+                            <strong>평범한 일반 분기는 생략 가능!</strong><br>
+                            • <strong>P2</strong>: 코어 보유주 분기 실적·흔들림 시 반증 전용 / <strong>P1</strong>: 사업보고서 교체·전면 재검토 시 / <strong>P3</strong>: 직전 DR 이후 변화분만 빠르게 추가 / <strong>P4</strong>: 매매 직전 불확실성 점검.<br>
+                            • <code>--refresh-facts</code>가 교체한 신규 PDF에서 최신 DART 사실 슬롯을 재추출하며, 반입 시 구버전은 <code>_archive/</code>로 자동 이관됩니다.
+                        </td>
+                    </tr>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num">2-3 단계</span>
+                            <span class="step-name">SSOT 갱신 &amp;<br>10초 검수 (prep)</span>
+                            <span class="chat-pill chat-new">🆕 새 대화창</span>
+                            <span class="chat-pill chat-same">🔗 4-B 같은 창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[일반 공시] [기업명(종목코드)] 1_Raw_Data 최신 [분기/반기/사업]보고서 PDF·DART 공시·dr_claims_verified.md 대조해서 변경된 SSOT 파라미터(유통주식수·FCF·오너FCF·--mid-cycle-fcf·순차입금·비영업자산·가동률·배당/TSR·메자닌·내부거래·병목/침투율 필수출처 --penetration-source "[문서 p.XX 또는 DR:&lt;ID&gt;]"·--lead-kpi-gate) 및 Step 1.3 BM 핵심인자(고정비율·--prev-var-cost-ratio·선행 OP 기울기) 덮어써 `prep --blind --include-raw-pdfs` 실행해줘. 보고서 작성은 멈추고 [직전 vs 신규 SSOT 비교표](출처/90일 경과·만료 TTL·사전예측 감쇠·드리프트 경고 포함)만 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(56, 189, 248, 0.35);">
+                                <span class="cmd-text" style="color: #7dd3fc;">[10초 검수 후 필요 시 · 같은 창] [기업명] `--no-value-trap` / `--value-trap` / Tier C 90일 경과 가정 백지화(`--fresh-assumptions`) 중 필요한 옵션으로 `prep --blind --skip-pdf` 재실행하고 비교표만 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">일반 분기·반기: <strong>Hydrogen High</strong><br>일반 사업보고서: <strong>Neon Med</strong><br><span class="hl-carbon">코어 사업·변곡점: Carbon High</span></span>
+                        </td>
+                        <td class="col-guide">
+                            <strong>10초 육안 검수 3대 체크:</strong><br>
+                            ① <code>No-Source-No-Boost</code> 출처 통과 여부<br>
+                            ② <code>⚖️ A/B 분리 판독</code> 및 Tier C 90일 경과 경보<br>
+                            ③ 사전예측 적중률 감쇠 및 <code>korean cycle</code> 드리프트 경고
+                        </td>
+                    </tr>
+                    <tr data-model="neon">
+                        <td class="col-step">
+                            <span class="step-num">2-4 단계</span>
+                            <span class="step-name">블라인드 2-패스<br>Phase 1~3 리빌드</span>
+                            <span class="chat-pill chat-new">🆕 반드시 새 창</span>
+                            <span class="chat-pill chat-same">🔗 P1~3 같은 창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[기업명] 블라인드 2-패스(v5.4)로 Track A 전면 리빌드해줘: ① 먼저 `2_Translated_DB/ai_prep_digest_blind.md`(≤44KB) 단 1개만 읽고 `2_Translated_DB/blind_judgment.md`(7줄 독립 판단)를 먼저 저장한 뒤, ② `2_Translated_DB/ai_prep_digest_memory.md`를 읽어 SKILL.md v5.3/v5.4 표준 양식(6대 업종·이론/실측 DOL·FX 분해·3축 역DCF·[2-E] 민감도 표·활성 가설 3~5개 2단 Kill-Switch·Phase 2 `## 4. [블라인드 대조표]` &amp; `dr_claims_verified.md` 반대증거 1건+ 인용[Unverified/C/X 정량 금지]·3단 위계 SOP) 100% 준수해 Phase 1~3 작성하고 `build --patch-ssot` [PASS]까지 완료해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-neon">👑 4 Neon</div>
+                            <span class="model-tier">일반 분기·반기: <strong>Neon High</strong><br><span class="hl-carbon">코어주·사업·변곡점: Carbon High</span></span>
+                        </td>
+                        <td class="col-guide">
+                            <code>2-2</code>에서 <code>dr-ingest</code>된 최신 검증 원장이 자동 반영됩니다. <strong>일반 분기는 2배 빠른 <code>Neon High</code></strong>, <strong>코어주 사업보고서·변곡점만 <code>Carbon High</code></strong> 투입!
+                        </td>
+                    </tr>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num step-opt">2-5 단계 (권장)</span>
+                            <span class="step-name">직전 채점 &amp;<br>차기 예측 등록</span>
+                            <span class="chat-pill chat-same">🔗 2-4 후 또는 새 창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">python korean-stock-analyzer/ksa_orchestrator.py predict --corp-name [기업명] --quarter [차기분기 예:2026.4Q] --rev-base [매출억] --op-base [OP억] --op-bear [하한억] 실행해서 직전 분기 적중률 확인 및 차기 사전예측 등록해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">Low / Medium</span>
+                        </td>
+                        <td class="col-guide">
+                            2분기 이상 적중률 50% 미만 시 차기 <code>prep</code>에서 낙관 할증을 자동 1단계 감쇠시켜 과신 편향을 차단합니다.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 시나리오 3: 반도체 CAPEX 전용 · 신규기업 초기 작성 (풀 워크플로우) -->
+    <!-- ===================================================================== -->
+    <section class="workflow-block" data-scenario="s3_semi_new">
+        <div class="workflow-head wh-semi">
+            <div class="workflow-title-row">
+                <div class="workflow-title">3️⃣ 🏭 반도체 CAPEX 전용 · 신규기업 초기 작성 워크플로우 (v5.4.2 옵트인)</div>
+                <span class="workflow-flow">1-1 init ➔ 1-2 PDF·my-stock 수동 ➔ [선택] 1-3 DR(P1/P2) ➔ 1-4 최초 SSOT 확정(preBars/bars·2×2 믹스매칭·대안A) ➔ 1-5 Phase 1~3 작성 ➔ [선택] 1-6 predict·역추적</span>
+            </div>
+            <div class="workflow-rule">
+                <strong>🔒 2단 하이브리드 비판검증 &amp; 섹션 8 이중 레인(<code>preBars</code>/<code>bars</code>) · 2×2 믹스매칭 (<code>E:\antigravity-work\buffett\참고자료\팹건설\</code>):</strong><br>
+                • 최신 파일(버전·날짜·수정시각 자동 탐색, 특정 버전명 하드코딩 금지)의 <strong>상단 선반영 레인(<code>preBars</code>, 진행중/90일내 · 관문 확신도 <code>HI/MD/LO</code>)</strong>과 <strong>하단 물리 Gate(<code>bars</code>)</strong>를 DART 분기보고서(45일 지연)와 대조해 <strong>2×2 믹스매칭 사분면(<code>Q1 확증확장</code> / <code>Q2 순수선반영초입</code> / <code>Q3 호실적피크함정</code> / <code>Q4 무촉매·침체</code>)</strong>으로 구조화합니다.<br>
+                • <strong>절대 수리 원칙:</strong> 5단계 국면(<code>expand</code>/<code>pre_expand</code>/<code>neutral</code>/<code>decel</code>/<code>peak_warn</code>) 중 <strong><code>pre_expand</code>(+2%/+3%)</strong>는 ① Stage별 초선행 1차 프록시 출처 + ② <code>HI</code> 확정 관문(<code>MD/LO</code> 단독 시 0% 자동 차단) 2중 가드를 통과해야 하며, 반영은 오직 <strong><code>🚀 대안 A</code> 단독</strong>(<strong><code>🛡️ 대안 B</code>·신규 SOP 100% 불변</strong>, <code>decel/peak_warn</code> 시 <code>Track 2</code> 차단)입니다.
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="col-step">단계 &amp; 대화창</th>
+                        <th class="col-cmd">반도체 CAPEX 전용 명령어 (클릭 복사)</th>
+                        <th class="col-model">최적 모델</th>
+                        <th class="col-guide">핵심 포인트 &amp; 주의사항</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num">1-1 단계</span>
+                            <span class="step-name">기업 폴더 초기화</span>
+                            <span class="chat-pill chat-new">🆕 새 대화창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[기업명(종목코드)] 기업 폴더 생성해줘 (ksa_orchestrator.py init 실행)</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">Low / Medium</span>
+                        </td>
+                        <td class="col-guide">
+                            일반 신규기업과 동일(0-토큰 파이썬). 4대 폴더·6열 가설 로그·초기 백테스트 세팅.
+                        </td>
+                    </tr>
+                    <tr data-model="manual">
+                        <td class="col-step">
+                            <span class="step-num">1-2 단계</span>
+                            <span class="step-name">PDF 배치 · my-stock ·<br>팹건설 최신파일 확인</span>
+                            <span class="chat-pill chat-manual">🖐️ 수동 준비</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[수동 작업] ① 1_Raw_Data/에 최신 사업보고서 + 당해 분기·반기보고서 PDF 배치 ➔ ② my-stock 1회 갱신 ➔ ③ E:\antigravity-work\buffett\참고자료\팹건설\ 폴더에 최신 마스터보고서 파일 유무 확인</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-manual">🖐️ 수동 작업</div>
+                            <span class="model-tier">토큰 소모 0</span>
+                        </td>
+                        <td class="col-guide">
+                            향후 <code>팹건설\</code> 폴더에 최신 마스터보고서(<code>.html/.md</code>)를 업데이트해 두기만 하면 파이썬이 버전·날짜·수정시각 기준으로 최신 파일을 자동 탐색합니다.
+                        </td>
+                    </tr>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num step-opt">1-3 단계 (선택·코어)</span>
+                            <span class="step-name">0원 Deep Research<br>P1~P4 분리 ➔ 단일 반입</span>
+                            <span class="chat-pill chat-new">🆕 앱 P1~P4 별도채팅</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[P1 기초·해자 해부] python korean-stock-analyzer/ksa_orchestrator.py dr-prompt --corp-name [기업명] --kind p1 --refresh-facts 실행해서 최신 공시 사실 슬롯으로 무앵커링 P1 블라인드 기초조사 프롬프트를 생성하고 코드블록으로 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(244, 63, 94, 0.42);">
+                                <span class="cmd-text" style="color: #fda4af;">[P2 레드팀·가설 반증] python korean-stock-analyzer/ksa_orchestrator.py dr-prompt --corp-name [기업명] --kind p2 --refresh-facts 실행해서 최신 공시 사실 슬롯으로 무앵커링 P2 반증 프롬프트를 생성하고 코드블록으로 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(251, 191, 36, 0.38);">
+                                <span class="cmd-text" style="color: #fcd34d;">[P3 분기 델타 점검] python korean-stock-analyzer/ksa_orchestrator.py dr-prompt --corp-name [기업명] --kind p3 --refresh-facts 실행해서 직전 조사 이후 변화분만 추적하는 무앵커링 P3 델타 프롬프트를 생성하고 코드블록으로 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(139, 92, 246, 0.42);">
+                                <span class="cmd-text" style="color: #c4b5fd;">[P4 의사결정 불확실성] python korean-stock-analyzer/ksa_orchestrator.py dr-prompt --corp-name [기업명] --kind p4 --refresh-facts 실행해서 매수·보유 판단을 바꿀 핵심 불확실성 3대 검증 P4 프롬프트를 생성하고 코드블록으로 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(16, 185, 129, 0.42);">
+                                <span class="cmd-text" style="color: #6ee7b7;">[단일 반입 · 권장] 일반 Gemini 앱(임시채팅·Deep Research ON·P1~P4 각각 별도 새 채팅) 실행 결과를 버핏 대시보드(http://127.0.0.1:8050) 탭4에서 기업명=[기업명] · 리서치 종류=[P1/P2/P3/P4] 선택 후 붙여넣기 ➔ my-skill 자동 저장 + 구버전 _archive/ 이동 + dr-ingest 자동 완료!</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">Low / Medium<br><span class="hl-good">(실행은 Gemini 웹앱 0원)</span></span>
+                        </td>
+                        <td class="col-guide">
+                            <strong>역할 분리로 토큰 절약:</strong> 거시·글로벌 메가팹 일정은 <code>팹건설</code> 마스터보고서가 담당하므로, 개별 DR(P1~P4)은 해당 기업 고유 기술해자·고객사 점유율·반증 팩트 확인에 집중합니다. (탭4에서 종류 명시 선택!)
+                        </td>
+                    </tr>
+                    <tr data-model="carbon">
+                        <td class="col-step">
+                            <span class="step-num" style="background:rgba(249,115,22,0.2);color:#fdba74;border-color:#f97316;">1-4 단계 ★핵심</span>
+                            <span class="step-name">최초 SSOT 확정<br>(팹건설 비판검증·대안A)</span>
+                            <span class="chat-pill chat-new">🆕 새 대화창</span>
+                            <span class="chat-pill chat-same">🔗 4-B 같은 창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block" style="border-color: rgba(249, 115, 22, 0.5);">
+                                <span class="cmd-text" style="color: #fed7aa;">[반도체 CAPEX 전용 · 최초 SSOT v5.4.2] [기업명(종목코드)] 1_Raw_Data 최신 공시 PDF·DART 공시·dr_claims_verified.md와 `E:\antigravity-work\buffett\참고자료\팹건설\` 내 최신 팹건설 6단계 CAPEX 마스터보고서 파일을 교차 대조하되 절대 무비판 수용하지 말고 비판적으로 검증해줘: ① 섹션 8 상단 선반영(`preBars`, 진행중/90일내 · 관문 확신도 `HI` 확정 vs `MD` 계획/`LO` 희망 필터)·하단 물리 Gate(`bars`)·글로벌 메가팹 관문·6단계 순차 기각·거시 경고 vs ② 해당 기업 최신 DART 분기보고서(45일 지연 감안) 및 Stage별 초선행 1차 프록시(Stage 1~2 클린룸 공정률[HI]·수시공시·계약부채 / Stage 3 단일판매 PO·원재료·재공품 재고·WFE / Stage 4 HBM4·1c 퀄[HI]·테스트 PO·CoWoS / Stage 5 확정팹[HI] HVM D-1Q·관세청 수출·선행증설[수주잔고 강요 금지])를 대조해 2×2 믹스매칭 사분면(Q1 확증확장 / Q2 순수선반영초입 / Q3 호실적피크함정 / Q4 무촉매·침체), 5단계 국면(`expand`/`pre_expand`/`neutral`/`decel`/`peak_warn`), 검증 출처(`--capex-evidence`)를 판정하고, 업종(--sector-type A/B/B2) 및 전체 SSOT 파라미터 + Step 1.3 BM 핵심인자를 반영해 `prep --blind --include-raw-pdfs --semi-capex --capex-cycle-phase [판정국면] --capex-evidence "[DART 실측 또는 Stage 초선행 프록시 출처]"` 실행해줘(적정주가 반영은 오직 🚀 대안 A 단독, 🛡️ 대안 B 100% 불변 · `pre_expand`는 HI 확정 관문+출처 2중 가드 필수). 보고서 작성은 멈추고 [신규 SSOT 요약표](2×2 사분면·`pre_lane_max_cert`·Stage 프록시 포함)와 하단 [팹건설 비판검증 3줄 요약(채택/기각 사유)]만 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(56, 189, 248, 0.35);">
+                                <span class="cmd-text" style="color: #7dd3fc;">[10초 검수 후 선택 · 같은 창] [기업명] `--no-value-trap` / `--value-trap` 또는 CAPEX 국면 수정(`--semi-capex --capex-cycle-phase [expand|pre_expand|neutral|decel|peak_warn]`, 해제 시 `--clear-capex-cycle`)으로 `prep --blind --skip-pdf` 재실행하고 비교표만 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-carbon">💎 4 Carbon</div>
+                            <span class="model-tier">코어·최초: <strong>Carbon High</strong><br>단순 구조 신규: <strong>Neon High</strong></span>
+                        </td>
+                        <td class="col-guide">
+                            <strong>2단 하이브리드 + 2×2 믹스매칭(v5.4.2):</strong><br>
+                            • 최신 파일 자동 탐색(특정 버전명 하드코딩 0건) + 섹션 8 <code>preBars</code>/<code>bars</code> 자동 파싱.<br>
+                            • <code>pre_expand</code>(+2%/+3%)는 <strong>① Stage 초선행 프록시 출처 + ② <code>HI</code> 확정 관문</strong> 2중 가드(<code>MD/LO</code> 단독 시 0% 자동 차단).<br>
+                            • <code>Q2</code> &amp; 현재가 ≤ <code>🛡️대안 B</code> 시 20~30% 정찰 진입 검토 / <code>decel/peak_warn</code> 시 <code>Track 2</code> 차단, <code>🛡️대안 B</code> 100% 불변.
+                        </td>
+                    </tr>
+                    <tr data-model="carbon">
+                        <td class="col-step">
+                            <span class="step-num" style="background:rgba(249,115,22,0.2);color:#fdba74;border-color:#f97316;">1-5 단계 ★핵심</span>
+                            <span class="step-name">블라인드 2-패스<br>Phase 1~3 작성</span>
+                            <span class="chat-pill chat-new">🆕 반드시 새 창</span>
+                            <span class="chat-pill chat-same">🔗 P1~3 같은 창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block" style="border-color: rgba(249, 115, 22, 0.5);">
+                                <span class="cmd-text" style="color: #fed7aa;">[반도체 CAPEX 전용 · 최초 작성 v5.4.2] [기업명] 블라인드 2-패스(v5.4.2)로 Track A 최초 작성해줘: ① 먼저 `2_Translated_DB/ai_prep_digest_blind.md`(≤44KB, 최신 팹건설 마스터보고서·섹션 8 `preBars`/`bars`·2×2 사분면 브리핑 포함) 단 1개만 읽고 `2_Translated_DB/blind_judgment.md`(7줄 독립 판단)를 먼저 저장한 뒤, ② `2_Translated_DB/ai_prep_digest_memory.md`를 읽어 SKILL.md v5.4.2 표준 양식을 100% 준수해 Phase 1~3을 작성해줘. 특히 Phase 1 Section 4에 `[코드 자동 생성 1-D-B]`를 수록하고, Phase 1~3 본문 전반에서 `E:\antigravity-work\buffett\참고자료\팹건설\` 최신 마스터보고서의 Stage·Tier·`preBars`/`bars` 관문 확신도(`HI/MD/LO`)·2×2 믹스매칭 사분면(`Q1~Q4`)·Stage별 초선행 프록시(45일 시차 해소)·6단계 순차 기각·거시 선반영 경고를 DART 실측과 대조해 비판적으로 검토·평가(채택/기각 분리, 적정주가는 🚀 대안 A에만 반영·🛡️ 대안 B 불변)한 뒤 `build --patch-ssot` [PASS]까지 완료해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-carbon">💎 4 Carbon</div>
+                            <span class="model-tier">코어 최초: <strong>Carbon High</strong><br>일반 최초: <strong>Neon High</strong></span>
+                        </td>
+                        <td class="col-guide">
+                            파이썬이 최신 마스터보고서 핵심 + <code>preBars/bars</code> + 2×2 사분면·Stage 프록시를 0토큰 추출해 <code>ai_prep_digest_blind.md</code>(≤44KB)에 넣으므로 <strong>추가 토큰 없이</strong> Phase 1~3에 반영되고 <code>validate_report.py</code> 검증(<code>No-Source-No-Boost</code> · <code>cert&lt;HI</code> 차단 포함)까지 자동 통과합니다.
+                        </td>
+                    </tr>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num step-opt">1-6 단계 (선택)</span>
+                            <span class="step-name">사전예측 등록 &amp;<br>과거 역추적</span>
+                            <span class="chat-pill chat-same">🔗 1-5 후 또는 새 창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">python korean-stock-analyzer/ksa_orchestrator.py predict --corp-name [기업명] --quarter [2026.4Q] --rev-base [매출억] --op-base [OP억] --op-bear [하한억] 실행해서 차기 분기 사전예측 등록해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block">
+                                <span class="cmd-text">[기업명] 주가=(수급+실적)*기대감 관점으로 과거 데이터 분석해서 company_timeline.md 심층 부록과 thesis_log.md에 반영해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">predict: Low/Med<br>역추적: High</span>
+                        </td>
+                        <td class="col-guide">
+                            일반 신규기업과 동일. 실적 발표 전 예측치를 잠가 과신 편향을 자동 감쇠합니다.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 시나리오 4: 반도체 CAPEX 전용 · 기존기업 정기공시 업데이트 (풀 워크플로우) -->
+    <!-- ===================================================================== -->
+    <section class="workflow-block" data-scenario="s4_semi_upd">
+        <div class="workflow-head wh-semi-upd">
+            <div class="workflow-title-row">
+                <div class="workflow-title">4️⃣ 🏭 반도체 CAPEX 전용 · 기존기업 정기공시 업데이트 워크플로우 (v5.4.2 옵트인)</div>
+                <span class="workflow-flow">2-1 PDF 정리·my-stock ➔ [선택] 2-2 DR 갱신 ➔ 2-3 SSOT 갱신(preBars/bars·2×2 믹스매칭·대안A) ➔ 2-4 Phase 1~3 리빌드 ➔ 2-5 predict 채점·재등록</span>
+            </div>
+            <div class="workflow-rule">
+                <strong>🗂️ PDF 수동 보존·삭제 규칙 + 섹션 8 이중 레인(<code>preBars</code>/<code>bars</code>) · 2×2 믹스매칭 자동 연동:</strong><br>
+                • 일반 <code>2️⃣ 기존기업 정기공시</code>와 <strong>단계·대화창·PDF 보존 규칙 100% 동일</strong>합니다 (신규 사업보고서 교체 시 구 PDF 삭제 / 분기·반기 시 기존 보존 후 추가).<br>
+                • <code>E:\antigravity-work\buffett\참고자료\팹건설\</code>에 최신 마스터보고서를 업데이트해 두면, <strong>2-3·2-4</strong>에서 <strong>상단 선반영(<code>preBars</code>, <code>HI/MD/LO</code>)·하단 물리 Gate(<code>bars</code>)</strong> 및 DART 분기보고서(45일 지연)를 대조해 <strong><code>Q1~Q4</code> 2×2 사분면·Stage별 초선행 프록시</strong>와 5단계 국면(<code>expand/pre_expand/neutral/decel/peak_warn</code>)을 <strong><code>🚀 대안 A</code>에만 반영</strong>합니다. (해제 시 <code>--clear-capex-cycle</code>)
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="col-step">단계 &amp; 대화창</th>
+                        <th class="col-cmd">반도체 CAPEX 전용 명령어 (클릭 복사)</th>
+                        <th class="col-model">최적 모델</th>
+                        <th class="col-guide">핵심 포인트 &amp; 주의사항</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-model="manual">
+                        <td class="col-step">
+                            <span class="step-num">2-1 단계</span>
+                            <span class="step-name">공시 PDF 정리 ·<br>팹건설 최신파일 확인</span>
+                            <span class="chat-pill chat-manual">🖐️ 수동 준비</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[수동] ① 신규 사업보고서면 지난 사업·분기·반기 PDF 삭제 후 교체 / 신규 분기·반기면 기존 보존 후 신규 PDF 추가 ➔ ② my-stock 1회 갱신 ➔ ③ E:\antigravity-work\buffett\참고자료\팹건설\ 최신 마스터보고서 업데이트 여부 확인</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-manual">🖐️ 수동 작업</div>
+                            <span class="model-tier">토큰 소모 0</span>
+                        </td>
+                        <td class="col-guide">
+                            최신 팹건설 마스터보고서를 폴더에 넣어두면 별도 경로 지정 없이 버전·날짜·수정시각 기준으로 자동 선택됩니다.
+                        </td>
+                    </tr>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num step-opt">2-2 단계 (선택·핵심주)</span>
+                            <span class="step-name">Deep Research<br>P1~P4 분리 ➔ 단일 반입</span>
+                            <span class="chat-pill chat-new">🆕 앱 P1~P4 별도채팅</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[P1 기초·사업보고서 전면재검토] python korean-stock-analyzer/ksa_orchestrator.py dr-prompt --corp-name [기업명] --kind p1 --refresh-facts 실행해서 최신 공시 사실 슬롯으로 무앵커링 P1 기초조사 프롬프트를 생성하고 코드블록으로 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(244, 63, 94, 0.42);">
+                                <span class="cmd-text" style="color: #fda4af;">[P2 레드팀·가설 반증 (분기 핵심)] python korean-stock-analyzer/ksa_orchestrator.py dr-prompt --corp-name [기업명] --kind p2 --refresh-facts 실행해서 최신 공시 사실 슬롯으로 무앵커링 P2 반증 프롬프트를 생성하고 코드블록으로 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(251, 191, 36, 0.38);">
+                                <span class="cmd-text" style="color: #fcd34d;">[P3 분기 델타 (직전 이후 변화분)] python korean-stock-analyzer/ksa_orchestrator.py dr-prompt --corp-name [기업명] --kind p3 --refresh-facts 실행해서 직전 DR 이후 변화분만 추적하는 무앵커링 P3 델타 프롬프트를 생성하고 코드블록으로 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(139, 92, 246, 0.42);">
+                                <span class="cmd-text" style="color: #c4b5fd;">[P4 의사결정 핵심 불확실성] python korean-stock-analyzer/ksa_orchestrator.py dr-prompt --corp-name [기업명] --kind p4 --refresh-facts 실행해서 매수·보유·관망 판단을 바꿀 핵심 불확실성 3대 검증 P4 프롬프트를 생성하고 코드블록으로 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(16, 185, 129, 0.42);">
+                                <span class="cmd-text" style="color: #6ee7b7;">[단일 반입] Gemini 앱(임시채팅·Deep Research ON) 결과를 버핏 대시보드(탭4)에서 기업명=[기업명] · 리서치 종류=[P1/P2/P3/P4] 선택 후 붙여넣기 ➔ my-skill 단일 저장 + 구버전 _archive/ 자동 이동 + dr-ingest 검증 완료!</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">Low / Medium<br><span class="hl-good">(실행은 Gemini 웹앱 0원)</span></span>
+                        </td>
+                        <td class="col-guide">
+                            평범한 분기는 생략 가능. <strong>P2</strong>(코어 보유주 분기 반증) · <strong>P1</strong>(사업보고서 전면재검토) · <strong>P3</strong>(변화분 델타) · <strong>P4</strong>(매매 직전 불확실성) 중 목적에 맞는 항목만 골라 실행하세요.
+                        </td>
+                    </tr>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num" style="background:rgba(239,68,68,0.2);color:#fca5a5;border-color:#ef4444;">2-3 단계 ★핵심</span>
+                            <span class="step-name">SSOT 갱신 &amp; 10초 검수<br>(팹건설 비판검증·대안A)</span>
+                            <span class="chat-pill chat-new">🆕 새 대화창</span>
+                            <span class="chat-pill chat-same">🔗 4-B 같은 창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block" style="border-color: rgba(239, 68, 68, 0.5);">
+                                <span class="cmd-text" style="color: #fecaca;">[반도체 CAPEX 전용 · 정기공시 SSOT v5.4.2] [기업명(종목코드)] 1_Raw_Data 최신 [분기/반기/사업]보고서 PDF·DART 공시·dr_claims_verified.md와 `E:\antigravity-work\buffett\참고자료\팹건설\` 내 최신 팹건설 마스터보고서 파일을 교차 대조하되 절대 무비판 수용하지 말고 비판적으로 검증해줘: ① 최신 섹션 8 상단 선반영(`preBars`, 진행중/90일내 · 관문 확신도 `HI` 확정 vs `MD` 계획/`LO` 희망 필터)·하단 물리 Gate(`bars`)·글로벌 메가팹 일정 변화·6단계 순차 기각·거시/신용 경고 vs ② 해당 기업 최신 DART 분기보고서(45일 지연 감안) 및 Stage별 초선행 1차 프록시(Stage 1~2 공정률[HI]·수시공시·계약부채 / Stage 3 PO·원재료·재공품 재고·WFE / Stage 4 HBM4·1c 퀄[HI]·테스트 PO·CoWoS / Stage 5 확정팹[HI] HVM D-1Q·관세청 수출·선행증설[수주잔고 강요 금지])를 비교해 2×2 믹스매칭 사분면(Q1~Q4)·5단계 국면(`expand`/`pre_expand`/`neutral`/`decel`/`peak_warn`)·검증 출처(`--capex-evidence`)를 판정하고, 변경된 SSOT 파라미터 및 Step 1.3 BM 핵심인자를 덮어써 `prep --blind --include-raw-pdfs --semi-capex --capex-cycle-phase [판정국면] --capex-evidence "[DART 실측 또는 Stage 초선행 프록시 출처]"` 실행해줘(적정주가 반영은 오직 🚀 대안 A 단독, 🛡️ 대안 B 100% 불변 · `pre_expand`는 HI 확정 관문+출처 2중 가드 필수). 보고서 작성은 멈추고 [직전 vs 신규 SSOT 비교표](Step 1.3-B·2×2 사분면·`pre_lane_max_cert`·출처/90일 경과·드리프트 경고 포함)와 하단 [팹건설 비판검증 3줄 요약(채택/기각 사유)]만 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(56, 189, 248, 0.35);">
+                                <span class="cmd-text" style="color: #7dd3fc;">[10초 검수 후 필요 시 · 같은 창] [기업명] `--no-value-trap` / `--value-trap` / `--fresh-assumptions` / CAPEX 국면 변경(`--semi-capex --capex-cycle-phase [expand|pre_expand|neutral|decel|peak_warn]`, 완전 해제 시 `--clear-capex-cycle`) 중 필요한 옵션으로 `prep --blind --skip-pdf` 재실행하고 비교표만 출력해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">일반 분기·반기: <strong>Hydrogen High</strong><br>일반 사업보고서: <strong>Neon Med</strong><br><span class="hl-carbon">코어 사업·변곡점: Carbon High</span></span>
+                        </td>
+                        <td class="col-guide">
+                            <strong>10초 육안 검수 4대 체크(v5.4.2):</strong><br>
+                            ① 섹션 8 <code>preBars</code>/<code>bars</code> 매칭 · <code>pre_lane_max_cert</code>(<code>HI/MD/LO</code>) · <code>Q1~Q4</code><br>
+                            ② <code>expand/pre_expand</code> 출처 + <code>cert&lt;HI</code> 차단 · <code>🛡️대안 B</code> 불변<br>
+                            ③ <code>Q3</code>/<code>decel/peak_warn</code> 시 <code>Track 2</code> 차단 여부<br>
+                            ④ <code>⚖️ A/B 분리 판독</code> · 90일 경과 · 드리프트 경고
+                        </td>
+                    </tr>
+                    <tr data-model="neon">
+                        <td class="col-step">
+                            <span class="step-num" style="background:rgba(239,68,68,0.2);color:#fca5a5;border-color:#ef4444;">2-4 단계 ★핵심</span>
+                            <span class="step-name">블라인드 2-패스<br>Phase 1~3 리빌드</span>
+                            <span class="chat-pill chat-new">🆕 반드시 새 창</span>
+                            <span class="chat-pill chat-same">🔗 P1~3 같은 창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block" style="border-color: rgba(239, 68, 68, 0.5);">
+                                <span class="cmd-text" style="color: #fecaca;">[반도체 CAPEX 전용 · 정기 리빌드 v5.4.2] [기업명] 블라인드 2-패스(v5.4.2)로 Track A 전면 리빌드해줘: ① 먼저 `2_Translated_DB/ai_prep_digest_blind.md`(≤44KB, 최신 팹건설 마스터보고서·섹션 8 `preBars`/`bars`·2×2 사분면 브리핑 포함) 단 1개만 읽고 `2_Translated_DB/blind_judgment.md`(7줄 독립 판단)를 먼저 저장한 뒤, ② `2_Translated_DB/ai_prep_digest_memory.md`를 읽어 SKILL.md v5.4.2 표준 양식을 100% 준수해 Phase 1~3을 작성해줘. Phase 1 Section 4에 `[코드 자동 생성 1-D-B]`를 수록하고, Phase 1~3 본문 전반에 `E:\antigravity-work\buffett\참고자료\팹건설\` 최신 마스터보고서의 Stage·Tier·`preBars`/`bars` 관문 확신도(`HI/MD/LO`)·2×2 믹스매칭 사분면(`Q1~Q4`)·Stage별 초선행 프록시·6단계 순차 기각·거시 선반영 경고를 DART 실측과 대조해 비판적으로 반영(적정주가는 🚀 대안 A 단독 반영·🛡️ 대안 B 불변)한 뒤 `build --patch-ssot` [PASS]까지 완료해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-neon">👑 4 Neon</div>
+                            <span class="model-tier">일반 분기·반기: <strong>Neon High</strong><br><span class="hl-carbon">코어주·사업·변곡점: Carbon High</span></span>
+                        </td>
+                        <td class="col-guide">
+                            최신 팹건설 마스터보고서 변경 사항과 <code>preBars/bars</code>·<code>Q1~Q4</code>·Stage 프록시가 <code>ai_prep_digest_blind.md</code>와 <code>[코드 자동 생성 1-D-B]</code>에 자동 반영되어, 일반 분기는 빠른 <strong><code>Neon High</code></strong>로도 완벽한 퀄리티를 확보합니다.
+                        </td>
+                    </tr>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num step-opt">2-5 단계 (권장)</span>
+                            <span class="step-name">직전 채점 &amp;<br>차기 예측 등록</span>
+                            <span class="chat-pill chat-same">🔗 2-4 후 또는 새 창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">python korean-stock-analyzer/ksa_orchestrator.py predict --corp-name [기업명] --quarter [차기분기 예:2026.4Q] --rev-base [매출억] --op-base [OP억] --op-bear [하한억] 실행해서 직전 분기 적중률 확인 및 차기 사전예측 등록해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">Low / Medium</span>
+                        </td>
+                        <td class="col-guide">
+                            일반 정기공시와 동일. 2분기 이상 적중률 50% 미만 시 차기 <code>prep</code>에서 낙관 할증을 자동 감쇠합니다.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 시나리오 5: Global Trend 업데이트 (2주 루틴) -->
+    <!-- ===================================================================== -->
+    <section class="workflow-block" data-scenario="s3">
+        <div class="workflow-head wh-global">
+            <div class="workflow-title-row">
+                <div class="workflow-title">5️⃣ Global Trend 업데이트 워크플로우 (격주 2주 루틴)</div>
+                <span class="workflow-flow">3-1 리포트 수동배치 ➔ 3-2 extract 전처리 ➔ 3-3 report.md + timeline ➔ 3-4 종목별 Track B ➔ 3-5 모바일 요약 일괄</span>
+            </div>
+            <div class="workflow-rule">
+                <strong>⚡ 토큰 방어 핵심:</strong> 30~40개 증권사 PDF(2,000+쪽)를 상위 모델로 직접 읽지 말고 <strong>3-2 파이썬 전처리(<code>Hydrogen</code>, 5초)</strong>로 <code>_raw_index.md</code>를 만든 뒤 <strong>새 창 <code>Neon High</code></strong>에서 종합합니다. 개별 종목은 <strong><code>Track B</code> 델타 업데이트</strong>만 수행하고 <code>Phase 1·3</code> 전체 재작성을 금지합니다.
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="col-step">단계 &amp; 대화창</th>
+                        <th class="col-cmd">대표 명령어 (클릭 복사)</th>
+                        <th class="col-model">최적 모델</th>
+                        <th class="col-guide">핵심 포인트 &amp; 주의사항</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num">3-1 · 3-2 단계</span>
+                            <span class="step-name">PDF 배치 &amp;<br>전처리 추출</span>
+                            <span class="chat-pill chat-new">🆕 새 대화창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">python korean-stock-analyzer/extract_global_trend.py --dir [26.12.16~31] 실행해서 중복 PDF 제외하고 _raw_index.md 생성 결과 요약해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">High (또는 터미널 직접)</span>
+                        </td>
+                        <td class="col-guide">
+                            3중 중복 제거 + 요약·핵심수치·리스크 3존 무손실 발췌를 ~5초 만에 완료해 상위 모델 창 오염을 원천 차단합니다.
+                        </td>
+                    </tr>
+                    <tr data-model="neon">
+                        <td class="col-step">
+                            <span class="step-num">3-3 단계</span>
+                            <span class="step-name">report.md 집필 &amp;<br>타임라인 1줄 누적</span>
+                            <span class="chat-pill chat-new">🆕 새 대화창</span>
+                            <span class="chat-pill chat-same">🔗 타임라인 동시</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">Stock_Research/Global_Trend/[26.12.16~31]/_raw_index.md와 직전 report 양식을 기준으로 [팩트]/[전망] 엄격 구분·증권사 시각차·서프라이즈 표 포함해 report([26.12.16~31]).md 작성하고, 같은 창에서 cycle_timeline.md 하단에 1줄 누적해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-neon">👑 4 Neon</div>
+                            <span class="model-tier">평소 격주: <strong>Neon High</strong><br>대형 레짐 전환기: Carbon High</span>
+                        </td>
+                        <td class="col-guide">
+                            같은 창에서 <code>cycle_timeline.md</code>까지 한 번에 누적. 완료 후 <strong>개별 종목 Track B는 반드시 새 창</strong>으로 분리하세요!
+                        </td>
+                    </tr>
+                    <tr data-model="neon">
+                        <td class="col-step">
+                            <span class="step-num">3-4 단계</span>
+                            <span class="step-name">보유·1군 개별종목<br>Track B 델타점검</span>
+                            <span class="chat-pill chat-new">🆕 종목별 새 창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[기업명] 최신 Global_Trend 및 최근 2주 수시공시·주가 반영해서 prep 돌리고, `ai_prep_digest_compact.md`(≤44KB) + `_memory.md` 읽어 Track B 기준으로 thesis_log(활성 가설 3~5개 압축 유지)/company_timeline만 핀셋 델타 업데이트 후 build --patch-ssot까지 해줘 (S-Curve 3대 매도 시그널·OP 기울기 변화·DR P3 트리거[주가 ±15%/만료근거 3건+/비대칭지수 0] 여부 점검 필수)</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-neon">👑 4 Neon</div>
+                            <span class="model-tier">High (다종목 일괄 Med)</span>
+                        </td>
+                        <td class="col-guide">
+                            숫자·SOP·HTML은 <code>build --patch-ssot</code>가 0.1초 자동 패치. <strong>DR P3 트리거 발동 종목만</strong> 선택적으로 <code>dr-prompt --kind p3 --since YYYY-MM-DD</code> 실행!
+                        </td>
+                    </tr>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num">3-5 단계</span>
+                            <span class="step-name">모바일 요약본<br>일괄 동기화</span>
+                            <span class="chat-pill chat-new">🆕 마지막 1회</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">보유 종목 모바일 요약본 동기화해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">Low / Medium</span>
+                        </td>
+                        <td class="col-guide">
+                            종목마다 돌리지 말고 모든 Track B 점검이 끝난 뒤 <strong>맨 마지막에 1회만 일괄 실행</strong>!
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 시나리오 4: 버핏(Buffett) 검증 · 심판 · 운용 요청 시 -->
+    <!-- ===================================================================== -->
+    <section class="workflow-block" data-scenario="s4">
+        <div class="workflow-head wh-buffett">
+            <div class="workflow-title-row">
+                <div class="workflow-title">6️⃣ 「버핏」 (Buffett) 검증 · 매매 심판 · 자산관리 워크플로우</div>
+                <span class="workflow-flow">4-1 블라인드 3-Step 심판 ➔ [필요시] 4-2 단일 DR 반입·DART 1회 검증 ➔ 4-3 매매·배당·시트 ➔ 4-4 원격 요약</span>
+            </div>
+            <div class="workflow-rule">
+                <strong>⚖️ 버핏 중립·비판적 검증 원칙:</strong> Deep Research 반증은 무조건 반영하지 않고 <strong>① <code>dr-ingest</code> 0토큰 필터(URL·DART ±3%·구데이터 감점)</strong>와 <strong>② <code>Contradicted</code>/핵심 쟁점 1~2건에 대한 <code>korean-dart</code> 1회 팩트체크</strong>를 통과한 근거만 반영합니다. 해자 상태(<code>Active/Challenged/Broken</code>)는 본업 1차 공시가 훼손되지 않으면 보수적으로 <code>Active</code>를 유지합니다.
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="col-step">단계 &amp; 대화창</th>
+                        <th class="col-cmd">대표 명령어 (클릭 복사)</th>
+                        <th class="col-model">최적 모델</th>
+                        <th class="col-guide">핵심 포인트 &amp; 주의사항</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-model="neon">
+                        <td class="col-step">
+                            <span class="step-num">4-1 단계 (핵심)</span>
+                            <span class="step-name">블라인드 3-Step<br>매매·흔들림 심판</span>
+                            <span class="chat-pill chat-new">🆕 종목별 새 창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">버핏, [기업명(종목코드)] 블라인드 3-Step 심판해줘. 실시간 주가 기준 통합 권고 매수·매도밴드, 시클리컬 선반영, Step 3 S·A 반증 증거 및 최근 DART 핵심 공시(필요 시 1회) 확인해서 중립적 찬반 토론과 결론 제시해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(16, 185, 129, 0.4);">
+                                <span class="cmd-text" style="color: #6ee7b7;">[결단 확정 후 같은 창] 방금 확정한 [기업명] 판단([매수/보유/분할익절/관망], 기준가, Kill-Switch)을 버핏 decision_journal에 기록해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-neon">👑 4 Neon</div>
+                            <span class="model-tier">기본 주력: <strong>Neon High</strong><br>핵심 거액 매매 직전: Carbon High</span>
+                        </td>
+                        <td class="col-guide">
+                            <code>brief --blind</code>가 실시간 KRX 체결가 + <code>my-skill</code> + <code>my-stock</code> + <code>korean cycle</code> + <strong><code>Step 3</code> S·A 반증(5줄 압축)</strong>을 1초 만에 생성합니다. (원문 45KB 독해 없이 토큰 90% 절약!)
+                        </td>
+                    </tr>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num">4-2 단계</span>
+                            <span class="step-name">Deep Research<br>P1~P4 생성 &amp; 단일 반입</span>
+                            <span class="chat-pill chat-same">🌐 대시보드 / CLI</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[웹 대시보드 의뢰서 생성] http://127.0.0.1:8050 탭2 ➔ P1(기초) / P2(레드팀) / P3(델타) / P4(불확실성) 선택 + ☑️최신공시 재추출 체크 ➔ 의뢰서 생성(모듈·DART출처·Lint 경고 즉시 표시)</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block" style="border-color: rgba(16, 185, 129, 0.42);">
+                                <span class="cmd-text" style="color: #6ee7b7;">[웹 대시보드 단일 반입 · 권장] http://127.0.0.1:8050 탭4 ➔ 기업명 + 리서치 종류(P1/P2/P3/P4) 선택 + ☑️구버전 자동 아카이브 체크 후 붙여넣기 ➔ my-skill 단일 저장 + 구버전 _archive/ 이동 + dr-ingest 최신순 검증 완료</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block">
+                                <span class="cmd-text">[대화창 반입 · DART 교차판정] 버핏, 이 [기업명] Deep Research [P1/P2/P3/P4] 결과를 단일 반입(구버전 _archive/ 이동 + dr-ingest 자동 검증)하고, Contradicted·핵심 쟁점만 korean-dart 1차 공시로 1회 중립 교차검증해서 해자 상태(Active 유지 vs Challenged 전환) 판정해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">단순 반입: <strong>Hydrogen Low/Med</strong><br>DART 교차판정 포함: <strong>Neon High</strong></span>
+                        </td>
+                        <td class="col-guide">
+                            • <strong>기업명 입력 시:</strong> <code>my-skill/.../deep_research/</code> 단일 저장 + 구버전 자동 <code>_archive/</code>(P1·P2·P4 최신 1건 / P3 최신 2건 유지) + <code>dr-ingest</code> 완료.<br>
+                            • <strong>기업명 비움(섹터 공통 자료):</strong> <code>buffett/참고자료/</code>로 자동 분류.<br>
+                            • 해자 상태 변경은 교차검증 후 명시적 지시 시에만 <code>moat-status</code> 실행.
+                        </td>
+                    </tr>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num">4-3 단계</span>
+                            <span class="step-name">포트폴리오 기록 ·<br>배당 · 시트 동기화</span>
+                            <span class="chat-pill chat-same">🔗 장부 전담</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">버핏, [YYYY-MM-DD] [기업명] [수량]주 [단가]원 [매수/매도] 기록(또는 현금 [금액]원 [입금/출금]) 반영하고 구글 시트 6탭 동기화해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block">
+                                <span class="cmd-text">버핏, [YYYY-MM] 월말 배당금 일괄정산 실행하고 7탭 엑셀 내보내기 및 구글 시트 업데이트해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">High (구글시트·장부 최적)</span>
+                        </td>
+                        <td class="col-guide">
+                            한국 상장 보유기업 평가총액 + 보유 현금만 NAV 합산(외국기업·1군·관심 제외). XIRR/CAGR 및 세후 배당(15.4%) 자동 계산.
+                        </td>
+                    </tr>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num">4-4 단계</span>
+                            <span class="step-name">외부 Remote<br>실시간 요약본</span>
+                            <span class="chat-pill chat-new">📱 모바일 원격</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">버핏, 원격 포트폴리오 실시간 요약본(+ 대시보드 캡처) 보내줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block">
+                                <span class="cmd-text">버핏, [기업명] 원격 심판·권고밴드 요약본 보내줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">Low / Medium</span>
+                        </td>
+                        <td class="col-guide">
+                            PC 창 팝업 없이 장중 실시간 KRX 체결가(장 마감 후 최신 종가) 기준 모바일 요약표와 헤드리스 캡처 아티팩트를 즉시 전송합니다.
+                        </td>
+                    </tr>
+                    <tr data-model="redteam">
+                        <td class="col-step">
+                            <span class="step-num step-opt">4-5 단계 (선택·코어)</span>
+                            <span class="step-name">코어주 매수직전<br>이종 레드팀 감사</span>
+                            <span class="chat-pill chat-new">🆕 새 대화창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[기업명] 3_Final_Reports/Phase1~3.md, thesis_log.md, dr_claims_verified.md(부록 B 반대증거)를 공매도 펀드매니저 관점에서 교차 감사해줘. ① 회계/지배주주/SOTP 누락, ② 낙관적 병목·리드타임·출처(DR:&lt;ID&gt;/PDF) 취약점, ③ Kill-Switch 허점 3가지만 팩트 기반으로 공격해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-redteam">⚔️ Opus 5.5</div>
+                            <span class="model-tier"><strong>Opus 5.5 High</strong> (독립 풀)<br>대안: 4 Carbon High</span>
+                        </td>
+                        <td class="col-guide">
+                            비중 15~30% 거액 진입 직전 2~3종목에만 선별 적용. 유일한 비-Gemini 독립 파트너 풀이라 <strong>Gemini 통합 풀 소모 0%</strong>!
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 시나리오 5: 수시 점검 · 특수 해독 · 시스템 유지보수 -->
+    <!-- ===================================================================== -->
+    <section class="workflow-block" data-scenario="s5">
+        <div class="workflow-head wh-maint">
+            <div class="workflow-title-row">
+                <div class="workflow-title">7️⃣ 수시 점검 · 특수 해독 · 시스템 유지보수 (필요 시 단발 실행)</div>
+                <span class="workflow-flow">주가 10초 패치 · Weekly 수시 · 영문 공정 해독 · 파이프라인 대공사 · Git 푸시</span>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="col-step">작업 구분 &amp; 창</th>
+                        <th class="col-cmd">대표 명령어 (클릭 복사)</th>
+                        <th class="col-model">최적 모델</th>
+                        <th class="col-guide">핵심 포인트 &amp; 주의사항</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num">수시 타점</span>
+                            <span class="step-name">주가 타점 10초 패치</span>
+                            <span class="chat-pill chat-new">🆕 새 대화창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[기업명] 최신 주가 기준으로 prep --skip-pdf 및 build --patch-ssot만 실행해서 Phase 3 매수가·안전핀 타점 자동 패치해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">Low / Medium</span>
+                        </td>
+                        <td class="col-guide">
+                            AI 글쓰기 없이 파이썬 2줄로 최신 종가 기준 3분할 매수가·안전핀·HTML 계산기만 10초 갱신.
+                        </td>
+                    </tr>
+                    <tr data-model="neon">
+                        <td class="col-step">
+                            <span class="step-num">수시 공시</span>
+                            <span class="step-name">Weekly Trend 점검</span>
+                            <span class="chat-pill chat-new">🆕 종목별 새 창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[기업명] Weekly_Trend 새 IR/리포트(또는 dr-ingest 검증 결과)와 최근 수주·증설 공시 반영해서 `ai_prep_digest_compact.md` 기준 Track B 델타 업데이트하고 build --patch-ssot 해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-neon">👑 4 Neon</div>
+                            <span class="model-tier">High / Medium</span>
+                        </td>
+                        <td class="col-guide">
+                            대형 수주·증설·IR 발표 시 <code>thesis_log.md</code>의 Kill-Switch와 병목 가정만 핀셋 갱신.
+                        </td>
+                    </tr>
+                    <tr data-model="carbon">
+                        <td class="col-step">
+                            <span class="step-num">특수 해독</span>
+                            <span class="step-name">영문 공정·장비 스펙</span>
+                            <span class="chat-pill chat-new">🆕 새 대화창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">이 영문 공정/장비 스펙(극저온 식각·스크러버·첨단 패키징 등)을 [공정 물리 ➔ 병목·Qual 장벽 ➔ 발주 시차 ➔ DART OPM] 4단계 인과 사슬로 심층 해독해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-carbon">💎 4 Carbon</div>
+                            <span class="model-tier"><strong>High</strong> (필요 시 /boost)</span>
+                        </td>
+                        <td class="col-guide">
+                            기술 해자와 벤더 Qual 인증 리드타임을 정밀 해부하는 Carbon의 시그니처 영역.
+                        </td>
+                    </tr>
+                    <tr data-model="orch">
+                        <td class="col-step">
+                            <span class="step-num">대공사 · 원샷</span>
+                            <span class="step-name">코드 수정 / 원샷 위임</span>
+                            <span class="chat-pill chat-new">🆕 새 대화창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">[대공사] ksa_orchestrator.py, backtest_valuation.py, deep_research/*, validate_report.py, SKILL.md, 단위 테스트까지 한 번에 수정하고 테스트 통과시켜줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                            <div class="cmd-block">
+                                <span class="cmd-text">[바쁜 날 원샷] [기업명] 최신 공시·dr_claims_verified.md로 `prep --blind --include-raw-pdfs` 실행 후 SSOT 자가검증 거쳐 블라인드 2-패스 Phase 1~3 Track A 및 build --patch-ssot [PASS]까지 원스톱 완결해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-orch">🎼 Orchestrator</div>
+                            <span class="model-tier"><strong>Orchestrator (Carbon)</strong><br>순수 Carbon 대비 쿼터 -24%</span>
+                        </td>
+                        <td class="col-guide">
+                            Carbon(설계·검증) + Hydrogen(편집·테스트) 자동 분업. 종목 원샷은 10초 육안 검수가 생략되므로 <em>"SSOT 자가검증 후 집필"</em> 문구 필수.
+                        </td>
+                    </tr>
+                    <tr data-model="hydro">
+                        <td class="col-step">
+                            <span class="step-num">유지보수</span>
+                            <span class="step-name">히스토리 · Git 푸시</span>
+                            <span class="chat-pill chat-new">🆕 새 대화창</span>
+                        </td>
+                        <td class="col-cmd">
+                            <div class="cmd-block">
+                                <span class="cmd-text">히스토리.md 최신 내역 동기화하고 GitHub(my-skill-ver.5)에 커밋 후 푸시해줘</span>
+                                <button class="copy-btn" onclick="copyText(this)">📋 복사</button>
+                            </div>
+                        </td>
+                        <td class="col-model">
+                            <div class="model-pill pill-hydro">⚡ 4 Hydrogen</div>
+                            <span class="model-tier">Low / Medium</span>
+                        </td>
+                        <td class="col-guide">
+                            정해진 절차를 따르는 모든 유지보수·커밋 루틴은 언제나 최저 단가 <code>Hydrogen</code> 전담.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 하단: 새 창 vs 같은 창 절대 기준 + 실적시즌·상황별 탄력 가이드 -->
+    <section class="bottom-grid">
+        <div class="rule-box">
+            <h3>💬 새 대화창(🆕) vs 같은 대화창(🔗) 절대 기준</h3>
+            <div class="table-responsive">
+                <table class="compact-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 215px;">작업 전환 경계</th>
+                            <th style="width: 115px;">판정</th>
+                            <th>핵심 이유</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>A종목 ➔ B종목 전환</strong></td>
+                            <td><span class="chat-pill chat-new">🆕 무조건 새 창</span></td>
+                            <td>이전 종목 컨텍스트 오염(수치 혼입) 및 토큰 중복 과금 차단</td>
+                        </tr>
+                        <tr>
+                            <td><strong>모델 변경 (<code>prep ➔ Phase 1~3</code>)</strong></td>
+                            <td><span class="chat-pill chat-new">🆕 무조건 새 창</span></td>
+                            <td>모델 전환 시 KV 캐시 어차피 소멸 + PDF 탐색 로그 제거(<code>≤44KB</code>만 로드)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gemini 앱 DR (<code>P1 ➔ P2</code>)</strong></td>
+                            <td><span class="chat-pill chat-new">🆕 별도 새 채팅</span></td>
+                            <td>개인 맥락 OFF(임시 채팅) + P1 결론 오염 차단된 순수 반증 확보</td>
+                        </tr>
+                        <tr>
+                            <td><strong><code>Global_Trend</code> 전처리 ➔ <code>report</code> ➔ <code>Track B</code></strong></td>
+                            <td><span class="chat-pill chat-new">🆕 단계별 새 창</span></td>
+                            <td>40개 PDF 로그 및 타 업종 노이즈 분리 (단, <code>report ➔ timeline</code>은 같은 창)</td>
+                        </tr>
+                        <tr>
+                            <td><strong><code>Pass 1(blind) ➔ Pass 2 ➔ P1~3 ➔ build</code></strong></td>
+                            <td><span class="chat-pill chat-same">🔗 반드시 같은 창</span></td>
+                            <td>단일 모델·단일 창으로 <strong>95% 프롬프트 캐시 히트 + 서사 일관성 100%</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong><code>prep ➔ 4-B(--no-value-trap)</code> / 1~2턴 수정</strong></td>
+                            <td><span class="chat-pill chat-same">🔗 같은 창 유지</span></td>
+                            <td>즉시 SSOT 확정·핀셋 수정 (4턴 이상 길어지면 <code>/compact</code>)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="rule-box">
+            <h3 style="color: #7dd3fc;">🎯 상황별 1초 모델 선택 &amp; 실적시즌 전략</h3>
+            <ul class="mini-list">
+                <li><strong>🥇 Carbon을 1곳만 쓸 때의 황금 공식:</strong><br>
+                    • 적정주가 숫자 신뢰도 최우선(신규·사업·변곡점) ➔ <code>prep(Carbon High) ➔ Phase 1~3(Neon High)</code><br>
+                    • 블라인드 반증·Kill-Switch 깊이 최우선 ➔ <code>prep(Hydrogen High) ➔ Phase 1~3(Carbon High)</code>
+                </li>
+                <li><strong>⚡ 실적시즌(3·5·8·11월) 10~15종목 몰아치기 (통합 풀 방어):</strong><br>
+                    • 1단계 일괄: 전 종목 <code>Hydrogen High</code>로 <code>prep --blind</code> 완료<br>
+                    • 2단계 차등 집필: 최핵심 코어 2~3종(<code>Carbon High</code>) / 주력 보유 5~7종(<code>Neon High</code>) / 변동 적은 관심주(<code>Neon Med</code> 또는 <code>Track B</code>)
+                </li>
+                <li><strong>🏛️ 버핏 + Deep Research 실전 운용 수칙:</strong><br>
+                    • <code>P2</code> 반증 단독 과몰입 주의: 버핏이 DART 1차 공시로 <strong>구데이터·2차 기사 오류를 먼저 기각</strong>한 뒤 진짜 <code>S·A</code> 팩트만 심판에 반영합니다.<br>
+                    • DART MCP 조회는 반입 직후 1회만 수행하고 결론을 <code>decision_journal</code>에 기록해 반복 토큰 소모를 막으세요.
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>my-skill (v5.4.2) × 버핏(Buffett v1.3) 실전 통합 매뉴얼 — 2026-12-24 최신화 (P1~P4 분리 명령어 · 구버전 자동 `_archive/` · 최신순 Recency-First · 반도체 CAPEX `pre_expand` 반영)</p>
+        <p style="margin-top: 4px;">
+            관련 문서:
+            <a href="file:///E:/antigravity-work/my-skill/GEMINI.md">my-skill GEMINI.md</a> |
+            <a href="file:///E:/antigravity-work/my-skill/korean-stock-analyzer/SKILL.md">SKILL.md</a> |
+            <a href="file:///E:/antigravity-work/buffett/GEMINI.md">buffett GEMINI.md</a> |
+            <a href="file:///E:/antigravity-work/buffett/이용방법_README.md">버핏 이용방법</a> |
+            <a href="http://127.0.0.1:8050/">버핏 대시보드 (8050)</a>
+        </p>
+    </footer>
+</div>
+
+<div id="toast">✅ 명령어가 클립보드에 복사되었습니다!</div>
+
+<script>
+    let activeScenario = 'all';
+    let activeModel = 'all';
+
+    function setScenario(btn, scenario) {
+        activeScenario = scenario;
+        document.querySelectorAll('#scenarioFilters .scenario-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilters();
+    }
+
+    function setModel(btn, model) {
+        activeModel = model;
+        document.querySelectorAll('#modelFilters .model-filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilters();
+    }
+
+    function applyFilters() {
+        const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+        document.querySelectorAll('.workflow-block').forEach(block => {
+            const sc = block.getAttribute('data-scenario');
+            const scenarioMatch = (activeScenario === 'all' || activeScenario === sc);
+            if (!scenarioMatch) {
+                block.style.display = 'none';
+                return;
+            }
+            let visibleRows = 0;
+            block.querySelectorAll('tbody tr').forEach(row => {
+                const rm = row.getAttribute('data-model');
+                const modelMatch = (activeModel === 'all' || activeModel === rm);
+                const textMatch = (!q || row.innerText.toLowerCase().includes(q) || block.querySelector('.workflow-head').innerText.toLowerCase().includes(q));
+                const show = modelMatch && textMatch;
+                row.style.display = show ? '' : 'none';
+                if (show) visibleRows++;
+            });
+            block.style.display = (visibleRows > 0) ? '' : 'none';
+        });
+    }
+
+    function copyText(button) {
+        const cmdBlock = button.closest('.cmd-block');
+        const cmdText = cmdBlock.querySelector('.cmd-text').innerText.trim();
+        const onCopied = () => {
+            const orig = button.innerText;
+            button.innerText = '✓ 복사됨';
+            button.classList.add('copied');
+            showToast();
+            setTimeout(() => {
+                button.innerText = orig;
+                button.classList.remove('copied');
+            }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cmdText).then(onCopied).catch(() => fallbackCopy(cmdText, onCopied));
+        } else {
+            fallbackCopy(cmdText, onCopied);
+        }
+    }
+
+    function fallbackCopy(text, cb) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        cb();
+    }
+
+    function showToast() {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 1600);
+    }
+</script>
+
+</body>
+</html>

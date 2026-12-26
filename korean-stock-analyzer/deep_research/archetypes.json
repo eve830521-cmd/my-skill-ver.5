@@ -1,0 +1,100 @@
+{
+  "_doc": "업종 아키타입 모듈 라이브러리 (Deep Research 기업별 프롬프트 생성용). 질문은 반드시 양방향 중립형으로 작성하고, 판단어·내부 수치(목표가/밴드) 주입을 금지한다. sector_type(A~F) 또는 --archetype 오버라이드로 선택되며 매출비중 15% 이상 이종 사업부는 --extra-modules로 추가한다.",
+  "modules": {
+    "A": {
+      "name": "연속공정·소재·소모성 부품 (가동률 연동)",
+      "tasks": [
+        "{corp} 주력 제품이 투입되는 고객 공정의 물리·화학적 역할과 교체주기(소모 주기) 결정 요인은 무엇인가? 최근 2년간 교체주기가 길어졌다는 증거와 짧아졌다는 증거를 각각 제시하라.",
+        "주요 고객군의 생산량·가동률 지표(고객사 IR·컨퍼런스콜·정부 통계 등 1차 출처) 최근 4~8개 분기 추이는 증가·정체·감소 중 무엇인가?",
+        "사업보고서에 기재된 경쟁사 및 신규 진입자(중국 등 로컬 업체 포함)의 생산능력 변화, 고객 이원화(Dual-vendor) 진행 사례와 그 반대 사례(단일 벤더 유지)를 조사하라.",
+        "주요 원재료의 가격 추이와 판가 전가(Pass-through) 가능 여부에 대한 실제 사례(성공·실패 모두)를 조사하라.",
+        "해외 동종 소재·부품 기업의 영업이익률·ROE·역사적 PER/PBR 범위와 비교 시 {corp}의 구조적 차이는 무엇인가?"
+      ],
+      "primary_sources": ["고객사 IR·컨퍼런스콜 원문", "관세청 수출입통계(HS코드)", "경쟁사 공시·연차보고서", "업계 협회 통계"],
+      "notebooklm_keywords": "process consumable replacement cycle, customer utilization, dual-vendor risk, raw material pass-through, global peer margins",
+      "mismatch_terms": ["Take-rate", "MAU", "GMV", "임상", "NCR", "거래대금", "면세점"]
+    },
+    "B": {
+      "name": "수주형 장비·설비 (CapEx 연동)",
+      "tasks": [
+        "{corp}의 수주잔고·Book-to-bill과 매출 인식 시차는 어떻게 구성되는가? 최근 수주 흐름이 강화되었다는 증거와 둔화되었다는 증거를 각각 제시하라.",
+        "주요 고객의 설비투자(CapEx) 가이던스 최신 발표(1차 출처)는 상향·유지·하향 중 무엇이며, {corp} 장비 발주와의 시차는 몇 개월인가?",
+        "장비 인도 이후 수주 공백(수주절벽) 위험과, 이를 완화하는 서비스·소모품·업그레이드 매출 비중을 조사하라.",
+        "사업보고서에 기재된 경쟁사 및 해외 경쟁사 대비 기술 사양·납기·가격 경쟁력과 점유율 변화(상승·하락 모두)를 조사하라.",
+        "해외 동종 장비 기업의 수주 사이클별 마진·밸류에이션 범위와 비교하라."
+      ],
+      "primary_sources": ["고객사 CapEx 가이던스(IR 원문)", "경쟁사 수주 공시", "산업 협회 장비 출하 통계", "관세청 수출입통계"],
+      "notebooklm_keywords": "order backlog book-to-bill, customer CapEx guidance lag, order cliff risk, qualification lead time, global equipment peers",
+      "mismatch_terms": ["Take-rate", "MAU", "임상", "NCR", "면세점", "약가"]
+    },
+    "B2": {
+      "name": "테스트·검사 소모성 (신규 설계 연동)",
+      "tasks": [
+        "{corp} 제품 수요를 결정하는 신규 칩 설계(테이프아웃)·신제품 출시 건수의 최근 추이는 증가·감소 중 무엇인가? 근거를 1차 출처로 제시하라.",
+        "고객 집중도와 상위 고객의 제품 로드맵 변화가 {corp} 수요에 미치는 양방향 영향은 무엇인가?",
+        "경쟁사(국내·해외)의 기술 추격 사례와 단가 인하 압력에 대한 증거와 반대 증거를 조사하라.",
+        "R&D용(개발) 수요와 양산용 수요의 비중 변화와 각각의 경기 민감도를 조사하라.",
+        "해외 동종 테스트 소켓·프로브 기업의 마진·밸류에이션 범위와 비교하라."
+      ],
+      "primary_sources": ["고객사 IR·제품 로드맵 발표", "경쟁사 연차보고서", "관세청 수출입통계"],
+      "notebooklm_keywords": "new chip tape-out trend, test socket probe pin ASP, R&D vs mass-production mix, customer concentration, global test peers",
+      "mismatch_terms": ["Take-rate", "MAU", "임상", "NCR", "면세점"]
+    },
+    "C": {
+      "name": "플랫폼·에이전시·핀테크 (트래픽·거래액 연동)",
+      "tasks": [
+        "{corp}의 핵심 트래픽·거래액(MAU, GMV, 결제액, 광고 취급고 등) 최근 8개 분기 추이와, 성장 지속 증거와 둔화 증거를 각각 제시하라.",
+        "수수료율(Take-rate)·단가의 변화 방향과, 경쟁·규제로 인한 인하 압력 사례를 조사하라.",
+        "주요 고객(광고주·가맹점·파트너) 예산 사이클과 상위 고객 집중도, 이탈 사례를 조사하라.",
+        "관련 규제(플랫폼 규제, PG·전자금융 규제, 개인정보 등)의 확정 사항과 논의 단계 사항을 구분해 정리하라(루머 배제).",
+        "국내외 동종 플랫폼·에이전시 기업의 마진·밸류에이션 범위와 비교하라."
+      ],
+      "primary_sources": ["회사 IR 원문", "금융위·방통위·공정위 발표", "앱·트래픽 공식 통계", "광고 시장 공식 통계"],
+      "notebooklm_keywords": "platform MAU GMV trend, take-rate fee pressure, advertiser merchant retention, platform fintech regulation, peer valuation",
+      "mismatch_terms": ["웨이퍼", "팹", "식각", "가동률", "임상", "NCR"]
+    },
+    "D": {
+      "name": "브랜드 소비재 (채널·브랜드력 연동)",
+      "tasks": [
+        "{corp} 사업부문별 채널 믹스(국내·면세·중국·북미·온라인 등) 최근 8개 분기 변화와, 회복 신호와 악화 신호를 각각 제시하라.",
+        "관세청 품목별(HS코드) 수출 통계와 {corp} 해외 매출 흐름의 관계를 1차 데이터로 확인하라.",
+        "핵심 브랜드의 점유율·가격대·검색량·리뷰 추세가 경쟁 브랜드(현지 신흥 브랜드 포함) 대비 강화되었는지 약화되었는지 조사하라.",
+        "주요 원가(원료·포장재 등)와 가격 인상 수용성, 재고·할인율 추이를 조사하라.",
+        "국내외 동종 소비재 기업의 마진 구조·밸류에이션 범위와 비교하라."
+      ],
+      "primary_sources": ["관세청 수출입통계(HS코드)", "면세점·유통 공식 통계", "회사 IR 원문", "경쟁사 연차보고서"],
+      "notebooklm_keywords": "consumer channel mix China duty-free North America, HS code export statistics, brand market share vs local rivals, raw material cost",
+      "mismatch_terms": ["웨이퍼", "팹", "식각", "TSMC", "임상", "NCR", "수주잔고"]
+    },
+    "E": {
+      "name": "금융 (증권·보험·은행 — 자본·시장거래 연동)",
+      "tasks": [
+        "{corp}의 수익원(위탁매매·IB·WM·자기매매·이자 등) 비중과 최근 8개 분기 변화, 각 수익원의 시장 거래대금·금리 민감도를 1차 출처로 조사하라.",
+        "부동산 PF·해외 대체투자·우발채무 익스포저의 규모와 최근 충당금 적립 추이, 위험 확대 증거와 축소 증거를 각각 제시하라.",
+        "자본적정성 지표(NCR·레버리지비율·K-ICS·BIS 등 해당 지표)의 추이와 규제 기준 대비 여유를 금융감독원 등 1차 출처로 확인하라.",
+        "배당·자사주 등 주주환원 정책의 확정 공시 내역과 지속 가능성(이익·자본 여력)을 조사하라.",
+        "국내외 동종 금융사의 ROE·PBR 관계(PBR-ROE 회귀)와 비교 시 {corp}의 할인·할증 요인은 무엇인가?"
+      ],
+      "primary_sources": ["금융감독원 금융통계정보시스템(FISIS)", "한국거래소 거래대금 통계", "회사 IR·실적발표 원문", "신용평가사 공식 보고서"],
+      "notebooklm_keywords": "brokerage IB WM net interest income mix, real estate PF alternative investment provisions, NCR BIS K-ICS capital ratio, shareholder return PBR ROE",
+      "mismatch_terms": ["웨이퍼", "팹", "식각", "가동률", "수주잔고", "임상", "면세점"]
+    },
+    "F": {
+      "name": "제약·바이오 (품목·파이프라인·정책 연동)",
+      "tasks": [
+        "{corp} 주력 품목별 매출 비중과 최근 8개 분기 추이, 성장 지속 증거와 둔화 증거를 각각 제시하라.",
+        "약가 인하·보험 급여·수가 등 정책 변화의 확정 사항과 논의 단계 사항을 구분하고, {corp} 품목에 미치는 양방향 영향을 조사하라.",
+        "파이프라인 각 후보물질의 현재 임상 단계·적응증·일정을 1차 출처(ClinicalTrials.gov, 식약처, 회사 공시)로 확인하고, 해당 단계의 업계 평균 성공확률(Base rate)을 출처와 함께 병기하라.",
+        "경쟁 제품(제네릭·바이오시밀러·대체 치료제)의 출시 현황과 점유율 변화 증거를 조사하라.",
+        "국내외 동종 제약사의 마진·R&D 비용률·밸류에이션 범위와 비교하라."
+      ],
+      "primary_sources": ["ClinicalTrials.gov", "식품의약품안전처", "건강보험심사평가원", "회사 공시·IR 원문"],
+      "notebooklm_keywords": "pharmaceutical product revenue mix, drug price reimbursement policy, ClinicalTrials pipeline phase success base rate, CMO utilization, biosimilar competition",
+      "mismatch_terms": ["웨이퍼", "팹", "식각", "수주잔고", "NCR", "Take-rate", "면세점"]
+    }
+  },
+  "common": {
+    "forbidden_terms": ["수혜", "독점", "독점적 지위", "확실", "급등", "초저평가", "저평가", "텐배거", "목표주가", "목표가", "매수 추천", "필승", "대박", "폭등"],
+    "bidirectional_markers": ["증거와", "반대", "양방향", "증가·", "강화되었는지 약화되었는지", "상향·유지·하향", "성공·실패", "할인·할증", "위험과", "비교", "확대 증거와 축소 증거", "여유", "지속 가능성", "민감도"]
+  }
+}

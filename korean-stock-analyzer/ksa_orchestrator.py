@@ -50,6 +50,23 @@ from calc_reverse_dcf import (  # noqa: E402
 )
 from parse_pdf import batch_verbatim_extract  # noqa: E402
 from validate_report import validate_company, _print as print_validation  # noqa: E402
+from deep_research.prompt_builder import (  # noqa: E402
+    PROMPT_KINDS,
+    USAGE_GUIDE,
+    build_prompt as dr_build_prompt,
+    dr_dirs,
+)
+from deep_research.ingest import ingest_company as dr_ingest_company  # noqa: E402
+from deep_research.anti_bias import (  # noqa: E402
+    audit_untested_hypotheses,
+    check_evidence_id_expired,
+    detect_dr_delta_triggers,
+    load_evidence_ledger,
+    load_predictions,
+    record_and_audit_blind_independence,
+    register_or_score_predictions,
+    save_evidence_ledger,
+)
 
 
 def get_company_dir(corp_name):
@@ -160,6 +177,87 @@ def _norm_quarter_tag(q_str):
     return s
 
 
+def latest_statutory_filing_gate(today_dt=None):
+    """Returns the most recent statutory KRX/DART quarterly filing deadline cutoff date (<= today)."""
+    from datetime import date as _date
+    t = today_dt.date() if isinstance(today_dt, datetime) else (today_dt or _date.today())
+    y = t.year
+    gates = [
+        _date(y - 1, 11, 16),
+        _date(y, 4, 1),
+        _date(y, 5, 16),
+        _date(y, 8, 16),
+        _date(y, 11, 16),
+    ]
+    passed = [g for g in gates if g <= t]
+    return max(passed) if passed else _date(y - 1, 11, 16)
+
+
+def ensure_fresh_mystock_excel(corp_name, stock_code=None, my_list_root=None, today_dt=None):
+    """
+    Auto-refreshes `my-stock/my-list/<기업>/Data.xlsx` once if missing or older than the latest
+    statutory filing deadline (4/1, 5/16, 8/16, 11/16). Safe standalone fallback when my-stock is absent.
+    """
+    if os.environ.get("KSA_SKIP_MYSTOCK_AUTO_REFRESH") == "1":
+        return {"refreshed": False, "reason": "env_skipped"}
+
+    from datetime import date as _date
+    root_ml = my_list_root or MY_LIST_ROOT
+    mystock_root = os.path.dirname(os.path.abspath(root_ml))
+    dp_path = os.path.join(mystock_root, "data_processor.py")
+    if not os.path.isfile(dp_path):
+        return {"refreshed": False, "reason": "mystock_not_installed"}
+
+    t_date = today_dt.date() if isinstance(today_dt, datetime) else (today_dt or _date.today())
+    gate = latest_statutory_filing_gate(t_date)
+
+    # Resolve existing Data.xlsx candidate (by corp_name or cache.db stock_code lookup)
+    cands = [os.path.join(root_ml, str(corp_name), "Data.xlsx")]
+    db_path = os.path.join(root_ml, "cache.db")
+    if stock_code and os.path.isfile(db_path):
+        try:
+            import sqlite3
+            with sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) as con:
+                row = con.execute(
+                    "SELECT corp_name FROM corp_codes WHERE TRIM(stock_code) = ? ORDER BY modify_date DESC LIMIT 1",
+                    (str(stock_code).zfill(6),),
+                ).fetchone()
+                if row and row[0]:
+                    p_alt = os.path.join(root_ml, str(row[0]).strip(), "Data.xlsx")
+                    if p_alt not in cands:
+                        cands.append(p_alt)
+        except Exception:
+            pass
+
+    existing = next((p for p in cands if os.path.isfile(p)), None)
+    if existing is not None:
+        try:
+            m_date = _date.fromtimestamp(os.path.getmtime(existing))
+            if m_date >= gate:
+                return {"refreshed": False, "reason": "up_to_date", "path": existing, "gate": str(gate)}
+        except Exception:
+            pass
+
+    added_path = False
+    try:
+        if mystock_root not in sys.path:
+            sys.path.insert(0, mystock_root)
+            added_path = True
+        import data_processor as _ms_dp
+        query = str(stock_code).zfill(6) if stock_code else str(corp_name)
+        print(f"  [Auto-Refresh] my-stock Data.xlsx 최신화 실행: {corp_name} ({query}) [기준시한: {gate}]")
+        out_p = _ms_dp.compile_company_data(query, 2016, t_date.year)
+        if out_p:
+            return {"refreshed": True, "path": out_p, "gate": str(gate)}
+        return {"refreshed": False, "reason": "compile_returned_none"}
+    except Exception as exc:
+        print(f"  [Warning] my-stock Data.xlsx 자동 최신화 폴백 ({corp_name}): {exc}")
+        return {"refreshed": False, "reason": f"error:{type(exc).__name__}"}
+    finally:
+        if added_path and mystock_root in sys.path:
+            sys.path.remove(mystock_root)
+
+
 def check_korean_cycle_drift(stock_code, corp_name, my_ssot, kc_root=None):
     """
     [NEW v5.3] Cross-System SSOT Drift Check against `korean cycle/*/data/latest_snapshot.json`.
@@ -201,8 +299,9 @@ def check_korean_cycle_drift(stock_code, corp_name, my_ssot, kc_root=None):
                 kc_q = _norm_quarter_tag(st.get("latest_q"))
                 kc_grade = st.get("swing_grade")
                 kc_score = st.get("swing_score")
+                kc_grade_equiv = "C" if kc_grade == "D" else kc_grade
                 q_drift = bool(my_q and kc_q and my_q != "N/A" and kc_q != my_q)
-                g_drift = bool(my_grade and kc_grade and my_grade != kc_grade)
+                g_drift = bool(my_grade and kc_grade_equiv and my_grade != kc_grade_equiv)
                 msgs = []
                 if q_drift:
                     msgs.append(f"기준 분기 시차(섹터 `{kc_q}` vs 종목 `{my_q}`)")
@@ -383,6 +482,7 @@ def format_ssot_comparison_table(old_ssot, new_ssot, corp_name):
     o_sotp, n_sotp = o.get("sotp") or {}, n.get("sotp") or {}
     o_s12, n_s12 = o.get("step1_2_bottleneck") or {}, n.get("step1_2_bottleneck") or {}
     o_s13, n_s13 = o.get("step1_3_bm_slope") or {}, n.get("step1_3_bm_slope") or {}
+    o_cx, n_cx = o.get("step1_3_capex_cycle") or {}, n.get("step1_3_capex_cycle") or {}
     o_s18, n_s18 = o.get("step1_8_k_return") or {}, n.get("step1_8_k_return") or {}
     o_s2, n_s2 = o.get("section2") or {}, n.get("section2") or {}
     o_s3, n_s3 = o.get("section3") or {}, n.get("section3") or {}
@@ -463,6 +563,8 @@ def format_ssot_comparison_table(old_ssot, new_ssot, corp_name):
             return f"{pen_txt} (🚫출처미기재·할증차단)"
         if st == "pdf_verified" and src:
             return f"{pen_txt} (✅PDF검증:{src[:20]})"
+        if st == "dr_verified" and src:
+            return f"{pen_txt} (🔬DR검증:{src[:20]})"
         if st == "cited_source" and src:
             return f"{pen_txt} (✅{src[:24]})"
         if st == "registry_verified" and src:
@@ -486,11 +588,43 @@ def format_ssot_comparison_table(old_ssot, new_ssot, corp_name):
         ("메자닌(억·희석%) / 내부거래", f"{_fnum(o_s18.get('mezzanine_eok'), '억', 1)}({_fnum(o_s18.get('mezzanine_pct'), '%', 1)}) / {_fnum(o_s18.get('related_party_eok'), '억', 1)}", f"{_fnum(n_s18.get('mezzanine_eok'), '억', 1)}({_fnum(n_s18.get('mezzanine_pct'), '%', 1)}) / {_fnum(n_s18.get('related_party_eok'), '억', 1)}", _fdelta(o_s18.get("mezzanine_eok"), n_s18.get("mezzanine_eok"), "억", 1)),
         ("**⚙️ Step 1.3 비용구조 · DOL**", _s13_cost(o_s13), _s13_cost(n_s13), "🔥 고고정비" if n_s13.get("is_high_fixed_cost") else "표준"),
         ("**⚙️ Step 1.3 선행 OP 기울기 (`🚀A단독`)**", _s13_slope(o_s13), _s13_slope(n_s13), str(n_s13.get("guardrail_summary", "정상"))[:42]),
+    ]
+    if o_cx.get("semi_capex_enabled") or n_cx.get("semi_capex_enabled"):
+        def _cx_str(cx):
+            if not cx or not cx.get("semi_capex_enabled"):
+                return "OFF (미활성)"
+            st = cx.get("fab_stage") or "Stage미상"
+            ph = cx.get("capex_cycle_phase") or "neutral"
+            mc = cx.get("pre_lane_max_cert") or "NONE"
+            qd = cx.get("mismatch_quadrant") or "-"
+            bm = float(cx.get("capex_cycle_base_mult", 1.0))
+            um = float(cx.get("capex_cycle_bull_mult", 1.0))
+            return f"{st} · {ph} · 선반영:{mc} · {qd} (`×{bm:.4f}`/`×{um:.4f}`)"
+        cx_qd = n_cx.get("mismatch_quadrant") or "-"
+        cx_note = (
+            "🔓 해제 완료 (OFF 복귀)"
+            if not n_cx.get("semi_capex_enabled")
+            else (
+                "🚫 출처미기재 차단(×1.00)"
+                if n_cx.get("capex_source_status") == "unsourced_blocked"
+                else (
+                    f"🚫 확신도({n_cx.get('pre_lane_max_cert', 'MD/LO')}<HI) 차단(×1.00)"
+                    if n_cx.get("capex_source_status") == "cert_below_hi_blocked"
+                    else (
+                        f"🚨 {cx_qd} · Track2 차단 · 대안B 불변"
+                        if n_cx.get("capex_decel_warn")
+                        else f"{cx_qd} · 통합 ×{float(n_cx.get('combined_op_capex_base_mult', 1.0)):.4f} · 대안B 불변"
+                    )
+                )
+            )
+        )
+        rows.append(("**🏭 Step 1.3-B 팹건설 CAPEX (`🚀A단독`)**", _cx_str(o_cx), _cx_str(n_cx), cx_note))
+    rows.extend([
         ("**🛡️ 대안 B 적정가 (Base / Bull)**", f"{_fnum(o_s3.get('base_auto'), '원')} / {_fnum(o_s3.get('bull_auto'), '원')}", f"{_fnum(n_s3.get('base_auto'), '원')} / {_fnum(n_s3.get('bull_auto'), '원')}", f"Base {_fdelta(o_s3.get('base_auto'), n_s3.get('base_auto'), '원')} (순수 DART 닻)"),
         ("**🚀 대안 A 적정가 (Base / Bull)**", f"{_fnum(o_s3.get('base_auto_a'), '원')} / {_fnum(o_s3.get('bull_auto_a'), '원')}", f"{_fnum(n_s3.get('base_auto_a'), '원')} / {_fnum(n_s3.get('bull_auto_a'), '원')}", f"Base {_fdelta(o_s3.get('base_auto_a'), n_s3.get('base_auto_a'), '원')}"),
         ("Bear 하방 / 1단계 안전핀", f"{_fnum(o_s3.get('bear_auto'), '원')} / {_fnum(o_s4.get('init_stop_pin'), '원')}", f"{_fnum(n_s3.get('bear_auto'), '원')} / {_fnum(n_s4.get('init_stop_pin'), '원')}", _fdelta(o_s3.get("bear_auto"), n_s3.get("bear_auto"), "원")),
         ("3분할 매수가 (1차/2차/3차)", f"{_fnum(o_s4.get('buy1'))} / {_fnum(o_s4.get('buy2'))} / {_fnum(o_s4.get('buy3'))}", f"{_fnum(n_s4.get('buy1'))} / {_fnum(n_s4.get('buy2'))} / {_fnum(n_s4.get('buy3'))}", f"Track2: {'허용' if n_s4.get('is_track2') else '차단/대기'}"),
-    ]
+    ])
 
     vt_mode_n = n_s2.get("value_trap_mode")
     vt_banner = None
@@ -513,6 +647,13 @@ def format_ssot_comparison_table(old_ssot, new_ssot, corp_name):
         f"> **BM 영업이익 핵심인자 (Step 1.3)**: {n_s13.get('bm_core_driver', 'N/A')}  ",
         f"> **안티-피크아웃 가드레일**: {n_s13.get('guardrail_summary', 'N/A')}",
     ]
+    if n_cx.get("semi_capex_enabled"):
+        lines.append(
+            f"> **🏭 2×2 믹스매칭 진단 (Step 1.3-B)**: **{n_cx.get('mismatch_quadrant_label', 'N/A')}** — {n_cx.get('mismatch_action_guide', '')}  "
+        )
+        lines.append(
+            f"> **📡 Stage별 초선행 1차 프록시**: {n_cx.get('stage_proxy_guide', 'N/A')}"
+        )
     cs_chk = n.get("cross_system_check") or {}
     if cs_chk.get("warning_msg"):
         lines.append(f"> {cs_chk['warning_msg']}")
@@ -588,6 +729,7 @@ def resolve_prep_inheritance(args, old_ssot, today_str=None):
     old_sotp = old_ssot.get("sotp", {}) or {}
     old_s12 = old_ssot.get("step1_2_bottleneck", {}) or {}
     old_s13 = old_ssot.get("step1_3_bm_slope", {}) or {}
+    old_cx = old_ssot.get("step1_3_capex_cycle", {}) or {}
     old_s18 = old_ssot.get("step1_8_k_return", {}) or {}
     old_s2 = old_ssot.get("section2", {}) or {}
     old_prov_fields = (old_ssot.get("ssot_provenance") or {}).get("fields") or {}
@@ -858,6 +1000,10 @@ def resolve_prep_inheritance(args, old_ssot, today_str=None):
         _record_field("bottleneck_grade", f"{bottleneck_grade}({bottleneck_months}M)" if bottleneck_grade else None, bn_origin, source=bottleneck_source, active_val=(bottleneck_grade in ("S", "A")))
     if bottleneck_grade in ("S", "A") and (not in_verified_db) and (not is_valid_source_citation(bottleneck_source)):
         missing_source_warnings.append(f"`bottleneck_grade={bottleneck_grade}({bottleneck_months}M)`: `--bottleneck-source` 근거 출처 기재 권장")
+    if corp_name_ctx and bottleneck_source:
+        _bn_exp, _bn_msg = check_evidence_id_expired(get_company_dir(corp_name_ctx), bottleneck_source, today_str=today_str)
+        if _bn_exp:
+            stale_warnings.append(f"`bottleneck_source` {_bn_msg}")
 
     # 3) Forward EPS / Growth / Source
     arg_feps = getattr(args, "forward_eps", None)
@@ -881,6 +1027,10 @@ def resolve_prep_inheritance(args, old_ssot, today_str=None):
         _record_field("forward_eps", forward_eps, "inherited_from_prev" if forward_eps is not None else "none", source=forward_eps_source, active_val=(forward_eps is not None))
     if forward_eps is not None and not is_valid_source_citation(forward_eps_source):
         missing_source_warnings.append(f"`forward_eps={forward_eps}`: `--forward-eps-source` 출처(예: FnGuide 컨센서스/자체추정) 기재 권장")
+    if corp_name_ctx and forward_eps_source:
+        _fe_exp, _fe_msg = check_evidence_id_expired(get_company_dir(corp_name_ctx), forward_eps_source, today_str=today_str)
+        if _fe_exp:
+            stale_warnings.append(f"`forward_eps_source` {_fe_msg}")
 
     # 4) Step 1.3 Subjective Slope & Ceiling Overrides (op_slope, slope_evidence, capa_expand, asp_up)
     if clear_bm_slope or fresh_assumptions:
@@ -907,6 +1057,17 @@ def resolve_prep_inheritance(args, old_ssot, today_str=None):
             or (old_s13.get("slope_evidence") if old_s13.get("slope_evidence") not in (None, "auto") else None)
         )
 
+        # [NEW v5.4] Pre-registration Prediction Calibration: step down optimistic slope when cumulative hit rate < 50% (>=2 quarters)
+        if corp_name_ctx and op_slope in ("strong_accel", "accel"):
+            _pred_stats = (load_predictions(get_company_dir(corp_name_ctx)).get("stats")) or {}
+            if _pred_stats.get("dampen_model_a"):
+                _prev_sl = op_slope
+                op_slope = "accel" if op_slope == "strong_accel" else "neutral"
+                stale_warnings.append(
+                    f"📉 [사전예측 적중률 보정] 누적 적중률 {_pred_stats.get('hit_rate_pct')}% (<50%, {_pred_stats.get('scored')}분기) "
+                    f"➔ 대안 A 선행 기울기 `{_prev_sl}` → `{op_slope}` 1단계 자동 감쇠"
+                )
+
         if getattr(args, "no_capa_expand", False):
             capa_expand = False
             _record_field("capa_expand", False, "cleared", active_val=False)
@@ -926,6 +1087,74 @@ def resolve_prep_inheritance(args, old_ssot, today_str=None):
         else:
             asp_up = bool(saved_params.get("asp_up", old_s13.get("asp_up", False)))
             _record_field("asp_up", asp_up, "inherited_from_prev" if asp_up else "none", active_val=asp_up)
+
+    # 5) [NEW v5.4.1] Explicit Opt-In Semiconductor Fab 6-Stage CAPEX Cycle (Default strictly OFF)
+    clear_capex_cycle = bool(getattr(args, "clear_capex_cycle", False))
+    cli_semi_capex = bool(
+        getattr(args, "semi_capex", False)
+        or (getattr(args, "capex_cycle_phase", None) is not None)
+        or (getattr(args, "capex_report_path", None) is not None)
+    )
+    old_semi_capex = bool(old_cx.get("semi_capex_enabled") or saved_params.get("semi_capex_enabled"))
+    if clear_capex_cycle:
+        semi_capex_enabled = False
+        fab_stage = None
+        capex_cycle_phase = None
+        capex_evidence = None
+        capex_report_path = None
+        if old_semi_capex:
+            _record_field("capex_cycle_phase", None, "cleared", active_val=False)
+    elif cli_semi_capex or old_semi_capex:
+        semi_capex_enabled = True
+        arg_fs = getattr(args, "fab_stage", None)
+        arg_ph = getattr(args, "capex_cycle_phase", None)
+        arg_ev = getattr(args, "capex_evidence", None)
+        arg_rp = getattr(args, "capex_report_path", None)
+        fab_stage = arg_fs if arg_fs is not None else saved_params.get("fab_stage")
+        capex_report_path = arg_rp if arg_rp is not None else saved_params.get("capex_report_path")
+        if fresh_assumptions and not cli_semi_capex:
+            capex_cycle_phase = "neutral"
+            capex_evidence = None
+            _record_field("capex_cycle_phase", "neutral", "cleared", active_val=False)
+        else:
+            capex_cycle_phase = (
+                arg_ph
+                if arg_ph is not None
+                else (saved_params.get("capex_cycle_phase") or old_cx.get("capex_cycle_phase") or "neutral")
+            )
+            capex_evidence = (
+                arg_ev
+                if arg_ev is not None
+                else (saved_params.get("capex_evidence") or old_cx.get("capex_evidence"))
+            )
+            cx_origin = "cli_explicit" if (arg_ph is not None or (cli_semi_capex and not old_semi_capex)) else "inherited_from_prev"
+            _record_field(
+                "capex_cycle_phase",
+                capex_cycle_phase,
+                cx_origin,
+                source=capex_evidence,
+                set_at=today_str if cx_origin == "cli_explicit" else None,
+                active_val=(str(capex_cycle_phase).lower() != "neutral"),
+            )
+            _ph_norm = str(capex_cycle_phase).strip().lower()
+            if _ph_norm in ("expand", "expansion", "확장", "초입", "pre_expand", "pre-expand", "preexpand", "선반영", "선반영초입", "순수선반영") and not is_valid_source_citation(capex_evidence):
+                _is_pre = _ph_norm in ("pre_expand", "pre-expand", "preexpand", "선반영", "선반영초입", "순수선반영")
+                blocked_unsourced.append({
+                    "field": f"capex_cycle_phase({'pre_expand' if _is_pre else 'expand'})",
+                    "old_value": "pre_expand (+2%/+3%)" if _is_pre else "expand (+4%/+6%)",
+                    "new_value": "할증 0% 차단 (×1.00)",
+                    "reason": (
+                        "반도체 CAPEX 선반영 초입(--capex-cycle-phase pre_expand)는 Stage별 초선행 1차 프록시 출처(--capex-evidence) 필수 (No-Source-No-Boost)"
+                        if _is_pre
+                        else "반도체 CAPEX 확장기(--capex-cycle-phase expand)는 DART 수주잔고·가동률·계약부채 교차검증 출처(--capex-evidence) 필수 (No-Source-No-Boost)"
+                    ),
+                })
+    else:
+        semi_capex_enabled = False
+        fab_stage = None
+        capex_cycle_phase = None
+        capex_evidence = None
+        capex_report_path = None
 
     resolved = {
         "code": code_str,
@@ -976,6 +1205,11 @@ def resolve_prep_inheritance(args, old_ssot, today_str=None):
         "slope_evidence": slope_evidence,
         "capa_expand": capa_expand,
         "asp_up": asp_up,
+        "semi_capex_enabled": semi_capex_enabled,
+        "fab_stage": fab_stage,
+        "capex_cycle_phase": capex_cycle_phase,
+        "capex_evidence": capex_evidence,
+        "capex_report_path": capex_report_path,
     }
     provenance = {
         "schema_version": "5.3.1",
@@ -1066,6 +1300,14 @@ def cmd_prep(args):
     slope_evidence = resolved["slope_evidence"]
     capa_expand = resolved["capa_expand"]
     asp_up = resolved["asp_up"]
+    semi_capex_enabled = resolved["semi_capex_enabled"]
+    fab_stage = resolved["fab_stage"]
+    capex_cycle_phase = resolved["capex_cycle_phase"]
+    capex_evidence = resolved["capex_evidence"]
+    capex_report_path = resolved["capex_report_path"]
+
+    # 1.5 Ensure my-stock Data.xlsx is fresh past latest statutory filing deadline (no-op if standalone)
+    ensure_fresh_mystock_excel(args.corp_name, stock_code=code)
 
     # 2. Run backtest_valuation
     run_valuation_backtest(
@@ -1123,6 +1365,11 @@ def cmd_prep(args):
         asp_up=asp_up,
         value_trap_override=value_trap_override,
         lead_kpi_gate=lead_kpi_gate,
+        semi_capex=semi_capex_enabled,
+        fab_stage=fab_stage,
+        capex_cycle_phase=capex_cycle_phase,
+        capex_evidence=capex_evidence,
+        capex_report_path=capex_report_path,
     )
 
     # 3. Run calc_reverse_dcf and merge into valuation_metrics.json
@@ -1139,7 +1386,7 @@ def cmd_prep(args):
         if anchor_p > 0 and distb_shares > 0:
             ctrl_eq = resolve_ctrl_equity(ssot_path, sotp_block.get("controlling_equity_eok", 0.0))
             eff_mc_fcf = mid_cycle_fcf
-            if eff_mc_fcf is None and str(sector_type or "A").upper() in ("A", "B"):
+            if eff_mc_fcf is None and str(sector_type or "A").upper() in ("A", "B", "B2"):
                 eff_mc_fcf = (new_ssot.get("section2") or {}).get("mid_cycle_fcf_est_eok")
             dcf_res = analyze_reverse_dcf(
                 price=anchor_p,
@@ -1173,7 +1420,38 @@ def cmd_prep(args):
                     "new_value": "할증 0% 차단",
                     "reason": _fin_s12.get("penetration_verify_note") or "출처(--penetration-source) 검증 실패 — No-Source-No-Boost 차단",
                 })
+        _fin_cx = final_ssot.get("step1_3_capex_cycle") or {}
+        if _fin_cx.get("semi_capex_enabled") and _fin_cx.get("capex_source_status") == "cert_below_hi_blocked":
+            if not any(b.get("field") == "capex_cycle_phase(pre_expand)" for b in provenance["blocked_unsourced"]):
+                provenance["blocked_unsourced"].append({
+                    "field": "capex_cycle_phase(pre_expand)",
+                    "old_value": "pre_expand (+2%/+3%)",
+                    "new_value": "할증 0% 차단 (×1.00)",
+                    "reason": f"활성 상단 선반영 레인(preBars) 최고 확신도({_fin_cx.get('pre_lane_max_cert', 'MD/LO')}) < HI — 확정 관문 부재로 pre_expand 상방 할증 차단",
+                })
         final_ssot["ssot_provenance"] = provenance
+        # [NEW v5.4] Anti-Confirmation-Bias Audit (Evidence Ledger TTL + Predictions Scoring + Untested Hypotheses + DR Delta Trigger)
+        try:
+            _ledger = save_evidence_ledger(comp_dir, args.corp_name, load_evidence_ledger(comp_dir))
+            _preds = register_or_score_predictions(comp_dir, args.corp_name, final_ssot, auto_draft=True)
+            _untested = audit_untested_hypotheses(comp_dir, final_ssot)
+            _dr_trig = detect_dr_delta_triggers(old_ssot, final_ssot, _ledger)
+            _blind_chk = record_and_audit_blind_independence(comp_dir)
+            _raw_d = os.path.join(comp_dir, "1_Raw_Data")
+            _zero_pdfs = [
+                fn for fn in (os.listdir(_raw_d) if os.path.isdir(_raw_d) else [])
+                if fn.lower().endswith(".pdf") and os.path.getsize(os.path.join(_raw_d, fn)) == 0
+            ]
+            final_ssot["anti_bias_audit"] = {
+                "ledger_summary": _ledger.get("summary") or {},
+                "prediction_stats": _preds.get("stats") or {},
+                "untested_hypotheses": _untested,
+                "dr_delta_trigger": _dr_trig,
+                "blind_independence": _blind_chk,
+                "broken_zero_byte_pdfs": _zero_pdfs,
+            }
+        except Exception:
+            final_ssot["anti_bias_audit"] = {}
         final_ssot["input_params"] = {
             "code": str(code).zfill(6),
             "sector_type": sector_type,
@@ -1220,6 +1498,17 @@ def cmd_prep(args):
             "asp_up": asp_up,
             "value_trap_override": value_trap_override,
             "lead_kpi_gate": lead_kpi_gate,
+            **(
+                {
+                    "semi_capex_enabled": True,
+                    "fab_stage": fab_stage,
+                    "capex_cycle_phase": capex_cycle_phase,
+                    "capex_evidence": capex_evidence,
+                    "capex_report_path": capex_report_path,
+                }
+                if semi_capex_enabled
+                else {}
+            ),
         }
         with open(ssot_path, "w", encoding="utf-8") as f:
             json.dump(final_ssot, f, ensure_ascii=False, indent=2)
@@ -1270,17 +1559,43 @@ def cmd_prep(args):
                 max_pages_total=args.max_pages,
             )
 
-    # 5. Build Consolidated Single-Read Briefing (`2_Translated_DB/ai_prep_digest.md`)
-    digest_path = build_ai_prep_digest(comp_dir, args.corp_name)
+    # 5. Build Consolidated Single-Read Briefing (`2_Translated_DB/ai_prep_digest.md`, plus `--blind` 2-pass split)
+    is_blind = bool(getattr(args, "blind", False))
+    digest_path = build_ai_prep_digest(comp_dir, args.corp_name, blind=is_blind) if not is_blind else build_ai_prep_digest(comp_dir, args.corp_name, blind=True)
     print("\n======================================================================")
-    print(f"🚀 [One-Shot Prep 완료] 단일 통합 브리핑 생성: {digest_path}")
-    print("   👉 AI 에이전트는 이제 `ai_prep_digest.md` 파일 단 1개만 read_file 하십시오!")
+    if is_blind:
+        mem_p = os.path.join(comp_dir, "2_Translated_DB", "ai_prep_digest_memory.md")
+        bj_p = os.path.join(comp_dir, "2_Translated_DB", "blind_judgment.md")
+        print(f"🕶️ [Blind 2-Pass Prep 완료] 확증편향 차단용 블라인드 브리핑 분리 생성:")
+        print(f"   1) Pass 1 블라인드 로드 (≤44KB 1회 읽기 보장): {digest_path}")
+        print(f"   2) Pass 1 블라인드 핵심판단 7줄 먼저 기록     : {bj_p}")
+        print(f"   3) Pass 2 과거 가설·원장 공개 및 대조표 작성  : {mem_p}")
+    else:
+        compact_p = os.path.join(comp_dir, "2_Translated_DB", "ai_prep_digest_compact.md")
+        print(f"🚀 [One-Shot Prep 완료] 단일 통합 브리핑 생성: {digest_path}")
+        if os.path.exists(compact_p):
+            print(f"   📦 46KB 단일 read_file 최적화 압축본 동시 생성: {compact_p}")
+        print("   👉 AI 에이전트는 이제 브리핑 파일 단 1개만 read_file 하십시오!")
     print("======================================================================\n")
     return 0
 
 
-def build_ai_prep_digest(comp_dir, corp_name):
-    """Combines Track Verdict + auto_tables.md + thesis_log.md + verbatim_extracts.md into one file."""
+def _trim_utf8_bytes(text, max_bytes, tail_note="\n…(이하 바이트 한도 내 생략 — 원문 파일 참조)"):
+    raw = text.encode("utf-8")
+    if len(raw) <= max_bytes:
+        return text
+    note_b = tail_note.encode("utf-8")
+    cut = raw[: max(256, max_bytes - len(note_b))].decode("utf-8", errors="ignore")
+    cut = cut.rsplit("\n", 1)[0] if "\n" in cut else cut
+    return cut + tail_note
+
+
+def build_ai_prep_digest(comp_dir, corp_name, blind=False):
+    """
+    Combines Track Verdict + auto_tables.md + Verified DR claims + thesis_log.md + verbatim_extracts.md.
+    Also produces <=44KB single-read artifacts (`ai_prep_digest_blind.md` + `ai_prep_digest_memory.md`
+    for Blind 2-Pass, and `ai_prep_digest_compact.md` for standard single-call `read_file` <=46,080B).
+    """
     rpt_dir = os.path.join(comp_dir, "3_Final_Reports")
     p1_path = os.path.join(rpt_dir, "Phase1_Report.md")
     p2_path = os.path.join(rpt_dir, "Phase2_Story.md")
@@ -1343,10 +1658,62 @@ def build_ai_prep_digest(comp_dir, corp_name):
 
     ssot_json_path = os.path.join(comp_dir, "2_Translated_DB", "valuation_metrics.json")
     vt_digest_note = ""
+    capex_digest_section = ""
     if os.path.exists(ssot_json_path):
         try:
             with open(ssot_json_path, "r", encoding="utf-8") as f:
                 _ssot_d = json.load(f)
+            _cx_d = _ssot_d.get("step1_3_capex_cycle") or {}
+            if _cx_d.get("semi_capex_enabled"):
+                _cx_lines = [
+                    "## [🏭 반도체 팹건설 6단계 CAPEX 사이클 브리핑 (옵트인 전용 · v5.4.2)]",
+                    f"- **참조 마스터보고서**: `{_cx_d.get('report_filename') or 'CLI 단독'}` (매칭: `{'✅' if _cx_d.get('matched_stock') else '미매칭'}`)",
+                    f"- **Stage · Tier 등급**: **`{_cx_d.get('fab_stage') or 'N/A'}`** (`{_cx_d.get('fab_stage_source', 'auto')}`) | **Tier**: `{_cx_d.get('tier_grade') or 'N/A'}`",
+                ]
+                _pre_l = _cx_d.get("pre_lane_active") or []
+                _phys_l = _cx_d.get("phys_lane_active") or []
+                _mc = str(_cx_d.get("pre_lane_max_cert") or "NONE").upper()
+                _pre_s = ", ".join(
+                    f"{p.get('fab', '')} [{p.get('cert', '')}·{p.get('targetSt', '')} {p.get('s', '')}~{p.get('e', '')}]"
+                    for p in _pre_l[:3]
+                ) or "활성 없음"
+                _phys_s = ", ".join(
+                    f"{p.get('fab', '')} [{p.get('cert', '')}·{p.get('st', '')} {p.get('s', '')}~{p.get('e', '')}]"
+                    for p in _phys_l[:3]
+                ) or "진행 중 없음"
+                _cx_lines.append(f"- **섹션 8 상단 선반영(`preBars`, 진행중/90일내)**: 최고 확신도 **`{_mc}`** ({len(_pre_l)}건) — {_pre_s}")
+                _cx_lines.append(f"- **섹션 8 하단 물리 Gate(`bars`, 진행중)**: {len(_phys_l)}건 — {_phys_s}")
+                _cx_lines.append(f"- **2×2 믹스매칭 사분면 판정**: **{_cx_d.get('mismatch_quadrant_label') or 'N/A'}** — {_cx_d.get('mismatch_action_guide') or ''}")
+                _cx_lines.append(f"- **Stage별 초선행 1차 프록시 가이드**: {_cx_d.get('stage_proxy_guide') or 'N/A'}")
+                if _cx_d.get("tier_note"):
+                    _cx_lines.append(f"  - 검증 노트: {_cx_d['tier_note']}")
+                if _cx_d.get("pure_play_role"):
+                    _cx_lines.append(f"  - 세부 공정·역할: {_cx_d['pure_play_role']}")
+                _c2_parts = [x for x in (_cx_d.get("cycle2_peak_date"), _cx_d.get("cycle2_idm_lag"), _cx_d.get("cycle2_dart_peak"), _cx_d.get("cycle2_peak_lead")) if x]
+                if _c2_parts:
+                    _cx_lines.append(f"- **2차 사이클 고점 선행성**: {' · '.join(_c2_parts)}")
+                if _cx_d.get("cycle3_oos_summary"):
+                    _cx_lines.append(f"- **3대 사이클 OOS 요약**: {_cx_d['cycle3_oos_summary']}")
+                if _cx_d.get("rotation_rejection_summary"):
+                    _cx_lines.append(f"- **6단계 순차 순환매 기각 요약**: {_cx_d['rotation_rejection_summary']}")
+                _gates = _cx_d.get("mega_fab_gates") or []
+                if _gates:
+                    _cx_lines.append("- **글로벌 메가 팹 확정 관문 (4대 허브)**:")
+                    for _g in _gates[:4]:
+                        _cx_lines.append(f"  - **{_g.get('hub', '')}**: {_g.get('target_ramp', '')} — {_g.get('implication', '')}")
+                _mw = _cx_d.get("macro_warnings") or []
+                if _mw:
+                    _cx_lines.append("- **거시·신용 선반영 경고 요약**:")
+                    for _w in _mw[:4]:
+                        _cx_lines.append(f"  - {_w}")
+                _cx_lines.append(
+                    f"- **현재 적용 국면 · 계수 (`🚀대안 A 단독`, `🛡️대안 B 100% 불변`)**: "
+                    f"`{_cx_d.get('capex_cycle_phase', 'neutral')}` ({_cx_d.get('capex_cycle_phase_label', '')}) | "
+                    f"CAPEX Base `×{float(_cx_d.get('capex_cycle_base_mult', 1.0)):.4f}` / Bull `×{float(_cx_d.get('capex_cycle_bull_mult', 1.0)):.4f}` "
+                    f"➔ Step 1.3 통합 `×{float(_cx_d.get('combined_op_capex_base_mult', 1.0)):.4f}` / `×{float(_cx_d.get('combined_op_capex_bull_mult', 1.0)):.4f}`"
+                )
+                _cx_lines.append(f"  - DART 교차검증 출처: `{_cx_d.get('capex_evidence') or '미기재'}` | 가드레일: {_cx_d.get('capex_guardrail_summary', '')}")
+                capex_digest_section = "\n".join(_cx_lines) + "\n"
             _s2 = _ssot_d.get("section2", {}) or {}
             _vtm = _s2.get("value_trap_mode")
             _notes = []
@@ -1380,7 +1747,7 @@ def build_ai_prep_digest(comp_dir, corp_name):
                 _notes.append(
                     f"- 🚫 **[출처 검증 실패 침투율 할증 차단 (`{_s12_st}`)]**: 1차 `{float(_s12_d.get('penetration_pct', 0) or 0):.1f}%` / 2차 `{float(_s12_d.get('second_penetration_pct', 0) or 0):.1f}%` — {_s12_d.get('penetration_verify_note') or '검증 출처 부재로 할증 0% 차단'}. 보고서에 해당 침투율을 실측 사실로 인용하지 마십시오."
                 )
-            elif (float(_s12_d.get("penetration_pct", 0) or 0) > 0 or float(_s12_d.get("second_penetration_pct", 0) or 0) > 0) and not _s12_d.get("penetration_source") and _s12_st not in ("pdf_verified", "registry_verified", "cited_source"):
+            elif (float(_s12_d.get("penetration_pct", 0) or 0) > 0 or float(_s12_d.get("second_penetration_pct", 0) or 0) > 0) and not _s12_d.get("penetration_source") and _s12_st not in ("pdf_verified", "registry_verified", "cited_source", "dr_verified"):
                 _notes.append(
                     "- ⚠️ **[출처 미확인 구버전 침투율 주의]**: `step1_2_bottleneck.penetration_source`가 비어 있습니다. DART/리포트 실측치로 단정하지 말고 출처 검증 또는 `--clear-scurve` 초기화를 안내하십시오."
                 )
@@ -1390,9 +1757,31 @@ def build_ai_prep_digest(comp_dir, corp_name):
                     f"- 🚫 **[SSOT 안전 계승 차단]**: `{_b_it.get('field')}` ({_b_it.get('old_value')} ➔ {_b_it.get('new_value')}) — {_b_it.get('reason')}"
                 )
             for _st_w in _prov_d.get("stale_warnings") or []:
-                _notes.append(f"- ⏰ **[90일+ 장기 계승 가정 재검증 필요]**: {_st_w}")
+                _notes.append(f"- ⏰ **[90일+ 장기 계승/보정 경보]**: {_st_w}")
             for _ms_w in _prov_d.get("missing_source_warnings") or []:
                 _notes.append(f"- ⚠️ **[출처 미기재 추정 가정 — 실측치로 단정 금지]**: {_ms_w}")
+            _ab_d = _ssot_d.get("anti_bias_audit") or {}
+            for _zp in _ab_d.get("broken_zero_byte_pdfs") or []:
+                _notes.append(f"- 🚨 **[손상/0바이트 PDF 감지]**: `1_Raw_Data/{_zp}` 파일이 0바이트(다운로드 실패)입니다. 재다운로드 또는 삭제하십시오.")
+            _lsum = _ab_d.get("ledger_summary") or {}
+            if int(_lsum.get("expired_count") or 0) > 0:
+                _notes.append(
+                    f"- 🧾 **[증거 원장 TTL 만료 경보]**: 만료 근거 `{_lsum['expired_count']}`건(`{', '.join((_lsum.get('expired_ids') or [])[:5])}`) — 재검증 전 밸류에이션 할증 근거 사용 금지 (`Weekly_Trend/evidence_ledger.md`)."
+                )
+            if _lsum.get("p2_redteam_mandatory"):
+                _notes.append(
+                    f"- 🚨 **[확증편향 경보 — P2 레드팀 의무 발동]**: 반대 증거 비율이 2주기 연속 `0`입니다 (`dr-prompt --corp-name {corp_name} --kind p2` 실행 필수)."
+                )
+            for _uw in (_ab_d.get("untested_hypotheses") or [])[:4]:
+                _notes.append(f"- 🧪 **[무시험 생존 가설 주의]**: {_uw}")
+            _dr_tr = _ab_d.get("dr_delta_trigger") or {}
+            if _dr_tr.get("triggered"):
+                _notes.append(
+                    f"- 🔬 **[Deep Research 트리거 발동 (`{','.join(_dr_tr.get('recommended_kinds') or [])}` 권고)]**: {' / '.join(_dr_tr.get('reasons') or [])}"
+                )
+            _b_ind = _ab_d.get("blind_independence") or {}
+            if _b_ind.get("independence_warning"):
+                _notes.append(f"- {_b_ind.get('message')}")
             if _notes:
                 vt_digest_note = "\n" + "\n".join(_notes)
         except Exception:
@@ -1446,6 +1835,17 @@ def build_ai_prep_digest(comp_dir, corp_name):
     verbatim_path = os.path.join(comp_dir, "2_Translated_DB", "verbatim_extracts.md")
     verbatim_txt = open(verbatim_path, "r", encoding="utf-8").read() if os.path.exists(verbatim_path) else "(신규 PDF 발췌 없음)"
 
+    dr_sec_path = os.path.join(comp_dir, "2_Translated_DB", "deep_research", "dr_digest_section.md")
+    dr_sec_txt = (
+        open(dr_sec_path, "r", encoding="utf-8").read().strip()
+        if os.path.exists(dr_sec_path)
+        else "(반입된 Deep Research 검증 결과 없음 — 분기 Track A 시 `dr-prompt` → Gemini 앱 Deep Research → `dr-ingest` 권장)"
+    )
+    ledger_md_p = os.path.join(comp_dir, "Weekly_Trend", "evidence_ledger.md")
+    ledger_md_txt = open(ledger_md_p, "r", encoding="utf-8").read().strip() if os.path.exists(ledger_md_p) else "(evidence_ledger.md 없음)"
+    pred_md_p = os.path.join(comp_dir, "Weekly_Trend", "predictions.md")
+    pred_md_txt = open(pred_md_p, "r", encoding="utf-8").read().strip() if os.path.exists(pred_md_p) else "(predictions.md 없음)"
+
     static_prefix_path = os.path.join(SKILL_DIR, "static_cache_prefix.md")
     static_prefix_txt = (
         open(static_prefix_path, "r", encoding="utf-8").read().strip()
@@ -1457,7 +1857,7 @@ def build_ai_prep_digest(comp_dir, corp_name):
 
 ---
 
-# 🧠 [{corp_name}] AI 원샷 통합 브리핑 문서 (`ai_prep_digest.md` — v5.2 Prompt-Cache Optimized)
+# 🧠 [{corp_name}] AI 원샷 통합 브리핑 문서 (`ai_prep_digest.md` — v5.4 Prompt-Cache & Anti-Bias Optimized)
 > **생성 시각 (Dynamic Suffix Area)**: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
 > **프롬프트 캐싱 구조**: 본 문서의 최상단(`[STATIC PROMPT CACHE PREFIX]`, 4,096+ 토큰 스키마·수식 정의서)은 전 종목 100% 고정되어 반복 호출 시 입력 토큰 비용 95% 할인($2.00 ➔ $0.10/1M) 및 캐시 히트를 보장하며, 기업별 가변 데이터는 모두 본 구분선 아래(Suffix)에 배치됩니다.
 
@@ -1470,7 +1870,7 @@ def build_ai_prep_digest(comp_dir, corp_name):
 
 ## [2] 📊 코드 확정 SSOT 마크다운 테이블 (`auto_tables.md` 원본 — 숫자 임의 수정 절대 금지)
 {auto_md_txt}
-
+{('\n---\n\n' + capex_digest_section) if capex_digest_section else ''}
 ---
 
 ## [3] 🎯 기존 포퍼식 6열 가설 로그 (`thesis_log.md`) & 최근 타임라인 (`company_timeline.md`)
@@ -1484,10 +1884,106 @@ def build_ai_prep_digest(comp_dir, corp_name):
 
 ## [4] 📄 2-Tier 스마트 무손실 원문 발췌본 (`verbatim_extracts.md`)
 {verbatim_txt}
+
+---
+
+## [5] 🔬 Deep Research 주장 단위 검증 요약 (`dr_claims_verified.md` · 반대 증거 ≥25% 쿼터)
+{dr_sec_txt}
 """
     digest_path = os.path.join(comp_dir, "2_Translated_DB", "ai_prep_digest.md")
     with open(digest_path, "w", encoding="utf-8") as f:
         f.write(digest_content)
+
+    # --- Always write <=44KB Memory Pack & Single-Read Compact/Blind Digests (solves 127KB read_file truncation!) ---
+    mem_path = os.path.join(comp_dir, "2_Translated_DB", "ai_prep_digest_memory.md")
+    mem_content = _trim_utf8_bytes(
+        f"""# 🗂️ [{corp_name}] Pass 2 기존 기억·증거 원장·사전예측 대조 팩 (`ai_prep_digest_memory.md`)
+> **사용 시점**: `prep --blind` 모드에서는 반드시 Pass 1 `2_Translated_DB/blind_judgment.md`(7줄 블라인드 핵심판단)를 먼저 저장한 **직후에만** 본 파일을 열람하고, Phase 2에 **`## 4. [블라인드 대조표] Pass 1 독립 판단 vs 기존 가설 차이 조정`**(유지/수정/폐기 + 근거 ID)을 작성하십시오.
+
+## 1. 기존 6열 가설 로그 (`Weekly_Trend/thesis_log.md`)
+{thesis_txt}
+
+## 2. 증거 원장 & TTL 만료 상태 (`Weekly_Trend/evidence_ledger.md`)
+{ledger_md_txt}
+
+## 3. 사전 예측 적중률 채점표 (`Weekly_Trend/predictions.md`)
+{pred_md_txt}
+
+## 4. 최근 기업 타임라인 (`Weekly_Trend/company_timeline.md`)
+{timeline_txt}
+""",
+        44_000,
+    )
+    with open(mem_path, "w", encoding="utf-8") as mf:
+        mf.write(mem_content + "\n")
+
+    # Compact single-read core (<=44,000 bytes so `read_file` loads 100% in ONE call without truncation!)
+    compact_header = f"""# ⚡ [{corp_name}] 단일 `read_file` 최적화 코어 브리핑 (≤44KB 무손실 1회 로드본 — v5.4)
+> **생성 시각**: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} | **안내**: `read_file` 1회 한도(46KB) 내 전량 로드를 보장합니다. 추가 PDF 원문은 `2_Translated_DB/verbatim_extracts.md`, 과거 가설·원장은 `2_Translated_DB/ai_prep_digest_memory.md`에 분리되어 있습니다.
+
+## [1] 🚦 실행 트랙 판정 & 무결성 주의사항
+{track_verdict}
+
+## [2] 📊 코드 확정 SSOT 테이블 (`auto_tables.md` — 숫자 임의 변경 금지)
+{auto_md_txt}
+{('\n' + capex_digest_section) if capex_digest_section else ''}
+## [3] 🔬 Deep Research 주장 단위 검증 요약 (S/A Verified만 밸류에이션 인용 허용 · 반대 증거 ≥25%)
+{dr_sec_txt}
+"""
+    _compact_sec4_hdr = "\n## [4] 📄 핵심 PDF 원문 발췌 (상위·비판 검증 우선)\n"
+    rem_budget = max(2_500, 43_800 - len(compact_header.encode("utf-8")) - len(_compact_sec4_hdr.encode("utf-8")))
+    compact_verbatim = _trim_utf8_bytes(
+        verbatim_txt,
+        rem_budget,
+        tail_note="\n…(추가 PDF 발췌 페이지는 `2_Translated_DB/verbatim_extracts.md` 참조)",
+    )
+    compact_path = os.path.join(comp_dir, "2_Translated_DB", "ai_prep_digest_compact.md")
+    _compact_out = _trim_utf8_bytes(compact_header + _compact_sec4_hdr + compact_verbatim + "\n", 44_000)
+    with open(compact_path, "w", encoding="utf-8") as cf:
+        cf.write(_compact_out)
+
+    if blind:
+        bj_path = os.path.join(comp_dir, "2_Translated_DB", "blind_judgment.md")
+        if not os.path.exists(bj_path):
+            with open(bj_path, "w", encoding="utf-8") as bjf:
+                bjf.write(
+                    f"# 🕶️ [{corp_name}] Pass 1 블라인드 핵심 판단 (과거 thesis_log 열람 전 독립 작성)\n"
+                    f"> 작성일: {datetime.now().strftime('%Y-%m-%d')}\n\n"
+                    "1. 본업 이익 핵심 동력(DART 실측 기준): [Pass 1 작성란]\n"
+                    "2. 현재 사이클 위치 및 선반영 판단: \n"
+                    "3. 핵심 긍정 근거(등급·근거ID): \n"
+                    "4. 핵심 반대/위험 근거(등급·근거ID): \n"
+                    "5. 독립 핵심 가설 초안(최대 3개): \n"
+                    "6. 가설 무효화 Kill-Switch 초안: \n"
+                    "7. 현 주가 대비 매력도 결론(신규 진입 / 눌림목 대기 / 관망·회피): \n"
+                )
+        blind_header = f"""# 🕶️ [{corp_name}] Pass 1 블라인드 브리핑 (`ai_prep_digest_blind.md` — 과거 가설·결론 100% 격리)
+> **확증편향 차단 프로토콜 (Track A 필수 2-Pass)**:
+> 1. **Pass 1 (현재 단계)**: 과거 `thesis_log.md`나 직전 `Phase1~3.md`를 절대 먼저 읽지 말고, 아래 **순수 DART·SSOT 숫자 + 검증된 Deep Research 주장 + 원문 발췌**만 보고 `2_Translated_DB/blind_judgment.md` 7줄을 먼저 독립 작성하십시오.
+> 2. **Pass 2 (대조 조정)**: `blind_judgment.md` 저장 후 `2_Translated_DB/ai_prep_digest_memory.md`를 열어 기존 가설과의 차이를 비교하고, `Phase2_Story.md`에 **`## 4. [블라인드 대조표] Pass 1 독립 판단 vs 기존 가설 차이 조정`**(`유지 / 수정 / 폐기` + 근거 ID `[S]/[A]/[B]`)을 수록하십시오.
+
+## [1] 🚦 실행 트랙 & SSOT 감사 경보
+{track_verdict}
+
+## [2] 📊 코드 확정 SSOT 테이블 (`auto_tables.md`)
+{auto_md_txt}
+{('\n' + capex_digest_section) if capex_digest_section else ''}
+## [3] 🔬 Deep Research 주장 단위 검증 요약 (반대 증거 ≥25%)
+{dr_sec_txt}
+"""
+        _blind_sec4_hdr = "\n## [4] 📄 핵심 PDF 원문 발췌\n"
+        b_rem = max(2_500, 43_800 - len(blind_header.encode("utf-8")) - len(_blind_sec4_hdr.encode("utf-8")))
+        blind_verbatim = _trim_utf8_bytes(
+            verbatim_txt,
+            b_rem,
+            tail_note="\n…(추가 원문은 `2_Translated_DB/verbatim_extracts.md` 참조)",
+        )
+        blind_path = os.path.join(comp_dir, "2_Translated_DB", "ai_prep_digest_blind.md")
+        _blind_out = _trim_utf8_bytes(blind_header + _blind_sec4_hdr + blind_verbatim + "\n", 44_000)
+        with open(blind_path, "w", encoding="utf-8") as bf:
+            bf.write(_blind_out)
+        return blind_path
+
     return digest_path
 
 
@@ -1766,6 +2262,7 @@ def patch_ssot_into_reports(comp_dir):
         "코드 자동 생성 1-B",
         "코드 자동 생성 1-C",
         "코드 자동 생성 1-D",
+        "코드 자동 생성 1-D-B",
         "코드 자동 생성 2",
         "코드 자동 생성 2-E",
         "코드 자동 생성 2-B",
@@ -1804,6 +2301,27 @@ def patch_ssot_into_reports(comp_dir):
                 txt, curr_anchor, extra_stale=extra_stale_anchors
             )
         txt = _sync_analysis_completion_date(txt, analysis_date)
+
+        if fname == "Phase1_Report.md":
+            capex_on_now = bool((curr_ssot.get("step1_3_capex_cycle") or {}).get("semi_capex_enabled"))
+            capex_blk = extract_section_from_auto_md(auto_md, "코드 자동 생성 1-D-B")
+            if capex_on_now and capex_blk and "[코드 자동 생성 1-D-B]" not in txt and "[코드 자동 생성 1-D]" in txt:
+                m_1d_end = re.search(
+                    r"(?P<blk>#{2,3}\s*📌\s*\[코드 자동 생성 1-D\].*?)(?=\n#{1,3}\s|\n---|\Z)",
+                    txt,
+                    flags=re.DOTALL,
+                )
+                if m_1d_end:
+                    ins_pos = m_1d_end.end("blk")
+                    txt = txt[:ins_pos].rstrip() + "\n\n" + capex_blk + "\n\n" + txt[ins_pos:].lstrip()
+            elif (not capex_on_now) and "[코드 자동 생성 1-D-B]" in txt:
+                txt = re.sub(
+                    r"\n*#{2,3}\s*📌\s*\[코드 자동 생성 1-D-B\].*?(?=\n#{1,3}\s|\n---|\Z)",
+                    "\n",
+                    txt,
+                    count=1,
+                    flags=re.DOTALL,
+                )
 
         if fname == "Phase3_DCF.md":
             # Ensure [코드 자동 생성 2-E] Sensitivity table is injected right after [코드 자동 생성 2] if missing
@@ -1950,6 +2468,12 @@ def cmd_init(args):
         args.value_trap = False
         args.no_value_trap = False
         args.clear_value_trap = False
+        args.semi_capex = False
+        args.fab_stage = None
+        args.capex_cycle_phase = None
+        args.capex_evidence = None
+        args.capex_report_path = None
+        args.clear_capex_cycle = False
         args.wacc = 0.09
         args.terminal = 0.02
         args.skip_pdf = True
@@ -1958,7 +2482,112 @@ def cmd_init(args):
         args.primary_keywords = None
         args.keywords = None
         args.max_pages = 15
+        args.blind = False
         cmd_prep(args)
+    return 0
+
+
+def cmd_dr_prompt(args):
+    comp_dir = ensure_company_structure(args.corp_name, args.code)
+    dirs = dr_dirs(comp_dir)
+    kinds = [k.strip().lower() for k in (args.kind or "p1").split(",") if k.strip()]
+    invalid = [k for k in kinds if k not in PROMPT_KINDS]
+    if invalid:
+        print(f"[Error] 지원하지 않는 프롬프트 종류: {invalid} (허용: {', '.join(PROMPT_KINDS)})")
+        return 1
+
+    today_tag = datetime.now().strftime("%Y%m%d")
+    has_lint_error = False
+    saved_files = []
+    first_nlm_query = ""
+    for kd in kinds:
+        try:
+            res = dr_build_prompt(
+                corp_name=args.corp_name,
+                comp_dir=comp_dir,
+                kind=kd,
+                archetype=args.archetype,
+                extra_modules=args.extra_modules,
+                focus=args.focus or "",
+                since=args.since,
+                refresh_facts=args.refresh_facts,
+            )
+        except ValueError as exc:
+            print(f"[Error] {kd.upper()} 생성 실패: {exc}")
+            return 1
+
+        lint = res["lint"]
+        out_p = os.path.join(dirs["prompts"], f"{today_tag}_{kd.upper()}.md")
+        with open(out_p, "w", encoding="utf-8") as f:
+            f.write(res["prompt"])
+        saved_files.append((kd.upper(), out_p, res["modules"], lint))
+        if not first_nlm_query:
+            first_nlm_query = res.get("notebooklm_deep_query", "")
+        if lint.get("errors"):
+            has_lint_error = True
+
+    print("\n======================================================================")
+    print(f"🔬 [{args.corp_name}] 기업 맞춤형 Deep Research 의뢰서 생성 완료 (추가비용 0원)")
+    print("======================================================================")
+    for kd_u, fp, mods, lint in saved_files:
+        print(f"  • [{kd_u}] 모듈={','.join(mods) or '미정'} ➔ {fp}")
+        for w in lint.get("warnings") or []:
+            print(f"     ⚠️ {w}")
+        for e in lint.get("errors") or []:
+            print(f"     ❌ LINT ERROR: {e}")
+    if first_nlm_query:
+        print(f"\n  • [NotebookLM `mode=\"deep\"` 0원 출처검증 쿼리]:\n    {first_nlm_query}")
+    print("\n" + USAGE_GUIDE.format(inbox=dirs["inbox"], KIND=kinds[0].upper(), DATE=today_tag, corp=args.corp_name))
+    print("======================================================================\n")
+    if has_lint_error and getattr(args, "strict_lint", False):
+        return 1
+    return 0
+
+
+def cmd_dr_ingest(args):
+    comp_dir = get_company_dir(args.corp_name)
+    if not os.path.exists(comp_dir):
+        print(f"[Error] 기업 폴더가 존재하지 않습니다: {comp_dir}")
+        return 1
+    ssot_p = os.path.join(comp_dir, "2_Translated_DB", "valuation_metrics.json")
+    ssot = json.load(open(ssot_p, "r", encoding="utf-8")) if os.path.exists(ssot_p) else {"corp_name": args.corp_name}
+    res = dr_ingest_company(comp_dir, args.corp_name, ssot, offline=args.offline, files=args.files)
+    claims = res.get("claims") or []
+    cnt = {v: sum(1 for c in claims if c.get("verdict") == v) for v in ("Verified", "Partial", "Unverified", "Contradicted")}
+    print("\n======================================================================")
+    print(f"🧪 [{args.corp_name}] Deep Research 주장 단위 검증 & 증거 원장 동기화 완료")
+    print("======================================================================")
+    print(f"  • 반입 파일 수: {len(res.get('files') or [])}개 | 총 추출 주장: {len(claims)}건 | 반대 증거: {len(res.get('counter_evidence') or [])}건")
+    print(f"  • 검증 판정  : ✅ Verified {cnt['Verified']} · 🟡 Partial {cnt['Partial']} · ⛔ Unverified {cnt['Unverified']} · ❌ Contradicted {cnt['Contradicted']}")
+    lsum = res.get("ledger_summary") or {}
+    if lsum:
+        print(f"  • 증거 원장  : 활성 {lsum.get('active_entries', 0)}건 / 만료 {lsum.get('expired_count', 0)}건 / 반대÷지지 비대칭지수 {lsum.get('asymmetry_ratio', 0.0):.2f}")
+    print(f"  • 상세 보고서: {os.path.join(comp_dir, '2_Translated_DB', 'deep_research', 'dr_claims_verified.md')}")
+    print(f"  • 증거 원장  : {os.path.join(comp_dir, 'Weekly_Trend', 'evidence_ledger.md')}")
+    print("======================================================================\n")
+    return 0
+
+
+def cmd_predict(args):
+    comp_dir = ensure_company_structure(args.corp_name, None)
+    ssot_p = os.path.join(comp_dir, "2_Translated_DB", "valuation_metrics.json")
+    ssot = json.load(open(ssot_p, "r", encoding="utf-8")) if os.path.exists(ssot_p) else {"corp_name": args.corp_name}
+    data = register_or_score_predictions(
+        comp_dir=comp_dir,
+        corp_name=args.corp_name,
+        ssot=ssot,
+        explicit_quarter=args.quarter,
+        pred_rev_base=args.rev_base,
+        pred_op_base=args.op_base,
+        pred_op_bear=args.op_bear,
+        auto_draft=True,
+    )
+    stats = data.get("stats") or {}
+    print(
+        f"✅ [{args.corp_name}] 실적 사전 예측 등록·채점 완료 "
+        f"(등록 {stats.get('total_registered', 0)}건 / 채점 {stats.get('scored', 0)}건 / 적중률 {stats.get('hit_rate_pct') if stats.get('hit_rate_pct') is not None else '미채점'}): "
+        f"{os.path.join(comp_dir, 'Weekly_Trend', 'predictions.md')}"
+    )
     return 0
 
 
@@ -1992,7 +2621,8 @@ def main():
     p_prep.add_argument("--corp-name", required=True, help="Company name (e.g. 티씨케이)")
     p_prep.add_argument("--code", default=None, help="6-digit stock code (auto-inherited if valuation_metrics.json exists)")
     p_prep.add_argument("--years", type=int, default=10)
-    p_prep.add_argument("--sector-type", default=None, help="A, B, C, or D")
+    p_prep.add_argument("--sector-type", default=None, help="A, B, B2(Test), C, D, E(Financial), or F(Pharma/Bio)")
+    p_prep.add_argument("--blind", action="store_true", help="Blind 2-Pass mode: exclude past thesis_log/timeline from Pass 1 digest (`ai_prep_digest_blind.md`)")
     p_prep.add_argument("--rerating-date", default=None)
     p_prep.add_argument("--base-target", type=float, default=None)
     p_prep.add_argument("--bull-target", type=float, default=None)
@@ -2053,6 +2683,12 @@ def main():
     p_prep.add_argument("--value-trap", action="store_true", help="사용자 확정: 구조적 가치함정(유형 B) — B안·A안·SOP 모두 보수적 잠금")
     p_prep.add_argument("--no-value-trap", action="store_true", help="사용자 확정: 가치함정 아님(유형 A-2/A) — B안·A안·SOP 모두 5년 사이클 정상화")
     p_prep.add_argument("--clear-value-trap", action="store_true", help="기존 저장된 가치함정 수동 확정 초기화 (A/B안 자동 분리 판독으로 복귀)")
+    p_prep.add_argument("--semi-capex", action="store_true", help="[반도체 섹터 전용 · 명시적 옵트인] 팹건설 6단계 CAPEX 사이클 연동 활성화 (기본값 OFF)")
+    p_prep.add_argument("--fab-stage", type=str, default=None, help="[반도체 전용] 팹 공정 Stage 직접 지정 (예: Stage 2; 미입력 시 마스터보고서 자동 파싱)")
+    p_prep.add_argument("--capex-cycle-phase", type=str, default=None, help="[반도체 전용] CAPEX 국면 (expand | pre_expand | neutral | decel | peak_warn, 기본 neutral)")
+    p_prep.add_argument("--capex-evidence", type=str, default=None, help="[반도체 전용] expand/pre_expand 할증 필수 DART 실측·Stage별 초선행 1차 프록시 출처")
+    p_prep.add_argument("--capex-report-path", type=str, default=None, help="[반도체 전용] 팹건설 마스터보고서(.html/.md) 직접 경로 오버라이드")
+    p_prep.add_argument("--clear-capex-cycle", action="store_true", help="[반도체 전용] 팹건설 CAPEX 사이클 모듈 완전 비활성화 및 SSOT 초기화")
     p_prep.add_argument("--wacc", type=float, default=0.09)
     p_prep.add_argument("--terminal", type=float, default=0.02)
     p_prep.add_argument("--skip-pdf", action="store_true", help="Skip PDF scanning")
@@ -2073,6 +2709,32 @@ def main():
     p_models.add_argument("--tier1", default=None, help="New Tier-1 Flagship model name (e.g. 'Gemini 4.5 Argon')")
     p_models.add_argument("--tier2", default=None, help="New Tier-2 High-Speed model name (e.g. 'Gemini 4.0 Argon Flash')")
 
+    # 5) dr-prompt (Zero-Cost Company-Specific Gemini Deep Research Prompt Generator)
+    p_drp = sub.add_parser("dr-prompt", help="Generate bias-linted, sector-tailored Gemini Deep Research prompts (P1/P2/P3/P4)")
+    p_drp.add_argument("--corp-name", required=True, help="Company name")
+    p_drp.add_argument("--code", default=None, help="Optional 6-digit stock code")
+    p_drp.add_argument("--kind", default="p1,p2", help="Comma-separated prompt kinds: p1(블라인드기초), p2(레드팀반증), p3(델타), p4(버핏불확실성)")
+    p_drp.add_argument("--archetype", default=None, help="Explicit archetype override: A, B, B2, C, D, E(금융), F(제약바이오)")
+    p_drp.add_argument("--extra-modules", default=None, help="Additional modules for multi-segment (>=15%% rev) companies, e.g. 'C,D'")
+    p_drp.add_argument("--focus", default="", help="Neutral additional investigation question (bias-linted)")
+    p_drp.add_argument("--since", default=None, help="Start date (YYYY-MM-DD) for P3 delta prompt")
+    p_drp.add_argument("--refresh-facts", action="store_true", help="Re-extract DART II. 사업의 내용 slots from PDF")
+    p_drp.add_argument("--strict-lint", action="store_true", help="Exit with code 1 if bias/archetype lint errors occur")
+
+    # 6) dr-ingest (Claim-Level Verification & Evidence Ledger Sync)
+    p_dri = sub.add_parser("dr-ingest", help="Parse Deep Research output, verify claims (URL tier + spot-check + DART), and sync Evidence Ledger")
+    p_dri.add_argument("--corp-name", required=True, help="Company name")
+    p_dri.add_argument("--offline", action="store_true", help="Skip live HTTP URL spot-checking (offline domain/DART tiering only)")
+    p_dri.add_argument("--files", nargs="+", default=None, help="Optional explicit .md/.pdf file paths")
+
+    # 7) predict (Pre-Registration of Quarterly Earnings Predictions & Accuracy Scoring)
+    p_pred = sub.add_parser("predict", help="Pre-register quarterly revenue/OP predictions before release and score accuracy")
+    p_pred.add_argument("--corp-name", required=True, help="Company name")
+    p_pred.add_argument("--quarter", default=None, help="Target quarter label (e.g. 2026.4Q)")
+    p_pred.add_argument("--rev-base", type=float, default=None, help="Predicted Base quarterly revenue (억 원)")
+    p_pred.add_argument("--op-base", type=float, default=None, help="Predicted Base quarterly operating profit (억 원)")
+    p_pred.add_argument("--op-bear", type=float, default=None, help="Predicted Bear floor quarterly operating profit (억 원)")
+
     args = parser.parse_args()
     if args.subcmd == "init":
         sys.exit(cmd_init(args))
@@ -2082,6 +2744,12 @@ def main():
         sys.exit(cmd_build(args))
     elif args.subcmd == "set-models":
         sys.exit(cmd_set_models(args))
+    elif args.subcmd == "dr-prompt":
+        sys.exit(cmd_dr_prompt(args))
+    elif args.subcmd == "dr-ingest":
+        sys.exit(cmd_dr_ingest(args))
+    elif args.subcmd == "predict":
+        sys.exit(cmd_predict(args))
 
 
 if __name__ == "__main__":

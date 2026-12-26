@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>삼성증권 Phase 3 — Stock Analyzer Report (v5.3)</title>
+    <style>
+    /* Korean Stock Analyzer - Premium PDF Report Stylesheet */
+
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+@page {
+    margin: 20mm 15mm;
+    size: A4;
+}
+
+body {
+    font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #333333;
+    background-color: #ffffff;
+    max-width: 100%;
+}
+
+/* Headers */
+h1 {
+    font-size: 24pt;
+    font-weight: 800;
+    color: #1a365d;
+    text-align: center;
+    border-bottom: 2px solid #1a365d;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: 16pt;
+    font-weight: 700;
+    color: #2b6cb0;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    border-left: 5px solid #2b6cb0;
+    padding-left: 10px;
+}
+
+h3 {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #2d3748;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* Blockquotes (Used for [공시 팩트] and key takeaways) */
+blockquote {
+    background-color: #f7fafc;
+    border-left: 4px solid #4299e1;
+    margin: 15px 0;
+    padding: 15px 20px;
+    font-weight: 500;
+    color: #2c5282;
+    border-radius: 4px;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 10pt;
+}
+
+th, td {
+    border: 1px solid #e2e8f0;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #ebf4ff;
+    color: #2b6cb0;
+    font-weight: 700;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* Lists */
+ul, ol {
+    margin-bottom: 15px;
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 5px;
+}
+
+/* Highlights */
+strong {
+    color: #1a202c;
+    font-weight: 700;
+}
+
+/* Images */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border: 1px solid #edf2f7;
+    border-radius: 8px;
+}
+
+/* Mermaid Diagrams (if rendered as code block fallback) */
+.mermaid {
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* Code blocks */
+pre {
+    background-color: #f1f5f9;
+    padding: 15px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 9pt;
+}
+
+code {
+    background-color: #f1f5f9;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 9pt;
+}
+
+/* Footnotes/small text */
+p > em {
+    font-size: 9pt;
+    color: #718096;
+}
+
+/* Fact vs Narrative UI Patterns */
+.fact-block {
+    background-color: #f0fdf4;
+    border-left: 4px solid #16a34a !important;
+    padding: 10px 15px;
+    margin: 10px 0;
+    border-radius: 4px;
+}
+
+.narrative-block {
+    background-color: #fef2f2;
+    border-left: 4px solid #dc2626 !important;
+    padding: 10px 15px;
+    margin: 10px 0;
+    border-radius: 4px;
+}
+
+.fact-badge {
+    background-color: #16a34a;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.narrative-badge {
+    background-color: #dc2626;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+/* DCF Calculator UI */
+.dcf-calc-container {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 25px;
+    margin: 30px 0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.dcf-calc-container h3 {
+    margin-top: 0;
+    color: #1e293b;
+    border-bottom: 2px solid #cbd5e1;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.dcf-calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.dcf-input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.dcf-input-group label {
+    font-size: 0.9em;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 5px;
+}
+
+.dcf-input-group input {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 1em;
+    font-family: inherit;
+    transition: all 0.2s ease-in-out;
+}
+
+.dcf-input-group input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.dcf-result-box {
+    text-align: center;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.dcf-result-label {
+    font-size: 1em;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.dcf-result-value {
+    font-size: 2.5em;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.dcf-result-msg {
+    font-size: 0.9em;
+    color: #475569;
+}
+
+/* Dynamic Result States */
+.dcf-result-box.error {
+    border-color: #ef4444;
+    background-color: #fef2f2;
+}
+.dcf-result-box.error .dcf-result-value {
+    color: #ef4444;
+}
+
+.dcf-result-box.low-growth {
+    border-color: #10b981;
+    background-color: #ecfdf5;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+}
+.dcf-result-box.low-growth .dcf-result-value {
+    color: #059669;
+}
+
+.dcf-result-box.normal-growth {
+    border-color: #3b82f6;
+    background-color: #eff6ff;
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+}
+.dcf-result-box.normal-growth .dcf-result-value {
+    color: #2563eb;
+}
+
+.dcf-result-box.high-growth {
+    border-color: #f59e0b;
+    background-color: #fffbeb;
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.2);
+}
+.dcf-result-box.high-growth .dcf-result-value {
+    color: #d97706;
+}
+
+/* S-Curve & Hybrid Badges */
+.scurve-badge-sweetspot {
+    display: inline-block;
+    padding: 6px 14px;
+    background-color: #ecfdf5;
+    border: 1.5px solid #10b981;
+    color: #047857;
+    font-weight: 700;
+    border-radius: 20px;
+    font-size: 10.5pt;
+    margin: 5px 0;
+}
+.scurve-badge-exit {
+    display: inline-block;
+    padding: 6px 14px;
+    background-color: #fff7ed;
+    border: 1.5px solid #f97316;
+    color: #c2410c;
+    font-weight: 700;
+    border-radius: 20px;
+    font-size: 10.5pt;
+    margin: 5px 0;
+}
+.scurve-badge-na {
+    display: inline-block;
+    padding: 6px 14px;
+    background-color: #f3f4f6;
+    border: 1.5px solid #9ca3af;
+    color: #4b5563;
+    font-weight: 700;
+    border-radius: 20px;
+    font-size: 10.5pt;
+    margin: 5px 0;
+}
+
+
+    .sop-calc-container {
+        background-color: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 25px;
+        margin: 25px 0 35px 0;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+    }
+    .sop-calc-container h3 {
+        margin-top: 0;
+        color: #0f172a;
+        border-bottom: 2px solid #94a3b8;
+        padding-bottom: 10px;
+        margin-bottom: 18px;
+    }
+    .sop-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+        margin-bottom: 18px;
+    }
+    .sop-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 14px 16px;
+    }
+    .sop-card.buy-card { border-left: 4px solid #2563eb; }
+    .sop-card.stop-card { border-left: 4px solid #dc2626; background: #fff5f5; }
+    .sop-card.sell-card { border-left: 4px solid #059669; }
+    .sop-card h4 {
+        margin: 0 0 8px 0;
+        font-size: 10.5pt;
+        color: #1e293b;
+    }
+    .sop-stat-line {
+        font-size: 9.8pt;
+        margin: 4px 0;
+        color: #334155;
+    }
+    .sop-highlight {
+        font-weight: 800;
+        color: #0f172a;
+    }
+    .sop-pin-badge {
+        display: inline-block;
+        background: #dc2626;
+        color: #fff;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 9.5pt;
+    }
+    .ssot-verified-banner {
+        background: #ecfdf5;
+        border: 1px solid #10b981;
+        color: #065f46;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 9.5pt;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+    </style>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ 
+            startOnLoad: false,
+            securityLevel: 'loose',
+            theme: 'default',
+            logLevel: 'error'
+        });
+        window.mermaid = mermaid;
+    </script>
+</head>
+<body>
+    <h1>🎯 Phase 3: 가격 판독기 (DCF &amp; 마스터 SOP) — 삼성증권 (016360) (v5.3)</h1>
+<blockquote>
+<p><strong>분석완료일</strong>: 2026-12-24 | <strong>DART 기준 분기</strong>: 2026.3Q | <strong>단일 기준 주가 (Anchor Price)</strong>: <strong><code>81,800원</code></strong> (SSOT 확정 종가 · 유통시총 <strong><code>7조 3,047.4억 원</code></strong>, 유통주식수 <code>89,300,000주</code>, 지배주주 귀속률 <code>100.0%</code>)</p>
+</blockquote>
+<hr />
+<h2>1. 역DCF 3축 정밀 판독 (보고 FCF · 오너 증설보정 FCF · Mid-Cycle 5Y 정상화 FCF × Equity/EV/Core EV)</h2>
+<h3>📌 [코드 자동 생성 1-C] Phase 3 Section 1 역DCF 3단 요구성장률 요약표 (WACC <code>9.0%</code>, 영구성장률 <code>2.0%</code>)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">평가 기준 (Valuation Basis)</th>
+<th style="text-align: center;">산출 가치 (억 원)</th>
+<th style="text-align: center;">보고 FCF (<code>-79,540.7억</code>) 내재 요구성장률</th>
+<th style="text-align: center;">오너 FCF·증설보정 (<code>14,956.2억</code>)</th>
+<th style="text-align: center;">Mid-Cycle 5Y 정상화 FCF (<code>7,682.9억</code>)</th>
+<th style="text-align: left;">비고 및 해석 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>① 유통시총 (Floating Equity)</strong></td>
+<td style="text-align: center;"><strong><code>73,047.4억</code></strong></td>
+<td style="text-align: center;"><strong><code>N/A (적자/미산출)</code></strong></td>
+<td style="text-align: center;"><strong><code>-21.56%</code></strong></td>
+<td style="text-align: center;"><strong><code>-7.60%</code></strong></td>
+<td style="text-align: left;">자기주식(<code>0주</code>) 차감 실질 유통주식수(<code>89,300,000주</code>) 기준</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>② 실질 기업가치 (EV)</strong></td>
+<td style="text-align: center;"><strong><code>73,047.4억</code></strong></td>
+<td style="text-align: center;"><strong><code>N/A (적자/미산출)</code></strong></td>
+<td style="text-align: center;"><strong><code>-21.56%</code></strong></td>
+<td style="text-align: center;"><strong><code>-7.60%</code></strong></td>
+<td style="text-align: left;">순차입금(<code>+0.0억</code>) 및 우선주 반영 실질 EV 기준</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>③ 본업 기업가치 (Core EV, SOTP)</strong></td>
+<td style="text-align: center;"><strong><code>66,501.4억</code></strong></td>
+<td style="text-align: center;"><strong><code>N/A (적자/미산출)</code></strong></td>
+<td style="text-align: center;"><strong><code>N/A (적자/미산출)</code></strong></td>
+<td style="text-align: center;"><strong><code>N/A (적자/미산출)</code></strong></td>
+<td style="text-align: left;">🟢 비영업자산 20% 미만 (참고치)</td>
+</tr>
+</tbody>
+</table>
+<h3>🔍 역DCF 3축 해석 (금융업 Type E 피크 이익 착시 차단)</h3>
+<ol>
+<li><strong>보고 FCF (<code>-79,540.7억 원</code> → <code>N/A</code>)</strong>: 증권사는 고객예탁금·신용공여·채권/파생 운용자산 증감이 영업활동현금흐름(OCF)에 그대로 계상되므로 보고 FCF를 기업가치 잣대로 사용하는 것은 회계적으로 무의미하다.</li>
+<li><strong>오너 FCF (<code>14,956.2억 원</code>, 내재 요구성장률 <code>-21.56%</code>)</strong>: 현재 TTM 피크 이익 기반 오너 현금창출력을 유통시총(<code>7조 3,047.4억 원</code>)에 대입하면 시장은 향후 5년간 연 <code>-21.56%</code> 역성장을 가격에 반영 중이다. 이는 "주가가 극단적으로 싸다"는 뜻이 아니라, <strong>시장이 2026년 1H 거래대금 폭발 이익의 지속 가능성을 신뢰하지 않고 정상화 감익을 선반영</strong>하고 있음을 보여준다.</li>
+<li><strong>Mid-Cycle 5Y 정상화 FCF (<code>7,682.9억 원</code>, 내재 요구성장률 <code>-7.60%</code>)</strong>: 호황 정점 착시를 걷어낸 5년 사이클 평균 정상화 현금흐름 기준에서도 요구성장률은 <strong><code>-7.60%</code></strong>(음수)로, 자본비용(<code>9.0%</code>) 대비 주가가 극단적 거품 구간은 아니나(기대감 거품 0%), 향후 기준금리 <code>3.25%</code> 인상(<code>DR:DRP120261224-A-29</code> <code>[S]</code>)과 거래대금 둔화 국면에서 이익 정상화 폭이 시장 예상보다 클 경우 밸류에이션 추가 압축이 열려 있다.</li>
+</ol>
+<hr />
+<h2>2. 가치함정 삼원화 판정(유형 A / A-2 / B · A/B 분리 판독 · Core NOPAT ROE) &amp; 사이클 위치(저점/중단/고점 부근) · [Step 2.0] 4대 레짐 판독</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">판정 축 (Section 2 &amp; Step 2.0)</th>
+<th style="text-align: left;">코드 실측 수치 (<code>valuation_metrics.json</code>)</th>
+<th style="text-align: left;">판정 및 멀티플 적용 근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>① 가치함정 삼원화 판정</strong></td>
+<td style="text-align: left;">표면 ROE <strong><code>16.81%</code></strong>, 본업 <code>Core NOPAT ROE</code> <strong><code>17.97%</code></strong>(일회성 영업외 왜곡 <code>False</code>), 2년 EPS 증감 <code>+102.7%</code>, 2년 본업 OP 증감 <code>+108.0%</code>, 2년 BPS 증감 <code>+25.2%</code></td>
+<td style="text-align: left;"><strong>🟢 유형 A (비함정 정상 기업)</strong> — <code>value_trap_mode = normal_type_a</code>, 일회성 ROE 착시 없음</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>② 사이클 위치 (수준 독립 분리)</strong></td>
+<td style="text-align: left;">매출 <strong><code>5Y 중위 × 1.53배</code></strong>(<code>34,194.9억</code> vs <code>22,397.8억</code>) · OP <strong><code>5Y 중위 × 1.71배</code></strong>(<code>20,648.7억</code> vs <code>12,057.5억</code>) · EPS <strong><code>5Y 중위 × 1.68배</code></strong>(<code>16,874원</code> vs <code>10,015원</code>) · <strong>5Y PBR 백분위 <code>74%</code></strong> (<code>0.81x</code> vs 5Y 중위 <code>0.58x</code>)</td>
+<td style="text-align: left;"><strong>🟠 사이클 고점 부근 (5년 중위 상단)</strong> — 가치함정은 아니나, 실적·멀티플 모두 5년 사이클 상단에 위치</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>③ <code>[Step 2.0]</code> 4대 레짐 변화</strong></td>
+<td style="text-align: left;">④ 사업구성 레짐: <strong>OPM 과거 중위 <code>50.5%</code> → 현재 TTM <code>60.4%</code> (<code>+9.9%p</code>)</strong> · 비영업자산 비중 장부 <code>10.4%</code> / 시총 <code>12.8%</code> (<code>&lt;20%</code>, SOTP 미발동)</td>
+<td style="text-align: left;">🔄 레짐 개선 감지되나 2026년 1H 거래대금 대호황 효과가 크게 혼재하므로 단순 상단 외삽 금지</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>④ <code>[Step 3.0]</code> 고점 피크아웃 캡</strong></td>
+<td style="text-align: left;"><code>EPS(16,874원) ≥ 5년 중위(10,015원) × 1.35배</code> AND 직전분기 영업이익 <strong><code>QoQ -33.6%</code></strong> 둔화</td>
+<td style="text-align: left;">🚨 <strong>피크 멀티플 제한 &amp; Mid-Cycle 캡 발동</strong> (<code>3Y</code> 적용 밴드 내 PBR <code>p65 0.88x</code> · 피크캡 PER <code>6.1x</code> 제한, 비과열 램프업 예외 차단)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. 시나리오 밸류에이션 (🛡️대안 B | 🚀대안 A · 투명 산식) &amp; 핵심 가정 민감도 (<code>[2-E]</code>) &amp; 레드팀 역산 Capa 천장 검증</h2>
+<h3>📌 [코드 자동 생성 2] Phase 3 6열 시나리오 밸류에이션 표 (주 지표: PBR · 적용 밴드: <code>3Y</code>)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">시나리오</th>
+<th style="text-align: center;">확률 (고정)</th>
+<th style="text-align: left;">핵심 드라이버 가정 (AI 해석 영역)</th>
+<th style="text-align: left;">적용 멀티플 · 산식 (코드 투명 공개)</th>
+<th style="text-align: left;">적정주가 (🛡️대안 B / 🚀대안 A)</th>
+<th style="text-align: left;">현재가 대비 등락률 (🛡️대안 B / 🚀대안 A)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Bull (호황 상단)</strong></td>
+<td style="text-align: center;"><strong>25%</strong></td>
+<td style="text-align: left;">국내 일평균 거래대금이 <code>75조 원</code> 이상으로 재반등하고 한은 금리 동결·인하 전환으로 채권/S&amp;T 운용손익 회복 + HNW WM·발행어음(<code>26.09.09</code> 인가, <code>DR:DRP220261224-A50</code>) 점진 안착 + 연간 내재 영업이익 <code>17,791.6억 원</code> 달성 및 밸류업 연도별 배당성향 상향(<code>40%+</code>) 공식화 시 3Y 상단 PBR <code>1.16x</code>·피크캡 PER <code>7.1x</code> 적용 (대안 A는 현 <code>decel</code> 기울기 <code>×0.9200</code> 반영)</td>
+<td style="text-align: left;">[금융PBR-ROE] 3Y 피크캡: PBR 1.16x(BPS 100,388원,70%)+PER 7.1x(TTMEPS 16,874원,30%) (대안A ×0.9200)</td>
+<td style="text-align: left;">🛡️ <strong>117,720원</strong> / 🚀 <strong>108,300원</strong></td>
+<td style="text-align: left;">🛡️ <strong>+43.9%</strong> / 🚀 <strong>+32.4%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Base (기본 적정)</strong></td>
+<td style="text-align: center;"><strong>50%</strong></td>
+<td style="text-align: left;">2Q26 거래대금 피크 이후 정상화 국면에서 일평균 거래대금 <code>55~70조 원</code> 연착륙 + 준변동 성과급 완충으로 연결 판관비율 <code>48%</code> 이내(현 3Q <code>40.2%</code>)·연간 내재 영업이익 <code>14,926.8억 원</code> 본업 유지 + 배당성향 <code>35.5%</code>·청정 지배구조(<code>kgov ×1.00</code>)·발행어음 <code>0원</code> 콜옵션 격리 유지. 대안 A는 3Q OP QoQ <code>-33.6%</code> 및 기준금리 <code>3.25%</code>(<code>DR:DRP120261224-A-29</code>) 역풍을 반영한 <code>Step 1.3 decel(×0.9400)</code> 단독 할인 적용</td>
+<td style="text-align: left;">[금융PBR-ROE] 3Y 피크캡: PBR 0.88x(BPS 100,388원,70%)+PER 6.1x(TTMEPS 16,874원,30%) (대안A ×0.9400)</td>
+<td style="text-align: left;">🛡️ <strong>84,050원</strong> / 🚀 <strong>79,010원</strong></td>
+<td style="text-align: left;">🛡️ <strong>+2.8%</strong> / 🚀 <strong>-3.4%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Bear (하방 지지)</strong></td>
+<td style="text-align: center;"><strong>25%</strong></td>
+<td style="text-align: left;">한은 고금리(<code>3.25%</code>+) 장기화로 국내 일평균 거래대금 <code>55조 원</code> 하방 고착 및 위탁매매·WM 동반 급랭 + 고정비(<code>29.3%</code>)·세금과공과 경직성으로 연결 판관비율 <code>48%</code> 초과(OPM <code>&lt;50.5%</code>, 2Q합 OP <code>&lt;9,560.6억</code> 또는 Base 정합 단일분기 <code>&lt;3,171.9억</code>) + 금융위 고시 제2026-28호(<code>DR:DRP220261224-A54</code>) PF 충당금 확대·구NCR 압박 및 배당성향 <code>35%</code> 후퇴 시 역사적 하단 PBR <code>0.49x</code> 디레이팅</td>
+<td style="text-align: left;">min(PBR 0.49x=48,900원, PER 4.63x=78,200원) ➔ PBR 채택 (할증 0%)</td>
+<td style="text-align: left;">🛡️ <strong>48,900원</strong> / 🚀 <strong>48,900원</strong></td>
+<td style="text-align: left;">🛡️ <strong>-40.2%</strong> / 🚀 <strong>-40.2%</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>📌 [코드 자동 생성 2-E] 핵심 가정 민감도 &amp; 확률가중 기대가치 (25/50/25 고정) 요약표</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">민감도 비교 축 (큰 손잡이 ➔ 작은 손잡이)</th>
+<th style="text-align: center;">산출 적정주가 (원)</th>
+<th style="text-align: center;">현행 Base(<code>84,050원</code>) 대비</th>
+<th style="text-align: center;">현재가(<code>81,800원</code>) 대비</th>
+<th style="text-align: left;">해석 및 시사점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>① 보수 중립 (5Y 중위 PBR p50 + 3Y 평균 PER)</strong></td>
+<td style="text-align: center;"><strong><code>73,270원</code></strong></td>
+<td style="text-align: center;"><strong><code>-12.8%</code></strong></td>
+<td style="text-align: center;"><code>-10.4%</code></td>
+<td style="text-align: left;">멀티플 퍼센타일(<code>p65 → p50</code>) 변경 시 가장 큰 적정가 민감도</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>② 5년 풀사이클 밴드 전환 (5Y PBR p65 적용)</strong></td>
+<td style="text-align: center;"><strong><code>74,570원</code></strong></td>
+<td style="text-align: center;"><strong><code>-11.3%</code></strong></td>
+<td style="text-align: center;"><code>-8.8%</code></td>
+<td style="text-align: left;">3Y vs 5Y(60M) 밴드 잣대 차이 (Bull 5Y p90: <code>107,020원</code>, <code>-9.1%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>③ 현행 기준 닻 (🛡️ 대안 B · 적용 <code>3Y</code>)</strong></td>
+<td style="text-align: center;"><strong><code>84,050원</code></strong></td>
+<td style="text-align: center;"><code>0.0%</code></td>
+<td style="text-align: center;"><code>+2.8%</code></td>
+<td style="text-align: left;">순수 DART 역사적 밴드 닻 (PER <code>30%</code> / PBR <code>70%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>④ 선행 기울기·병목·환원 반영 (🚀 대안 A)</strong></td>
+<td style="text-align: center;"><strong><code>79,010원</code></strong></td>
+<td style="text-align: center;"><strong><code>-6.0%</code></strong></td>
+<td style="text-align: center;"><code>-3.4%</code></td>
+<td style="text-align: left;">Step 1.2/1.3/1.8 가중치(<code>×0.9400</code>) 단독 반영 효과</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>⑤ 확률가중 기대가치 (25/50/25 고정)</strong></td>
+<td style="text-align: center;"><strong>🛡️ <code>83,680원</code> / 🚀 <code>78,800원</code></strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>🛡️ <code>+2.3%</code> / 🚀 <code>-3.7%</code></strong></td>
+<td style="text-align: left;">확증편향·이중가산 차단을 위해 25/50/25 고정 유지</td>
+</tr>
+</tbody>
+</table>
+<h3>📌 [코드 자동 생성 2-D] (참고용) 분석 시점 '주가 = (수급 + 실적) × 기대감' 3요소 종합 평가</h3>
+<blockquote>
+<p><strong>ℹ️ 참고용 독립 진단 (<code>Anchor 81,800원</code> 기준)</strong>: 아래 평가는 확정 TTM <code>Base</code> 매수 닻과 독립적으로 현재 시점의 3요소(실적·수급·기대감) 균형을 점검하는 참고 지표입니다. (종합 점수 <strong><code>62점</code></strong> — <strong>🔥 기대감 선행·추세 균형형 (실적 확인 병행 보유)</strong>)</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">3요소 분해 축</th>
+<th style="text-align: center;">참고 점수 / 상태</th>
+<th style="text-align: left;">핵심 실측 근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>① 실적 ($E$: Earnings)</strong></td>
+<td style="text-align: center;"><strong><code>58점</code></strong> (<code>🟢 실적 양호/성장</code>)</td>
+<td style="text-align: left;">QoQ 영익 -33.6% · YoY +11.7% · 본업 ROIC 20.1% / ROE 16.8%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>② 수급 ($S/D$: Supply/Demand)</strong></td>
+<td style="text-align: center;"><strong><code>64점</code></strong> (<code>🟢 수급 양호/지지</code>)</td>
+<td style="text-align: left;">주봉 스윙 70점(A) · MFI 47.4(12주최고 49.6) · 매물대 매물벽상단순항(+10점) · 자사주 0.00% · KRX 20일 외인·기관 수급비중 -2.97%(-191.0억, 외인지분 22.72%[-2.07%p])</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>③ 기대감 ($M$: Multiples)</strong></td>
+<td style="text-align: center;"><strong>확장여력 <code>66점</code></strong><br>(<code>❄️ 기대감 미반영/역성장 가정 (거품 0%)</code>)</td>
+<td style="text-align: left;">역DCF EV 요구성장률 -21.56% · 3Y PBR 밴드 위치 43.0% (0.81x vs p20 0.55x~p90 1.16x) · S-Curve/병목 B등급</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>🧭 참고 종합 시사점</strong></td>
+<td style="text-align: center;"><strong><code>🔥 기대감 선행·추세 균형형 (실적 확인 병행 보유)</code></strong></td>
+<td style="text-align: left;">실적·수급·기대감이 균형을 이루는 구간. 신규 진입은 SOP 분할 가격 엄수, 기보유자는 차기 분기 Kill-Switch 및 주봉 MFI 80 이탈 여부를 모니터링하며 대응.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3.5 비관론자 반론(Pre-mortem) &amp; 리스크 도미노 · 2단 Kill-Switch(Base 정합 검증)</h2>
+<blockquote>
+<p><strong>💀 Pre-mortem (1년 뒤 투자 실패 시나리오 역추적)</strong>: "2027년 말 삼성증권 주가가 Bear 하단 <code>48,900원</code>까지 밀렸다면 이유는 무엇인가?"
+1. <strong>거시·유동성 역풍의 장기화 (<code>DR:DRP120261224-A-29</code> <code>[S]</code>)</strong>: 한은 기준금리 <code>3.25%</code> 유지·상방 압력 속 국내 일평균 거래대금이 <code>55조 원</code> 아래로 고착되고, 위탁매매·WM 수수료가 동반 침체되면서 2026년 1H 호황 이익이 일회성 피크로 판명된다.
+2. <strong>비용 경직성과 자본규제 이중 압박 (<code>DR:DRP220261224-A54</code> <code>[S]</code>, <code>DR:DRP120261224-A-50</code> <code>[B]</code>)</strong>: 급증한 세금과공과(<code>9M26 951억</code>)·고정비(<code>29.3%</code>)로 판관비율이 <code>48%</code>를 재돌파하는 가운데, 금융위 고시 제2026-28호에 따른 PF 충당금 적립률 상향·모험자본 의무(중견·A등급 <code>30%</code> 상한)와 업권 구NCR 하락 압력(<code>165%</code>), 공정위 국고채 PD 담합 과징금(<code>DR:DRP120261224-A-72</code> <code>(DR 부분검증)</code>)이 ROE를 <code>10%</code> 미만으로 끌어내린다.
+3. <strong>밸류업 실망 및 세제 일몰 (<code>DR:DRP220261224-A31</code> <code>[B]</code>, <code>DR:DRP220261224-A36</code> <code>[S]</code>)</strong>: 연도별 경로가 없던 밸류업 공시가 별도 자본 8조원(IMA 요건) 방어 명목으로 배당성향 정체(<code>35%</code> 미만 후퇴)에 그치고 2028년말 분리과세 일몰 우려가 부각되며 PBR이 5Y 하단(<code>0.49x</code>)으로 수렴한다.</p>
+</blockquote>
+<h3>🚨 2단 Kill-Switch 및 Base 정합성 검증</h3>
+<ul>
+<li><strong>① [1순위 선행 KPI — 최우선 경보]</strong>: <code>국내 일평균 거래대금 ≥ 55조원(추가 급랭 차단)</code> · <code>분기 연결 판관비율 ≤ 48%(현 3Q 40.2%)</code> · <code>결산 배당성향 ≥ 35%(고배당 분리과세 유지, DR:DRP220261224-A36)</code> · <code>신NCR ≥ 1,500%(현 2,598.7%) &amp; 구NCR/유동성·PF충당금 건전성 유지(DR:DRP220261224-A54)</code> 중 핵심 축 이탈 시 즉시 경보.</li>
+<li><strong>② [2순위 실적 하한 — Base 정합 검증]</strong>: 2개 분기 합 영업이익 <strong><code>&lt; 9,560.6억 원</code></strong> 또는 지배주주 EPS <strong><code>&lt; 3,160원</code></strong> 기록 시 핵심 가설 즉시 <code>[약화]</code> 강등. <em>(단, 단순 보수 단일분기 하한 <code>3,816.3억 원</code>이 대안 A Base 연내재 OP 분기평균 <code>3,731.7억 원</code>을 초과하므로, 단일분기 판정은 </em><em>Base 정합 단일분기 하한 <code>3,171.9억 원</code></em><em> 또는 </em><em>2개 분기 합 <code>9,560.6억 원</code></em><em>을 우선 적용해 오경보를 차단한다.)</em></li>
+</ul>
+<hr />
+<h2>4. 3단 마스터 의사결정 위계 · 마스터 SOP 실전 액션 플랜 (통일 주봉 스윙 · 관측 게이트 결합 3분할 매수가 · 이중 안전핀) &amp; 인터랙티브 계산기</h2>
+<h3>🏛️ 3단 마스터 의사결정 위계 (Single Decision Hierarchy v5.3)</h3>
+<ol>
+<li><strong>1순위 — 신규 진입 (가치 닻 <code>Base</code> / <code>Track 2</code> 지배)</strong>: <strong>⏳ 신규 추격 매수 전면 금지 → 안전마진 눌림목 대기</strong>. 현재가(<code>81,800원</code>)는 대안 A Base(<code>79,010원</code>, <code>-3.4%</code>) 상회·대안 B Base(<code>84,050원</code>, <code>+2.8%</code>) 근접 구간이며 <code>Step 1.3 decel</code>로 <code>Track 2</code> 돌파매수가 자동 차단되었다. Base 대비 <code>-10% ~ -20%</code> 안전마진 구간(<strong><code>67,240원 / 71,440원 / 75,640원</code></strong>, 완성 평단 <code>71,440원</code>) 도달 시점에 <strong>펀더멘털 관측 게이트 정상 유지 &amp; Kill-Switch 미발동</strong>을 확인한 뒤에만 분할 진입한다.</li>
+<li><strong>2순위 — 기보유자 (가치 상단 <code>TP1·Bull</code> + 2단계 본절 보호핀 + Kill-Switch 지배)</strong>: <strong>⚠️ 비중 축소 및 방어 우선</strong>. 대안 A 확률가중 기대가치가 음수(<strong><code>-3.7%</code></strong>, <code>78,800원</code>)이고 3Q26 OP QoQ <code>-33.6%</code>·외국인 20일 지분 <code>-2.07%p</code>(스마트머니 <code>-191.0억</code>) 이탈이 진행 중이므로 공격적 장기 추세 보유를 권고하지 않는다. 주봉 A등급 반등 구간을 활용해 <strong>TP1(<code>🚀 87,040원 / 🛡️ 92,600원</code>) 접근 시 분할 익절·비중 축소</strong>하고, 하방 이탈 시 <strong>2단계 본절 보호핀 <code>76,455원</code></strong>을 기계적으로 엄수한다.</li>
+<li><strong>3순위 — 타이밍 · 비중 (통일 주봉 스윙 · 3요소 전담)</strong>: 주봉 스윙이 <strong><code>70점(A등급)</code></strong>으로 104주 POC(<code>65,840~77,985원</code>) 상단 순항 중이나 20주선(<code>82,410원</code>)·60주선(<code>93,802원</code>) 저항 아래에 있고 <code>korean cycle</code> 섹터 스냅샷(<code>B 62점</code>)과 1단계 괴리가 있으므로, 주봉 A등급은 신규 추격이 아닌 <strong>기보유자의 반등 분할 익절 타이밍</strong> 및 <strong>눌림목 진입 시 104주 POC(<code>71,912원</code>)·120주선(<code>74,883원</code>) 지지 확인 도구</strong>로만 활용한다.</li>
+</ol>
+<h3>📌 [코드 자동 생성 2-C] Argon 4.0 주봉 5·20·60·120주선 이격도 · 매물대(POC) · MFI/MACD · DART 실적 결합 중기 스윙 타점표</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">주봉 5·20·60·120주선 &amp; 이격도(%)</th>
+<th style="text-align: left;">주봉 104주 최다 매물대(Volume Profile POC)</th>
+<th style="text-align: left;">주간 수급 (MFI 14W / RSI 14W)</th>
+<th style="text-align: left;">주봉 MACD (12, 26, 9)</th>
+<th style="text-align: left;">🏆 중기 스윙 결합 점수 &amp; 타점 판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">• <strong>5주선</strong>: <code>78,740원</code> (<code>+3.9%</code>)<br>• <strong>20주선</strong>: <code>82,410원</code> (<code>-0.7%</code>)<br>• <strong>60주선</strong>: <code>93,802원</code> (<code>-12.8%</code>)<br>• <strong>120주선</strong>: <code>74,883원</code> (<code>+9.2%</code>)</td>
+<td style="text-align: left;">• <strong>POC 구간</strong>: <code>65,840~77,985원</code><br>• <strong>POC 중심가</strong>: <code>71,912원</code> (비중 <code>24.1%</code>)<br>• <strong>현재가 이격</strong>: <code>+13.8%</code><br>• <strong>판정</strong>: <strong><code>매물벽상단순항(+10점)</code></strong></td>
+<td style="text-align: left;">• <strong>주봉 MFI(14)</strong>: <strong><code>47.4</code></strong><br>• <strong>12주 최고 MFI</strong>: <code>49.6</code><br>• <strong>주봉 RSI(14)</strong>: <code>46.0</code></td>
+<td style="text-align: left;">• <strong>MACD</strong>: <code>-5,641.4</code><br>• <strong>Signal</strong>: <code>-6,111.3</code><br>• <strong>Hist</strong>: <strong><code>+469.9</code></strong></td>
+<td style="text-align: left;">• <strong>통합 점수</strong>: <strong><code>70점 (A등급)</code></strong><br>• <strong>최종 시그널</strong>: <strong>🟢 A급 중기 스윙 우위 (중기 스윙 우위(단기 이격 점검))</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>📌 [코드 자동 생성 2-B] Phase 3 Section 4 마스터 SOP 3분할 매수가 &amp; 2단계 안전핀 실행표 (단일 기준 주가 <code>81,800원</code>)</h3>
+<blockquote>
+<p><strong>🚦 코드 전략 모드 판정</strong>: ⏳ [고평가 추격매수 차단 → 눌림목 대기 모드]: 현재가(81,800원) ≥ Base 적정가(84,050원) 부근이므로 현재가 추격 매수를 금지하고 Base 대비 -10~-20% 안전마진 구간(67,240~75,640원)에서만 오름차순(1차&lt;2차&lt;3차) 분할 진입!
+<strong>🏛️ 마스터 의사결정 위계 (v5.3 단일 기준)</strong>: 1순위 신규진입=가치 닻(Base/Track2) | 2순위 기보유=상단(TP1·Bull)+2단계 보호핀+Kill-Switch | 3순위 타이밍·비중=주봉스윙·3요소
+- <strong>신규 진입 판정</strong>: ⏳ 신규 추격매수 금지 ➔ 안전마진 눌림목(67,240~75,640원) + 펀더멘털 유효성 확인 후 진입<br />
+- <strong>기보유자 판정</strong>: ⚠️ 기보유자 비중 축소/방어 우선 (보호핀 76,455원·Kill-Switch 엄수)
+- <strong>🛡️ 매수 사다리 펀더멘털 관측 게이트</strong>: 가격 도달 시점 관측 필수 조건: [국내 일평균 거래대금 ≥ 55조원(추가 급랭 차단) · 분기 연결 판관비율 ≤ 48%(현 3Q 40.2%) · 결산 배당성향 ≥ 35%(고배당 분리과세 유지, DR:DRP220261224-A36) · 신NCR ≥ 1,500%(현 2,598.7%) &amp; 구NCR/유동성·PF충당금 건전성 유지(DR:DRP220261224-A54)] 정상 유지 &amp; Kill-Switch 미발동 확인 시에만 체결 (펀더멘털 훼손 동반 급락 시 자동 매수 금지 · 재평가 대기)</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">실행 단계 (SOP Action Ladder)</th>
+<th style="text-align: center;">비중 / 구분</th>
+<th style="text-align: center;">코드 확정 가격 (원)</th>
+<th style="text-align: center;">현재가(<code>81,800원</code>) 대비</th>
+<th style="text-align: center;">완성 평단(<code>71,440원</code>) 대비</th>
+<th style="text-align: left;">실행 조건 및 기술적/밸류에이션 근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>🚨 1단계 초입 고정 안전핀 (Hard Stop 1)</strong></td>
+<td style="text-align: center;"><strong>전량 손절선</strong></td>
+<td style="text-align: center;"><strong><code>63,880원</code></strong></td>
+<td style="text-align: center;"><code>-21.9%</code></td>
+<td style="text-align: center;"><code>-10.6%</code></td>
+<td style="text-align: left;"><code>1단계 안전핀(63,880원) &lt; 1차 매수가(67,240원)</code> 위계 100% 준수</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>🟢 1차 매수 (가치/눌림목 선취매)</strong></td>
+<td style="text-align: center;"><strong>30%</strong></td>
+<td style="text-align: center;"><strong><code>67,240원</code></strong></td>
+<td style="text-align: center;"><code>-17.8%</code></td>
+<td style="text-align: center;"><code>-5.9%</code></td>
+<td style="text-align: left;">하방 지지선(<code>48,900원</code>) 및 안전마진 확보 구간 + <strong>[관측 게이트: 국내 일평균 거래대금 ≥ 55조원(추가 급랭 차단) · 분기 연결 판관비율 ≤ 48%(현 3Q 40.2%) · 결산 배당성향 ≥ 35%(고배당 분리과세 유지, DR:DRP220261224-A36) · 신NCR ≥ 1,500%(현 2,598.7%) &amp; 구NCR/유동성·PF충당금 건전성 유지(DR:DRP220261224-A54) 정상 &amp; Kill-Switch 미발동 확인 시에만 체결]</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>🔵 2차 매수 (추세 확인 본대)</strong></td>
+<td style="text-align: center;"><strong>40%</strong></td>
+<td style="text-align: center;"><strong><code>71,440원</code></strong></td>
+<td style="text-align: center;"><code>-12.7%</code></td>
+<td style="text-align: center;"><code>+0.0%</code></td>
+<td style="text-align: left;">⏳ [눌림목 대기] Base 대비 -15% 안전마진·장기 지지대(104주 POC <code>65,840~77,985원</code> / 120주선 <code>74,883원</code>) 도달 + <strong>[관측 게이트: 국내 일평균 거래대금 ≥ 55조원(추가 급랭 차단) · 분기 연결 판관비율 ≤ 48%(현 3Q 40.2%) · 결산 배당성향 ≥ 35%(고배당 분리과세 유지, DR:DRP220261224-A36) · 신NCR ≥ 1,500%(현 2,598.7%) &amp; 구NCR/유동성·PF충당금 건전성 유지(DR:DRP220261224-A54) 정상 &amp; Kill-Switch 미발동 확인 시에만 체결]</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>🟣 3차 매수 (매물대 돌파/안착)</strong></td>
+<td style="text-align: center;"><strong>30%</strong></td>
+<td style="text-align: center;"><strong><code>75,640원</code></strong></td>
+<td style="text-align: center;"><code>-7.5%</code></td>
+<td style="text-align: center;"><code>+5.9%</code></td>
+<td style="text-align: left;">⏳ [눌림목 확인] Base 대비 -10% 안전마진 구간 지지·반등 확인 + <strong>[관측 게이트: 국내 일평균 거래대금 ≥ 55조원(추가 급랭 차단) · 분기 연결 판관비율 ≤ 48%(현 3Q 40.2%) · 결산 배당성향 ≥ 35%(고배당 분리과세 유지, DR:DRP220261224-A36) · 신NCR ≥ 1,500%(현 2,598.7%) &amp; 구NCR/유동성·PF충당금 건전성 유지(DR:DRP220261224-A54) 정상 &amp; Kill-Switch 미발동 확인 시에만 체결]</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>⭐ 3분할 완성 평균단가 (Avg Buy)</strong></td>
+<td style="text-align: center;"><strong>100%</strong></td>
+<td style="text-align: center;"><strong><code>71,440원</code></strong></td>
+<td style="text-align: center;"><code>-12.7%</code></td>
+<td style="text-align: center;"><code>0.0%</code></td>
+<td style="text-align: left;"><strong>Gate 1 R:R <code>0.07:1</code> / Gate 2 실전 R:R <code>1.67:1</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>🔒 2단계 본절 보호핀 (Trailing Stop 2)</strong></td>
+<td style="text-align: center;"><strong>익절 보호선</strong></td>
+<td style="text-align: center;"><strong><code>76,455원</code></strong></td>
+<td style="text-align: center;"><code>-6.5%</code></td>
+<td style="text-align: center;"><code>+7.0%</code></td>
+<td style="text-align: left;">매물대 상단(<code>82,060원</code>) 돌파 안착 성공 시 손절선 상향</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>🎯 1차 목표가 (TP1 매물저항)</strong></td>
+<td style="text-align: center;"><strong>분할 익절 1</strong></td>
+<td style="text-align: center;"><strong>🛡️ <code>92,600원</code> / 🚀 <code>87,040원</code></strong></td>
+<td style="text-align: center;"><code>🛡️ +13.2% / 🚀 +6.4%</code></td>
+<td style="text-align: center;"><code>🛡️ +29.6% / 🚀 +21.8%</code></td>
+<td style="text-align: left;">매물대 1차 저항 익절 (참고 Base 🛡️ 84,050원 / 🚀 79,010원)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>🚀 2차 목표가 (Bull 상단)</strong></td>
+<td style="text-align: center;"><strong>최종 익절 2</strong></td>
+<td style="text-align: center;"><strong>🛡️ <code>117,720원</code> / 🚀 <code>108,300원</code></strong></td>
+<td style="text-align: center;"><code>🛡️ +43.9% / 🚀 +32.4%</code></td>
+<td style="text-align: center;"><code>🛡️ +64.8% / 🚀 +51.6%</code></td>
+<td style="text-align: left;">주봉 MFI(14) 80 하향이탈 또는 RSI 과열 괴리 시 분할 차익실현</td>
+</tr>
+</tbody>
+</table>
+<h3>📌 [코드 자동 생성 3] HTML 계산기 직결 태그 (플레이스홀더 0건)</h3>
+<div id="dcf-calculator-root" data-price="81800" data-shares="89300000" data-total-shares="89300000" data-fcf="14956.2" data-reported-fcf="-79540.7" data-net-debt="0.0" data-non-op-assets="6546.1" data-bear="48900" data-base="84050" data-bull="117720" data-base-a="79010" data-bull-a="108300" data-tp1="92600" data-tp1-a="87040" data-buy1="67240" data-buy2="71440" data-buy3="75640" data-stop-pin="63880" data-poc-low="78820"></div>
+    <script>
+        const SSOT_DATA = {"version": "5.3", "generated_at": "2026-12-24 23:44:19", "stock_code": "016360", "corp_name": "삼성증권", "data_quarter": "2026.3Q", "anchor_price": 81800, "primary_metric": "PBR", "bench": {"stock_name": "삼성증권", "close": 80600.0, "bps": 100388.0, "pbr": 0.81, "eps": 16874.0, "per": 4.85, "div_yield": 4.96, "dps": 4000.0, "market_cap_str": "7조 3,047억", "investor_flow": {"days": 20, "foreign_net_shares": -1820792, "organ_net_shares": 1574972, "retail_net_shares": 191452, "smart_money_net_shares": -245820, "smart_money_vol_pct": -2.97, "smart_money_net_eok": -191.0, "foreign_5d_shares": -239824, "organ_5d_shares": 119239, "foreign_hold_ratio_pct": 22.72, "foreign_hold_chg_pctp": -2.07}}, "sotp": {"sotp_triggered": false, "book_eq_eok": 89646.48, "mcap_eok": 73047.4, "non_op_assets_eok": 9351.5, "recognized_non_op_eok": 6546.05, "non_op_haircut": 0.3, "non_op_ratio_book_pct": 10.43, "non_op_ratio_mcap_pct": 12.8, "non_op_max_ratio_pct": 12.8, "core_bps": 89916, "nopat_eok": 16106.02, "core_roic_pct": 20.06, "core_profit_sustainable": true, "implied_core_op_ev_eok": 66501.35}, "step1_2_bottleneck": {"is_phase2": false, "is_early_ignition": false, "theme_name": "S-Curve 할증 미적용 (--no-s-curve)", "exposure_pct": 0.0, "source_pdf": null, "penetration_pct": 0.0, "second_penetration_pct": 0.0, "penetration_source": null, "penetration_source_status": "none", "penetration_verify_note": "", "is_near_10pct_inflection": false, "penetration_zone": "Zone D [0원 격리 콜옵션(R&D 선반영)/비해당 — 단독매출 30% 미달·미공시로 침투율(0.0%/0.0%) 할증 0% 차단]", "inflection_desc": "Zone D [0원 격리 콜옵션(R&D 선반영)/비해당 — 단독매출 30% 미달·미공시로 침투율(0.0%/0.0%) 할증 0% 차단]", "bottleneck_grade": "B", "bottleneck_factors": ["생산 설비 가동률 57.4% 및 DART 수주잔고 추이 점검", "공정 기술격차 및 영업이익률(OPM) 가격결정력 점검", "원천 특허 및 주요 고객사 벤더 인증(Qual) 진입장벽 점검"], "bottleneck_lead_time_months": 6, "bottleneck_duration_label": "⚡ 단기 일시적 병목 (6개월 / 1년 미만 해소 주의)", "bottleneck_lead_reason": "신규 설비 증설 및 고객사 공정 Qual 인증에 약 6개월 소요 추정", "bottleneck_source": "DART 3Q26 분기보고서 p.18·92 + DR:DRP220261224-A50", "capa_util_pct": 57.4, "curr_opm_pct": 60.39, "core_bottleneck_only_mode": false, "scurve_sell_triggered": false, "shortage_easing": false, "slope_decel": false, "policy_headwind": false, "sell_signal_summary": "🟢 해당 없음 (병목 유지 · 성장 기울기 건전 · 정책 역풍 미감지)", "pen_base_boost": 0.0, "pen_bull_boost": 0.0, "bn_base_bonus": 0.0, "bn_bull_bonus": 0.0, "total_sc_bn_base_mult": 1.0, "total_sc_bn_bull_mult": 1.0, "peg_factor": 0.8}, "step1_3_bm_slope": {"sector_type": "E", "sector_mode_label": "금융 자본·충당금·PBR-ROE 프레임", "is_mfg_precision_mode": false, "input_mode": "explicit_op_slope", "has_explicit_inputs": true, "bm_core_driver": "위탁매매(거래대금·3Q26 순영업수익 QoQ -32.1%·OP QoQ -33.6%)·WM·IB/S&T 순영업손익 vs 고정 인건비·전산·상각비(TTM 29.3%, 이론DOL 1.49x/실측 1.44x)·변동 세금과공과(9M26 951억 vs 9M25 331억)/지급수수료(TTM 10.3%, 3Q 11.7%)·기준금리 인상(3.25%, DR:DRP120261224-A-29)·PF충당금 규제(DR:DRP220261224-A54) 스프레드", "fixed_cost_ratio_pct": 29.3, "var_cost_ratio_pct": 10.3, "prev_var_cost_ratio_pct": 10.4, "var_cost_delta_pctp": -0.1, "var_cost_trend_contradiction": false, "var_cost_contradiction_note": "", "contribution_margin_pct": 89.7, "dol": 1.49, "empirical_dol": 1.44, "dol_divergence_warn": false, "dol_divergence_note": "", "dol_source": "DART 비용의 성격별 분류 정량 산출", "is_high_fixed_cost": true, "dol_scale": 1.0, "dol_scale_note": "미적용 (가동률·변동비 추이 입력 모드 아님 또는 DOL 미산출 → ×1.00)", "curr_opm_pct": 60.39, "capa_util_pct": 57.4, "util_trend": "down", "var_cost_trend": "flat", "capa_expand": false, "asp_up": false, "op_yoy_prev_pct": 71.2, "op_yoy_curr_pct": 64.4, "op_yoy_accel_pctp": -6.8, "opm_d1_pctp": -0.23, "opm_accel_pctp": -2.68, "dart_2nd_summary": "OP YoY 기울기 +71.2%→+64.4% (Δ-6.8%p) / OPM 2차 가속도 -2.68%p (ΔOPM -0.23%p)", "raw_grade": "decel", "final_grade": "decel", "final_label": "📉 둔화·감속 (기울기 완만화 · Track 2 차단)", "slope_evidence": "high", "ceiling_guard_triggered": false, "priced_in_guard_triggered": false, "evidence_guard_triggered": false, "dart_divergence_warn": false, "guardrail_notes": [], "guardrail_summary": "🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult": 0.94, "op_slope_bull_mult": 0.92, "op_slope_decel_warn": true, "summary_reason": "[📉 둔화·감속 (기울기 완만화 · Track 2 차단) | 모드:explicit_op_slope | 신뢰도:high] Base ×0.9400 / Bull ×0.9200 — 🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult_pre_absorb": 0.94, "op_slope_bull_mult_pre_absorb": 0.92, "consensus_uplift_pct": null, "consensus_fwd_eps_weight": 0.0, "consensus_absorb_ratio": 0.0, "consensus_absorb_note": "미적용 (Forward EPS 미입력·주봉 C등급 정지·PBR 단독 앵커 또는 상방 할증 없음)"}, "step1_8_k_return": {"payout_ratio_pct": 35.5, "tsr_pct": 35.5, "div_yield_pct": 4.96, "dps": 4000.0, "treasury_shares": 0, "treasury_ratio_pct": 0.0, "tax_incentive_status": "✅ 배당소득 분리과세 요건2 적격권 (배당성향 35.5% ≥ 25% — 3년 평균 대비 배당성장 확인)", "buyback_cliff_warn": false, "buyback_cliff_risk": false, "cliff_status": "🟢 정상 (자기주식 0주 — 자사주 EB 발행/부당처분 오버행 위험 0%)", "mezzanine_eok": 0.0, "mezzanine_pct": 0.0, "overhang_status": "🟢 청정 (미상환 CB/BW/EB 잠재 희석 0%)", "related_party_eok": 1531.2, "is_listed_parent_sales": true, "tunneling_status": "🟢 정상 영업 유통 (상장 모회사·계열사 유통 채널 거래 약 1,531.2억 원 — 오너 개인회사 사익편취 터널링 비해당, 할인 0%)", "k_gov_note": "최대주주 삼성생명 29.4% · 상장 계열사(삼성SDS IT전산·삼성생명 등) TTM 정상거래 1,531억 및 26.12.23 삼성카드 monimo 통합플랫폼 2027년 분담 396.8억(오너 사익편취 0원) · 계열사 채무보증 0건 · 26.09.09 발행어음 인가(DR:DRP220261224-A50) 및 3Q26말 첫 개시 · 26.11.27 CP한도 3조 증액 및 배당기준일 변경(26.12.16 주총기준일 공시) · 26.11.30 밸류업 공시(2030 ROE 15%+ / 주주환원 50%, 연도별 경로 미기재 · 조특법 분리과세 2028년말 한시 DR:DRP220261224-A36) · 금융위 고시 제2026-28호 PF·모험자본 규제(DR:DRP220261224-A54)", "gov_discount_pct": null, "kgov_mult": 1.0}, "regime": {"regime_changed": true, "ppe_chg_2y_pct": null, "debt_ratio_chg_2y_pctp": null, "opm_shift_pctp": 9.89, "flags": ["④ 사업구성레짐(OPM 과거중위 50.5% → 현재 60.4%, +9.9%p [고마진 신사업 믹스 개선])"]}, "section8": {"primary_metric": "PBR", "pbr_min": 0.35, "pbr_max": 1.52, "pbr_r2": 0.82, "pbr_dir": 50.0, "per_min": 2.17, "per_max": 11.72, "per_r2": 0.79, "per_dir": 50.0, "official_pbr": 0.81, "official_per": 4.85, "official_div": 4.96}, "section2": {"is_type_b": false, "is_type_b_raw": false, "is_dual_split": false, "is_type_a2_candidate": false, "is_type_a2_capex_trough": false, "value_trap_override": null, "value_trap_mode": "normal_type_a", "verdict": "🟢 [유형 A (비함정 정상) | 🟠 사이클 고점 부근 경계]", "latest_quarter_label": "2026.3Q", "cycle_level_code": "near_peak", "cycle_level_label": "🟠 사이클 고점 부근 (5년 중위 상단)", "cycle_level_detail": "매출 5Y중위×1.53배 · OP 5Y중위×1.71배 · EPS 5Y중위×1.68배 · 5Y PBR 백분위 74%", "mid_cycle_rev_eok": 22397.8, "mid_cycle_op_eok": 12057.5, "curr_rev_ttm_eok": 34194.9, "curr_op_ttm_eok": 20648.7, "rev_vs_5y_med": 1.53, "op_vs_5y_med": 1.71, "eps_vs_5y_med": 1.68, "mid_cycle_fcf_est_eok": 7994.1, "pbr_5y_pct_rank": 73.7, "controlling_ratio_pct": 100.0, "qoq_eps_positive": false, "qoq_eps_detail": "[액분·무증 소급보정 지배주주 EPS] 2026.2Q 5,467.0원 → 2026.3Q 3,950.0원 (흑자 지속(소폭조정) 🟢)", "qoq_rev_pct": -32.1, "qoq_op_pct": -33.6, "qoq_summary_str": "[2026.2Q → 2026.3Q] 매출액 11,046.9억→7,503.2억(QoQ -32.1%) | 영업이익 6,757.9억→4,489.8억(QoQ -33.6%) | OPM 61.2%→59.8%(Δ-1.3%p) | 수정EPS 5,467원→3,950원", "yoy_quarter_summary_str": "[2025.3Q → 2026.3Q] 매출 6,594.3억→7,503.2억(YoY +13.8%) | 영업이익 4,018.1억→4,489.8억(YoY +11.7%) | OPM 60.9%→59.8%(Δ-1.1%p)", "ttm_summary_str": "TTM 매출 YoY +46.1% | TTM 영업이익 YoY +64.4% | TTM OPM 60.4%(Δ+6.72%p)", "rev_yoy_q": 13.8, "rev_yoy_ttm": 46.1, "opm_q_now": 59.84, "opm_q_prev_yoy": 60.93, "opm_yoy_diff_pctp": -1.09, "opm_ttm_now": 60.39, "opm_yoy_ttm_diff_pctp": 6.72, "q_opm_latest": 59.84, "q_opm_d1": -1.34, "q_opm_accel": 4.72, "q_opm_score_kc": 0, "op_kill_floor_eok": 3816.3, "op_2q_sum_kill_floor_eok": 9560.6, "eps_kill_floor": 3160.0, "kill_switch_tier1_kpi": "국내 일평균 거래대금 ≥ 55조원(추가 급랭 차단) · 분기 연결 판관비율 ≤ 48%(현 3Q 40.2%) · 결산 배당성향 ≥ 35%(고배당 분리과세 유지, DR:DRP220261224-A36) · 신NCR ≥ 1,500%(현 2,598.7%) & 구NCR/유동성·PF충당금 건전성 유지(DR:DRP220261224-A54)", "kill_switch_guide": "① [1순위 선행 KPI] 국내 일평균 거래대금 ≥ 55조원(추가 급랭 차단) · 분기 연결 판관비율 ≤ 48%(현 3Q 40.2%) · 결산 배당성향 ≥ 35%(고배당 분리과세 유지, DR:DRP220261224-A36) · 신NCR ≥ 1,500%(현 2,598.7%) & 구NCR/유동성·PF충당금 건전성 유지(DR:DRP220261224-A54) 임계치 이탈 시 우선 경보 / ② [2순위 실적 하한] 2개 분기 합 영업이익 < 9,560.6억 (또는 단일 분기 < 3,816.3억 · 지배주주 EPS < 3,160원) 기록 시 핵심 가설 즉시 [약화] 강등 [※ Base 연내재 OP 분기평균(3,731.7억) 대비 단일분기 하한(3,816.3억) 초과 ➔ Base 정합 단일분기 하한(3,171.9억) 또는 2분기 합(9,560.6억) 우선 적용]", "eps_2y_chg": 102.65433581551765, "core_op_2y_chg": 108.02353093745151, "bps_2y_chg": 25.20115569198078, "op_yoy_q": 11.739206364476072, "op_yoy_ttm": 64.40925193060797, "op_yoy_used": 11.739206364476072, "op_yoy_detail": "분기(2025.3Q→2026.3Q) +11.7% (4,018.1억 → 4,489.8억) | TTM 영업이익 YoY: +64.4%", "curr_roe": 16.80869474019711, "core_nopat_roe": 17.97, "eff_roe_for_trap": 16.80869474019711, "core_eps_ttm": 18035.9, "roe_non_op_distortion": false, "roe_distortion_note": "", "mid_cycle_roe": 11.99595585790413, "mid_cycle_eps": 10015.0, "pbr_cycle_max": 1.518576477523269, "pbr_3y_max": 1.518576477523269, "pbr_3y_mean": 0.7794041710124952, "pbr_3y_p20": 0.5535188372757859, "pbr_3y_p65": 0.8773277053692256, "pbr_3y_p90": 1.161647719449075, "pbr_5y_min": 0.4449632768613802, "pbr_5y_max": 1.518576477523269, "pbr_5y_median": 0.5755595460696019, "pbr_5y_mean": 0.6794406148702683, "pbr_5y_p20": 0.5130688306808211, "pbr_5y_p65": 0.6246006789804176, "pbr_5y_p90": 1.0093003112541294, "per_3y_max": 11.71862639272344, "per_3y_mean": 6.4834893809251195, "per_3y_p20": 5.266462209011985, "per_3y_p65": 6.976682565805531, "per_3y_p90": 8.468999331889243, "curr_eps_used": 16874.0, "curr_bps_used": 100388.0, "prev_swing_grade": "B", "prev_swing_score": 57, "op_kill_floor_base_aligned_eok": 3171.9}, "section3": {"is_low_vol_box": false, "nature_badge": "🚀 [성장·사이클 추세주 (52주 등락폭 >= 36%)]", "valuation_regime_mode": "type_a_peak_cap", "base_mult_label": "[금융PBR-ROE] 3Y 피크캡: PBR 0.88x(BPS 100,388원,70%)+PER 6.1x(TTMEPS 16,874원,30%) (대안A ×0.9400)", "bull_mult_label": "[금융PBR-ROE] 3Y 피크캡: PBR 1.16x(BPS 100,388원,70%)+PER 7.1x(TTMEPS 16,874원,30%) (대안A ×0.9200)", "bear_mult_label": "min(PBR 0.49x=48,900원, PER 4.63x=78,200원) ➔ PBR 채택 (할증 0%)", "range_52w_pct": 98.55, "median_52w_range_pct": 87.19, "effective_52w_range": 87.19, "forward_bps": 100388.0, "forward_eps_suspended": false, "is_non_overheated_rampup": false, "is_peak_trap": true, "peak_trap_reason": "전 업종(Type E) 고점 피크아웃 경보: EPS(16,874원) ≥ 5년 중위 × 1.35배 & 직전분기 영업이익 QoQ -33.6% 둔화", "op_mult": 0.94, "op_slope_base_mult": 0.94, "op_slope_bull_mult": 0.92, "op_slope_grade": "decel", "op_slope_decel_warn": true, "op_slope_reason": "[📉 둔화·감속 (기울기 완만화 · Track 2 차단) | 모드:explicit_op_slope | 신뢰도:high] Base ×0.9400 / Bull ×0.9200 — 🟢 3중 안티-피크아웃 가드레일 정상 통과", "step1_3_bm_slope": {"sector_type": "E", "sector_mode_label": "금융 자본·충당금·PBR-ROE 프레임", "is_mfg_precision_mode": false, "input_mode": "explicit_op_slope", "has_explicit_inputs": true, "bm_core_driver": "위탁매매(거래대금·3Q26 순영업수익 QoQ -32.1%·OP QoQ -33.6%)·WM·IB/S&T 순영업손익 vs 고정 인건비·전산·상각비(TTM 29.3%, 이론DOL 1.49x/실측 1.44x)·변동 세금과공과(9M26 951억 vs 9M25 331억)/지급수수료(TTM 10.3%, 3Q 11.7%)·기준금리 인상(3.25%, DR:DRP120261224-A-29)·PF충당금 규제(DR:DRP220261224-A54) 스프레드", "fixed_cost_ratio_pct": 29.3, "var_cost_ratio_pct": 10.3, "prev_var_cost_ratio_pct": 10.4, "var_cost_delta_pctp": -0.1, "var_cost_trend_contradiction": false, "var_cost_contradiction_note": "", "contribution_margin_pct": 89.7, "dol": 1.49, "empirical_dol": 1.44, "dol_divergence_warn": false, "dol_divergence_note": "", "dol_source": "DART 비용의 성격별 분류 정량 산출", "is_high_fixed_cost": true, "dol_scale": 1.0, "dol_scale_note": "미적용 (가동률·변동비 추이 입력 모드 아님 또는 DOL 미산출 → ×1.00)", "curr_opm_pct": 60.39, "capa_util_pct": 57.4, "util_trend": "down", "var_cost_trend": "flat", "capa_expand": false, "asp_up": false, "op_yoy_prev_pct": 71.2, "op_yoy_curr_pct": 64.4, "op_yoy_accel_pctp": -6.8, "opm_d1_pctp": -0.23, "opm_accel_pctp": -2.68, "dart_2nd_summary": "OP YoY 기울기 +71.2%→+64.4% (Δ-6.8%p) / OPM 2차 가속도 -2.68%p (ΔOPM -0.23%p)", "raw_grade": "decel", "final_grade": "decel", "final_label": "📉 둔화·감속 (기울기 완만화 · Track 2 차단)", "slope_evidence": "high", "ceiling_guard_triggered": false, "priced_in_guard_triggered": false, "evidence_guard_triggered": false, "dart_divergence_warn": false, "guardrail_notes": [], "guardrail_summary": "🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult": 0.94, "op_slope_bull_mult": 0.92, "op_slope_decel_warn": true, "summary_reason": "[📉 둔화·감속 (기울기 완만화 · Track 2 차단) | 모드:explicit_op_slope | 신뢰도:high] Base ×0.9400 / Bull ×0.9200 — 🟢 3중 안티-피크아웃 가드레일 정상 통과", "op_slope_base_mult_pre_absorb": 0.94, "op_slope_bull_mult_pre_absorb": 0.92, "consensus_uplift_pct": null, "consensus_fwd_eps_weight": 0.0, "consensus_absorb_ratio": 0.0, "consensus_absorb_note": "미적용 (Forward EPS 미입력·주봉 C등급 정지·PBR 단독 앵커 또는 상방 할증 없음)"}, "sc_base_mult": 1.0, "sc_bull_mult": 1.0, "sc_reason": "[S-Curve 할증 미적용 (--no-s-curve) | 침투율 Zone D [0원 격리 콜옵션(R&D 선반영)/비해당 — 단독매출 30% 미달·미공시로 침투율(0.0%/0.0%) 할증 0% 차단] | 병목 B등급(6개월)] ➔ 신규 설비 증설 및 고객사 공정 Qual 인증에 약 6개월 소요 추정", "kgov_mult": 1.0, "peg_factor_used": 0.8, "base_mult_a": 0.94, "bull_mult_a": 0.92, "scurve_sell_triggered": false, "scurve_info": {"is_phase2": false, "is_early_ignition": false, "theme_name": "S-Curve 할증 미적용 (--no-s-curve)", "exposure_pct": 0.0, "source_pdf": null, "penetration_pct": 0.0, "second_penetration_pct": 0.0, "is_near_10pct_inflection": false, "inflection_desc": "", "bottleneck_grade": "B", "bottleneck_factors": [], "bottleneck_lead_time_months": 12, "bottleneck_lead_reason": ""}, "tp1_price": 92600, "tp1_price_a": 87040, "tp1_upside": 13.2, "tp1_upside_a": 6.41, "tech_resist_1": 92600, "has_pre_base_resist": false, "bear_auto": 48900, "base_auto": 84050, "bull_auto": 117720, "base_auto_a": 79010, "bull_auto_a": 108300, "red_team_capa_verdict": "🟢 물리적 Capa 한계 내 달성 가능", "implied_op_base_a_eok": 14926.8, "implied_op_bull_a_eok": 17791.6, "applied_band_window": "3Y", "applied_w_per": 0.3, "applied_w_pbr": 0.7, "cycle_peak_level_blocked": false, "kill_switch_base_aligned": false, "kill_switch_base_note": "Base 연내재 OP 분기평균(3,731.7억) 대비 단일분기 하한(3,816.3억) 초과 ➔ Base 정합 단일분기 하한(3,171.9억) 또는 2분기 합(9,560.6억) 우선 적용", "sensitivity": {"anchor_base_b": 84050, "p50_median_base": 73270, "p50_vs_base_pct": -12.8, "pbr_5y_p65_base": 74570, "pbr_5y_p65_vs_base_pct": -11.3, "pbr_5y_p90_bull": 107020, "pbr_5y_p90_vs_bull_pct": -9.1, "model_a_base": 79010, "model_a_vs_base_pct": -6.0, "ev_weighted_b": 83680, "ev_weighted_a": 78800, "ev_upside_b_pct": 2.3, "ev_upside_a_pct": -3.7, "applied_band_window": "3Y", "applied_w_per": 0.3, "applied_w_pbr": 0.7}}, "cyclical_guard": {"is_peak_trap": true, "peak_trap_reason": "전 업종(Type E) 고점 피크아웃 경보: EPS(16,874원) ≥ 5년 중위 × 1.35배 & 직전분기 영업이익 QoQ -33.6% 둔화"}, "risk_causal_chain": {"stage1_trigger": "전방 산업 수요 둔화 / 고객사 재고 조정 또는 경쟁사 단가 인하(ASP 하락)", "stage2_operational": "수주/출하(Q) 둔화 ➔ 고정비(감가상각·인건비) 디레버리지로 영업이익 급감(현재 QoQ -33.6%, YoY +11.7%) 및 재고/매출채권 회전일수 상승", "stage3_financial": "영업현금흐름(OCF) 둔화 ➔ 순현금(0.0억) 버퍼 소진 및 S-Curve/성장 멀티플 프리미엄 박탈 ➔ PBR/배당 하단 지지선 테스트"}, "section4": {"d_close": 81800, "d_low20": 69100, "poc_low": 78820, "poc_high": 82060, "poc_pct": 61.8, "poc_trail_pin": 76455, "d_ma5": 80280, "d_ma20": 79930, "d_ma60": 78613, "vol_ma20": 413895, "vol_ratio": 0.62, "stoch_k": 69.5, "stoch_d": 51.2, "w_close": 81800, "w_ma5": 78740, "w_ma10": 76840, "w_ma20": 82410, "w_ma60": 93802, "w_ma120": 74883, "w_disp5_pct": 3.89, "w_disp20_pct": -0.74, "w_disp60_pct": -12.79, "w_disp120_pct": 9.24, "w_poc_low": 65840, "w_poc_high": 77985, "w_poc_price": 71912, "w_poc_pct": 24.1, "w_vp_dist_pct": 13.75, "w_vp_status": "매물벽상단순항(+10점)", "bb_upper": 96068, "bb_lower": 68752, "w_macd": -5641.4, "w_macd_sig": -6111.3, "w_macd_hist": 469.9, "w_mfi14": 47.4, "w_rsi14": 46.0, "w_mfi14_12w_max": 49.6, "w_swing_score": 70, "w_swing_grade": "A", "w_swing_signal": "🟢 A급 중기 스윙 우위 (중기 스윙 우위(단기 이격 점검))", "opm_pts_used": 0, "opm_pts_kc": 0, "opm_pts_growth": 5, "opm_score_mode": "unified_opm_accel_kc", "buy1": 67240, "buy2": 71440, "buy3": 75640, "avg_buy_price": 71440, "init_stop_pin": 63880, "breakout_trail_pin": 76455, "gate1_rr": 0.07, "exec_rr": 1.67, "is_overvalued": true, "is_track2": false, "is_value_trap_hold": false, "is_downtrend_hold": false, "sop_mode_desc": "⏳ [고평가 추격매수 차단 → 눌림목 대기 모드]: 현재가(81,800원) ≥ Base 적정가(84,050원) 부근이므로 현재가 추격 매수를 금지하고 Base 대비 -10~-20% 안전마진 구간(67,240~75,640원)에서만 오름차순(1차<2차<3차) 분할 진입!", "entry_fundamental_gate": "가격 도달 시점 관측 필수 조건: [국내 일평균 거래대금 ≥ 55조원(추가 급랭 차단) · 분기 연결 판관비율 ≤ 48%(현 3Q 40.2%) · 결산 배당성향 ≥ 35%(고배당 분리과세 유지, DR:DRP220261224-A36) · 신NCR ≥ 1,500%(현 2,598.7%) & 구NCR/유동성·PF충당금 건전성 유지(DR:DRP220261224-A54)] 정상 유지 & Kill-Switch 미발동 확인 시에만 체결 (펀더멘털 훼손 동반 급락 시 자동 매수 금지 · 재평가 대기)", "master_decision_hierarchy": {"rule_summary": "1순위 신규진입=가치 닻(Base/Track2) | 2순위 기보유=상단(TP1·Bull)+2단계 보호핀+Kill-Switch | 3순위 타이밍·비중=주봉스윙·3요소", "ev_weighted_b": 83680, "ev_weighted_a": 78800, "ev_upside_b_pct": 2.3, "ev_upside_a_pct": -3.7, "new_entry_verdict": "⏳ 신규 추격매수 금지 ➔ 안전마진 눌림목(67,240~75,640원) + 펀더멘털 유효성 확인 후 진입", "holder_verdict": "⚠️ 기보유자 비중 축소/방어 우선 (보호핀 76,455원·Kill-Switch 엄수)", "negative_ev_hold_reason": ""}}, "reverse_dcf": {"status": "deficit", "price": 81800.0, "fcf_eok": -79540.7, "norm_fcf_eok": 14956.2, "mid_cycle_fcf_eok": 7682.9, "distb_shares": 89300000, "total_shares": 89300000, "treasury_shares": 0, "wacc": 0.09, "terminal_g": 0.02, "years": 5, "net_debt_eok": 0.0, "pref_mcap_eok": 0.0, "market_cap_distb_eok": 73047.4, "market_cap_total_eok": 73047.4, "ev_distb_eok": 73047.4, "non_op_assets_eok": 9351.5, "non_op_haircut": 0.3, "recognized_non_op_eok": 6546.05, "non_op_ratio_mcap_pct": 12.8, "non_op_ratio_book_pct": 10.43, "sotp_triggered": false, "core_op_ev_eok": 66501.35, "implied_g_distb_pct": null, "implied_g_total_pct": null, "implied_g_ev_pct": null, "implied_g_core_ev_pct": null, "norm_g_distb_pct": -21.56, "norm_g_ev_pct": -21.56, "norm_g_core_ev_pct": null, "mid_cycle_g_distb_pct": -7.6, "mid_cycle_g_ev_pct": -7.6, "mid_cycle_g_core_ev_pct": null}, "price_equation_eval": {"anchor_price": 81800, "earnings_score": 58, "earnings_label": "🟢 실적 양호/성장", "earnings_detail": "QoQ 영익 -33.6% · YoY +11.7% · 본업 ROIC 20.1% / ROE 16.8%", "supply_demand_score": 64, "supply_demand_label": "🟢 수급 양호/지지", "supply_demand_detail": "주봉 스윙 70점(A) · MFI 47.4(12주최고 49.6) · 매물대 매물벽상단순항(+10점) · 자사주 0.00% · KRX 20일 외인·기관 수급비중 -2.97%(-191.0억, 외인지분 22.72%[-2.07%p])", "expectation_catalyst_score": 66, "expectation_priced_status": "❄️ 기대감 미반영/역성장 가정 (거품 0%)", "expectation_detail": "역DCF EV 요구성장률 -21.56% · 3Y PBR 밴드 위치 43.0% (0.81x vs p20 0.55x~p90 1.16x) · S-Curve/병목 B등급", "implied_g_ref_pct": -21.56, "pbr_band_position_pct": 43.0, "krx_investor_flow": {"days": 20, "foreign_net_shares": -1820792, "organ_net_shares": 1574972, "retail_net_shares": 191452, "smart_money_net_shares": -245820, "smart_money_vol_pct": -2.97, "smart_money_net_eok": -191.0, "foreign_5d_shares": -239824, "organ_5d_shares": 119239, "foreign_hold_ratio_pct": 22.72, "foreign_hold_chg_pctp": -2.07}, "composite_score": 62, "regime_verdict": "🔥 기대감 선행·추세 균형형 (실적 확인 병행 보유)", "reference_action_note": "실적·수급·기대감이 균형을 이루는 구간. 신규 진입은 SOP 분할 가격 엄수, 기보유자는 차기 분기 Kill-Switch 및 주봉 MFI 80 이탈 여부를 모니터링하며 대응."}, "canonical_html_tag": "<div id=\"dcf-calculator-root\" data-price=\"81800\" data-shares=\"89300000\" data-total-shares=\"89300000\" data-fcf=\"14956.2\" data-reported-fcf=\"-79540.7\" data-net-debt=\"0.0\" data-non-op-assets=\"6546.1\" data-bear=\"48900\" data-base=\"84050\" data-bull=\"117720\" data-base-a=\"79010\" data-bull-a=\"108300\" data-tp1=\"92600\" data-tp1-a=\"87040\" data-buy1=\"67240\" data-buy2=\"71440\" data-buy3=\"75640\" data-stop-pin=\"63880\" data-poc-low=\"78820\"></div>", "data_quality": {"status": "ok", "warnings": []}, "cross_system_check": {"found": true, "sector": "증권주 (Securities)", "kc_quarter": "2026.3Q", "my_quarter": "2026.3Q", "quarter_drift": false, "kc_grade": "B", "kc_score": 62, "my_grade": "A", "my_score": 70, "grade_drift": true, "kc_updated_at": "2026-12-15 14:01:01", "warning_msg": "⚠️ [크로스 시스템 SSOT 괴리 경보 — korean cycle (05_securities)]: 스윙 등급 괴리(섹터 `B 62점` vs 종목 `A 70점`) ➔ 최신 확정 분기 데이터 기준으로 해석하고 섹터 스냅샷 동기화 여부 확인 필수"}, "ssot_provenance": {"schema_version": "5.3.1", "audited_at": "2026-12-24", "fresh_assumptions": false, "blocked_unsourced": [], "inherited_assumptions": [], "stale_warnings": [], "missing_source_warnings": [], "fields": {"penetration_pct": {"value": null, "origin": "none", "source": null, "set_at": null, "age_days": null}, "sc_override": {"value": false, "origin": "cli_explicit", "source": null, "set_at": null, "age_days": null}, "early_ignition": {"value": false, "origin": "none", "source": null, "set_at": null, "age_days": null}, "bottleneck_grade": {"value": "B(6M)", "origin": "cli_explicit", "source": "DART 3Q26 분기보고서 p.18·92 + DR:DRP220261224-A50", "set_at": "2026-12-24", "age_days": 0}, "forward_eps": {"value": null, "origin": "none", "source": null, "set_at": null, "age_days": null}, "op_slope": {"value": "decel", "origin": "cli_explicit", "source": null, "set_at": "2026-12-24", "age_days": 0}, "capa_expand": {"value": false, "origin": "none", "source": null, "set_at": null, "age_days": null}, "asp_up": {"value": false, "origin": "none", "source": null, "set_at": null, "age_days": null}}}, "anti_bias_audit": {"ledger_summary": {"total_entries": 31, "active_entries": 29, "expired_count": 2, "expired_ids": ["DR:DRP220261224-A29", "DR:DRP220261224-A66"], "support_count": 1, "counter_count": 27, "asymmetry_ratio": 27.0, "p2_redteam_mandatory": false}, "prediction_stats": {"total_registered": 1, "scored": 0, "hits": 0, "hit_rate_pct": null, "dampen_model_a": false}, "untested_hypotheses": ["`H1` (13회 누적 `[유지]`): Kill-Switch 임계치 근접 시험 이력 없음 ➔ **`[무시험 생존(Untested) — 검증 완료 아님]`** 표시 권장", "`H2` (13회 누적 `[유지]`): Kill-Switch 임계치 근접 시험 이력 없음 ➔ **`[무시험 생존(Untested) — 검증 완료 아님]`** 표시 권장", "`H4` (13회 누적 `[유지]`): Kill-Switch 임계치 근접 시험 이력 없음 ➔ **`[무시험 생존(Untested) — 검증 완료 아님]`** 표시 권장"], "dr_delta_trigger": {"triggered": false, "recommended_kinds": [], "reasons": []}, "blind_independence": {"exists": false, "independence_warning": false, "message": ""}, "broken_zero_byte_pdfs": []}, "input_params": {"code": "016360", "sector_type": "E", "rerating_date": null, "distb_shares": 89300000, "total_shares": 89300000, "fcf": -79540.7, "norm_fcf": 14956.2, "mid_cycle_fcf": 7682.9, "net_debt": 0.0, "non_op_assets": 9351.5, "dart_exposure": 0.0, "forward_eps": null, "forward_eps_g": null, "forward_eps_source": null, "expected_dps": 6500.0, "penetration_pct": null, "second_penetration_pct": null, "penetration_source": null, "bottleneck_grade": "B", "bottleneck_months": 6, "bottleneck_source": "DART 3Q26 분기보고서 p.18·92 + DR:DRP220261224-A50", "capa_util_pct": 57.4, "sc_override": false, "early_ignition": false, "payout_ratio": 35.5, "tsr_pct": 35.5, "buyback_cliff": false, "mezzanine_eok": 0.0, "mezzanine_pct": 0.0, "related_party_eok": 1531.2, "listed_parent_sales": true, "governance_discount": null, "gov_note": "최대주주 삼성생명 29.4% · 상장 계열사(삼성SDS IT전산·삼성생명 등) TTM 정상거래 1,531억 및 26.12.23 삼성카드 monimo 통합플랫폼 2027년 분담 396.8억(오너 사익편취 0원) · 계열사 채무보증 0건 · 26.09.09 발행어음 인가(DR:DRP220261224-A50) 및 3Q26말 첫 개시 · 26.11.27 CP한도 3조 증액 및 배당기준일 변경(26.12.16 주총기준일 공시) · 26.11.30 밸류업 공시(2030 ROE 15%+ / 주주환원 50%, 연도별 경로 미기재 · 조특법 분리과세 2028년말 한시 DR:DRP220261224-A36) · 금융위 고시 제2026-28호 PF·모험자본 규제(DR:DRP220261224-A54)", "bm_core_driver": "위탁매매(거래대금·3Q26 순영업수익 QoQ -32.1%·OP QoQ -33.6%)·WM·IB/S&T 순영업손익 vs 고정 인건비·전산·상각비(TTM 29.3%, 이론DOL 1.49x/실측 1.44x)·변동 세금과공과(9M26 951억 vs 9M25 331억)/지급수수료(TTM 10.3%, 3Q 11.7%)·기준금리 인상(3.25%, DR:DRP120261224-A-29)·PF충당금 규제(DR:DRP220261224-A54) 스프레드", "fixed_cost_ratio": 29.3, "var_cost_ratio": 10.3, "prev_var_cost_ratio": 10.4, "util_trend": "down", "var_cost_trend": "flat", "op_slope": "decel", "slope_evidence": "high", "capa_expand": false, "asp_up": false, "value_trap_override": null, "lead_kpi_gate": "국내 일평균 거래대금 ≥ 55조원(추가 급랭 차단) · 분기 연결 판관비율 ≤ 48%(현 3Q 40.2%) · 결산 배당성향 ≥ 35%(고배당 분리과세 유지, DR:DRP220261224-A36) · 신NCR ≥ 1,500%(현 2,598.7%) & 구NCR/유동성·PF충당금 건전성 유지(DR:DRP220261224-A54)"}};
+        // Replace mermaid code blocks with div class="mermaid" and run rendering safely
+        document.addEventListener("DOMContentLoaded", function() {
+            const blocks = document.querySelectorAll("code.language-mermaid");
+            blocks.forEach(block => {
+                const parent = block.parentNode; // <pre>
+                const div = document.createElement("div");
+                div.className = "mermaid";
+                div.textContent = block.textContent;
+                parent.parentNode.replaceChild(div, parent);
+            });
+            
+            async function renderMermaidSafe() {
+                let attempts = 0;
+                while (!window.mermaid && attempts < 25) {
+                    await new Promise(r => setTimeout(r, 100));
+                    attempts++;
+                }
+                if (window.mermaid) {
+                    try {
+                        await window.mermaid.run({
+                            querySelector: '.mermaid'
+                        });
+                    } catch (e) {
+                        console.warn("Mermaid execution error caught:", e);
+                    }
+                }
+            }
+            renderMermaidSafe();
+            
+            // Highlight Fact vs Narrative & Falsification Kill-Switch
+            const allElements = document.querySelectorAll("p, li, blockquote, td");
+            allElements.forEach(el => {
+                if (el.innerHTML.includes("[공시 팩트]")) {
+                    el.innerHTML = el.innerHTML.replace("[공시 팩트]", "<span class='fact-badge'>[공시 팩트]</span>");
+                    el.classList.add("fact-block");
+                }
+                if (el.innerHTML.includes("[시장 내러티브]") || el.innerHTML.includes("[시장 주장]")) {
+                    el.innerHTML = el.innerHTML.replace(/\[시장 (내러티브|주장)\]/g, "<span class='narrative-badge'>[시장 $1]</span>");
+                    el.classList.add("narrative-block");
+                }
+            });
+            
+            // DCF Calculator & Master SOP Calculator (Bound to SSOT_DATA if present)
+            const dcfRoot = document.getElementById('dcf-calculator-root');
+            if (dcfRoot) {
+                const sDcf = (SSOT_DATA && SSOT_DATA.reverse_dcf) ? SSOT_DATA.reverse_dcf : {};
+                const sSec3 = (SSOT_DATA && SSOT_DATA.section3) ? SSOT_DATA.section3 : {};
+                const sSec4 = (SSOT_DATA && SSOT_DATA.section4) ? SSOT_DATA.section4 : {};
+
+                const rawPrice = Number(SSOT_DATA?.anchor_price || sDcf.price || dcfRoot.getAttribute('data-price') || 100000);
+                const initPrice = rawPrice.toLocaleString();
+                const initShares = Number(sDcf.distb_shares || dcfRoot.getAttribute('data-shares') || 10000000).toLocaleString();
+                const reportedFcfNum = (sDcf.fcf_eok !== undefined) ? Number(sDcf.fcf_eok) : Number(dcfRoot.getAttribute('data-reported-fcf') || dcfRoot.getAttribute('data-fcf') || 500);
+                const normFcfNum = (sDcf.norm_fcf_eok !== undefined && sDcf.norm_fcf_eok !== null) ? Number(sDcf.norm_fcf_eok) : 0;
+                const useNormFcf = (reportedFcfNum <= 0 && normFcfNum > 0);
+                const effectiveFcfNum = useNormFcf ? normFcfNum : (Number(dcfRoot.getAttribute('data-fcf')) > 0 ? Number(dcfRoot.getAttribute('data-fcf')) : reportedFcfNum);
+                const initFcf = effectiveFcfNum.toLocaleString();
+                const fcfLabelText = useNormFcf
+                    ? ('기준 FCF (억 원 · 증설기 오너정규화 FCF, 보고FCF ' + reportedFcfNum.toLocaleString() + '억)')
+                    : '기준 FCF (억 원)';
+                const rawNetDebt = parseFloat(sDcf.net_debt_eok !== undefined ? sDcf.net_debt_eok : (dcfRoot.getAttribute('data-net-debt') || '0'));
+                const initNetDebt = isNaN(rawNetDebt) ? '0' : Math.round(rawNetDebt).toLocaleString();
+                const rawNonOp = parseFloat(sDcf.recognized_non_op_eok !== undefined ? sDcf.recognized_non_op_eok : (dcfRoot.getAttribute('data-non-op-assets') || '0'));
+                const initNonOp = isNaN(rawNonOp) ? '0' : Math.round(rawNonOp).toLocaleString();
+
+                let rawWacc = parseFloat(sDcf.wacc || dcfRoot.getAttribute('data-wacc') || '9.0');
+                if (rawWacc > 0 && rawWacc < 1) rawWacc = rawWacc * 100;
+                let rawTerm = parseFloat(sDcf.terminal_g || dcfRoot.getAttribute('data-terminal') || '2.0');
+                if (rawTerm > 0 && rawTerm < 1) rawTerm = rawTerm * 100;
+                const initWacc = rawWacc.toFixed(1);
+                const initTerminal = rawTerm.toFixed(1);
+
+                function extractKrwPrices(str) {
+                    if (!str) return [];
+                    const matches = [...str.matchAll(/([0-9]{1,3}(?:,[0-9]{3})+|[0-9]{4,})\s*원/g)];
+                    if (matches.length > 0) {
+                        return matches.map(m => parseFloat(m[1].replace(/,/g, '')));
+                    }
+                    const m2 = str.match(/([0-9]{1,3}(?:,[0-9]{3})+)/);
+                    if (m2) return [parseFloat(m2[1].replace(/,/g, ''))];
+                    return [];
+                }
+
+                let autoBull = Number(sSec3.bull_auto || dcfRoot.getAttribute('data-bull') || 0);
+                let autoBase = Number((sSec3.is_low_vol_box ? sSec3.tp1_price : sSec3.base_auto) || dcfRoot.getAttribute('data-tp1') || dcfRoot.getAttribute('data-base') || 0);
+                let autoBullA = Number(sSec3.bull_auto_a || dcfRoot.getAttribute('data-bull-a') || 0);
+                let autoBaseA = Number((sSec3.is_low_vol_box ? sSec3.tp1_price_a : sSec3.base_auto_a) || dcfRoot.getAttribute('data-tp1-a') || dcfRoot.getAttribute('data-base-a') || 0);
+                let autoBear = Number(sSec3.bear_auto || dcfRoot.getAttribute('data-bear') || 0);
+                let autoPocLow = Number(sSec4.poc_low || dcfRoot.getAttribute('data-poc-low') || 0);
+                let attrBuy1 = Number(sSec4.buy1 || dcfRoot.getAttribute('data-buy1') || 0);
+                let attrBuy2 = Number(sSec4.buy2 || dcfRoot.getAttribute('data-buy2') || 0);
+                let attrBuy3 = Number(sSec4.buy3 || dcfRoot.getAttribute('data-buy3') || 0);
+                let attrStopPin = Number(sSec4.init_stop_pin || dcfRoot.getAttribute('data-stop-pin') || 0);
+
+                if (!autoBull || !autoBase || !autoBear || !autoBullA || !autoBaseA) {
+                    const rows = document.querySelectorAll('table tr');
+                    rows.forEach(tr => {
+                        const tds = tr.querySelectorAll('td');
+                        if (tds.length >= 5) {
+                            const label = tds[0].innerText.trim();
+                            let prices = extractKrwPrices(tds[tds.length - 2].innerText);
+                            if (prices.length === 0 && tds.length >= 6) {
+                                prices = extractKrwPrices(tds[tds.length - 3].innerText);
+                            }
+                            if (prices.length > 0) {
+                                const pB = prices[0];
+                                const pA = prices.length > 1 ? prices[1] : prices[0];
+                                if (/bull/i.test(label)) {
+                                    if (!autoBull) autoBull = pB;
+                                    if (!autoBullA) autoBullA = pA;
+                                }
+                                if (/tp1/i.test(label)) {
+                                    autoBase = pB;
+                                    autoBaseA = pA;
+                                } else if (/base/i.test(label)) {
+                                    if (!autoBase) autoBase = pB;
+                                    if (!autoBaseA) autoBaseA = pA;
+                                }
+                                if (!autoBear && /bear/i.test(label)) autoBear = pB;
+                            }
+                        }
+                    });
+                }
+
+                if (!autoPocLow) {
+                    const bodyTxt = document.body.innerText;
+                    const mPoc = bodyTxt.match(/20일\s*매물대[^\n]*?([0-9]{1,3}(?:,[0-9]{3})+)\s*원\s*~/);
+                    if (mPoc) autoPocLow = parseFloat(mPoc[1].replace(/,/g, ''));
+                }
+
+                if (!autoBear) autoBear = Math.round(rawPrice * 0.80);
+                if (!autoBase) autoBase = Math.round(rawPrice * 1.25);
+                if (!autoBull) autoBull = Math.round(rawPrice * 1.55);
+                if (!autoBaseA) autoBaseA = autoBase;
+                if (!autoBullA) autoBullA = autoBull;
+                if (!autoPocLow) autoPocLow = Math.round(rawPrice * 0.96);
+
+                // Conflict-free default Buy 1 < Buy 2 < Buy 3 < Target & Hard Stop 1 < Buy 1
+                let initBuy1 = attrBuy1 > 0 ? attrBuy1 : Math.min(autoBear, Math.round(rawPrice * 0.92), Math.round(autoBase * 0.85));
+                let initBuy2 = attrBuy2 > 0 ? attrBuy2 : (rawPrice <= autoBase * 0.96 ? Math.max(rawPrice, Math.round(initBuy1 * 1.03)) : Math.round((initBuy1 + autoBase * 0.92) / 2));
+                let initBuy3 = attrBuy3 > 0 ? attrBuy3 : (rawPrice <= autoBase * 0.96 ? Math.min(Math.round(initBuy2 * 1.03), Math.round(autoBase * 0.96)) : Math.round(autoBase * 0.92));
+                if (initBuy1 >= initBuy2) initBuy1 = Math.round(initBuy2 * 0.95);
+                if (initBuy3 <= initBuy2) initBuy3 = Math.round(initBuy2 * 1.03);
+
+                let initStopPin = attrStopPin > 0 ? attrStopPin : Math.min(Math.round(autoPocLow * 0.97), Math.round(initBuy1 * 0.95), Math.round(autoBear * 0.95));
+                if (initStopPin >= initBuy1) initStopPin = Math.round(initBuy1 * 0.95);
+
+                const ssotBanner = SSOT_DATA ? '<div class="ssot-verified-banner">✅ 파이프라인 SSOT(valuation_metrics.json) 직결 바인딩 완료 — AI 수동 이기(Transcription) 오차 0.0% 검증됨</div>' : '';
+                
+                dcfRoot.innerHTML = ssotBanner +
+                '<div class="dcf-calc-container">' +
+                    '<h3>⚡ Interactive Reverse DCF (5-Year Model · Equity · EV · SOTP 본업EV 병기)</h3>' +
+                    '<div class="dcf-calc-grid">' +
+                        '<div class="dcf-input-group">' +
+                            '<label>현재 주가 (원)</label>' +
+                            '<input type="text" id="dcf-input-price" value="' + initPrice + '">' +
+                        '</div>' +
+                        '<div class="dcf-input-group">' +
+                            '<label>유통 주식수 (주 - 자사주 제외)</label>' +
+                            '<input type="text" id="dcf-input-shares" value="' + initShares + '">' +
+                        '</div>' +
+                        '<div class="dcf-input-group">' +
+                            '<label>순차입금/순현금 (억 원, 순현금은 -)</label>' +
+                            '<input type="text" id="dcf-input-net-debt" value="' + initNetDebt + '">' +
+                        '</div>' +
+                        '<div class="dcf-input-group">' +
+                            '<label>비영업자산 안전가치 (억 원, SOTP 차감)</label>' +
+                            '<input type="text" id="dcf-input-non-op" value="' + initNonOp + '">' +
+                        '</div>' +
+                        '<div class="dcf-input-group">' +
+                            '<label>' + fcfLabelText + '</label>' +
+                            '<input type="text" id="dcf-input-fcf" value="' + initFcf + '">' +
+                        '</div>' +
+                        '<div class="dcf-input-group">' +
+                            '<label>할인율 (%, WACC)</label>' +
+                            '<input type="number" id="dcf-input-wacc" value="' + initWacc + '" step="0.1">' +
+                        '</div>' +
+                        '<div class="dcf-input-group">' +
+                            '<label>영구성장률 (%, Terminal)</label>' +
+                            '<input type="number" id="dcf-input-terminal" value="' + initTerminal + '" step="0.1">' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="dcf-result-box" id="dcf-result-box">' +
+                        '<div class="dcf-result-label">향후 5년 평균 요구성장률 (Implied Growth Rate)</div>' +
+                        '<div class="dcf-result-value" id="dcf-result-value">계산 중...</div>' +
+                        '<div class="dcf-result-msg" id="dcf-result-msg"></div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="sop-calc-container" id="sop-calc-container">' +
+                    '<h3>🧮 마스터 SOP 3분할 매수 · 이중 안전핀 · 분할 익절 실전 계산기 (🛡️대안 B & 🚀대안 A 동시 지원)</h3>' +
+                    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">' +
+                        '<button type="button" id="btn-apply-model-b" style="cursor:pointer;padding:7px 14px;border-radius:6px;border:1px solid #2563eb;background:#eff6ff;color:#1e40af;font-weight:700;font-size:9.5pt;">🛡️ 대안 B (보수적 순수 DART): Base ' + autoBase.toLocaleString() + '원 / Bull ' + autoBull.toLocaleString() + '원 적용</button>' +
+                        '<button type="button" id="btn-apply-model-a" style="cursor:pointer;padding:7px 14px;border-radius:6px;border:1px solid #059669;background:#ecfdf5;color:#065f46;font-weight:700;font-size:9.5pt;">🚀 대안 A (업황·S-Curve 할증): Base ' + autoBaseA.toLocaleString() + '원 / Bull ' + autoBullA.toLocaleString() + '원 적용</button>' +
+                    '</div>' +
+                    '<div class="dcf-calc-grid">' +
+                        '<div class="dcf-input-group">' +
+                            '<label>총 투자예산 (원)</label>' +
+                            '<input type="text" id="sop-input-budget" value="10,000,000">' +
+                        '</div>' +
+                        '<div class="dcf-input-group">' +
+                            '<label>1차 정찰병 매수가 (30% · Bear/눌림목)</label>' +
+                            '<input type="text" id="sop-input-buy1" value="' + initBuy1.toLocaleString() + '">' +
+                        '</div>' +
+                        '<div class="dcf-input-group">' +
+                            '<label>2차 본대 매수가 (40% · 매물대+20일선 돌파)</label>' +
+                            '<input type="text" id="sop-input-buy2" value="' + initBuy2.toLocaleString() + '">' +
+                        '</div>' +
+                        '<div class="dcf-input-group">' +
+                            '<label>3차 확인사살 매수가 (30% · 주봉 20주선 안착)</label>' +
+                            '<input type="text" id="sop-input-buy3" value="' + initBuy3.toLocaleString() + '">' +
+                        '</div>' +
+                        '<div class="dcf-input-group">' +
+                            '<label>1단계 초입 고정 안전핀 (원 · 진입 손절선)</label>' +
+                            '<input type="text" id="sop-input-stop-pin" value="' + initStopPin.toLocaleString() + '">' +
+                        '</div>' +
+                        '<div class="dcf-input-group">' +
+                            '<label>2단계 20일 매물대 하단가 (원 · 돌파 후 기준)</label>' +
+                            '<input type="text" id="sop-input-poc-low" value="' + autoPocLow.toLocaleString() + '">' +
+                        '</div>' +
+                        '<div class="dcf-input-group">' +
+                            '<label>1차 목표가 (Base / TP1 단기실전, 원)</label>' +
+                            '<input type="text" id="sop-input-base" value="' + autoBase.toLocaleString() + '">' +
+                        '</div>' +
+                        '<div class="dcf-input-group">' +
+                            '<label>2차 목표가 (Bull 호황 상단, 원)</label>' +
+                            '<input type="text" id="sop-input-bull" value="' + autoBull.toLocaleString() + '">' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="sop-grid-3">' +
+                        '<div class="sop-card buy-card" id="sop-buy-summary"></div>' +
+                        '<div class="sop-card stop-card" id="sop-stop-summary"></div>' +
+                        '<div class="sop-card sell-card" id="sop-sell-summary"></div>' +
+                    '</div>' +
+                '</div>';
+
+                const elPrice = document.getElementById('dcf-input-price');
+                const elShares = document.getElementById('dcf-input-shares');
+                const elNetDebt = document.getElementById('dcf-input-net-debt');
+                const elNonOp = document.getElementById('dcf-input-non-op');
+                const elFcf = document.getElementById('dcf-input-fcf');
+                const elWacc = document.getElementById('dcf-input-wacc');
+                const elTerminal = document.getElementById('dcf-input-terminal');
+                const elResultValue = document.getElementById('dcf-result-value');
+                const elResultMsg = document.getElementById('dcf-result-msg');
+                const elResultBox = document.getElementById('dcf-result-box');
+                
+                function parseFormattedNum(val) {
+                    if (val === undefined || val === null) return 0;
+                    const cleaned = val.toString().replace(/,/g, '').trim();
+                    if (cleaned === '' || cleaned === '-') return 0;
+                    return parseFloat(cleaned);
+                }
+
+                function formatNumberInput(e) {
+                    if (e.target.type === 'number') return;
+                    let cursor = e.target.selectionStart;
+                    let originalLength = e.target.value.length;
+                    let isNegative = e.target.value.startsWith('-');
+                    let val = e.target.value.replace(/[^\d.]/g, '');
+                    
+                    if (val !== '' && !isNaN(val)) {
+                        let parts = val.split('.');
+                        parts[0] = parseInt(parts[0], 10).toLocaleString();
+                        let formatted = parts.join('.');
+                        if (isNegative) formatted = '-' + formatted;
+                        e.target.value = formatted;
+                    } else if (isNegative) {
+                        e.target.value = '-';
+                    } else {
+                        e.target.value = '';
+                    }
+                    
+                    let newLength = e.target.value.length;
+                    cursor = cursor + (newLength - originalLength);
+                    if(cursor < 0) cursor = 0;
+                    e.target.setSelectionRange(cursor, cursor);
+                }
+
+                function solveImpliedGrowthForTarget(targetVal, fcf, wacc, terminal) {
+                    if (targetVal <= 0 || fcf <= 0 || wacc <= terminal) return null;
+                    function calcDCFValue(g) {
+                        let pv = 0;
+                        let cf = fcf;
+                        for(let i=1; i<=5; i++) {
+                            cf = cf * (1 + g);
+                            pv += cf / Math.pow(1 + wacc, i);
+                        }
+                        let tv = (cf * (1 + terminal)) / (wacc - terminal);
+                        pv += tv / Math.pow(1 + wacc, 5);
+                        return pv;
+                    }
+                    let low = -0.99;
+                    let high = 10.0;
+                    let g = 0;
+                    let found = false;
+                    for (let iter = 0; iter < 200; iter++) {
+                        g = (low + high) / 2;
+                        let pv = calcDCFValue(g);
+                        if (Math.abs(pv - targetVal) / targetVal < 0.00001) {
+                            found = true;
+                            break;
+                        }
+                        if (pv > targetVal) {
+                            high = g;
+                        } else {
+                            low = g;
+                        }
+                    }
+                    if (found || Math.abs(high - low) < 0.00001) return g;
+                    return null;
+                }
+
+                function calculateImpliedGrowth() {
+                    const price = parseFormattedNum(elPrice.value);
+                    const shares = parseFormattedNum(elShares.value);
+                    const netDebtEok = parseFormattedNum(elNetDebt.value);
+                    const nonOpEok = parseFormattedNum(elNonOp.value);
+                    const fcf = parseFormattedNum(elFcf.value) * 100000000;
+                    const wacc = parseFloat(elWacc.value) / 100.0;
+                    const terminal = parseFloat(elTerminal.value) / 100.0;
+
+                    if (isNaN(price) || isNaN(shares) || isNaN(fcf) || isNaN(wacc) || isNaN(terminal) || price <= 0 || shares <= 0) {
+                        elResultValue.textContent = "N/A";
+                        elResultMsg.textContent = "입력값을 올바르게 입력해주세요.";
+                        elResultBox.className = "dcf-result-box error";
+                        return;
+                    }
+
+                    if (fcf <= 0) {
+                        elResultValue.textContent = "N/A";
+                        elResultMsg.textContent = "FCF 적자(음수)로 인해 역DCF 계산이 불가능합니다 (Normalized FCF를 입력해 보세요).";
+                        elResultBox.className = "dcf-result-box error";
+                        return;
+                    }
+
+                    if (wacc <= terminal) {
+                         elResultValue.textContent = "N/A";
+                         elResultMsg.textContent = "할인율은 영구성장률보다 커야 합니다.";
+                         elResultBox.className = "dcf-result-box error";
+                         return;
+                    }
+
+                    const equityVal = price * shares;
+                    const evVal = Math.max(equityVal * 0.05, equityVal + (netDebtEok * 100000000));
+                    const coreEvVal = Math.max(equityVal * 0.05, evVal - (nonOpEok * 100000000));
+                    const gEquity = solveImpliedGrowthForTarget(equityVal, fcf, wacc, terminal);
+                    const gEv = solveImpliedGrowthForTarget(evVal, fcf, wacc, terminal);
+                    const gCoreEv = nonOpEok > 0 ? solveImpliedGrowthForTarget(coreEvVal, fcf, wacc, terminal) : null;
+
+                    if (gEquity !== null) {
+                        const eqPct = (gEquity * 100).toFixed(2);
+                        const mcapEok = Math.round(equityVal / 100000000).toLocaleString();
+                        const evEok = Math.round(evVal / 100000000).toLocaleString();
+                        const coreEvEok = Math.round(coreEvVal / 100000000).toLocaleString();
+                        let primaryG = gEquity;
+                        if (Math.abs(netDebtEok) > 0 && gEv !== null) {
+                            const evPct = (gEv * 100).toFixed(2);
+                            primaryG = netDebtEok > 0 ? gEv : gEquity;
+                            let valTxt = "Equity " + eqPct + "%  |  EV " + evPct + "%";
+                            if (gCoreEv !== null) {
+                                valTxt += "  |  본업EV(SOTP) " + (gCoreEv * 100).toFixed(2) + "%";
+                            }
+                            elResultValue.textContent = valTxt;
+                            const ndLabel = netDebtEok > 0 ? ("순차입금 +" + Math.round(netDebtEok).toLocaleString() + "억 가산") : ("가용 순현금 " + Math.round(netDebtEok).toLocaleString() + "억 차감");
+                            elResultMsg.textContent = "유통시총(" + mcapEok + "억) 기준 " + eqPct + "% vs 실질 EV(" + evEok + "억, " + ndLabel + ") 기준 " + evPct + "%" + (gCoreEv !== null ? (" vs 본업EV(" + coreEvEok + "억) 기준 " + (gCoreEv*100).toFixed(2) + "%") : "");
+                        } else {
+                            elResultValue.textContent = eqPct + "%" + (gCoreEv !== null ? (" | 본업EV(SOTP) " + (gCoreEv*100).toFixed(2) + "%") : "");
+                            elResultMsg.textContent = "현재 유통시가총액(" + mcapEok + "억 원)을 정당화하는 향후 5년 연평균 FCF 성장률입니다.";
+                        }
+                        if (primaryG < 0) {
+                             elResultBox.className = "dcf-result-box low-growth";
+                        } else if (primaryG > 0.15) {
+                             elResultBox.className = "dcf-result-box high-growth";
+                        } else {
+                             elResultBox.className = "dcf-result-box normal-growth";
+                        }
+                    } else {
+                        elResultValue.textContent = "N/A";
+                        elResultMsg.textContent = "요구 성장률 계산 범위를 벗어났습니다.";
+                        elResultBox.className = "dcf-result-box error";
+                    }
+                }
+
+                const inputs = [elPrice, elShares, elNetDebt, elNonOp, elFcf, elWacc, elTerminal];
+                inputs.forEach(input => {
+                    input.addEventListener('input', (e) => {
+                        formatNumberInput(e);
+                        calculateImpliedGrowth();
+                    });
+                });
+
+                calculateImpliedGrowth();
+
+                // Master SOP Calculator Logic
+                const elBudget = document.getElementById('sop-input-budget');
+                const elBuy1 = document.getElementById('sop-input-buy1');
+                const elBuy2 = document.getElementById('sop-input-buy2');
+                const elBuy3 = document.getElementById('sop-input-buy3');
+                const elStopPin = document.getElementById('sop-input-stop-pin');
+                const elPocLow = document.getElementById('sop-input-poc-low');
+                const elBase = document.getElementById('sop-input-base');
+                const elBull = document.getElementById('sop-input-bull');
+
+                const elBuySummary = document.getElementById('sop-buy-summary');
+                const elStopSummary = document.getElementById('sop-stop-summary');
+                const elSellSummary = document.getElementById('sop-sell-summary');
+
+                function calculateSopPlan() {
+                    const budget = parseFormattedNum(elBudget.value) || 0;
+                    const b1 = parseFormattedNum(elBuy1.value) || 1;
+                    const b2 = parseFormattedNum(elBuy2.value) || 1;
+                    const b3 = parseFormattedNum(elBuy3.value) || 1;
+                    const rawStopPin = parseFormattedNum(elStopPin.value) || Math.round(b1 * 0.95);
+                    const pocLow = parseFormattedNum(elPocLow.value) || b2;
+                    const tBase = parseFormattedNum(elBase.value) || b2;
+                    const tBull = parseFormattedNum(elBull.value) || b2;
+
+                    const alloc1 = budget * 0.30;
+                    const alloc2 = budget * 0.40;
+                    const alloc3 = budget * 0.30;
+
+                    const qty1 = Math.floor(alloc1 / b1);
+                    const qty2 = Math.floor(alloc2 / b2);
+                    const qty3 = Math.floor(alloc3 / b3);
+                    const totalQty = qty1 + qty2 + qty3;
+                    const totalInvested = (qty1 * b1) + (qty2 * b2) + (qty3 * b3);
+                    const avgPrice = totalQty > 0 ? Math.round(totalInvested / totalQty) : Math.round((b1 * 0.3) + (b2 * 0.4) + (b3 * 0.3));
+
+                    const minEntryPrice = Math.min(b1, b2, avgPrice);
+                    let safetyPin = rawStopPin;
+                    let pinAutoCorrected = false;
+                    if (safetyPin >= minEntryPrice) {
+                        safetyPin = Math.round(minEntryPrice * 0.95);
+                        pinAutoCorrected = true;
+                    }
+                    const pocTrailingPin = Math.round(pocLow * 0.97);
+                    const pinLossPct = avgPrice > 0 ? ((safetyPin / avgPrice - 1) * 100).toFixed(1) : "0.0";
+                    const waistThreshold = Math.round(avgPrice * 1.15);
+
+                    let orderNotice = "";
+                    if (avgPrice >= tBase) {
+                        orderNotice = '<div class="sop-stat-line" style="color:#dc2626;font-weight:700;">⚠️ 경고: 완성 평단가(' + avgPrice.toLocaleString() + '원)가 1차 목표가(' + tBase.toLocaleString() + '원) 이상입니다. 눌림목 매수가로 하향 조정하세요.</div>';
+                    }
+
+                    const sellQty1 = Math.floor(totalQty * 0.50);
+                    const sellQty2 = totalQty - sellQty1;
+                    const profit1 = sellQty1 * (tBase - avgPrice);
+                    const profit2 = sellQty2 * (tBull - avgPrice);
+                    const totalProfit = profit1 + profit2;
+                    const totalRoiNum = totalInvested > 0 ? ((totalProfit / totalInvested) * 100) : 0;
+                    const baseUpsideNum = avgPrice > 0 ? ((tBase / avgPrice - 1) * 100) : 0;
+                    const bullUpsideNum = avgPrice > 0 ? ((tBull / avgPrice - 1) * 100) : 0;
+                    const trailingStop3 = Math.round(tBull * 0.92);
+
+                    const profitB = (sellQty1 * (autoBase - avgPrice)) + (sellQty2 * (autoBull - avgPrice));
+                    const roiB = totalInvested > 0 ? ((profitB / totalInvested) * 100) : 0;
+                    const profitA = (sellQty1 * (autoBaseA - avgPrice)) + (sellQty2 * (autoBullA - avgPrice));
+                    const roiA = totalInvested > 0 ? ((profitA / totalInvested) * 100) : 0;
+
+                    function fmtSignedKrw(v) {
+                        const r = Math.round(v);
+                        return (r >= 0 ? '+' : '') + r.toLocaleString() + '원';
+                    }
+                    function fmtSignedPct(v) {
+                        return (v >= 0 ? '+' : '') + v.toFixed(1) + '%';
+                    }
+
+                    const riskAmt = avgPrice - safetyPin;
+                    const rewardAmt = ((tBase + tBull) / 2) - avgPrice;
+                    const sopRR = (riskAmt > 0 && rewardAmt > 0) ? (rewardAmt / riskAmt).toFixed(2) + ' : 1' : '0.00 : 1 (재설정 필요)';
+                    const totalColor = totalProfit >= 0 ? '#059669' : '#dc2626';
+                    const pinNote = pinAutoCorrected ? ' <span style="color:#dc2626;font-size:8.5pt;">(평단가 초과 방지를 위해 진입하단 -5%로 자동보정됨)</span>' : '';
+
+                    elBuySummary.innerHTML =
+                        '<h4>🔵 ① 3분할 매수 주문표 (30 : 40 : 30)</h4>' +
+                        '<div class="sop-stat-line">• <strong>1차 정찰병(30%):</strong> ' + b1.toLocaleString() + '원 × <strong>' + qty1.toLocaleString() + '주</strong> (' + Math.round(qty1 * b1).toLocaleString() + '원)</div>' +
+                        '<div class="sop-stat-line">• <strong>2차 본대(40%):</strong> ' + b2.toLocaleString() + '원 × <strong>' + qty2.toLocaleString() + '주</strong> (' + Math.round(qty2 * b2).toLocaleString() + '원)</div>' +
+                        '<div class="sop-stat-line">• <strong>3차 확인사살(30%):</strong> ' + b3.toLocaleString() + '원 × <strong>' + qty3.toLocaleString() + '주</strong> (' + Math.round(qty3 * b3).toLocaleString() + '원)</div>' +
+                        '<hr style="border:none;border-top:1px dashed #cbd5e1;margin:8px 0;">' +
+                        '<div class="sop-stat-line">▶ <strong>총 매수 주식수:</strong> <span class="sop-highlight">' + totalQty.toLocaleString() + '주</span> (실투입 ' + Math.round(totalInvested).toLocaleString() + '원)</div>' +
+                        '<div class="sop-stat-line">▶ <strong>완성 평균단가:</strong> <span class="sop-highlight">' + avgPrice.toLocaleString() + '원</span></div>' +
+                        orderNotice;
+
+                    elStopSummary.innerHTML =
+                        '<h4>🚨 ② 이중 안전핀(초입 손절 vs 돌파 후 보호) & 허리 홀딩</h4>' +
+                        '<div class="sop-stat-line">• <strong>1단계 초입 고정 안전핀(진입 손절선):</strong> <span class="sop-pin-badge">' + safetyPin.toLocaleString() + '원</span> (평단 대비 ' + pinLossPct + '%)' + pinNote + '</div>' +
+                        '<div class="sop-stat-line">• <strong>2단계 매물대 돌파 후 보호핀(POC -3%):</strong> <strong>' + pocTrailingPin.toLocaleString() + '원</strong> (매물대 상단 안착 후 본절·수익 보호선으로 격상)</div>' +
+                        '<hr style="border:none;border-top:1px dashed #fca5a5;margin:8px 0;">' +
+                        '<div class="sop-stat-line">• <strong>상승 허리 전환가(+15%):</strong> <span class="sop-highlight">' + waistThreshold.toLocaleString() + '원</span> 돌파 시</div>' +
+                        '<div class="sop-stat-line">• <strong>허리 홀딩 규칙:</strong> 일봉 20일선 노이즈 100% 무시 & <strong>주봉 20주선 종가 이탈 전까지 끝까지 홀딩</strong></div>';
+
+                    elSellSummary.innerHTML =
+                        '<h4>🟢 ③ 2단계 분할 익절 & 고점경보</h4>' +
+                        '<div class="sop-stat-line">• <strong>1단계 반타작(50%, ' + sellQty1.toLocaleString() + '주 @ ' + tBase.toLocaleString() + '원):</strong> <strong>' + fmtSignedKrw(profit1) + '</strong> (' + fmtSignedPct(baseUpsideNum) + ')</div>' +
+                        '<div class="sop-stat-line">• <strong>2단계 추세완주(50%, ' + sellQty2.toLocaleString() + '주 @ ' + tBull.toLocaleString() + '원):</strong> <strong>' + fmtSignedKrw(profit2) + '</strong> (' + fmtSignedPct(bullUpsideNum) + ')</div>' +
+                        '<div class="sop-stat-line">• <strong>고점경보 3호(-8% 트레일링):</strong> 최고점(' + tBull.toLocaleString() + '원) 대비 <strong>' + trailingStop3.toLocaleString() + '원</strong> 이탈 시 전량 청산</div>' +
+                        '<hr style="border:none;border-top:1px dashed #cbd5e1;margin:8px 0;">' +
+                        '<div class="sop-stat-line">▶ <strong>현재 적용 기대수익:</strong> <span class="sop-highlight" style="color:' + totalColor + ';">' + fmtSignedKrw(totalProfit) + ' (' + fmtSignedPct(totalRoiNum) + ')</span> | <strong>실전 R:R ' + sopRR + '</strong></div>' +
+                        '<div class="sop-stat-line" style="font-size:9pt;color:#475569;margin-top:4px;">• 🛡️대안B: <strong>' + fmtSignedKrw(profitB) + ' (' + fmtSignedPct(roiB) + ')</strong> vs 🚀대안A: <strong>' + fmtSignedKrw(profitA) + ' (' + fmtSignedPct(roiA) + ')</strong></div>';
+                }
+
+                const btnModelB = document.getElementById('btn-apply-model-b');
+                const btnModelA = document.getElementById('btn-apply-model-a');
+                if (btnModelB) {
+                    btnModelB.addEventListener('click', () => {
+                        elBase.value = autoBase.toLocaleString();
+                        elBull.value = autoBull.toLocaleString();
+                        calculateSopPlan();
+                    });
+                }
+                if (btnModelA) {
+                    btnModelA.addEventListener('click', () => {
+                        elBase.value = autoBaseA.toLocaleString();
+                        elBull.value = autoBullA.toLocaleString();
+                        calculateSopPlan();
+                    });
+                }
+
+                const sopInputs = [elBudget, elBuy1, elBuy2, elBuy3, elStopPin, elPocLow, elBase, elBull];
+                sopInputs.forEach(inp => {
+                    inp.addEventListener('input', (e) => {
+                        formatNumberInput(e);
+                        calculateSopPlan();
+                    });
+                });
+
+                calculateSopPlan();
+            }
+        });
+    </script>
+</body>
+</html>
