@@ -39,7 +39,7 @@ KC_FAB_CAPEX_DIR = os.environ.get(
     str(_ANTIGRAVITY_ROOT / "korean cycle" / "02_semiconductor" / "docs" / "capex cycle"),
 )
 GDRIVE_ROOT = os.environ.get(
-    "ANTIGRAVITY_GDRIVE_ROOT", r"G:\내 드라이브\01.현탁\01.재테크(G)"
+    "ANTIGRAVITY_GDRIVE_ROOT", r"G:\내 드라이브\04.재테크"
 )
 REPORT_CSS_PATH = os.environ.get(
     "KSA_REPORT_CSS", str(_SKILL_DIR / "report_style.css")

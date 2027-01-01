@@ -19,8 +19,14 @@ SKILL_DIR = os.path.dirname(os.path.abspath(__file__))
 STOCK_RESEARCH_DIR = os.path.join(SKILL_DIR, "..", "Stock_Research")
 PORTFOLIO_STATUS_PATH = os.path.join(STOCK_RESEARCH_DIR, "portfolio_status.json")
 
-GDRIVE_ROOT = os.environ.get("ANTIGRAVITY_GDRIVE_ROOT", r"G:\내 드라이브\01.현탁\01.재테크(G)")
+GDRIVE_ROOT = os.environ.get("ANTIGRAVITY_GDRIVE_ROOT", r"G:\내 드라이브\04.재테크")
+GDRIVE_TIER_BUCKETS = (
+    (("02.보유", "02. 보유"), "holding"),
+    (("03.1군", "03. 1군"), "tier1"),
+    (("04.관심", "04. 관심"), "watchlist"),
+)
 GDRIVE_TIER_DIRS = {
+    "02.보유": "holding",
     "02. 보유": "holding",
     "03.1군": "tier1",
     "04.관심": "watchlist",
@@ -71,11 +77,12 @@ def sync_from_gdrive(data: dict, gdrive_root: str = None, save: bool = True) -> 
     if not root or not os.path.isdir(root):
         return data
 
-    existing_tier_dirs = [
-        (folder_name, status)
-        for folder_name, status in GDRIVE_TIER_DIRS.items()
-        if os.path.isdir(os.path.join(root, folder_name))
-    ]
+    existing_tier_dirs = []
+    for folder_candidates, status in GDRIVE_TIER_BUCKETS:
+        for folder_name in folder_candidates:
+            if os.path.isdir(os.path.join(root, folder_name)):
+                existing_tier_dirs.append((folder_name, status))
+                break
     if not existing_tier_dirs:
         return data
 

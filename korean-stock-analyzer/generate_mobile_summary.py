@@ -18,8 +18,9 @@ if hasattr(sys.stdout, "reconfigure"):
 
 STOCK_RESEARCH_DIR = os.environ.get("KSA_STOCK_RESEARCH_ROOT", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Stock_Research"))
 DEFAULT_OUTPUT_LOCAL = os.path.join(STOCK_RESEARCH_DIR, "00_모바일_통합요약본.html")
-GDRIVE_ROOT = os.environ.get("ANTIGRAVITY_GDRIVE_ROOT", r"G:\내 드라이브\01.현탁\01.재테크(G)")
-DEFAULT_OUTPUT_GDRIVE = os.path.join(GDRIVE_ROOT, "02. 보유", "00_모바일_통합요약본.html")
+GDRIVE_ROOT = os.environ.get("ANTIGRAVITY_GDRIVE_ROOT", r"G:\내 드라이브\04.재테크")
+_GDRIVE_HOLDING_DIR = "02.보유" if os.path.isdir(os.path.join(GDRIVE_ROOT, "02.보유")) else "02. 보유"
+DEFAULT_OUTPUT_GDRIVE = os.path.join(GDRIVE_ROOT, _GDRIVE_HOLDING_DIR, "00_모바일_통합요약본.html")
 PORTFOLIO_STATUS_PATH = os.path.join(STOCK_RESEARCH_DIR, "portfolio_status.json")
 
 _KSA_DIR = os.path.dirname(os.path.abspath(__file__))
