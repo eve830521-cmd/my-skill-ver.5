@@ -1,0 +1,25 @@
+{
+  "schema_version": "5.4",
+  "records": [
+    {
+      "target_quarter": "2026.4Q",
+      "registered_at": "2026-12-28",
+      "pred_rev_base_eok": 5414.6,
+      "pred_op_base_eok": 401.5,
+      "pred_op_bear_eok": 401.5,
+      "actual_rev_eok": null,
+      "actual_op_eok": null,
+      "op_error_pct": null,
+      "hit": null,
+      "verdict": "⏳ 발표 대기(SSOT초안)",
+      "origin": "ssot_auto_draft"
+    }
+  ],
+  "stats": {
+    "total_registered": 1,
+    "scored": 0,
+    "hits": 0,
+    "hit_rate_pct": null,
+    "dampen_model_a": false
+  }
+}

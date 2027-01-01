@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-29T10:40:42",
+  "files": [
+    {
+      "file": "DR_P1_20261229.md",
+      "file_date": "20261229",
+      "dr_kind": "P1",
+      "claims": 0,
+      "counter": 0,
+      "mode": "citation_fallback"
+    },
+    {
+      "file": "DR_P2_20261229.md",
+      "file_date": "20261229",
+      "dr_kind": "P2",
+      "claims": 0,
+      "counter": 0,
+      "mode": "citation_fallback"
+    }
+  ],
+  "claims": [],
+  "counter_evidence": []
+}

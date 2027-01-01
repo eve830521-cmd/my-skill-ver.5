@@ -1,6 +1,6 @@
 {
   "version": "5.3",
-  "generated_at": "2026-12-25 08:47:38",
+  "generated_at": "2026-12-27 10:47:40",
   "stock_code": "166090",
   "corp_name": "하나머티리얼즈",
   "data_quarter": "2026.3Q",
@@ -92,7 +92,7 @@
     "is_mfg_precision_mode": true,
     "input_mode": "explicit_op_slope",
     "has_explicit_inputs": true,
-    "bm_core_driver": "아산·천안 Si 가동률(9M 84.6%)·잉곳 원가하락(변동비율 47.2%→42.9%)·재고 선행축적(+26.4%)이 이익을 지지하나, 3Q 단독 OPM 평탄화(28.57%·한계 DOL 0.79x·OPM 가속도 -1.13%p) 및 TEL GPM 압박(-1.8%p, DR-A38)·수출/SiC(10.9%) 정체로 선행 기울기 neutral 정상화",
+    "bm_core_driver": "아산·천안 Si 가동률(9M 84.6%)·잉곳 원가하락(변동비율 47.2%→42.9%)·유동원재료 선확보(+56.8%, 총재고 +26.4%)가 이익을 지지하나, 3Q 단독 OPM 평탄화(28.57%·한계 DOL 0.79x·OPM 가속도 -1.13%p) 및 TEL GPM 압박(-1.8%p, DR:DRP220261225-A38)·수출/SiC(10.9%) 정체·CIP 702억 음극재 혼재로 선행 기울기 neutral 유지",
     "fixed_cost_ratio_pct": 30.4,
     "var_cost_ratio_pct": 42.9,
     "prev_var_cost_ratio_pct": 47.2,
@@ -145,7 +145,7 @@
     "semi_capex_enabled": true,
     "model_b_immutable": true,
     "fab_stage": "Stage 5",
-    "fab_stage_source": "master_report",
+    "fab_stage_source": "cli_explicit",
     "fab_stage_detail": "Stage 5 양산 램프업·HVM",
     "pure_play_role": "식각 챔버용 대구경 Si(88.9%)/SiC(≤10.1%) 일체형 링·전극 (본업 병목 A)",
     "tier_grade": "Tier 2 조건부",
@@ -191,7 +191,7 @@
       "6. 수급·포지셔닝 & 주주환원 촉매: 코스피 신용융자 약 25조 원 . 삼성·SKH 대차잔고 합산 31~35조 원(코스피의 31.1%) . SKH 공매도 보름 만에 69배 급증(82억➔5,670억) , 한미 1.15조 원(12/8) . 반면 삼성 202 → 수급 극단치 + 하방 촉매 SKH·한미는 숏커버링 탄력 크나 변동성 극심. 삼성은 2027년 1월 말 대규모 자사주 매입·소각 확정 공시 가 강력한 바닥 촉매."
     ],
     "gantt_parsed": true,
-    "gantt_ref_date": "2026-12-25",
+    "gantt_ref_date": "2026-12-27",
     "pre_lane_active": [
       {
         "fab": "평택 P4 (Ph2/Ph4) [확정]",
@@ -202,7 +202,7 @@
         "label": "⚡S5 선반영(5월 HVM 12W): 원익QnC·원익머티·티씨케이·케이씨텍[슬러리]·한솔",
         "targetGate": "평택 P4 Stage 5 (27.05~ 1c DRAM HVM 양산 램프업)",
         "status": "upcoming_90d",
-        "days_to_start": 45
+        "days_to_start": 43
       },
       {
         "fab": "미국 테일러 Fab 1 [계획]",
@@ -213,7 +213,7 @@
         "label": "⚡S5 선반영(2nm 양산): 원익QnC(미국)·케이씨텍·ISC (※HPSP·코미코 주의)",
         "targetGate": "테일러 Fab 1 Stage 5 (2027년 2nm GAA 상업 양산 목표)",
         "status": "upcoming_90d",
-        "days_to_start": 80
+        "days_to_start": 78
       },
       {
         "fab": "미국 아이다호 ID1 [확정]",
@@ -224,7 +224,7 @@
         "label": "⚡S5 선반영(6월 ID1 양산 11W): 원익QnC(미국)·티씨케이·하나머티·ISC",
         "targetGate": "아이다호 ID1 Stage 5 (1H27 말~ 첫 웨이퍼 양산 개시)",
         "status": "upcoming_90d",
-        "days_to_start": 80
+        "days_to_start": 78
       }
     ],
     "pre_lane_max_cert": "HI",
@@ -233,13 +233,13 @@
     "mismatch_quadrant_label": "🟢 Q1 (확증 확장기)",
     "mismatch_action_guide": "상단 선반영 ON(HI) + DART 실적/수주 강세 ➔ 본대 진입 / 풀 반영(expand)",
     "stage_proxy_guide": "Stage 5: 확정 팹(HI) HVM 양산 개시(WSPM 램프업) D-1Q · 관세청 수출 · 원재료 선확보/선행 증설 (수주잔고 강요 금지)",
-    "report_path": "E:\\antigravity-work\\buffett\\참고자료\\팹건설\\반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html",
+    "report_path": "E:\\antigravity-work\\buffett\\참고자료\\팹건설\\_archive\\반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html",
     "report_filename": "반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html",
     "report_parsed": true,
     "matched_stock": true,
     "capex_cycle_phase": "neutral",
     "capex_cycle_phase_label": "⚪ 과도기·중립 (neutral)",
-    "capex_evidence": "3Q26 분기보고서(2026.11.12) p.28·29·81(가동률 84.6%·재고 +26.4%·건설중인자산 528.5억[음극재 혼재]·수출/SiC 정체·한계DOL 0.79x) + DR:DRP120261225-A40[A](삼성 DS 가동률 100%) + DR:DRP220261225-A38[A](TEL GPM -1.8%p 원가압박) + 팹건설 Ver.3 섹션 7.1·8(P4/ID1 HI preBars D-45~80d 대기·물리bars 0건·관세청 12/1~20 수출 +237.3% vs AI 채권스프레드 166bp·6단계 순차 기각)",
+    "capex_evidence": "3Q26 분기보고서(2026.11.12) p.28·30·64·65·81(가동률 84.6%·유동원재료 +56.8%[총재고 +26.4%]·수주잔고 미공시[기본계약 수시발주]·CIP 528.5억[음극재 702억 혼재]·수출/SiC 정체·한계DOL 0.79x) + DR:DRP120261225-A40[A](삼성 DS 가동률 100%) + DR:DRP220261225-A38[A](TEL GPM -1.8%p 원가압박) + 팹건설 Ver.3(26.12.23)·플레이북(26.12.25) 섹션 5·7·8(P4 D-43d/ID1 D-78d HI preBars 대기·물리bars 0건·관세청 12/1~20 수출 +237.3% vs BofA AI 스프레드 166bp·6단계 순차 기각)",
     "capex_evidence_valid": true,
     "capex_source_status": "neutral",
     "capex_cycle_mult": 1.0,
@@ -408,7 +408,7 @@
       "is_mfg_precision_mode": true,
       "input_mode": "explicit_op_slope",
       "has_explicit_inputs": true,
-      "bm_core_driver": "아산·천안 Si 가동률(9M 84.6%)·잉곳 원가하락(변동비율 47.2%→42.9%)·재고 선행축적(+26.4%)이 이익을 지지하나, 3Q 단독 OPM 평탄화(28.57%·한계 DOL 0.79x·OPM 가속도 -1.13%p) 및 TEL GPM 압박(-1.8%p, DR-A38)·수출/SiC(10.9%) 정체로 선행 기울기 neutral 정상화",
+      "bm_core_driver": "아산·천안 Si 가동률(9M 84.6%)·잉곳 원가하락(변동비율 47.2%→42.9%)·유동원재료 선확보(+56.8%, 총재고 +26.4%)가 이익을 지지하나, 3Q 단독 OPM 평탄화(28.57%·한계 DOL 0.79x·OPM 가속도 -1.13%p) 및 TEL GPM 압박(-1.8%p, DR:DRP220261225-A38)·수출/SiC(10.9%) 정체·CIP 702억 음극재 혼재로 선행 기울기 neutral 유지",
       "fixed_cost_ratio_pct": 30.4,
       "var_cost_ratio_pct": 42.9,
       "prev_var_cost_ratio_pct": 47.2,
@@ -461,7 +461,7 @@
       "semi_capex_enabled": true,
       "model_b_immutable": true,
       "fab_stage": "Stage 5",
-      "fab_stage_source": "master_report",
+      "fab_stage_source": "cli_explicit",
       "fab_stage_detail": "Stage 5 양산 램프업·HVM",
       "pure_play_role": "식각 챔버용 대구경 Si(88.9%)/SiC(≤10.1%) 일체형 링·전극 (본업 병목 A)",
       "tier_grade": "Tier 2 조건부",
@@ -507,7 +507,7 @@
         "6. 수급·포지셔닝 & 주주환원 촉매: 코스피 신용융자 약 25조 원 . 삼성·SKH 대차잔고 합산 31~35조 원(코스피의 31.1%) . SKH 공매도 보름 만에 69배 급증(82억➔5,670억) , 한미 1.15조 원(12/8) . 반면 삼성 202 → 수급 극단치 + 하방 촉매 SKH·한미는 숏커버링 탄력 크나 변동성 극심. 삼성은 2027년 1월 말 대규모 자사주 매입·소각 확정 공시 가 강력한 바닥 촉매."
       ],
       "gantt_parsed": true,
-      "gantt_ref_date": "2026-12-25",
+      "gantt_ref_date": "2026-12-27",
       "pre_lane_active": [
         {
           "fab": "평택 P4 (Ph2/Ph4) [확정]",
@@ -518,7 +518,7 @@
           "label": "⚡S5 선반영(5월 HVM 12W): 원익QnC·원익머티·티씨케이·케이씨텍[슬러리]·한솔",
           "targetGate": "평택 P4 Stage 5 (27.05~ 1c DRAM HVM 양산 램프업)",
           "status": "upcoming_90d",
-          "days_to_start": 45
+          "days_to_start": 43
         },
         {
           "fab": "미국 테일러 Fab 1 [계획]",
@@ -529,7 +529,7 @@
           "label": "⚡S5 선반영(2nm 양산): 원익QnC(미국)·케이씨텍·ISC (※HPSP·코미코 주의)",
           "targetGate": "테일러 Fab 1 Stage 5 (2027년 2nm GAA 상업 양산 목표)",
           "status": "upcoming_90d",
-          "days_to_start": 80
+          "days_to_start": 78
         },
         {
           "fab": "미국 아이다호 ID1 [확정]",
@@ -540,7 +540,7 @@
           "label": "⚡S5 선반영(6월 ID1 양산 11W): 원익QnC(미국)·티씨케이·하나머티·ISC",
           "targetGate": "아이다호 ID1 Stage 5 (1H27 말~ 첫 웨이퍼 양산 개시)",
           "status": "upcoming_90d",
-          "days_to_start": 80
+          "days_to_start": 78
         }
       ],
       "pre_lane_max_cert": "HI",
@@ -549,13 +549,13 @@
       "mismatch_quadrant_label": "🟢 Q1 (확증 확장기)",
       "mismatch_action_guide": "상단 선반영 ON(HI) + DART 실적/수주 강세 ➔ 본대 진입 / 풀 반영(expand)",
       "stage_proxy_guide": "Stage 5: 확정 팹(HI) HVM 양산 개시(WSPM 램프업) D-1Q · 관세청 수출 · 원재료 선확보/선행 증설 (수주잔고 강요 금지)",
-      "report_path": "E:\\antigravity-work\\buffett\\참고자료\\팹건설\\반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html",
+      "report_path": "E:\\antigravity-work\\buffett\\참고자료\\팹건설\\_archive\\반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html",
       "report_filename": "반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html",
       "report_parsed": true,
       "matched_stock": true,
       "capex_cycle_phase": "neutral",
       "capex_cycle_phase_label": "⚪ 과도기·중립 (neutral)",
-      "capex_evidence": "3Q26 분기보고서(2026.11.12) p.28·29·81(가동률 84.6%·재고 +26.4%·건설중인자산 528.5억[음극재 혼재]·수출/SiC 정체·한계DOL 0.79x) + DR:DRP120261225-A40[A](삼성 DS 가동률 100%) + DR:DRP220261225-A38[A](TEL GPM -1.8%p 원가압박) + 팹건설 Ver.3 섹션 7.1·8(P4/ID1 HI preBars D-45~80d 대기·물리bars 0건·관세청 12/1~20 수출 +237.3% vs AI 채권스프레드 166bp·6단계 순차 기각)",
+      "capex_evidence": "3Q26 분기보고서(2026.11.12) p.28·30·64·65·81(가동률 84.6%·유동원재료 +56.8%[총재고 +26.4%]·수주잔고 미공시[기본계약 수시발주]·CIP 528.5억[음극재 702억 혼재]·수출/SiC 정체·한계DOL 0.79x) + DR:DRP120261225-A40[A](삼성 DS 가동률 100%) + DR:DRP220261225-A38[A](TEL GPM -1.8%p 원가압박) + 팹건설 Ver.3(26.12.23)·플레이북(26.12.25) 섹션 5·7·8(P4 D-43d/ID1 D-78d HI preBars 대기·물리bars 0건·관세청 12/1~20 수출 +237.3% vs BofA AI 스프레드 166bp·6단계 순차 기각)",
       "capex_evidence_valid": true,
       "capex_source_status": "neutral",
       "capex_cycle_mult": 1.0,
@@ -683,26 +683,27 @@
     "w_mfi14": 38.4,
     "w_rsi14": 41.0,
     "w_mfi14_12w_max": 61.1,
-    "w_swing_score": 46,
-    "w_swing_grade": "B",
-    "w_swing_signal": "🔵 B-급 완충 눌림목 구간 (45~54점 히스테리시스: 45점 하회 전 눌림목 분할 대응 유지)",
+    "w_obv_trend": "DOWN",
+    "w_swing_score": 38,
+    "w_swing_grade": "C",
+    "w_swing_signal": "🟠 C급 하락추세 경계 (<45점: 매물벽 저항·역배열 — 지지선 대기 및 소량 정찰 제한)",
     "opm_pts_used": 0,
     "opm_pts_kc": 0,
     "opm_pts_growth": 15,
     "opm_score_mode": "unified_opm_accel_kc",
     "buy1": 34550,
-    "buy2": 40070,
-    "buy3": 42950,
-    "avg_buy_price": 39278,
+    "buy2": 36940,
+    "buy3": 39330,
+    "avg_buy_price": 36940,
     "init_stop_pin": 32820,
     "breakout_trail_pin": 38868,
     "gate1_rr": 1.11,
-    "exec_rr": 1.51,
+    "exec_rr": 2.93,
     "is_overvalued": false,
     "is_track2": false,
     "is_value_trap_hold": false,
-    "is_downtrend_hold": false,
-    "sop_mode_desc": "🚀 [Track 1: 오름차순 정렬 완료 (Buy1 < Buy2 < Buy3 < 목표가)]: 낮은 추세선(40,070원)을 2차 본대로, 높은 추세선/매물대(42,950원)를 3차 확인사살로 배치하여 가격 역전 및 역손익비 원천 차단!",
+    "is_downtrend_hold": true,
+    "sop_mode_desc": "⚠️ [주봉 C등급(38점) 하락추세 칼날받기 차단 → 지지선/추세전환 대기 모드]: 주봉 역배열·매물벽 저항 구간이므로 현재가(41,400원) 즉시 매수를 금지하고 하단 지지선(34,550~39,330원) 눌림목 바닥 확인 또는 주봉 20주선 회복 후 진입합니다.",
     "entry_fundamental_gate": "가격 도달 시점 관측 필수 조건: [아산·천안 가동률 ≥78%(9M 84.6%) · 변동비율 ≤45%(현 42.9%) · 4Q/1Q OPM ≥26% 및 TEL CR 방어 · P4(27.05)/ID1(27.06) HI 확정팹 HVM 및 AI 채권스프레드 ≤130bp 안정화] 정상 유지 & Kill-Switch 미발동 확인 시에만 체결 (펀더멘털 훼손 동반 급락 시 자동 매수 금지 · 재평가 대기)",
     "master_decision_hierarchy": {
       "rule_summary": "1순위 신규진입=가치 닻(Base/Track2) | 2순위 기보유=상단(TP1·Bull)+2단계 보호핀+Kill-Switch | 3순위 타이밍·비중=주봉스윙·3요소",
@@ -710,8 +711,8 @@
       "ev_weighted_a": 50850,
       "ev_upside_b_pct": 17.3,
       "ev_upside_a_pct": 22.8,
-      "new_entry_verdict": "🟢 신규 분할매수 가능 (Base 49,030원 대비 저평가 · 오름차순 분할 집행)",
-      "holder_verdict": "🟢 기보유자 추세 보유 (기대값 양(+) · 2단계 보호핀 38,868원 상향 관리)",
+      "new_entry_verdict": "⚠️ 신규 칼날받기 차단 (주봉 C등급 ➔ 하방 지지선·20주선 회복 대기)",
+      "holder_verdict": "⚠️ 기보유자 비중 축소/방어 우선 (보호핀 38,868원·Kill-Switch 엄수)",
       "negative_ev_hold_reason": ""
     }
   },
@@ -757,7 +758,7 @@
     "earnings_detail": "QoQ 영익 +4.2% · YoY +125.9% · 본업 ROIC 27.4% / ROE 8.1%",
     "supply_demand_score": 53,
     "supply_demand_label": "🟡 수급 중립",
-    "supply_demand_detail": "주봉 스윙 46점(B) · MFI 38.4(12주최고 61.1) · 매물대 매물벽상단순항(+4점·이격과다완화) · 자사주 2.47% · KRX 20일 외인·기관 수급비중 +2.26%(+19.5억, 외인지분 21.27%[-0.47%p])",
+    "supply_demand_detail": "주봉 스윙 38점(C) · MFI 38.4(12주최고 61.1) · 매물대 매물벽상단순항(+4점·이격과다완화) · 자사주 2.47% · KRX 20일 외인·기관 수급비중 +2.26%(+19.5억, 외인지분 21.27%[-0.47%p])",
     "expectation_catalyst_score": 88,
     "expectation_priced_status": "❄️ 기대감 미반영/역성장 가정 (거품 0%)",
     "expectation_detail": "역DCF EV 요구성장률 -1.74% · 3Y PBR 밴드 위치 0.0% (1.34x vs p20 1.44x~p90 2.80x) · S-Curve/병목 A등급",
@@ -777,10 +778,10 @@
       "foreign_hold_chg_pctp": -0.47
     },
     "composite_score": 73,
-    "regime_verdict": "🔥 기대감 선행·추세 균형형 (실적 확인 병행 보유)",
-    "reference_action_note": "실적·수급·기대감이 균형을 이루는 구간. 신규 진입은 SOP 분할 가격 엄수, 기보유자는 차기 분기 Kill-Switch 및 주봉 MFI 80 이탈 여부를 모니터링하며 대응."
+    "regime_verdict": "🌤️ 역배열·수급 눌림 vs 실적 우위형 (수급 전환 대기)",
+    "reference_action_note": "실적 펀더멘털은 견조하나 주봉 차트·KRX 수급이 아직 역배열 눌림 구간이므로, 외인·기관 순매수 전환 및 주봉 B등급(20주선) 회복 확인 후 분할 비중확대 권장."
   },
-  "canonical_html_tag": "<div id=\"dcf-calculator-root\" data-price=\"41400\" data-shares=\"19289452\" data-total-shares=\"19777674\" data-fcf=\"660.3\" data-reported-fcf=\"660.3\" data-net-debt=\"186.0\" data-non-op-assets=\"2269.7\" data-bear=\"34550\" data-base=\"49030\" data-bull=\"61580\" data-base-a=\"51480\" data-bull-a=\"65890\" data-tp1=\"61580\" data-tp1-a=\"61580\" data-buy1=\"34550\" data-buy2=\"40070\" data-buy3=\"42950\" data-stop-pin=\"32820\" data-poc-low=\"40070\"></div>",
+  "canonical_html_tag": "<div id=\"dcf-calculator-root\" data-price=\"41400\" data-shares=\"19289452\" data-total-shares=\"19777674\" data-fcf=\"660.3\" data-reported-fcf=\"660.3\" data-net-debt=\"186.0\" data-non-op-assets=\"2269.7\" data-bear=\"34550\" data-base=\"49030\" data-bull=\"61580\" data-base-a=\"51480\" data-bull-a=\"65890\" data-tp1=\"61580\" data-tp1-a=\"61580\" data-buy1=\"34550\" data-buy2=\"36940\" data-buy3=\"39330\" data-stop-pin=\"32820\" data-poc-low=\"40070\"></div>",
   "data_quality": {
     "status": "ok",
     "warnings": []
@@ -793,15 +794,15 @@
     "quarter_drift": false,
     "kc_grade": "C",
     "kc_score": 46,
-    "my_grade": "B",
-    "my_score": 46,
-    "grade_drift": true,
+    "my_grade": "C",
+    "my_score": 38,
+    "grade_drift": false,
     "kc_updated_at": "2026-12-15 13:59:49",
-    "warning_msg": "⚠️ [크로스 시스템 SSOT 괴리 경보 — korean cycle (02_semiconductor)]: 스윙 등급 괴리(섹터 `C 46점` vs 종목 `B 46점`) ➔ 최신 확정 분기 데이터 기준으로 해석하고 섹터 스냅샷 동기화 여부 확인 필수"
+    "warning_msg": ""
   },
   "ssot_provenance": {
     "schema_version": "5.3.1",
-    "audited_at": "2026-12-25",
+    "audited_at": "2026-12-27",
     "fresh_assumptions": false,
     "blocked_unsourced": [],
     "inherited_assumptions": [],
@@ -847,7 +848,7 @@
         "value": "neutral",
         "origin": "cli_explicit",
         "source": null,
-        "set_at": "2026-12-25",
+        "set_at": "2026-12-27",
         "age_days": 0
       },
       "capa_expand": {
@@ -867,7 +868,7 @@
       "capex_cycle_phase": {
         "value": "neutral",
         "origin": "cli_explicit",
-        "source": "3Q26 분기보고서(2026.11.12) p.28·29·81(가동률 84.6%·재고 +26.4%·건설중인자산 528.5억[음극재 혼재]·수출/SiC 정체·한계DOL 0.79x) + DR:DRP120261225-A40[A](삼성 DS 가동률 100%) + DR:DRP220261225-A38[A](TEL GPM -1.8%p 원가압박) + 팹건설 Ver.3 섹션 7.1·8(P4/ID1 HI preBars D-45~80d 대기·물리bars 0건·관세청 12/1~20 수출 +237.3% vs AI 채권스프레드 166bp·6단계 순차 기각)",
+        "source": "3Q26 분기보고서(2026.11.12) p.28·30·64·65·81(가동률 84.6%·유동원재료 +56.8%[총재고 +26.4%]·수주잔고 미공시[기본계약 수시발주]·CIP 528.5억[음극재 702억 혼재]·수출/SiC 정체·한계DOL 0.79x) + DR:DRP120261225-A40[A](삼성 DS 가동률 100%) + DR:DRP220261225-A38[A](TEL GPM -1.8%p 원가압박) + 팹건설 Ver.3(26.12.23)·플레이북(26.12.25) 섹션 5·7·8(P4 D-43d/ID1 D-78d HI preBars 대기·물리bars 0건·관세청 12/1~20 수출 +237.3% vs BofA AI 스프레드 166bp·6단계 순차 기각)",
         "set_at": null,
         "age_days": null
       }
@@ -906,9 +907,11 @@
       ]
     },
     "blind_independence": {
-      "exists": false,
+      "exists": true,
+      "placeholder": false,
       "independence_warning": false,
-      "message": ""
+      "message": "",
+      "runs": 1
     },
     "broken_zero_byte_pdfs": []
   },
@@ -946,7 +949,7 @@
     "listed_parent_sales": false,
     "governance_discount": null,
     "gov_note": "✅ 10.28 비과세 감액배당 전입(누적 365.0억)·12.01 배당기준일(12.31) 공시·1,000억 0% EB(희석 0%) vs ⚠️ 12.16 자사주신탁 해지 198,502주 소각 0주 현물입고(총 488,222주·2.47% 미소각)·12.21 최대주주 지분 73.49%(472.5만주) 담보(3건 3개월 단기연장·대신증권 400억 12/28 만기 임박)·VINA 2억불 연대보증·3Q EB 파생손실 316억(순손실 -66.5억)·702억 음극재(27.08 지연)",
-    "bm_core_driver": "아산·천안 Si 가동률(9M 84.6%)·잉곳 원가하락(변동비율 47.2%→42.9%)·재고 선행축적(+26.4%)이 이익을 지지하나, 3Q 단독 OPM 평탄화(28.57%·한계 DOL 0.79x·OPM 가속도 -1.13%p) 및 TEL GPM 압박(-1.8%p, DR-A38)·수출/SiC(10.9%) 정체로 선행 기울기 neutral 정상화",
+    "bm_core_driver": "아산·천안 Si 가동률(9M 84.6%)·잉곳 원가하락(변동비율 47.2%→42.9%)·유동원재료 선확보(+56.8%, 총재고 +26.4%)가 이익을 지지하나, 3Q 단독 OPM 평탄화(28.57%·한계 DOL 0.79x·OPM 가속도 -1.13%p) 및 TEL GPM 압박(-1.8%p, DR:DRP220261225-A38)·수출/SiC(10.9%) 정체·CIP 702억 음극재 혼재로 선행 기울기 neutral 유지",
     "fixed_cost_ratio": 30.4,
     "var_cost_ratio": 42.9,
     "prev_var_cost_ratio": 47.2,
@@ -959,9 +962,9 @@
     "value_trap_override": null,
     "lead_kpi_gate": "아산·천안 가동률 ≥78%(9M 84.6%) · 변동비율 ≤45%(현 42.9%) · 4Q/1Q OPM ≥26% 및 TEL CR 방어 · P4(27.05)/ID1(27.06) HI 확정팹 HVM 및 AI 채권스프레드 ≤130bp 안정화",
     "semi_capex_enabled": true,
-    "fab_stage": null,
+    "fab_stage": "Stage 5",
     "capex_cycle_phase": "neutral",
-    "capex_evidence": "3Q26 분기보고서(2026.11.12) p.28·29·81(가동률 84.6%·재고 +26.4%·건설중인자산 528.5억[음극재 혼재]·수출/SiC 정체·한계DOL 0.79x) + DR:DRP120261225-A40[A](삼성 DS 가동률 100%) + DR:DRP220261225-A38[A](TEL GPM -1.8%p 원가압박) + 팹건설 Ver.3 섹션 7.1·8(P4/ID1 HI preBars D-45~80d 대기·물리bars 0건·관세청 12/1~20 수출 +237.3% vs AI 채권스프레드 166bp·6단계 순차 기각)",
-    "capex_report_path": null
+    "capex_evidence": "3Q26 분기보고서(2026.11.12) p.28·30·64·65·81(가동률 84.6%·유동원재료 +56.8%[총재고 +26.4%]·수주잔고 미공시[기본계약 수시발주]·CIP 528.5억[음극재 702억 혼재]·수출/SiC 정체·한계DOL 0.79x) + DR:DRP120261225-A40[A](삼성 DS 가동률 100%) + DR:DRP220261225-A38[A](TEL GPM -1.8%p 원가압박) + 팹건설 Ver.3(26.12.23)·플레이북(26.12.25) 섹션 5·7·8(P4 D-43d/ID1 D-78d HI preBars 대기·물리bars 0건·관세청 12/1~20 수출 +237.3% vs BofA AI 스프레드 166bp·6단계 순차 기각)",
+    "capex_report_path": "E:\\antigravity-work\\buffett\\참고자료\\팹건설\\_archive\\반도체_팹건설_6단계_CAPEX_순환매_마스터보고서(ver.3).html"
   }
 }

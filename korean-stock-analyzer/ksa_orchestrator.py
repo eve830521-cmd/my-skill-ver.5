@@ -31,6 +31,7 @@ WORKSPACE_DIR = os.path.dirname(SKILL_DIR)
 sys.path.insert(0, SKILL_DIR)
 
 from ssot_common import (  # noqa: E402
+    MY_LIST_ROOT,
     STOCK_RESEARCH_ROOT,
     S_CURVE_REGISTRY_PATH,
     get_model_config,
